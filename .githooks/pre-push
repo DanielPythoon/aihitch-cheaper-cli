@@ -9,8 +9,11 @@ echo "pre-push: 1/4 repository checks"
 node scripts/check.mjs || fail "scripts/check.mjs found a problem (see above)"
 
 echo "pre-push: 2/4 commit authors (noreply only, no co-author trailers)"
-bad=$(git log --format='%ae%n%ce' | grep -v '@users.noreply.github.com$' | sort -u || true)
-[ -z "$bad" ] || fail "commit author or committer is not a GitHub noreply address: $bad"
+bad=$(git log --format='%ae' | grep -v '@users.noreply.github.com$' | sort -u || true)
+[ -z "$bad" ] || fail "commit author is not a GitHub noreply address: $bad"
+# Squash merges on github.com are committed by GitHub itself as noreply@github.com.
+bad=$(git log --format='%ce' | grep -v -e '@users.noreply.github.com$' -e '^noreply@github.com$' | sort -u || true)
+[ -z "$bad" ] || fail "committer is not a GitHub noreply address: $bad"
 git log --format=%B | grep -qi '^co-authored-by:' && fail "Co-Authored-By trailer in history"
 
 echo "pre-push: 3/4 history scan for secrets and local paths"
