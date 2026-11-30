@@ -852,8 +852,9 @@ function inlineMarkdown(text, base) {
   value = escapeHtml(value);
   value = value.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   value = value.replace(/(^|[^*])\*([^*]+)\*/g, '$1<em>$2</em>');
-  value = value.replace(/\u0000TOKEN(\d+)\u0000/g, (_, index) => tokens[Number(index)]);
-  return value;
+  // Tokens can nest (a code span inside a link label), so resolve them recursively.
+  const resolveTokens = html => html.replace(/\u0000TOKEN(\d+)\u0000/g, (_, index) => resolveTokens(tokens[Number(index)]));
+  return resolveTokens(value);
 }
 
 function stripInlineMarkdown(value) {
