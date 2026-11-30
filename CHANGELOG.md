@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2026-11-30, v1.1.0
 
 - 22 new tips from a deep-corner audit (105 in total: 53 Claude Code, 26 Codex CLI, 15 Antigravity CLI, 11 cross-tool; 95 `VERIFIED`, 10 `REPORTED`). Sources: Claude Code settings, environment-variable, tools and CLI references (2.1.332), Codex source code at `rust-v0.166.0`, the Antigravity CLI 1.5.20 changelog and hook reference, and git documentation (2.54.0).
 - Highlights: `bashOutputMaxChars` keeps long successful output in a file, failing output is cut to a 10,000-character excerpt, Codex `tool_output_token_limit` and `[goals] max_goal_token_budget`, single-agent Orchestrator in agy, a `PreInvocation` invocation cap, and git `log -S`, `diff --stat`, `range-diff` and sparse checkout for agents.
