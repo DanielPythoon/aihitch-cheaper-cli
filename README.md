@@ -8,12 +8,12 @@ A field guide for spending fewer tokens in AI coding CLIs without losing quality
 
 **Live:** https://aihitch.cz/tools/cheaper-cli/ · **Česky:** [README.cs.md](README.cs.md)
 
-![Cheaper CLI Sessions library: 83 tips, 78 verified](docs/screenshot.jpg)
+![Cheaper CLI Sessions library: filterable tip cards](docs/screenshot.jpg)
 
 ## What it is
 
-- **83 tips** in a filterable library: 47 for Claude Code, 21 for Codex CLI, 9 for Antigravity CLI and 6 that apply across tools.
-- Every tip records what it fixes, why it works, how to apply and verify it, what it costs you, its risk, the tool versions and billing modes it was checked on, and its sources. 78 tips are marked `VERIFIED`, 5 `REPORTED`.
+- **105 tips** in a filterable library: 53 for Claude Code, 26 for Codex CLI, 15 for Antigravity CLI and 11 that apply across tools, including git techniques that work with every CLI.
+- Every tip records what it fixes, why it works, how to apply and verify it, what it costs you, its risk, the tool versions and billing modes it was checked on, and its sources. 95 tips are marked `VERIFIED`, 10 `REPORTED`.
 - Long-form field guides in [English](site/FIELD_GUIDE_EN.md) and [Czech](site/FIELD_GUIDE_CS.md) covering all three tools, a [prompt library](site/PROMPT_LIBRARY.md) and a [changelog watchlist](site/CHANGELOG_WATCH.md).
 - A small, reproducible [measurement report](site/research/measurements.md) with the raw runs, the benchmark harness and the fixture generator. Savings are only stated where they were measured; everything else is labelled as a mechanism, not a number.
 

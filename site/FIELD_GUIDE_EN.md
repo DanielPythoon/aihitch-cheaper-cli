@@ -1,6 +1,6 @@
 # Cheaper CLI Sessions: a measured field guide for Claude Code, Codex and Antigravity CLI
 
-First verified 21 August 2026 on Claude Code 2.1.238 and Codex CLI 0.149.0. Extended 29 November 2026 with cards checked on Claude Code 2.1.332, Codex CLI 0.166.0 to 0.172.0 and Antigravity CLI 1.5.18. Each card states its own verification date and versions. Product defaults change quickly; every recommendation below has a stable card ID, an evidence tier, a version note, a trade-off, and a verification step in [`tips/`](tips/).
+First verified 21 August 2026 on Claude Code 2.1.238 and Codex CLI 0.149.0. Extended 29 November 2026 with cards checked on Claude Code 2.1.332, Codex CLI 0.166.0 to 0.172.0 and Antigravity CLI 1.5.18. Extended again 30 November 2026 with 22 deep-corner cards checked on Claude Code 2.1.332, Codex CLI 0.166.0 (source code), Antigravity CLI 1.5.20 and git 2.54.0. Each card states its own verification date and versions. Product defaults change quickly; every recommendation below has a stable card ID, an evidence tier, a version note, a trade-off, and a verification step in [`tips/`](tips/).
 
 ## The problem in one paragraph
 
@@ -205,6 +205,66 @@ Antigravity CLI (`agy`) is Google's terminal coding agent. It has its own models
 81. [`cross-handoff-file`](tips/cross-handoff-file.md) — Before changing session or CLI, write objective, decisions, changed files, tests, risks, and next actions rather than replaying the whole chat.
 82. [`cross-no-naive-truncation`](tips/cross-no-naive-truncation.md) — A 2,848-run study found a tested raw-output reduction increased paired reconstructed cost and hurt correctness. Preserve evidence and cache structure.
 83. [`cross-parallel-small-batches`](tips/cross-parallel-small-batches.md) — Parallelize independent scopes in the smallest useful bounded batch, with stop conditions and aggregate accounting.
+
+## Deep corners, 30 November 2026
+
+These 22 cards come from places most guides skip: the Claude Code settings, environment-variable and tools references, the Codex source code at tag `rust-v0.166.0`, the Antigravity CLI changelog and hook reference, and git itself. Every card names its primary source and a local check; cards marked `REPORTED` miss one layer and say which.
+
+### Copy-paste starter
+
+Safe defaults from this section. Each line links to its card; read the trade-off before you keep it.
+
+```text
+# Claude Code: ~/.claude/settings.json
+{ "bashOutputMaxChars": 8000,
+  "env": { "CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION": "20",
+           "CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS": "3" } }
+
+# Codex: ~/.codex/config.toml
+tool_output_token_limit = 4000
+[profiles.local]
+web_search = "disabled"
+
+# Antigravity CLI: /model -> Orchestrator, same model and Effort for Planner and Executor
+
+# Every CLI: start reviews and history questions with git
+git diff --stat main...HEAD
+git log -S'<text>' --oneline
+```
+
+### Claude Code 2.1.332
+
+84. [`cc-tools-bash-inline-cap`](tips/cc-tools-bash-inline-cap.md) — bashOutputMaxChars below the 30,000-character default sends long successful output to a file with a short preview, so Claude reads it only when needed.
+85. [`cc-tools-failing-output-to-file`](tips/cc-tools-failing-output-to-file.md) — A failing command gets only a head-and-tail excerpt of about 10,000 characters and no file path, so the middle of the log is gone.
+86. [`cc-workflow-max-turns`](tips/cc-workflow-max-turns.md) — claude -p --max-turns N or CLAUDE_CODE_MAX_TURNS stops a scripted run that would otherwise loop on a task it cannot finish.
+87. [`cc-tools-web-search-cap`](tips/cc-tools-web-search-cap.md) — CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION lowers the default cap of 200 searches, shared by the main conversation and its subagents.
+88. [`cc-reading-file-read-cap`](tips/cc-reading-file-read-cap.md) — CLAUDE_CODE_FILE_READ_MAX_OUTPUT_TOKENS below the 25,000-token default makes Claude page through large files instead of pulling them in whole. `REPORTED`
+89. [`cc-delegation-concurrent-subagents-env`](tips/cc-delegation-concurrent-subagents-env.md) — CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS caps how many subagents can run at once; the default of 20 allows a costly fan-out.
+
+### Codex CLI 0.166.0 (read from the source code)
+
+90. [`codex-tools-output-token-limit`](tips/codex-tools-output-token-limit.md) — A top-level config key overrides the per-model truncation policy for tool outputs; the shipped catalog uses 10,000 tokens.
+91. [`codex-reasoning-goal-token-budget`](tips/codex-reasoning-goal-token-budget.md) — [goals] max_goal_token_budget sets the maximum and the default token budget for new goals, and subagent tokens count toward it.
+92. [`codex-tools-web-search-disabled`](tips/codex-tools-web-search-disabled.md) — web_search = "disabled" in config.toml wins over the feature flags; profiles let you keep it on only where needed.
+93. [`codex-reasoning-rollout-budget`](tips/codex-reasoning-rollout-budget.md) — features.rollout_budget can cap weighted token use per run with reminders, but in 0.166.0 it is under development and off. `REPORTED`
+94. [`codex-measure-debug-models`](tips/codex-measure-debug-models.md) — codex debug models prints the model catalog as JSON with no API call: context window, truncation policy, verbosity, reasoning summary.
+
+### Antigravity CLI 1.5.20
+
+95. [`agy-routing-orchestrator-same-pair`](tips/agy-routing-orchestrator-same-pair.md) — In /model, the same model and Effort for Planner and Executor skips the plan-and-execute phase; the default Effort is high.
+96. [`agy-tools-preinvocation-turn-cap`](tips/agy-tools-preinvocation-turn-cap.md) — A PreInvocation hook runs before every model call and can return terminationBehavior terminate, so a cap or policy block costs no model tokens.
+97. [`agy-workflow-conversation-fail-fast`](tips/agy-workflow-conversation-fail-fast.md) — Since 1.5.20 an unknown --conversation ID exits non-zero; before, a script silently paid for a fresh conversation.
+98. [`agy-configuration-settings-per-job`](tips/agy-configuration-settings-per-job.md) — agy --settings takes a JSON object or file of settings.json keys for this session only and never saves it.
+99. [`agy-cache-compact-keeps-prefix`](tips/agy-cache-compact-keeps-prefix.md) — Compaction keeps tool declarations on summarization requests, so the model API can reuse the cached prompt prefix. `REPORTED`
+100. [`agy-measure-headless-finished-reason`](tips/agy-measure-headless-finished-reason.md) — With --output-format json, finished_reason is print_timeout when --print-timeout cut the answer short.
+
+### Git, for every CLI
+
+101. [`cross-git-pickaxe-history`](tips/cross-git-pickaxe-history.md) — git log -S and -G return the exact commits that added or removed a string, instead of an agent reading history file by file.
+102. [`cross-git-diff-stat-first`](tips/cross-git-diff-stat-first.md) — A stat summary is a few lines; the agent then opens the diff of the relevant files instead of the whole change.
+103. [`cross-git-hooks-deterministic-gate`](tips/cross-git-hooks-deterministic-gate.md) — A pre-commit or pre-push hook runs lint, types, and tests with short output, for every CLI and for humans, before the agent spends turns.
+104. [`cross-git-range-diff-rereview`](tips/cross-git-range-diff-rereview.md) — After a rebase or fixes, git range-diff shows how each commit changed between two versions of a branch, so the agent does not review everything again. `REPORTED`
+105. [`cross-git-sparse-checkout-scope`](tips/cross-git-sparse-checkout-scope.md) — A worktree with git sparse-checkout contains only the folders the task needs, so searches and listings stay small. `REPORTED`
 
 ## The maintenance problem
 

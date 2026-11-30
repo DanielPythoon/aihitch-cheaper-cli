@@ -1,6 +1,6 @@
 # Levnější CLI session: měřený field guide pro Claude Code, Codex a Antigravity CLI
 
-Poprvé ověřeno 21. srpna 2026 na Claude Code 2.1.238 a Codex CLI 0.149.0. Doplněno 29. listopadu 2026 o karty ověřené na Claude Code 2.1.332, Codex CLI 0.166.0 až 0.172.0 a Antigravity CLI 1.5.18. Každá karta uvádí vlastní datum ověření a verze. Každý tip má stejné ID jako anglická verze, evidence tier, datum, verzí omezenou platnost, trade-off a kontrolní krok v adresáři [`tips/`](tips/).
+Poprvé ověřeno 21. srpna 2026 na Claude Code 2.1.238 a Codex CLI 0.149.0. Doplněno 29. listopadu 2026 o karty ověřené na Claude Code 2.1.332, Codex CLI 0.166.0 až 0.172.0 a Antigravity CLI 1.5.18. Znovu doplněno 30. listopadu 2026 o 22 karet z hlubokých zákoutí, ověřených na Claude Code 2.1.332, Codex CLI 0.166.0 (zdrojový kód), Antigravity CLI 1.5.20 a gitu 2.54.0. Každá karta uvádí vlastní datum ověření a verze. Každý tip má stejné ID jako anglická verze, evidence tier, datum, verzí omezenou platnost, trade-off a kontrolní krok v adresáři [`tips/`](tips/).
 
 ## Kde se cena skutečně bere
 
@@ -205,6 +205,66 @@ Antigravity CLI (`agy`) je terminálový coding agent od Googlu. Má vlastní mo
 81. [`cross-handoff-file`](tips/cross-handoff-file.md): Před změnou CLI nebo session napiš objective, acceptance criteria, decisions, changed files, test results, risks a tři next actions.
 82. [`cross-no-naive-truncation`](tips/cross-no-naive-truncation.md): Studie 2 848 Claude Code běhů ukázala, že jeden reducer zmenšil raw tool output, ale zvýšil paired reconstructed cost a zhoršil correctness. Měř cache i retry.
 83. [`cross-parallel-small-batches`](tips/cross-parallel-small-batches.md): Paralelizuj jen nezávislé scope v nejmenším užitečném batchi, se stop conditions a aggregate telemetry.
+
+## Hluboká zákoutí, 30. listopadu 2026
+
+Těchto 22 karet pochází z míst, která běžné návody přeskakují: reference nastavení, proměnných prostředí a nástrojů Claude Code, zdrojový kód Codexu na tagu `rust-v0.166.0`, changelog a reference hooků Antigravity CLI a samotný git. Každá karta uvádí primární zdroj a lokální ověření. Karty se stavem `REPORTED` mají jen jednu vrstvu ověření a říkají, kterou.
+
+### Startovní nastavení ke zkopírování
+
+Bezpečné výchozí hodnoty z této sekce. Ke každému řádku patří karta níže, před ponecháním si přečti její kompromis.
+
+```text
+# Claude Code: ~/.claude/settings.json
+{ "bashOutputMaxChars": 8000,
+  "env": { "CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION": "20",
+           "CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS": "3" } }
+
+# Codex: ~/.codex/config.toml
+tool_output_token_limit = 4000
+[profiles.local]
+web_search = "disabled"
+
+# Antigravity CLI: /model -> Orchestrator, stejný model a Effort pro Planner i Executor
+
+# Každé CLI: review a otázky na historii začni gitem
+git diff --stat main...HEAD
+git log -S'<text>' --oneline
+```
+
+### Claude Code 2.1.332
+
+84. [`cc-tools-bash-inline-cap`](tips/cc-tools-bash-inline-cap.md): bashOutputMaxChars pod výchozí hranicí 30 000 znaků pošle dlouhý úspěšný výstup do souboru s krátkým náhledem. Claude ho otevře, jen když ho potřebuje.
+85. [`cc-tools-failing-output-to-file`](tips/cc-tools-failing-output-to-file.md): Padající příkaz dostane jen výřez začátku a konce, zhruba 10 000 znaků, a žádnou cestu k souboru. Střed logu se ztratí.
+86. [`cc-workflow-max-turns`](tips/cc-workflow-max-turns.md): claude -p --max-turns N nebo CLAUDE_CODE_MAX_TURNS zastaví skriptovaný běh, který by jinak dokola zkoušel úkol, jenž nedokončí.
+87. [`cc-tools-web-search-cap`](tips/cc-tools-web-search-cap.md): CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION sníží výchozí strop 200 hledání, který sdílí hlavní konverzace i subagenti.
+88. [`cc-reading-file-read-cap`](tips/cc-reading-file-read-cap.md): CLAUDE_CODE_FILE_READ_MAX_OUTPUT_TOKENS pod výchozími 25 000 tokeny přiměje Clauda číst velké soubory po částech, ne celé najednou. `REPORTED`
+89. [`cc-delegation-concurrent-subagents-env`](tips/cc-delegation-concurrent-subagents-env.md): CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS omezí, kolik subagentů běží najednou. Výchozích 20 dovolí drahý fan-out.
+
+### Codex CLI 0.166.0 (ze zdrojového kódu)
+
+90. [`codex-tools-output-token-limit`](tips/codex-tools-output-token-limit.md): Klíč v config.toml přepíše výchozí ořezávání výstupů nástrojů daného modelu. Dodávaný katalog používá 10 000 tokenů.
+91. [`codex-reasoning-goal-token-budget`](tips/codex-reasoning-goal-token-budget.md): [goals] max_goal_token_budget nastaví maximum i výchozí rozpočet tokenů pro nové cíle. Započítávají se i tokeny subagentů.
+92. [`codex-tools-web-search-disabled`](tips/codex-tools-web-search-disabled.md): web_search = "disabled" v config.toml má přednost před feature flagy. Přes profily ho necháš zapnuté jen tam, kde je potřeba.
+93. [`codex-reasoning-rollout-budget`](tips/codex-reasoning-rollout-budget.md): features.rollout_budget umí omezit vážené tokeny na běh s připomínkami, ve verzi 0.166.0 je ale ve vývoji a vypnutý. `REPORTED`
+94. [`codex-measure-debug-models`](tips/codex-measure-debug-models.md): codex debug models vypíše katalog modelů jako JSON bez volání API: kontextové okno, ořezávání, verbosity a reasoning summary.
+
+### Antigravity CLI 1.5.20
+
+95. [`agy-routing-orchestrator-same-pair`](tips/agy-routing-orchestrator-same-pair.md): V /model stejný model a Effort pro Planner i Executor vynechá fázi plánování a provedení. Výchozí Effort je high.
+96. [`agy-tools-preinvocation-turn-cap`](tips/agy-tools-preinvocation-turn-cap.md): Hook PreInvocation běží před každým voláním modelu a může vrátit terminationBehavior terminate. Strop nebo blokace pak nestojí žádné tokeny modelu.
+97. [`agy-workflow-conversation-fail-fast`](tips/agy-workflow-conversation-fail-fast.md): Od 1.5.20 neznámé ID v --conversation skončí nenulovým kódem. Dřív skript tiše platil za novou konverzaci.
+98. [`agy-configuration-settings-per-job`](tips/agy-configuration-settings-per-job.md): agy --settings přijme JSON nebo soubor s klíči settings.json jen pro tuto session a nikdy ho neuloží.
+99. [`agy-cache-compact-keeps-prefix`](tips/agy-cache-compact-keeps-prefix.md): Kompaktování zachová deklarace nástrojů, takže API modelu může znovu použít cacheovaný začátek promptu. `REPORTED`
+100. [`agy-measure-headless-finished-reason`](tips/agy-measure-headless-finished-reason.md): S --output-format json má finished_reason hodnotu print_timeout, když odpověď useknul --print-timeout.
+
+### Git pro všechna CLI
+
+101. [`cross-git-pickaxe-history`](tips/cross-git-pickaxe-history.md): git log -S a -G vrátí přesně ty commity, které řetězec přidaly nebo odebraly. Agent nemusí číst historii soubor po souboru.
+102. [`cross-git-diff-stat-first`](tips/cross-git-diff-stat-first.md): Souhrn --stat má pár řádků. Agent pak otevře diff jen u relevantních souborů, ne celou změnu.
+103. [`cross-git-hooks-deterministic-gate`](tips/cross-git-hooks-deterministic-gate.md): Hook pre-commit nebo pre-push spustí lint, typy a testy se stručným výstupem. Funguje pro každé CLI i pro lidi, ještě než agent utratí tahy.
+104. [`cross-git-range-diff-rereview`](tips/cross-git-range-diff-rereview.md): Po rebase nebo opravách git range-diff ukáže, jak se každý commit změnil mezi dvěma verzemi větve. Agent nemusí dělat review všeho znovu. `REPORTED`
+105. [`cross-git-sparse-checkout-scope`](tips/cross-git-sparse-checkout-scope.md): Worktree se git sparse-checkout obsahuje jen složky, které úkol potřebuje. Vyhledávání a výpisy zůstanou malé. `REPORTED`
 
 ## Jak guide nezestárne
 

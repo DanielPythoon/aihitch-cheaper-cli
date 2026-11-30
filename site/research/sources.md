@@ -164,6 +164,36 @@ Official guidance and empirical work do not support deleting CLAUDE.md/AGENTS.md
 
 Cache reads, cache writes, ordinary input, and output have different economics. The preserved M3 run lowered median cost while increasing reported context traffic; the 2026 observational paper similarly found a raw-output reducer increased paired cost. The guide therefore measures cost or plan capacity per correct result and publishes cache fields separately.
 
+## Added 2026-11-30: deep corners
+
+Sources behind the 22 cards added on 2026-11-30. Local checks on that date: `claude --version` 2.1.332, `codex --version` 0.166.0 (source read at tag `rust-v0.166.0`), `agy --version` 1.5.20, `git --version` 2.54.0. Claims that were checked and dropped are listed under the excluded claims below.
+
+| Source | Tier | Accessed | Cited by |
+|---|---|---|---|
+| [Claude Code settings reference](https://code.claude.com/docs/en/settings-reference) | A | 2026-11-30 | [`cc-tools-bash-inline-cap`](../tips/cc-tools-bash-inline-cap.md) |
+| [Claude Code tools reference](https://code.claude.com/docs/en/tools-reference) | A | 2026-11-30 | [`cc-tools-bash-inline-cap`](../tips/cc-tools-bash-inline-cap.md), [`cc-tools-failing-output-to-file`](../tips/cc-tools-failing-output-to-file.md), [`cc-tools-web-search-cap`](../tips/cc-tools-web-search-cap.md), [`cc-reading-file-read-cap`](../tips/cc-reading-file-read-cap.md) |
+| [Manage costs effectively](https://code.claude.com/docs/en/costs) | A | 2026-11-30 | [`cc-tools-failing-output-to-file`](../tips/cc-tools-failing-output-to-file.md) |
+| [Claude Code CLI reference](https://code.claude.com/docs/en/cli-reference) | A | 2026-11-30 | [`cc-workflow-max-turns`](../tips/cc-workflow-max-turns.md) |
+| [Claude Code environment variables](https://code.claude.com/docs/en/env-vars) | A | 2026-11-30 | [`cc-workflow-max-turns`](../tips/cc-workflow-max-turns.md), [`cc-tools-web-search-cap`](../tips/cc-tools-web-search-cap.md), [`cc-reading-file-read-cap`](../tips/cc-reading-file-read-cap.md), [`cc-delegation-concurrent-subagents-env`](../tips/cc-delegation-concurrent-subagents-env.md) |
+| [Create custom subagents](https://code.claude.com/docs/en/sub-agents) | A | 2026-11-30 | [`cc-delegation-concurrent-subagents-env`](../tips/cc-delegation-concurrent-subagents-env.md) |
+| [Codex source: model_info.rs (rust-v0.166.0)](https://github.com/openai/codex/blob/rust-v0.166.0/codex-rs/models-manager/src/model_info.rs) | A | 2026-11-30 | [`codex-tools-output-token-limit`](../tips/codex-tools-output-token-limit.md), [`codex-measure-debug-models`](../tips/codex-measure-debug-models.md) |
+| [Codex source: config_toml.rs (rust-v0.166.0)](https://github.com/openai/codex/blob/rust-v0.166.0/codex-rs/config/src/config_toml.rs) | A | 2026-11-30 | [`codex-tools-output-token-limit`](../tips/codex-tools-output-token-limit.md), [`codex-reasoning-goal-token-budget`](../tips/codex-reasoning-goal-token-budget.md), [`codex-tools-web-search-disabled`](../tips/codex-tools-web-search-disabled.md) |
+| [Codex source: goal budget validation (rust-v0.166.0)](https://github.com/openai/codex/blob/rust-v0.166.0/codex-rs/ext/goal/src/api.rs) | A | 2026-11-30 | [`codex-reasoning-goal-token-budget`](../tips/codex-reasoning-goal-token-budget.md) |
+| [Codex source: core config resolution (rust-v0.166.0)](https://github.com/openai/codex/blob/rust-v0.166.0/codex-rs/core/src/config/mod.rs) | A | 2026-11-30 | [`codex-tools-web-search-disabled`](../tips/codex-tools-web-search-disabled.md), [`codex-reasoning-rollout-budget`](../tips/codex-reasoning-rollout-budget.md) |
+| [Codex CLI documentation](https://learn.chatgpt.com/docs/codex/cli) | A | 2026-11-30 | [`codex-tools-web-search-disabled`](../tips/codex-tools-web-search-disabled.md), [`codex-measure-debug-models`](../tips/codex-measure-debug-models.md) |
+| [Codex source: rollout_budget.rs (rust-v0.166.0)](https://github.com/openai/codex/blob/rust-v0.166.0/codex-rs/core/src/rollout_budget.rs) | A | 2026-11-30 | [`codex-reasoning-rollout-budget`](../tips/codex-reasoning-rollout-budget.md) |
+| [antigravity-cli CHANGELOG](https://github.com/google-antigravity/antigravity-cli/blob/main/CHANGELOG.md) | A | 2026-11-30 | [`agy-routing-orchestrator-same-pair`](../tips/agy-routing-orchestrator-same-pair.md), [`agy-tools-preinvocation-turn-cap`](../tips/agy-tools-preinvocation-turn-cap.md), [`agy-workflow-conversation-fail-fast`](../tips/agy-workflow-conversation-fail-fast.md), [`agy-configuration-settings-per-job`](../tips/agy-configuration-settings-per-job.md), [`agy-cache-compact-keeps-prefix`](../tips/agy-cache-compact-keeps-prefix.md), [`agy-measure-headless-finished-reason`](../tips/agy-measure-headless-finished-reason.md) |
+| [Antigravity docs: Choose a model](https://antigravity.google/docs/models) | A | 2026-11-30 | [`agy-routing-orchestrator-same-pair`](../tips/agy-routing-orchestrator-same-pair.md) |
+| [Antigravity docs: Hooks](https://antigravity.google/docs/hooks) | A | 2026-11-30 | [`agy-tools-preinvocation-turn-cap`](../tips/agy-tools-preinvocation-turn-cap.md) |
+| [Antigravity docs: Headless mode](https://antigravity.google/docs/cli/headless) | A | 2026-11-30 | [`agy-workflow-conversation-fail-fast`](../tips/agy-workflow-conversation-fail-fast.md), [`agy-measure-headless-finished-reason`](../tips/agy-measure-headless-finished-reason.md) |
+| [Antigravity docs: CLI commands](https://antigravity.google/docs/cli/reference) | A | 2026-11-30 | [`agy-configuration-settings-per-job`](../tips/agy-configuration-settings-per-job.md) |
+| [Antigravity docs: Managing conversations](https://antigravity.google/docs/cli/conversations) | A | 2026-11-30 | [`agy-cache-compact-keeps-prefix`](../tips/agy-cache-compact-keeps-prefix.md) |
+| [git-log documentation](https://git-scm.com/docs/git-log) | A | 2026-11-30 | [`cross-git-pickaxe-history`](../tips/cross-git-pickaxe-history.md) |
+| [git-diff documentation](https://git-scm.com/docs/git-diff) | A | 2026-11-30 | [`cross-git-diff-stat-first`](../tips/cross-git-diff-stat-first.md) |
+| [githooks documentation](https://git-scm.com/docs/githooks) | A | 2026-11-30 | [`cross-git-hooks-deterministic-gate`](../tips/cross-git-hooks-deterministic-gate.md) |
+| [git-range-diff documentation](https://git-scm.com/docs/git-range-diff) | A | 2026-11-30 | [`cross-git-range-diff-rereview`](../tips/cross-git-range-diff-rereview.md) |
+| [git-sparse-checkout documentation](https://git-scm.com/docs/git-sparse-checkout) | A | 2026-11-30 | [`cross-git-sparse-checkout-scope`](../tips/cross-git-sparse-checkout-scope.md) |
+
 ## Claims deliberately excluded
 
 - A universal percentage saving from any tip.
@@ -173,3 +203,8 @@ Cache reads, cache writes, ordinary input, and output have different economics. 
 - Any claim that a third-party router is automatically compliant, private, or cheaper.
 - Converting subscription token telemetry into an incremental invoice charge.
 - Any method that rotates accounts, bypasses limits, shares credentials, or otherwise circumvents vendor terms.
+- Claude Code `CLAUDE_CODE_MAX_SUBAGENTS_PER_SESSION` and `CLAUDE_CODE_CONNECT_TIMEOUT_MS` as savings: both are documented as removed no-ops.
+- Codex `model_verbosity = "low"` and `model_reasoning_summary = "none"` as savings: the shipped catalog already uses these defaults.
+- Codex `model_auto_compact_token_limit_scope = "body_after_prefix"` as a saving: real key, but the direction of the cost effect is unmeasured.
+- Antigravity CLI `conversations compact` and `clean` as token savings: the changelog describes disk use only.
+- An Antigravity Stop hook returning `decision: "continue"` adds turns; it is a cost risk, not a saving.
