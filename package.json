@@ -1,0 +1,13 @@
+{
+  "name": "aihitch-cheaper-cli",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Cheaper CLI Sessions: a field guide for spending fewer tokens in Claude Code, Codex and Antigravity CLI",
+  "scripts": {
+    "build": "tailwindcss -c tailwind.config.cjs -i ./src/styles.css -o ./site/assets/app.css --minify",
+    "watch": "tailwindcss -c tailwind.config.cjs -i ./src/styles.css -o ./site/assets/app.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

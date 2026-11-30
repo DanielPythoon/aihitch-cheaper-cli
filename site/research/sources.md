@@ -1,0 +1,134 @@
+# Source ledger
+
+Research completed and links rechecked on 2026-08-21 (Europe/Prague). Product behavior was verified against Claude Code 2.1.238 and Codex CLI 0.149.0 where a local command could settle a naming or syntax question.
+
+## Evidence policy
+
+- **Tier A:** vendor documentation, vendor pricing, vendor changelog/release behavior, or the locally installed CLI's help/config validation.
+- **Tier B:** original research papers, maintained open-source repositories, vendor issue trackers, and attributable community experiments.
+- **Tier C:** independent articles and secondary explainers. They can supply hypotheses, not configuration truth.
+- **Tier D:** Czech/Slovak sources. No current, measured local field guide meeting the acceptance bar was found; this is a market gap, not permission to lower the evidence standard.
+
+`VERIFIED` in `findings.json` means the mechanism, command, path, or measured result is supported by primary documentation or the preserved benchmark. It does not turn an unquantified recommendation into a guaranteed saving. `REPORTED` means an original source documents the behavior but this research did not independently reproduce the cost outcome. No unsupported candidate was promoted as `UNVERIFIED` guidance.
+
+## Tier A — Claude and Anthropic
+
+| Source | Accessed | Used for |
+|---|---|---|
+| [Manage costs effectively](https://code.claude.com/docs/en/costs) | 2026-08-21 | Billing distinctions, `/usage`, API-equivalent cost display, model routing, agent-team overhead, clearing/compaction, Tool Search, code-intelligence plugins, hooks, CLAUDE.md size, effort, background usage. |
+| [Create custom subagents](https://code.claude.com/docs/en/sub-agents) | 2026-08-21 | Explore inheritance, Opus cap, agent frontmatter, tool allowlists, per-agent model and effort, `CLAUDE_CODE_SUBAGENT_MODEL` precedence, custom Explore override, agent isolation. |
+| [Prompt caching in Claude Code](https://code.claude.com/docs/en/prompt-caching) | 2026-08-21 | Cache invalidation from model/effort/fast-mode/tool changes, rewind versus compact, post-upgrade cold sessions, worktree scope, subscription/API/subagent TTLs. |
+| [Prompt caching API guide](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) | 2026-08-21 | Five-minute and one-hour write multipliers, read discount, default API TTL, concurrent cold requests not sharing an unfinished write. |
+| [Extend Claude with skills](https://code.claude.com/docs/en/skills) | 2026-08-21 | Skill bodies load on use and remain in context after invocation; moving procedures out of always-on memory. |
+| [Manage Claude's memory](https://code.claude.com/docs/en/memory) | 2026-08-21 | CLAUDE.md loading, nested/path-specific guidance, imports, auto-memory limits, fewer-than-200-lines target. |
+| [Connect Claude Code to tools via MCP](https://code.claude.com/docs/en/mcp) | 2026-08-21 | Deferred MCP definitions, Tool Search defaults and thresholds, `ENABLE_TOOL_SEARCH=false`, `alwaysLoad`, description size behavior. |
+| [Run Claude Code programmatically](https://code.claude.com/docs/en/headless) | 2026-08-21 | `claude -p`, JSON output, structured output, per-model usage, stdin limits. |
+| [Output styles](https://code.claude.com/docs/en/output-styles) | 2026-08-21 | Built-in Concise style, session reset behavior, system-prompt effect. |
+| [Customize your status line](https://code.claude.com/docs/en/statusline) | 2026-08-21 | Local/no-token status line, context, cost, cache, and rate-limit JSON fields. |
+| [Interactive mode commands](https://code.claude.com/docs/en/commands) | 2026-08-21 | `/context`, `/compact`, `/clear`, `/usage`, `/cost`, `/autocompact`, `/btw`, `/rewind`, and `/doctor`. |
+| [Configure models](https://code.claude.com/docs/en/model-config) | 2026-08-21 | Current model aliases, effort selection, and environment/config precedence. |
+| [Prompt caching is everything](https://claude.com/blog/lessons-from-building-claude-code-prompt-caching-is-everything) | 2026-08-21 | Vendor engineering explanation of cache-safe compaction and stable-prefix economics. |
+
+Local checks:
+
+```text
+claude --version        -> 2.1.238 at final verification
+claude --help           -> --effort, --model, --mcp-config,
+                           --strict-mcp-config, --output-format, --json-schema
+```
+
+The benchmark itself used Claude Code 2.1.237 on 2026-08-20, before the locally installed update was restarted.
+
+Regional price context used only in the Czech guide:
+
+| Source | Accessed | Used for |
+|---|---|---|
+| [Claude plans and pricing](https://claude.com/pricing) | 2026-08-21 | Current US list prices: Pro $20 monthly, Max from $100; taxes and regional checkout caveat. |
+| [Where Claude is available](https://support.claude.com/en/articles/8461763-where-can-i-access-claude) | 2026-08-21 | Czechia is a supported location. |
+| [ChatGPT supported countries](https://help.openai.com/cs-cz/articles/7947663-podporovan%C3%A9-zem%C4%9B-pro-chatgpt) | 2026-08-21 | Czechia is a supported ChatGPT country. |
+| [CNB selected USD/CZK rates](https://www.cnb.cz/cs/financni-trhy/devizovy-trh/kurzy-devizoveho-trhu/kurzy-devizoveho-trhu/vybrane.html?do=31.12.2026&mena=USD&od=01.01.2026) | 2026-08-21 | Latest published anchor was 20.670 CZK/USD for 2026-08-20. Conversions exclude VAT, bank spread, and fees. |
+
+## Tier A — Codex and OpenAI
+
+| Source | Accessed | Used for |
+|---|---|---|
+| [Configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference) | 2026-08-21 | `~/.codex/config.toml`, project config, `model_reasoning_effort`, `plan_mode_reasoning_effort`, `model_auto_compact_token_limit`, scope, `[agents]` defaults/concurrency, project-document byte cap. |
+| [Basic configuration](https://learn.chatgpt.com/docs/config-file/config-basic) | 2026-08-21 | Configuration precedence and trusted project configuration. |
+| [Advanced configuration](https://learn.chatgpt.com/docs/config-file/config-advanced) | 2026-08-21 | One-off `-c` TOML overrides and v2 profile files selected by `--profile`; removal of legacy profile tables since 0.134.0. |
+| [AGENTS.md guidance](https://learn.chatgpt.com/docs/agent-configuration/agents-md) | 2026-08-21 | Root-to-working-directory layering, closest-file precedence, and default 32 KiB combined limit. |
+| [Non-interactive mode](https://learn.chatgpt.com/docs/non-interactive-mode) | 2026-08-21 | `codex exec --json`, `turn.completed` usage fields, read-only sandbox, output schemas. |
+| [Subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents) | 2026-08-21 | Parent inheritance, current role configuration, model/effort defaults, and concurrency. |
+| [Codex pricing](https://learn.chatgpt.com/docs/pricing) | 2026-08-21 | Included ChatGPT plans versus API-key billing, current model tiers/credit rates, `/status`, and official advice on prompts, AGENTS.md, and MCP count. |
+
+Local checks:
+
+```text
+codex --version         -> codex-cli 0.149.0
+codex --help            -> -c/--config, -p/--profile
+codex exec --help       -> --json, --output-schema, --sandbox,
+                           --skip-git-repo-check, --strict-config
+```
+
+The OpenAI documentation skill was used for this portion so that configuration claims came from current official pages before community sources. It materially changed two seed claims: profiles are no longer `[profiles.name]` tables, and the compaction key is not `auto_compact_limit`.
+
+## Tier B — issues, repositories, and research
+
+| Source | Accessed | Evidence and limits |
+|---|---|---|
+| [anthropics/claude-code issue #72940](https://github.com/anthropics/claude-code/issues/72940) | 2026-08-21 | Contemporary report that Explore began inheriting the session model in 2.1.198 while docs lagged. Current docs now settle the behavior; the issue supplies chronology, not the final rule. |
+| [ccusage/ccusage](https://github.com/ccusage/ccusage) | 2026-08-21 | Actively maintained third-party analyzer for Claude/Codex local records, cache fields, sessions, and blocks. Dollar output is an estimate and package/log access needs review. |
+| [musistudio/claude-code-router](https://github.com/musistudio/claude-code-router) | 2026-08-21 | Demonstrates cross-provider routing and telemetry. It does not prove policy compliance, privacy, compatibility, or lower cost per correct result for a specific account. |
+| [openai/codex issue #36664](https://github.com/openai/codex/issues/36664) | 2026-08-21 | Reported 5.9-hour long-session failure with 74 compactions and extensive rereads. Used only as a reported stop-condition case, never as a population rate. |
+| [Token Reduction Is Not Cost Reduction](https://arxiv.org/abs/2607.12161) | 2026-08-21 | 2,848 analyzed Claude Code runs, 103 tasks, seven repositories, three models. Cache traffic dominated reconstructed cost; one 38% raw tool-output reduction corresponded to 6.8% higher paired cost and worse correctness. Used to reject naive token-count optimization; percentages remain study-specific. |
+| [Repository instructions and coding-agent efficiency](https://arxiv.org/abs/2601.20404) | 2026-08-21 | Ten repositories and 124 PRs; AGENTS.md presence associated with 28.64% lower median runtime and 16.58% lower output tokens with comparable completion. Quality was not exhaustively established; supports curated instructions, not arbitrary bloat. |
+| [Configuration smells in coding-agent repositories](https://arxiv.org/abs/2606.15828) | 2026-08-21 | Study of 100 repositories reporting lint leakage, context bloat, and skill leakage. Reconciled with the preceding study: useful instructions save work, autogenerated or redundant instructions waste it. |
+
+Community posts on Reddit, Hacker News, X, and GitHub were searched for current measured claims. A Reddit three-task comparison suggested a plan/handoff crossover around 600 changed lines, and several posts discussed effort switching and cache behavior. Those numbers were not promoted because the task samples were too small or current primary documentation gave a narrower, more reliable mechanism. X search produced no current attributable measurement that improved the guide. HN results were mostly 2025 anecdotes and were not used for numerical claims.
+
+## Search coverage
+
+The research query bank was run across official docs first, then GitHub/issues, Reddit, Hacker News, X, general web, and Czech/Slovak web. Query families included:
+
+- `Claude Code reduce token cost`, `cheaper session tips`, model routing, Explore/Haiku inheritance, `CLAUDE_CODE_SUBAGENT_MODEL`.
+- Prompt caching, cache TTL, cache invalidation, `/context`, `/usage`, `/cost`, `/compact` versus `/clear`, rewind, autocompact, and status line.
+- CLAUDE.md size, skills, output styles, hooks, code intelligence, MCP bloat, Tool Search, plan mode, headless `-p`, ccusage, and routers.
+- Codex token reduction, reasoning effort, plan effort, profiles, auto compaction, prompt caching, `codex exec`, AGENTS.md, MCP, subagents, and model tiers.
+- Czech/Slovak equivalents of cheaper Claude Code, Codex CLI tokens, AI coding subscription cost, and prompt-cache guidance.
+
+No Czech or Slovak source combined current CLI syntax, cache-aware accounting, repeated measurements, and quality controls. The Czech guide therefore adapts primary English sources to the local audience and keeps product terms such as cache, token, subagent, prompt, and reasoning effort in their familiar technical form.
+
+## Contradictions resolved
+
+### Explore model inheritance
+
+Old documentation and articles said the built-in Explore agent used Haiku. Claude Code 2.1.198 changed it to inherit the session model; current docs confirm inheritance and document an Opus-only ceiling on the Claude API path. A project/user custom agent named Explore can override it. The guide states the date, version, and trade-off rather than presenting Haiku as a universal default.
+
+### `CLAUDE_CODE_SUBAGENT_MODEL=inherit`
+
+Before 2.1.196, setting `inherit` forced inheritance. Current docs say it is treated like an unset value. The guide uses `haiku` explicitly and dates the semantics.
+
+### Codex profiles
+
+Older snippets and the seed used `[profiles.fast]` in `~/.codex/config.toml`. Current official docs state that since 0.134.0, v2 profiles are separate `$CODEX_HOME/fast.config.toml` files selected with `--profile fast`. The legacy syntax is listed as an anti-pattern.
+
+### Codex compaction setting
+
+The seed used `auto_compact_limit` and proposed 150k–200k. Current reference documents `model_auto_compact_token_limit` plus `model_auto_compact_token_limit_scope`. No primary evidence supported one universal numerical optimum, so the guide shows the shape as an example and requires workload measurement.
+
+### Small instruction files versus no instruction files
+
+Official guidance and empirical work do not support deleting CLAUDE.md/AGENTS.md. They support keeping stable commands and non-obvious constraints while removing duplication, generated prose, and procedures that can load on demand. The recommendation is **high signal per always-on byte**, not zero bytes.
+
+### Fewer tokens versus lower bill
+
+Cache reads, cache writes, ordinary input, and output have different economics. The preserved M3 run lowered median cost while increasing reported context traffic; the 2026 observational paper similarly found a raw-output reducer increased paired cost. The guide therefore measures cost or plan capacity per correct result and publishes cache fields separately.
+
+## Claims deliberately excluded
+
+- A universal percentage saving from any tip.
+- The claim that medium Codex effort always uses twice the tokens and high always uses three times.
+- A universal 600-line plan/handoff crossover.
+- A universal 150k–200k Codex compaction threshold.
+- Any claim that a third-party router is automatically compliant, private, or cheaper.
+- Converting subscription token telemetry into an incremental invoice charge.
+- Any method that rotates accounts, bypasses limits, shares credentials, or otherwise circumvents vendor terms.
