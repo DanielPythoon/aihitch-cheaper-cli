@@ -246,7 +246,7 @@
   :root[data-theme="dark"] .human-system-hero::after {
     background: linear-gradient(90deg, hsl(var(--ink) / .97) 0%, hsl(var(--ink) / .93) 44%, hsl(var(--ink) / .45) 53%, hsl(var(--ink) / .55) 60%, hsl(var(--ink) / .93) 100%);
   }
-  .hero-copy { @apply relative self-center animate-fade-up; padding: clamp(2.5rem, 6vw, 6.5rem); padding-right: 2rem; max-width: 46rem; }
+  .hero-copy { @apply relative self-center animate-fade-up; padding: clamp(2.5rem, 6vw, 6.5rem); padding-right: clamp(2rem, 5vw, 5rem); max-width: 46rem; }
   .hero-copy h1 {
     @apply mt-7 font-light text-foreground;
     font-size: clamp(3rem, 6.4vw, 7rem); line-height: .94; letter-spacing: -.055em; max-width: 10.5ch;
