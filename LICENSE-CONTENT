@@ -1,11 +1,16 @@
 Content license: Creative Commons Attribution 4.0 International (CC BY 4.0)
 Copyright (c) 2026 Daniel Stržínek (AI HITCH)
 
-This license applies to the written and visual content of this repository:
-the field guides, tip cards, prompt library, changelog watchlist, research
-notes, measurement data (site/*.md, site/tips/, site/research/*.md,
-site/research/*.json, site/research/*.jsonl) and the images in
-site/assets/images/.
+This license applies to the written content of this repository: the field
+guides, tip cards, prompt library, changelog watchlist, research notes and
+measurement data (site/*.md, site/tips/, site/research/*.md,
+site/research/*.json, site/research/*.jsonl).
+
+Images and brand assets are not covered by CC BY 4.0: the images in
+site/assets/images/ (hero and social preview images), docs/screenshot.jpg,
+and the AI HITCH name and logo. Copyright (c) 2026 Daniel Stržínek
+(AI HITCH). All rights reserved. They are included so the site works when
+run locally; do not reuse them in other projects.
 
 Code (site/assets/app.js, src/, scripts/, site/research/*.py,
 site/research/*.sh, configuration files) is licensed under the MIT License,

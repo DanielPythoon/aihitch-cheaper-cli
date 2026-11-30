@@ -11,4 +11,5 @@
 - Field guides (EN and CS) now list all 83 tips, including the 30 cards added on 2026-11-29, and have an Antigravity CLI section. Their intro states both verification dates and versions.
 - `research/sources.md` lists the 22 sources behind the 2026-11-29 cards; the changelog watchlist covers Antigravity CLI and uses repository paths.
 - Fixed: the hero subtitle ran into the image band at the column edge on wide screens.
+- Images in `site/assets/images/`, `docs/screenshot.jpg` and the AI HITCH name are all rights reserved; CC BY 4.0 covers the written content only.
 - Added README (EN, CS), CONTRIBUTING, SECURITY, MIT license for code, CC BY 4.0 for content, issue and pull request templates, Dependabot, a CI check and a weekly external link check.

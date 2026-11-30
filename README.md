@@ -65,7 +65,8 @@ New tips and corrections are welcome. Every tip needs a primary source and a loc
 ## License
 
 - Code (`site/assets/app.js`, `src/`, `scripts/`, the `.py` and `.sh` files in `site/research/`, configuration): [MIT](LICENSE).
-- Content (guides, tips, prompt library, research notes, measurement data, images): [CC BY 4.0](LICENSE-CONTENT). Reuse it freely, credit “Cheaper CLI Sessions by AI HITCH” with a link to https://aihitch.cz/tools/cheaper-cli/.
+- Content (guides, tips, prompt library, research notes, measurement data): [CC BY 4.0](LICENSE-CONTENT). Reuse it freely, credit “Cheaper CLI Sessions by AI HITCH” with a link to https://aihitch.cz/tools/cheaper-cli/.
+- Images in `site/assets/images/`, the screenshot in `docs/` and the AI HITCH name: all rights reserved. They are here so the site runs locally; do not reuse them elsewhere.
 
 The soundtrack button links to a track on YouTube; no audio is included in this repository.
 

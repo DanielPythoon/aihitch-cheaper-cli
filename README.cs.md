@@ -64,7 +64,8 @@ Nové tipy a opravy jsou vítané. Každý tip potřebuje primární zdroj a lok
 ## Licence
 
 - Kód (`site/assets/app.js`, `src/`, `scripts/`, soubory `.py` a `.sh` v `site/research/`, konfigurace): [MIT](LICENSE).
-- Obsah (průvodci, tipy, knihovna promptů, výzkumné poznámky, data z měření, obrázky): [CC BY 4.0](LICENSE-CONTENT). Můžete ho volně použít, uveďte „Cheaper CLI Sessions by AI HITCH“ s odkazem na https://aihitch.cz/tools/cheaper-cli/.
+- Obsah (průvodci, tipy, knihovna promptů, výzkumné poznámky, data z měření): [CC BY 4.0](LICENSE-CONTENT). Můžete ho volně použít, uveďte „Cheaper CLI Sessions by AI HITCH“ s odkazem na https://aihitch.cz/tools/cheaper-cli/.
+- Obrázky v `site/assets/images/`, screenshot v `docs/` a název AI HITCH: všechna práva vyhrazena. Jsou tu jen proto, aby web fungoval lokálně, jinde je nepoužívejte.
 
 Tlačítko se soundtrackem jen odkazuje na skladbu na YouTube, repozitář žádnou nahrávku neobsahuje.
 
