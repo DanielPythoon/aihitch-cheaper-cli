@@ -42,7 +42,7 @@ for (const card of cards) if (!ids.has(path.basename(card, '.md'))) fail(`${card
 
 // 2. relative Markdown links resolve
 for (const file of textFiles.filter((f) => f.endsWith('.md'))) {
-  const text = read(file).replace(/```[\s\S]*?```/g, '');
+  const text = read(file).replace(/```[\s\S]*?```/g, '').replace(/``[^\n]+?``/g, '');
   for (const match of text.matchAll(/\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)) {
     const target = match[1];
     if (/^(https?:|mailto:|#)/.test(target)) continue;
