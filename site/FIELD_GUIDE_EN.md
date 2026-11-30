@@ -1,6 +1,6 @@
-# Cheaper CLI Sessions: a measured field guide for Claude Code and Codex
+# Cheaper CLI Sessions: a measured field guide for Claude Code, Codex and Antigravity CLI
 
-Verified 21 August 2026 on Claude Code 2.1.238 and Codex CLI 0.149.0. Product defaults change quickly; every recommendation below has a stable card ID, an evidence tier, a version note, a trade-off, and a verification step in [`tips/`](tips/).
+First verified 21 August 2026 on Claude Code 2.1.238 and Codex CLI 0.149.0. Extended 29 November 2026 with cards checked on Claude Code 2.1.332, Codex CLI 0.166.0 to 0.172.0 and Antigravity CLI 1.5.18. Each card states its own verification date and versions. Product defaults change quickly; every recommendation below has a stable card ID, an evidence tier, a version note, a trade-off, and a verification step in [`tips/`](tips/).
 
 ## The problem in one paragraph
 
@@ -84,6 +84,24 @@ If you only do those five things, you will catch the largest avoidable classes w
 31. [`cc-measure-usage`](tips/cc-measure-usage.md) — Repeat a fixed task at least three times and separate API cost from subscription capacity.
 32. [`cc-measure-statusline`](tips/cc-measure-statusline.md) — Make context, cache, cost estimate, and limits visible without an extra model message.
 
+### Added 29 November 2026 (Claude Code 2.1.332)
+
+33. [`cc-cache-exclude-dynamic`](tips/cc-cache-exclude-dynamic.md) — --exclude-dynamic-system-prompt-sections moves cwd, env, memory paths, and git status into the first user message.
+34. [`cc-cache-system-prompt-snapshot`](tips/cc-cache-system-prompt-snapshot.md) — Recording the system prompt once per conversation prevents mid-session prompt drift from busting cache on resume.
+35. [`cc-cache-subagent-ttl`](tips/cc-cache-subagent-ttl.md) — Subagents default to a 5-minute cache TTL even on subscriptions; 1h TTL avoids repeated cold writes on slow multi-step workers.
+36. [`cc-cache-no-midsession-switch`](tips/cc-cache-no-midsession-switch.md) — Each model and each speed has its own cache, so a mid-session switch re-reads the whole conversation uncached.
+37. [`cc-cache-main-ttl-1h`](tips/cc-cache-main-ttl-1h.md) — On API keys, cloud providers, and usage credits the main conversation cache lasts five minutes; promptCacheTtl 1h keeps it across breaks.
+38. [`cc-context-background-worktree`](tips/cc-context-background-worktree.md) — Run long or parallel work in isolated background sessions and git worktrees instead of crowding one main window.
+39. [`cc-context-background-spend`](tips/cc-context-background-spend.md) — Idle compaction, goal check-ins, prompt suggestions, cross-session messages, and loops can spend tokens between your prompts.
+40. [`cc-context-cap-1m`](tips/cc-context-cap-1m.md) — With a 1M window, auto-compact waits until roughly 967K tokens, and on some plans 1M context is billed to usage credits.
+41. [`cc-routing-opusplan`](tips/cc-routing-opusplan.md) — The opusplan alias uses Opus in plan mode and Sonnet for execution, so the expensive model only does the reasoning-heavy part.
+42. [`cc-reasoning-inline-ultrathink`](tips/cc-reasoning-inline-ultrathink.md) — Keep a lower baseline effort and invoke deep thinking only on the single hard turn where architecture or bugs demand it.
+43. [`cc-tools-builtin-subset`](tips/cc-tools-builtin-subset.md) — --tools and --disallowedTools remove unused built-in tool schemas and stop unwanted side paths in -p runs.
+44. [`cc-tools-hook-filter-tests`](tips/cc-tools-hook-filter-tests.md) — A hook can rewrite test commands so only the tail of the output enters context, without relying on the model to remember.
+45. [`cc-tools-cli-over-mcp`](tips/cc-tools-cli-over-mcp.md) — gh, aws, gcloud, or sentry-cli add no tool listing to context; an MCP server for the same service does.
+46. [`cc-workflow-bare-scripts`](tips/cc-workflow-bare-scripts.md) — Minimal mode skips hooks, LSP, plugin sync, auto-memory, keychain reads, and CLAUDE.md auto-discovery.
+47. [`cc-workflow-max-budget`](tips/cc-workflow-max-budget.md) — --max-budget-usd sets a dollar ceiling for API calls in -p runs while --no-session-persistence skips saving the session.
+
 ## Measured, not estimated
 
 The complete protocol and raw ranges are in [`research/measurements.md`](research/measurements.md). Five experiment families covered six published recommendations:
@@ -134,36 +152,59 @@ Codex is not configured through Claude files. User defaults live in `~/.codex/co
 
 ### Configuration and routing
 
-33. [`codex-config-path`](tips/codex-config-path.md) — Put Codex keys in Codex TOML and use `-c key=value` for one controlled override.
-34. [`codex-reasoning-effort`](tips/codex-reasoning-effort.md) — Our nine-run telemetry put low median output 29.2% below max. The loop failed to preserve those answers; only a separate low sample is quality-auditable. Re-run with a correctness rubric before adopting the saving.
-35. [`codex-plan-effort`](tips/codex-plan-effort.md) — `plan_mode_reasoning_effort` is a real separate key. A stronger plan does not require every execution turn to use the same effort.
-36. [`codex-profiles-v2`](tips/codex-profiles-v2.md) — Build `fast`, `default`, and `deep` profile files. Treat old inline profile examples as outdated.
-37. [`codex-model-routing`](tips/codex-model-routing.md) — Current Luna/Terra/Sol tiers have different plan-credit and API economics. Route deterministic work to the smallest validated tier; names and prices need monthly review.
-38. [`codex-subagent-defaults`](tips/codex-subagent-defaults.md) — `[agents]` can set a smaller default subagent model and lower reasoning effort independently of the parent.
-39. [`codex-subagent-cap`](tips/codex-subagent-cap.md) — Set `max_threads` so a broad delegation prompt cannot spawn an unbounded bill or quota drain.
+48. [`codex-config-path`](tips/codex-config-path.md) — Put Codex keys in Codex TOML and use `-c key=value` for one controlled override.
+49. [`codex-reasoning-effort`](tips/codex-reasoning-effort.md) — Our nine-run telemetry put low median output 29.2% below max. The loop failed to preserve those answers; only a separate low sample is quality-auditable. Re-run with a correctness rubric before adopting the saving.
+50. [`codex-plan-effort`](tips/codex-plan-effort.md) — `plan_mode_reasoning_effort` is a real separate key. A stronger plan does not require every execution turn to use the same effort.
+51. [`codex-profiles-v2`](tips/codex-profiles-v2.md) — Build `fast`, `default`, and `deep` profile files. Treat old inline profile examples as outdated.
+52. [`codex-model-routing`](tips/codex-model-routing.md) — Current Luna/Terra/Sol tiers have different plan-credit and API economics. Route deterministic work to the smallest validated tier; names and prices need monthly review.
+53. [`codex-subagent-defaults`](tips/codex-subagent-defaults.md) — `[agents]` can set a smaller default subagent model and lower reasoning effort independently of the parent.
+54. [`codex-subagent-cap`](tips/codex-subagent-cap.md) — Set `max_threads` so a broad delegation prompt cannot spawn an unbounded bill or quota drain.
 
 ### Context, tools, and instructions
 
-40. [`codex-compaction-key`](tips/codex-compaction-key.md) — The current key is `model_auto_compact_token_limit`, with a documented scope. Keep the default until telemetry justifies a number; the card leaves the schematic setting commented.
-41. [`codex-reading-skeleton`](tips/codex-reading-skeleton.md) — Map symbols and callers before full bodies, then test against broad-read correctness. Evidence remains `REPORTED`.
-42. [`codex-tools-trim-mcp`](tips/codex-tools-trim-mcp.md) — Keep the MCP set specific to the profile and workflow; current official pricing guidance explicitly recommends fewer servers for longer limits.
-43. [`codex-instructions-lean-agents`](tips/codex-instructions-lean-agents.md) — Keep exact commands and constraints, remove duplication, and scope rules down the tree.
-44. [`codex-instructions-byte-cap`](tips/codex-instructions-byte-cap.md) — Codex layers AGENTS.md files root-to-directory under a default combined 32 KiB budget. Nearer files override earlier guidance.
-45. [`codex-context-stop-runaway`](tips/codex-context-stop-runaway.md) — A current issue reports a 5.9-hour, 74-compaction failure. It is not a rate, but it justifies a stop condition for repeated compact-and-reread loops.
+55. [`codex-compaction-key`](tips/codex-compaction-key.md) — The current key is `model_auto_compact_token_limit`, with a documented scope. Keep the default until telemetry justifies a number; the card leaves the schematic setting commented.
+56. [`codex-reading-skeleton`](tips/codex-reading-skeleton.md) — Map symbols and callers before full bodies, then test against broad-read correctness. Evidence remains `REPORTED`.
+57. [`codex-tools-trim-mcp`](tips/codex-tools-trim-mcp.md) — Keep the MCP set specific to the profile and workflow; current official pricing guidance explicitly recommends fewer servers for longer limits.
+58. [`codex-instructions-lean-agents`](tips/codex-instructions-lean-agents.md) — Keep exact commands and constraints, remove duplication, and scope rules down the tree.
+59. [`codex-instructions-byte-cap`](tips/codex-instructions-byte-cap.md) — Codex layers AGENTS.md files root-to-directory under a default combined 32 KiB budget. Nearer files override earlier guidance.
+60. [`codex-context-stop-runaway`](tips/codex-context-stop-runaway.md) — A current issue reports a 5.9-hour, 74-compaction failure. It is not a rate, but it justifies a stop condition for repeated compact-and-reread loops.
 
 ### Measurement
 
-46. [`codex-measure-status`](tips/codex-measure-status.md) — `/status` tracks plan capacity; do not convert it into an invented invoice.
-47. [`codex-measure-exec-json`](tips/codex-measure-exec-json.md) — `codex exec --json` produces input, cached input, output, and reasoning telemetry per completed turn.
+61. [`codex-measure-status`](tips/codex-measure-status.md) — `/status` tracks plan capacity; do not convert it into an invented invoice.
+62. [`codex-measure-exec-json`](tips/codex-measure-exec-json.md) — `codex exec --json` produces input, cached input, output, and reasoning telemetry per completed turn.
+
+### Added 29 November 2026 (Codex CLI 0.166.0 to 0.172.0)
+
+63. [`codex-cache-fast-service-tier`](tips/codex-cache-fast-service-tier.md) — Fast tiers trade higher credit or token cost for latency; flex/standard tiers keep unit cost lower when wall time is not critical.
+64. [`codex-workflow-oss-local`](tips/codex-workflow-oss-local.md) — Route offline formatting, boilerplate, or sensitive local refactoring to Ollama or LM Studio at zero API or plan-credit cost.
+65. [`codex-tools-lazy-mcp`](tips/codex-tools-lazy-mcp.md) — Since Codex 0.172.0, optional stdio MCP servers with a cached tool list start on first use instead of every session launch.
+66. [`codex-tools-output-limit-and-web`](tips/codex-tools-output-limit-and-web.md) — Bound oversized shell/tool outputs before they flood context and avoid live web searches when cached results suffice.
+67. [`codex-workflow-ephemeral-clean`](tips/codex-workflow-ephemeral-clean.md) — Run one-off codex exec automation without saving rollout history or inheriting bloated personal config and rules.
+68. [`codex-workflow-worktree-exec-resume`](tips/codex-workflow-worktree-exec-resume.md) — Keep interactive threads clean by running parallel work in --worktree, scripted diff reviews via codex review, and resuming headless steps with preserved sandbox.
+
+## Antigravity CLI
+
+Antigravity CLI (`agy`) is Google's terminal coding agent. It has its own models, rules, MCP configuration, subagents and usage reporting, so Claude and Codex settings do not carry over. The cards below were checked against `agy` 1.5.18 and the official Antigravity documentation on 29 November 2026.
+
+69. [`agy-context-inspect-and-compact`](tips/agy-context-inspect-and-compact.md) — /context shows the auto-compaction threshold; inspecting it and compacting with focus instructions at phase boundaries cuts bloat early.
+70. [`agy-context-rewind-and-fork`](tips/agy-context-rewind-and-fork.md) — Stop runaway loops early with Esc, roll back failed branches with /rewind, or isolate risky experiments with /fork.
+71. [`agy-delegation-subagents-and-workflows`](tips/agy-delegation-subagents-and-workflows.md) — Pin read-only subagents and run_workflow fan-outs to flash or flash_lite with strict schemas, and start /swarm only for truly parallel work.
+72. [`agy-instructions-rules-budget`](tips/agy-instructions-rules-budget.md) — Always-on rules share a 20,000-token defaultRulesBudget (24,000 bytes per file); move runbooks into progressive-disclosure .agents/skills/.
+73. [`agy-workflow-headless-and-usage`](tips/agy-workflow-headless-and-usage.md) — Monitor 5-hour rolling quotas or AI credits via /usage and /credits, and cap non-interactive agy -p jobs with --print-timeout and --json-schema.
+74. [`agy-routing-models-by-tier`](tips/agy-routing-models-by-tier.md) — Run agy models to inspect plan tiers and use /model <model> <prompt> for one-off queries without switching your session default.
+75. [`agy-reading-at-mentions-and-plan`](tips/agy-reading-at-mentions-and-plan.md) — Point agy directly to target files with @path and resolve ambiguity in --mode plan or /grill-me before spending turns on edits.
+76. [`agy-reasoning-effort-budget`](tips/agy-reasoning-effort-budget.md) — Use --effort low|medium|high|xhigh|max at launch or /effort in session so mechanical edits do not burn deep thinking budgets.
+77. [`agy-tools-trim-mcp-and-hooks`](tips/agy-tools-trim-mcp-and-hooks.md) — Disable unused servers with agy mcp disable and run deterministic lint/output filters via .agents/hooks.json instead of agent turns.
 
 ## Cross-tool practices
 
-48. [`cross-measure-correct-solve`](tips/cross-measure-correct-solve.md) — Freeze a fixture and acceptance rubric; publish median, range, cache fields, and accepted runs.
-49. [`cross-ccusage`](tips/cross-ccusage.md) — ccusage can aggregate local Claude and Codex logs. It is third-party software and its dollar figures are estimates, not invoices.
-50. [`cross-router-caution`](tips/cross-router-caution.md) — A provider router is a security and policy project. No universal copy-paste recommendation is responsible.
-51. [`cross-handoff-file`](tips/cross-handoff-file.md) — Before changing session or CLI, write objective, decisions, changed files, tests, risks, and next actions rather than replaying the whole chat.
-52. [`cross-no-naive-truncation`](tips/cross-no-naive-truncation.md) — A 2,848-run study found a tested raw-output reduction increased paired reconstructed cost and hurt correctness. Preserve evidence and cache structure.
-53. [`cross-parallel-small-batches`](tips/cross-parallel-small-batches.md) — Parallelize independent scopes in the smallest useful bounded batch, with stop conditions and aggregate accounting.
+78. [`cross-measure-correct-solve`](tips/cross-measure-correct-solve.md) — Freeze a fixture and acceptance rubric; publish median, range, cache fields, and accepted runs.
+79. [`cross-ccusage`](tips/cross-ccusage.md) — ccusage can aggregate local Claude and Codex logs. It is third-party software and its dollar figures are estimates, not invoices.
+80. [`cross-router-caution`](tips/cross-router-caution.md) — A provider router is a security and policy project. No universal copy-paste recommendation is responsible.
+81. [`cross-handoff-file`](tips/cross-handoff-file.md) — Before changing session or CLI, write objective, decisions, changed files, tests, risks, and next actions rather than replaying the whole chat.
+82. [`cross-no-naive-truncation`](tips/cross-no-naive-truncation.md) — A 2,848-run study found a tested raw-output reduction increased paired reconstructed cost and hurt correctness. Preserve evidence and cache structure.
+83. [`cross-parallel-small-batches`](tips/cross-parallel-small-batches.md) — Parallelize independent scopes in the smallest useful bounded batch, with stop conditions and aggregate accounting.
 
 ## The maintenance problem
 
@@ -176,5 +217,6 @@ The concrete watchlist is in [`CHANGELOG_WATCH.md`](CHANGELOG_WATCH.md). Machine
 - [Claude Code cost guide](https://code.claude.com/docs/en/costs), [subagents](https://code.claude.com/docs/en/sub-agents), [prompt caching](https://code.claude.com/docs/en/prompt-caching), and [MCP](https://code.claude.com/docs/en/mcp), accessed 2026-08-21.
 - [Codex configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference), [advanced configuration](https://learn.chatgpt.com/docs/config-file/config-advanced), [non-interactive mode](https://learn.chatgpt.com/docs/non-interactive-mode), and [pricing](https://learn.chatgpt.com/docs/pricing), accessed 2026-08-21.
 - [Token Reduction Is Not Cost Reduction](https://arxiv.org/abs/2607.12161), used with its stated task/repository limits.
+- [Antigravity CLI reference](https://antigravity.google/docs/cli/reference), [models](https://antigravity.google/docs/models), [pricing](https://antigravity.google/pricing) and the [Antigravity CLI changelog](https://github.com/google-antigravity/antigravity-cli/blob/main/CHANGELOG.md).
 
 The complete dated ledger, contradiction log, and excluded claims are in [`research/sources.md`](research/sources.md).

@@ -1,6 +1,6 @@
 # Changelog watchlist
 
-Last reviewed 2026-08-21. Maintained by AI HITCH; changes are tracked in this repository. A dated guide without a maintainer is already stale.
+Watchlist created 2026-08-21, Antigravity CLI added 2026-11-29. Maintained by AI HITCH; changes are tracked in this repository. A dated guide without a maintainer is already stale.
 
 ## Weekly: five-minute release skim
 
@@ -20,6 +20,13 @@ Flag any entry containing: `model`, `effort`, `Explore`, `Plan`, `subagent`, `ag
 - [Codex release Atom feed](https://github.com/openai/codex/releases.atom)
 
 Flag any entry containing: `model`, `reasoning`, `profile`, `config`, `compact`, `context`, `cached input`, `usage`, `exec`, `JSONL`, `MCP`, `AGENTS.md`, `subagent`, `thread`, `concurrency`, or `pricing`.
+
+### Antigravity CLI
+
+- [Antigravity CLI changelog](https://github.com/google-antigravity/antigravity-cli/blob/main/CHANGELOG.md)
+- `agy changelog` in the terminal shows the same notes for the installed version.
+
+Flag any entry containing: `model`, `effort`, `thinking`, `compact`, `conversation`, `rewind`, `fork`, `rules`, `MCP`, `hook`, `subagent`, `swarm`, `headless`, `usage`, `quota`, or `pricing`.
 
 ## Monthly: primary-document diff
 
@@ -113,27 +120,26 @@ Do not wait for the monthly review after any of these:
 
 ## Update procedure
 
-1. Change the claim in `research/build_findings.py`, not only in a guide.
+1. Change the claim in `scripts/build_findings.py`, not only in a guide.
 2. Add or replace a dated source object; never silently rewrite the verification date.
 3. Regenerate `research/findings.json` and every card.
 4. Update both guides by the same stable ID. Adapt the Czech explanation and price context; do not mechanically translate it.
-5. If a number changes, add raw runs and the full conditions to `research/measurements.md`.
+5. If a number changes, add raw runs and the full conditions to `site/research/measurements.md`.
 6. Move a claim from `VERIFIED` to `REPORTED` or remove it if primary evidence disappears.
 7. Run the validation commands below.
 8. Add a one-paragraph change note with date, versions, changed IDs, and reviewer.
 
-Validation commands:
+Validation commands, run from the repository root:
 
 ```bash
-python3 research/build_findings.py
-python3 -m json.tool research/findings.json >/dev/null
+python3 scripts/build_findings.py
+node scripts/check.mjs
 jq -s -e 'length == 27 and all(.[]; .quality_pass == true)' \
-  research/raw_claude_answers.jsonl >/dev/null
-test "$(find tips -type f -name '*.md' | wc -l | tr -d ' ')" = \
-     "$(jq 'length' research/findings.json)"
-rg -n 'UNVERIFIED|REPORTED|verified_on|tool_versions' research/findings.json
+  site/research/raw_claude_answers.jsonl >/dev/null
+rg -n 'UNVERIFIED|REPORTED|verified_on|tool_versions' site/research/findings.json
 claude --version
 codex --version
+agy --version
 ```
 
 ## Current high-risk claims

@@ -1,6 +1,6 @@
-# Levnější CLI session: měřený field guide pro Claude Code a Codex
+# Levnější CLI session: měřený field guide pro Claude Code, Codex a Antigravity CLI
 
-Ověřeno 21. srpna 2026 na Claude Code 2.1.238 a Codex CLI 0.149.0. Každý tip má stejné ID jako anglická verze, evidence tier, datum, verzí omezenou platnost, trade-off a kontrolní krok v adresáři [`tips/`](tips/).
+Poprvé ověřeno 21. srpna 2026 na Claude Code 2.1.238 a Codex CLI 0.149.0. Doplněno 29. listopadu 2026 o karty ověřené na Claude Code 2.1.332, Codex CLI 0.166.0 až 0.172.0 a Antigravity CLI 1.5.18. Každá karta uvádí vlastní datum ověření a verze. Každý tip má stejné ID jako anglická verze, evidence tier, datum, verzí omezenou platnost, trade-off a kontrolní krok v adresáři [`tips/`](tips/).
 
 ## Kde se cena skutečně bere
 
@@ -36,7 +36,7 @@ Enterprise může mít smluvní sazby, cloud-provider markup, sdílené quota ne
 
 `VERIFIED` potvrzuje název, mechanismus, cestu, příkaz nebo zachovaný benchmark. Neslibuje stejné procento v jiném repu. `REPORTED` má dohledatelný původní zdroj, ale tento projekt cost outcome nezopakoval. `Benchmarked` znamená alespoň tři baseline a tři variantní běhy. `Unquantified` není mezera: mechanismus je reálný, jen pro něj neexistuje poctivé univerzální číslo.
 
-## Claude Code: 32 praktických karet
+## Claude Code: 47 praktických karet
 
 ### Model routing a reasoning
 
@@ -81,6 +81,24 @@ Enterprise může mít smluvní sazby, cloud-provider markup, sdílené quota ne
 30. [`cc-delegation-cap-fanout`](tips/cc-delegation-cap-fanout.md): Fan-out drž malý a scope bez překryvu. Agent teams mohou podle oficiálního cost guide v plan mode spotřebovat zhruba sedminásobek běžné session.
 31. [`cc-measure-usage`](tips/cc-measure-usage.md): Jeden screenshot není benchmark. Tři běhy baseline, tři varianty, medián, rozsah, cache fields a quality gate.
 32. [`cc-measure-statusline`](tips/cc-measure-statusline.md): Context, cache a limity zobraz lokálně bez dalšího modelového turnu.
+
+### Doplněno 29. listopadu 2026 (Claude Code 2.1.332)
+
+33. [`cc-cache-exclude-dynamic`](tips/cc-cache-exclude-dynamic.md): --exclude-dynamic-system-prompt-sections přesune cwd, prostředí, cesty paměti a git status do první zprávy uživatele.
+34. [`cc-cache-system-prompt-snapshot`](tips/cc-cache-system-prompt-snapshot.md): Jednorázové uložení system promptu pro konverzaci brání rozpadu cache při pokračování nebo změně příznaků.
+35. [`cc-cache-subagent-ttl`](tips/cc-cache-subagent-ttl.md): Subagenti mají i na předplatném výchozí 5minutové TTL; hodinové TTL brání opakovanému studenému zápisu u delších běhů.
+36. [`cc-cache-no-midsession-switch`](tips/cc-cache-no-midsession-switch.md): Každý model i rychlost mají vlastní cache. Přepnutí uprostřed práce znovu načte celou konverzaci bez cache.
+37. [`cc-cache-main-ttl-1h`](tips/cc-cache-main-ttl-1h.md): Na API klíči, cloudu a usage credits vydrží cache hlavní konverzace pět minut. promptCacheTtl 1h ji udrží přes přestávky.
+38. [`cc-context-background-worktree`](tips/cc-context-background-worktree.md): Dlouhé nebo souběžné úkoly spusť v izolovaných background sessions a git worktree místo zahlcení hlavního okna.
+39. [`cc-context-background-spend`](tips/cc-context-background-spend.md): Idle compaction, goal check-iny, návrhy promptů, zprávy z jiných session a smyčky mohou utrácet tokeny mezi tvými prompty.
+40. [`cc-context-cap-1m`](tips/cc-context-cap-1m.md): S oknem 1M čeká autocompact zhruba do 967K tokenů a na některých tarifech se 1M kontext účtuje z usage credits.
+41. [`cc-routing-opusplan`](tips/cc-routing-opusplan.md): Alias opusplan použije Opus v plan mode a Sonnet pro provedení. Drahý model dělá jen část náročnou na uvažování.
+42. [`cc-reasoning-inline-ultrathink`](tips/cc-reasoning-inline-ultrathink.md): Drž nižší základní effort a hluboké uvažování vyvolej jen v jednom náročném kroku.
+43. [`cc-tools-builtin-subset`](tips/cc-tools-builtin-subset.md): --tools a --disallowedTools odeberou nepotřebná schémata vestavěných nástrojů a brání zbytečným odbočkám.
+44. [`cc-tools-hook-filter-tests`](tips/cc-tools-hook-filter-tests.md): Hook přepíše testovací příkaz, aby do kontextu šel jen konec výstupu. Nespoléhá na to, že si model vzpomene.
+45. [`cc-tools-cli-over-mcp`](tips/cc-tools-cli-over-mcp.md): gh, aws, gcloud nebo sentry-cli nepřidávají do kontextu žádný seznam nástrojů. MCP server pro stejnou službu ano.
+46. [`cc-workflow-bare-scripts`](tips/cc-workflow-bare-scripts.md): Minimální režim přeskočí hooky, LSP, synchronizaci pluginů, auto-memory, keychain i automatické načítání CLAUDE.md.
+47. [`cc-workflow-max-budget`](tips/cc-workflow-max-budget.md): --max-budget-usd nastaví dolarový strop pro API volání v režimu -p a --no-session-persistence session neukládá.
 
 ## Co jsme skutečně změřili
 
@@ -134,36 +152,59 @@ Codex nečte Claude konfiguraci. User defaults patří do `~/.codex/config.toml`
 
 ### Konfigurace a model routing
 
-33. [`codex-config-path`](tips/codex-config-path.md): Codex klíče nikdy nevkládej do `~/.claude/settings.json`; použij TOML a jednorázový override `-c key=value`.
-34. [`codex-reasoning-effort`](tips/codex-reasoning-effort.md): V devíti usage záznamech měl low o 29,2 % nižší median outputu než max. Odpovědi se neuchovaly; správný je jen samostatný low sample. Před nasazením úsporu zopakuj s quality rubric.
-35. [`codex-plan-effort`](tips/codex-plan-effort.md): `plan_mode_reasoning_effort` je aktuální samostatný klíč. Silnější plán nemusí zdražit mechanickou exekuci.
-36. [`codex-profiles-v2`](tips/codex-profiles-v2.md): Vytvoř `fast`, `default` a `deep` jako tři `.config.toml` soubory. Inline tabulky ze starých článků už neplatí.
-37. [`codex-model-routing`](tips/codex-model-routing.md): Dnešní Luna/Terra/Sol tiery mají rozdílnou ekonomiku. Deterministickou práci dej nejmenšímu ověřenému tieru a ceny i názvy kontroluj měsíčně.
-38. [`codex-subagent-defaults`](tips/codex-subagent-defaults.md): `[agents]` umí levnější default model a reasoning effort oddělený od parenta.
-39. [`codex-subagent-cap`](tips/codex-subagent-cap.md): `max_threads` zabrání tomu, aby příliš široká delegace nekontrolovaně rozmnožila workery.
+48. [`codex-config-path`](tips/codex-config-path.md): Codex klíče nikdy nevkládej do `~/.claude/settings.json`; použij TOML a jednorázový override `-c key=value`.
+49. [`codex-reasoning-effort`](tips/codex-reasoning-effort.md): V devíti usage záznamech měl low o 29,2 % nižší median outputu než max. Odpovědi se neuchovaly; správný je jen samostatný low sample. Před nasazením úsporu zopakuj s quality rubric.
+50. [`codex-plan-effort`](tips/codex-plan-effort.md): `plan_mode_reasoning_effort` je aktuální samostatný klíč. Silnější plán nemusí zdražit mechanickou exekuci.
+51. [`codex-profiles-v2`](tips/codex-profiles-v2.md): Vytvoř `fast`, `default` a `deep` jako tři `.config.toml` soubory. Inline tabulky ze starých článků už neplatí.
+52. [`codex-model-routing`](tips/codex-model-routing.md): Dnešní Luna/Terra/Sol tiery mají rozdílnou ekonomiku. Deterministickou práci dej nejmenšímu ověřenému tieru a ceny i názvy kontroluj měsíčně.
+53. [`codex-subagent-defaults`](tips/codex-subagent-defaults.md): `[agents]` umí levnější default model a reasoning effort oddělený od parenta.
+54. [`codex-subagent-cap`](tips/codex-subagent-cap.md): `max_threads` zabrání tomu, aby příliš široká delegace nekontrolovaně rozmnožila workery.
 
 ### Context, MCP a instrukce
 
-40. [`codex-compaction-key`](tips/codex-compaction-key.md): Správný klíč je `model_auto_compact_token_limit` a existuje i scope. Karta nechá schematickou hodnotu zakomentovanou, dokud ji neurčí vlastní měření.
-41. [`codex-reading-skeleton`](tips/codex-reading-skeleton.md): Mapuj symboly a callers před full readem, ale porovnej correctness s broad-read baseline. Evidence je `REPORTED`.
-42. [`codex-tools-trim-mcp`](tips/codex-tools-trim-mcp.md): Každý profil a workflow má mít jen MCP servery, které reálně použije.
-43. [`codex-instructions-lean-agents`](tips/codex-instructions-lean-agents.md): AGENTS.md nech konkrétní: příkazy, hranice, konvence. Duplicity a generated inventory odstraň.
-44. [`codex-instructions-byte-cap`](tips/codex-instructions-byte-cap.md): Codex skládá AGENTS.md od rootu k cwd, bližší soubor má vyšší prioritu a default combined cap je 32 KiB.
-45. [`codex-context-stop-runaway`](tips/codex-context-stop-runaway.md): Aktuální issue popisuje 5,9hodinový běh se 74 compactions. Není to incidence rate, ale je to dostatečný důvod pro stop condition.
+55. [`codex-compaction-key`](tips/codex-compaction-key.md): Správný klíč je `model_auto_compact_token_limit` a existuje i scope. Karta nechá schematickou hodnotu zakomentovanou, dokud ji neurčí vlastní měření.
+56. [`codex-reading-skeleton`](tips/codex-reading-skeleton.md): Mapuj symboly a callers před full readem, ale porovnej correctness s broad-read baseline. Evidence je `REPORTED`.
+57. [`codex-tools-trim-mcp`](tips/codex-tools-trim-mcp.md): Každý profil a workflow má mít jen MCP servery, které reálně použije.
+58. [`codex-instructions-lean-agents`](tips/codex-instructions-lean-agents.md): AGENTS.md nech konkrétní: příkazy, hranice, konvence. Duplicity a generated inventory odstraň.
+59. [`codex-instructions-byte-cap`](tips/codex-instructions-byte-cap.md): Codex skládá AGENTS.md od rootu k cwd, bližší soubor má vyšší prioritu a default combined cap je 32 KiB.
+60. [`codex-context-stop-runaway`](tips/codex-context-stop-runaway.md): Aktuální issue popisuje 5,9hodinový běh se 74 compactions. Není to incidence rate, ale je to dostatečný důvod pro stop condition.
 
 ### Měření
 
-46. [`codex-measure-status`](tips/codex-measure-status.md): `/status` používej pro subscription capacity; nepřepočítávej ji na falešnou fakturu.
-47. [`codex-measure-exec-json`](tips/codex-measure-exec-json.md): `codex exec --json` ukládá input, cached input, output a reasoning u každého dokončeného turnu.
+61. [`codex-measure-status`](tips/codex-measure-status.md): `/status` používej pro subscription capacity; nepřepočítávej ji na falešnou fakturu.
+62. [`codex-measure-exec-json`](tips/codex-measure-exec-json.md): `codex exec --json` ukládá input, cached input, output a reasoning u každého dokončeného turnu.
+
+### Doplněno 29. listopadu 2026 (Codex CLI 0.166.0 až 0.172.0)
+
+63. [`codex-cache-fast-service-tier`](tips/codex-cache-fast-service-tier.md): Rychlé tiery vyměňují vyšší cenu či čerpání kreditů za latenci; běžný nebo flex tier drží jednotkovou cenu níž.
+64. [`codex-workflow-oss-local`](tips/codex-workflow-oss-local.md): Offline formátování, šablony nebo citlivý refaktoring pusť přes Ollama či LM Studio s nulovou spotřebou API a kreditů.
+65. [`codex-tools-lazy-mcp`](tips/codex-tools-lazy-mcp.md): Od verze Codex 0.172.0 se volitelné stdio MCP servery s uloženým seznamem nástrojů spouštějí až při prvním použití.
+66. [`codex-tools-output-limit-and-web`](tips/codex-tools-output-limit-and-web.md): Zastropuj přerostlé výstupy nástrojů dřív, než zahltí okno, a používej cached vyhledávání místo živého webu.
+67. [`codex-workflow-ephemeral-clean`](tips/codex-workflow-ephemeral-clean.md): Jednorázové skripty přes codex exec spouštěj bez ukládání historie a bez balastu z osobní konfigurace.
+68. [`codex-workflow-worktree-exec-resume`](tips/codex-workflow-worktree-exec-resume.md): Hlavní vlákno nezahltíš, když paralelní práci dáš do --worktree, revize přes codex review a navázání přes codex exec resume.
+
+## Antigravity CLI
+
+Antigravity CLI (`agy`) je terminálový coding agent od Googlu. Má vlastní modely, pravidla, konfiguraci MCP, subagenty i přehled spotřeby, nastavení z Claude Code ani Codexu se proto nepřenáší. Karty níže jsou ověřené 29. listopadu 2026 na `agy` 1.5.18 a v oficiální dokumentaci Antigravity.
+
+69. [`agy-context-inspect-and-compact`](tips/agy-context-inspect-and-compact.md): /context ukazuje práh automatického kompaktování; včasná kontrola a cílené /compact na konci fáze brání nafouknutí okna.
+70. [`agy-context-rewind-and-fork`](tips/agy-context-rewind-and-fork.md): Zastav zacyklení včas přes Esc, slepou větev vrať přes /rewind a riskantní experiment odděl pomocí /fork.
+71. [`agy-delegation-subagents-and-workflows`](tips/agy-delegation-subagents-and-workflows.md): Read-only subagenty a fan-out v run_workflow připni na flash nebo flash_lite se schématem a /swarm spouštěj jen na skutečně paralelní práci.
+72. [`agy-instructions-rules-budget`](tips/agy-instructions-rules-budget.md): Trvalá pravidla sdílejí rozpočet 20 000 tokenů (24 000 bajtů na soubor); postupy přesuň do .agents/skills/, které se načítají až při použití.
+73. [`agy-workflow-headless-and-usage`](tips/agy-workflow-headless-and-usage.md): Kvóty a kredity hlídej přes /usage a /credits a skriptované běhy agy -p ohranič pomocí --print-timeout a --json-schema.
+74. [`agy-routing-models-by-tier`](tips/agy-routing-models-by-tier.md): Přes agy models zkontroluj dostupné modely a pro jednorázový dotaz použij /model <model> <prompt> bez přepnutí výchozího modelu.
+75. [`agy-reading-at-mentions-and-plan`](tips/agy-reading-at-mentions-and-plan.md): Nasměruj agy rovnou na cílové soubory přes @cesta a nejasnosti vyřeš v --mode plan nebo /grill-me dřív, než začne přepisovat kód.
+76. [`agy-reasoning-effort-budget`](tips/agy-reasoning-effort-budget.md): Použij --effort low|medium|high|xhigh|max při startu nebo /effort v session, aby mechanické úpravy nepálily hluboký thinking budget.
+77. [`agy-tools-trim-mcp-and-hooks`](tips/agy-tools-trim-mcp-and-hooks.md): Odpoj nepotřebné MCP servery přes agy mcp disable a deterministické kontroly přesuň do .agents/hooks.json místo dalších kol agenta.
 
 ## Praktiky společné pro oba nástroje
 
-48. [`cross-measure-correct-solve`](tips/cross-measure-correct-solve.md): Fixni fixture a acceptance rubric; publikuj median, rozsah, cache fields a podíl správných běhů.
-49. [`cross-ccusage`](tips/cross-ccusage.md): ccusage agreguje lokální Claude i Codex logy. Je to third-party software a jeho dolary jsou estimates, ne invoice.
-50. [`cross-router-caution`](tips/cross-router-caution.md): Router dostává prompt, kód, credentials a tool calls. Bez security, privacy, compatibility a ToS review není poctivý univerzální snippet.
-51. [`cross-handoff-file`](tips/cross-handoff-file.md): Před změnou CLI nebo session napiš objective, acceptance criteria, decisions, changed files, test results, risks a tři next actions.
-52. [`cross-no-naive-truncation`](tips/cross-no-naive-truncation.md): Studie 2 848 Claude Code běhů ukázala, že jeden reducer zmenšil raw tool output, ale zvýšil paired reconstructed cost a zhoršil correctness. Měř cache i retry.
-53. [`cross-parallel-small-batches`](tips/cross-parallel-small-batches.md): Paralelizuj jen nezávislé scope v nejmenším užitečném batchi, se stop conditions a aggregate telemetry.
+78. [`cross-measure-correct-solve`](tips/cross-measure-correct-solve.md): Fixni fixture a acceptance rubric; publikuj median, rozsah, cache fields a podíl správných běhů.
+79. [`cross-ccusage`](tips/cross-ccusage.md): ccusage agreguje lokální Claude i Codex logy. Je to third-party software a jeho dolary jsou estimates, ne invoice.
+80. [`cross-router-caution`](tips/cross-router-caution.md): Router dostává prompt, kód, credentials a tool calls. Bez security, privacy, compatibility a ToS review není poctivý univerzální snippet.
+81. [`cross-handoff-file`](tips/cross-handoff-file.md): Před změnou CLI nebo session napiš objective, acceptance criteria, decisions, changed files, test results, risks a tři next actions.
+82. [`cross-no-naive-truncation`](tips/cross-no-naive-truncation.md): Studie 2 848 Claude Code běhů ukázala, že jeden reducer zmenšil raw tool output, ale zvýšil paired reconstructed cost a zhoršil correctness. Měř cache i retry.
+83. [`cross-parallel-small-batches`](tips/cross-parallel-small-batches.md): Paralelizuj jen nezávislé scope v nejmenším užitečném batchi, se stop conditions a aggregate telemetry.
 
 ## Jak guide nezestárne
 
@@ -177,3 +218,4 @@ Konkrétní URL a kadence jsou v [`CHANGELOG_WATCH.md`](CHANGELOG_WATCH.md). Cop
 - [Codex config reference](https://learn.chatgpt.com/docs/config-file/config-reference), [advanced config](https://learn.chatgpt.com/docs/config-file/config-advanced), [non-interactive mode](https://learn.chatgpt.com/docs/non-interactive-mode) a [pricing](https://learn.chatgpt.com/docs/pricing), přístup 21. 8. 2026.
 - [Claude pricing](https://claude.com/pricing), [dostupnost Claude v Česku](https://support.claude.com/en/articles/8461763-where-can-i-access-claude), [podporované země ChatGPT](https://help.openai.com/cs-cz/articles/7947663-podporovan%C3%A9-zem%C4%9B-pro-chatgpt) a [kurz USD/CZK ČNB](https://www.cnb.cz/cs/financni-trhy/devizovy-trh/kurzy-devizoveho-trhu/kurzy-devizoveho-trhu/vybrane.html?do=31.12.2026&mena=USD&od=01.01.2026), ověřeno 21. 8. 2026.
 - [Token Reduction Is Not Cost Reduction](https://arxiv.org/abs/2607.12161), procenta použita jen v mezích dané studie.
+- [Antigravity CLI reference](https://antigravity.google/docs/cli/reference), [modely](https://antigravity.google/docs/models), [ceník](https://antigravity.google/pricing) a [changelog Antigravity CLI](https://github.com/google-antigravity/antigravity-cli/blob/main/CHANGELOG.md).
