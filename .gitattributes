@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.jpg binary
+*.webp binary
+*.png binary
+
+# Generated files: collapsed in diffs and excluded from language statistics
+site/tips/*.md linguist-generated=true
+site/research/findings.json linguist-generated=true
+site/assets/app.css linguist-generated=true
+package-lock.json linguist-generated=true

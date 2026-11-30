@@ -3,9 +3,20 @@
   "private": true,
   "version": "1.0.0",
   "description": "Cheaper CLI Sessions: a field guide for spending fewer tokens in Claude Code, Codex and Antigravity CLI",
+  "license": "MIT",
+  "homepage": "https://aihitch.cz/tools/cheaper-cli/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DanielPythoon/aihitch-cheaper-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/DanielPythoon/aihitch-cheaper-cli/issues"
+  },
   "scripts": {
     "build": "tailwindcss -c tailwind.config.cjs -i ./src/styles.css -o ./site/assets/app.css --minify",
-    "watch": "tailwindcss -c tailwind.config.cjs -i ./src/styles.css -o ./site/assets/app.css --watch"
+    "watch": "tailwindcss -c tailwind.config.cjs -i ./src/styles.css -o ./site/assets/app.css --watch",
+    "check": "node scripts/check.mjs",
+    "findings": "python3 scripts/build_findings.py"
   },
   "devDependencies": {
     "tailwindcss": "^3.4.17"

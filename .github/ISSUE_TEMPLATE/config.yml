@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security issue / Bezpečnostní problém
+    url: https://github.com/DanielPythoon/aihitch-cheaper-cli/security/advisories/new
+    about: Report privately, not in a public issue. / Nahlaste soukromě, ne veřejným issue.

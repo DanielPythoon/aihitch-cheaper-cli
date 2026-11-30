@@ -1,0 +1,30 @@
+name: Correction / Oprava
+description: A tip is wrong, outdated or no longer works on the current CLI version. / Tip je chybný, zastaralý nebo na aktuální verzi CLI nefunguje.
+title: "[fix] "
+labels: ["correction"]
+body:
+  - type: input
+    id: tip
+    attributes:
+      label: Tip ID
+      placeholder: cc-context-audit
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong / Co nesedí
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: CLI version / Verze CLI
+      placeholder: claude --version, codex --version, agy --version
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source or evidence / Zdroj nebo důkaz
+      placeholder: https://
