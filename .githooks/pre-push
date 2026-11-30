@@ -1,0 +1,34 @@
+#!/bin/sh
+# Pre-push gate for this public repository: nothing leaves the machine unless
+# every check passes. Enable once per clone:  git config core.hooksPath .githooks
+set -eu
+cd "$(git rev-parse --show-toplevel)"
+fail() { echo "pre-push: BLOCKED, $1" >&2; exit 1; }
+
+echo "pre-push: 1/4 repository checks"
+node scripts/check.mjs || fail "scripts/check.mjs found a problem (see above)"
+
+echo "pre-push: 2/4 commit authors (noreply only, no co-author trailers)"
+bad=$(git log --format='%ae%n%ce' | grep -v '@users.noreply.github.com$' | sort -u || true)
+[ -z "$bad" ] || fail "commit author or committer is not a GitHub noreply address: $bad"
+git log --format=%B | grep -qi '^co-authored-by:' && fail "Co-Authored-By trailer in history"
+
+echo "pre-push: 3/4 history scan for secrets and local paths"
+hits=$(git log -p | grep -nE '/Users/[A-Za-z][A-Za-z0-9._-]+/|/private/tmp/[^ ]*claude-[0-9]|(^|[^A-Za-z0-9_])sk-(ant-)?[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|xox[abpors]-[A-Za-z0-9-]{10,}|BEGIN [A-Z ]*PRIVATE KEY' \
+  | grep -v "scripts/check.mjs\|\.githooks/pre-push\|\[/" || true)
+[ -z "$hits" ] || { echo "$hits" | head -5 >&2; fail "possible secret or local path in history"; }
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks git . --no-banner --redact >/dev/null 2>&1 || fail "gitleaks found a leak (run: gitleaks git . --redact)"
+else
+  echo "pre-push:     gitleaks not installed, skipped (brew install gitleaks)"
+fi
+
+echo "pre-push: 4/4 generated files match their sources"
+if [ -d node_modules ]; then
+  npm run --silent build >/dev/null 2>&1 || fail "npm run build"
+  python3 scripts/build_findings.py >/dev/null || fail "build_findings.py"
+  [ -z "$(git status --porcelain -- site src)" ] || { git status --short -- site src >&2; fail "generated files differ, commit them first"; }
+else
+  echo "pre-push:     node_modules missing, build check skipped (npm ci)"
+fi
+echo "pre-push: all checks passed"

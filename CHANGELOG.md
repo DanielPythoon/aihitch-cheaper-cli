@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added a pre-push gate (`.githooks/pre-push`): repository checks, noreply-only authors, history scan for secrets and local paths, optional gitleaks, and generated files in sync. Enable with `git config core.hooksPath .githooks`.
+
 ## 2026-11-30, first public release
 
 - Split out of the aihitch.cz website repository with a fresh history. The live site at https://aihitch.cz/tools/cheaper-cli/ is built from `site/` in this repository.

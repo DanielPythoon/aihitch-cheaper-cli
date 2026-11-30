@@ -58,6 +58,8 @@ Titles and one-liners come in English and Czech. If you do not speak Czech, leav
 
 ## Checks
 
+Maintainers enable the pre-push gate once per clone with `git config core.hooksPath .githooks`. It blocks a push if the repository checks fail, a commit author is not a GitHub noreply address, the history contains a secret or local path, or generated files are out of date.
+
 CI rebuilds the stylesheet and the tip files, fails if they differ from the commit, and runs `node scripts/check.mjs` (findings schema, relative Markdown links, no em dash in Czech text, no personal data or secrets). Run the same locally before opening a pull request.
 
 ---
@@ -92,5 +94,7 @@ Přegenerované `site/research/findings.json` a `site/tips/*.md` commitněte spo
 Názvy a shrnutí jsou anglicky i česky. Pokud česky neumíte, nechte české pole v angličtině a napište to do pull requestu, přeložíme ho. V českém textu se nepoužívá dlouhá pomlčka (znak U+2014), CI to kontroluje.
 
 ### Kontroly
+
+Správci si v každém klonu jednou zapnou kontrolu před pushem: `git config core.hooksPath .githooks`. Push zastaví, když neprojdou kontroly repozitáře, autor commitu nemá noreply adresu GitHubu, historie obsahuje tajný údaj nebo lokální cestu, nebo vygenerované soubory nejsou aktuální.
 
 CI přegeneruje styly i soubory tipů, selže při rozdílu proti commitu a spustí `node scripts/check.mjs` (schéma `findings.json`, relativní odkazy v Markdownu, dlouhá pomlčka v češtině, osobní údaje a tajné klíče). Totéž spusťte lokálně před pull requestem.
