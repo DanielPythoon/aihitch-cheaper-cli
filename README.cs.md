@@ -9,12 +9,12 @@ Praktický průvodce, jak v AI CLI pro programování utratit méně tokenů a n
 
 **Živě:** https://aihitch.cz/tools/cheaper-cli/ · **English:** [README.md](README.md)
 
-![Knihovna Levnější CLI sessions: 83 tipů, 78 ověřených](docs/screenshot.jpg)
+![Knihovna Levnější CLI sessions: filtrovatelné karty tipů](docs/screenshot.jpg)
 
 ## Co v repozitáři najdete
 
-- **83 tipů** ve filtrovatelné knihovně: 47 pro Claude Code, 21 pro Codex CLI, 9 pro Antigravity CLI a 6 společných.
-- Každý tip uvádí, co řeší, proč funguje, jak ho použít a ověřit, co vás stojí, jaké má riziko, na jakých verzích a tarifech byl ověřený a odkud informace pochází. 78 tipů má stav `VERIFIED`, 5 `REPORTED`.
+- **105 tipů** ve filtrovatelné knihovně: 53 pro Claude Code, 26 pro Codex CLI, 15 pro Antigravity CLI a 11 společných, včetně postupů s gitem, které fungují s každým CLI.
+- Každý tip uvádí, co řeší, proč funguje, jak ho použít a ověřit, co vás stojí, jaké má riziko, na jakých verzích a tarifech byl ověřený a odkud informace pochází. 95 tipů má stav `VERIFIED`, 10 `REPORTED`.
 - Delší průvodce [česky](site/FIELD_GUIDE_CS.md) a [anglicky](site/FIELD_GUIDE_EN.md) pro všechny tři nástroje, [knihovna promptů](site/PROMPT_LIBRARY.md) a [přehled sledovaných changelogů](site/CHANGELOG_WATCH.md).
 - Malé, zopakovatelné [měření](site/research/measurements.md) se surovými daty, měřicím skriptem a generátorem testovacího projektu. Úsporu uvádíme jen tam, kde byla změřená. Jinde popisujeme mechanismus, ne číslo.
 
