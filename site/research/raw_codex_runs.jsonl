@@ -1,0 +1,9 @@
+{"eff":"low","run":1,"inp":46739,"cached":40192,"out":439,"reasoning":27}
+{"eff":"low","run":2,"inp":46265,"cached":40192,"out":373,"reasoning":0}
+{"eff":"low","run":3,"inp":46267,"cached":40192,"out":374,"reasoning":0}
+{"eff":"medium","run":1,"inp":46738,"cached":40192,"out":445,"reasoning":40}
+{"eff":"medium","run":2,"inp":46297,"cached":40192,"out":421,"reasoning":15}
+{"eff":"medium","run":3,"inp":46292,"cached":43264,"out":424,"reasoning":42}
+{"eff":"max","run":1,"inp":46845,"cached":40192,"out":505,"reasoning":113}
+{"eff":"max","run":2,"inp":46890,"cached":40192,"out":571,"reasoning":149}
+{"eff":"max","run":3,"inp":46347,"cached":36096,"out":528,"reasoning":139}

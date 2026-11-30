@@ -1,0 +1,43 @@
+---
+id: codex-workflow-ephemeral-clean
+tool: codex-cli
+category: workflow
+evidence: VERIFIED
+applies_from: "Codex CLI 0.166.0+"
+verified: 2026-11-29
+effort: 5 min
+savings: unquantified
+risk: low
+origin: new
+title_cs: "Pro čisté skripty použij --ephemeral a --ignore-user-config"
+---
+# Use --ephemeral and --ignore-user-config for clean scripts
+
+**What it fixes**: Global ~/.codex/config.toml MCP servers and rules quietly inflate headless jobs that should be deterministic and lean.
+
+**In Czech**: Jednorázové skripty přes codex exec spouštěj bez ukládání historie a bez balastu z osobní konfigurace.
+
+**Why it works**: --ephemeral skips disk session persistence; --ignore-user-config and --ignore-rules isolate the run to explicit -c flags.
+
+**Do this**
+
+1. Add --ephemeral to CI and one-shot shell pipelines.
+2. Add --ignore-user-config when personal MCP servers are not needed.
+3. Pass explicit -m, -s read-only, and -c overrides.
+
+```text
+codex exec --ephemeral --ignore-user-config -s read-only -c model_reasoning_effort="low" --json 'Check package scripts'
+```
+
+**What it costs you**: Cannot resume an --ephemeral run later.; Auth still reads from CODEX_HOME.
+
+**How to verify it worked**: Verify no new session rollout file is written and only explicit flags apply.
+
+**Savings evidence**: unquantified; Mechanism verified; magnitude depends on task and repository.
+
+**Quality gate**: not_applicable
+
+**Sources**
+
+- [Codex non-interactive mode](https://learn.chatgpt.com/docs/non-interactive-mode), tier A, accessed 2026-11-29
+- [Codex configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference), tier A, accessed 2026-11-29
