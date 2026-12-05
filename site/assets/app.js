@@ -8,7 +8,7 @@ const UI = {
     fieldGuideEyebrow: 'Měřený field guide',
     libraryTitle: 'Levnější CLI sessions bez falešných zkratek',
     heroStatement: 'Méně bloudění. Více ověřené práce.',
-    exploreTips: 'Prozkoumat tipy', methodology: 'Metoda AI HITCH',
+    exploreTips: 'Prozkoumat tipy', t3Cta: 'T3 Code', t3Note: 'Agenti z telefonu', t3Href: 'https://aihitch.cz/labs/t3-code/cs/', methodology: 'Metoda AI HITCH',
     repoCta: 'Open source na GitHubu', repoCtaNote: 'Přidejte tip nebo opravu',
     heroIntent: 'záměr', heroMechanism: 'mechanismus', heroOutcome: 'ověřený výsledek',
     libraryLead: 'Ověřené postupy pro Claude Code, Codex a Antigravity CLI, které dávají cenu, kapacitu a kvalitu do stejné rovnice.',
@@ -53,7 +53,7 @@ const UI = {
     fieldGuideEyebrow: 'Measured field guide',
     libraryTitle: 'Cheaper CLI sessions without false shortcuts',
     heroStatement: 'Less wandering. More verified work.',
-    exploreTips: 'Explore the tips', methodology: 'AI HITCH method',
+    exploreTips: 'Explore the tips', t3Cta: 'T3 Code', t3Note: 'Agents from your phone', t3Href: 'https://aihitch.cz/labs/t3-code/', methodology: 'AI HITCH method',
     repoCta: 'Open source on GitHub', repoCtaNote: 'Suggest a tip or a fix',
     heroIntent: 'intent', heroMechanism: 'mechanism', heroOutcome: 'verified outcome',
     libraryLead: 'Verified practices for Claude Code, Codex, and Antigravity CLI that put cost, capacity, and quality into the same equation.',
@@ -215,6 +215,9 @@ function announce(message) {
 function applyStaticTranslations() {
   document.querySelectorAll('[data-i18n]').forEach(element => {
     element.textContent = t(element.dataset.i18n);
+  });
+  document.querySelectorAll('[data-i18n-href]').forEach(element => {
+    element.setAttribute('href', t(element.dataset.i18nHref));
   });
   document.querySelectorAll('[data-i18n-aria]').forEach(element => {
     element.setAttribute('aria-label', t(element.dataset.i18nAria));

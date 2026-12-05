@@ -385,7 +385,7 @@
   .tip-result-link:hover { background: hsl(var(--muted) / .55); padding-left: 1.25rem; padding-right: 1rem; }
   .tip-result-link:hover::after { transform: scaleY(1); }
   .tip-result-link:hover::before { color: hsl(var(--foreground)); }
-  .tip-result-main { @apply flex min-w-0 flex-col gap-2; }
+  .tip-result-main { @apply flex min-w-0 flex-col gap-2; overflow-wrap: anywhere; }
   .tip-result-meta { @apply flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[.66rem] uppercase text-muted-foreground; letter-spacing: .12em; }
   .tip-result-meta > span:first-child { @apply font-semibold text-foreground; }
   .tip-result-title { @apply block font-normal text-foreground; font-size: clamp(1.25rem, 1.9vw, 1.65rem); line-height: 1.18; letter-spacing: -.025em; }
@@ -431,6 +431,7 @@
   .prose a:not(.heading-anchor):hover { background: hsl(var(--acid) / .25); }
   .prose :is(ul, ol) { @apply mt-4 pl-6; }
   .prose li { @apply my-1.5 pl-1; }
+  .prose :is(p, li) { overflow-wrap: anywhere; }
   .prose li::marker { color: hsl(var(--muted-foreground)); }
   .prose blockquote {
     @apply mt-8 rounded-r-lg py-5 pl-6 pr-6;
@@ -604,8 +605,11 @@
 @media (max-width: 22.5rem) {
   .header-inner { @apply gap-1 px-2; }
   .header-actions { @apply gap-1; }
-  .brand-mark { letter-spacing: .1em; }
-  .header-home-link { @apply px-2; }
+  .menu-trigger { flex-shrink: 0; }
+  .brand { @apply gap-1; }
+  .brand-mark { letter-spacing: 0; }
+  .header-home-link { @apply px-1.5; }
+  .header-home-link::after { display: none; }
 }
 @media (max-width: 32rem) {
   .filter-panel { grid-template-columns: minmax(0, 1fr); }

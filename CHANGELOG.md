@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-05, v1.1.1
+
+- Fixed: the library (431 px) and the document reader (426 px) were wider than a 320 or 390 px screen because long strings did not wrap.
+- Fixed: the menu button was squeezed on a 320 px screen.
+- The hub links to the T3 Code page on aihitch.cz (Czech or English by interface language).
+
 ## 2026-11-30, v1.1.0
 
 - 22 new tips from a deep-corner audit (105 in total: 53 Claude Code, 26 Codex CLI, 15 Antigravity CLI, 11 cross-tool; 95 `VERIFIED`, 10 `REPORTED`). Sources: Claude Code settings, environment-variable, tools and CLI references (2.1.332), Codex source code at `rust-v0.166.0`, the Antigravity CLI 1.5.20 changelog and hook reference, and git documentation (2.54.0).
