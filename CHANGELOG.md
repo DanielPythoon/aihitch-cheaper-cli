@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-06, v1.1.2
+
+- Corrected four tips after the Claude Code 2.1.334 release and the current docs (read on 2026-12-06: [model-config](https://code.claude.com/docs/en/model-config), [prompt-caching](https://code.claude.com/docs/en/prompt-caching)).
+- `cc-context-cap-1m`: current 1M models auto-compact near 400K by default; about 967K applies only after `/autocompact 1M`.
+- `cc-cache-stable-prefix` and `cc-reasoning-low-simple`: changing effort no longer invalidates the cache on Fable 5.1 and later, Opus 5.5, Sonnet 5.5, and Haiku 5.5 with an API key or a Claude subscription (since v2.1.260). Other models, Bedrock, Google Cloud, a Claude apps gateway and HIPAA configurations behave as before.
+- `cc-routing-explore-haiku`: added that Haiku 5.5 costs more per token above a 100K prompt. The benchmark itself is unchanged.
+- Field guides (EN and CS) updated to match.
+
 ## 2026-12-05, v1.1.1
 
 - Fixed: the library (431 px) and the document reader (426 px) were wider than a 320 or 390 px screen because long strings did not wrap.

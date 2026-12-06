@@ -46,7 +46,7 @@ If you only do those five things, you will catch the largest avoidable classes w
 2. [`cc-routing-subagent-env`](tips/cc-routing-subagent-env.md) — `CLAUDE_CODE_SUBAGENT_MODEL=haiku` provides a process-wide ceiling for eligible workers. It has high precedence, so unset it before complex delegated reasoning.
 3. [`cc-routing-subagent-effort`](tips/cc-routing-subagent-effort.md) — Current agent frontmatter supports `effort: low`. Pair it with a read-only locator rather than lowering every worker indiscriminately.
 4. [`cc-routing-sonnet-default`](tips/cc-routing-sonnet-default.md) — Start bounded implementation on Sonnet and escalate on evidence: ambiguity, failed diagnosis, or architectural coupling. An automatic Opus-first rule is expensive; an automatic cheap-first rule can be equally bad after retries.
-5. [`cc-reasoning-low-simple`](tips/cc-reasoning-low-simple.md) — Thinking tokens are output. Launch deterministic tasks with `--effort low`, but choose the setting before a cache-sensitive phase because changing effort invalidates the next cache hit.
+5. [`cc-reasoning-low-simple`](tips/cc-reasoning-low-simple.md) — Thinking tokens are output. Launch deterministic tasks with `--effort low`, but choose the setting before a cache-sensitive phase: on most models changing effort invalidates the next cache hit, while with an API key or subscription it does not on Fable 5.1 and later, Opus 5.5, Sonnet 5.5, and Haiku 5.5.
 
 ### Context and cache economics
 
@@ -57,7 +57,7 @@ If you only do those five things, you will catch the largest avoidable classes w
 10. [`cc-context-audit`](tips/cc-context-audit.md) — `/context` tells you whether history, instructions, files, or tools dominate. Optimize the measured category.
 11. [`cc-context-autocompact`](tips/cc-context-autocompact.md) — Make `/autocompact` an intentional policy for long runs and keep a handoff before autonomous work.
 12. [`cc-context-doctor`](tips/cc-context-doctor.md) — `/doctor` can surface unused context contributors and bloated instruction material. Review its suggestions; do not apply them blindly.
-13. [`cc-cache-stable-prefix`](tips/cc-cache-stable-prefix.md) — Model, effort, fast mode, tool definitions, and system instructions shape the cache key. Stable productive phases are valuable.
+13. [`cc-cache-stable-prefix`](tips/cc-cache-stable-prefix.md) — Model, fast mode, tool definitions, and system instructions shape the cache key; effort does too on most models, but not on the newest ones (see the tip). Stable productive phases are valuable.
 14. [`cc-cache-serial-warmup`](tips/cc-cache-serial-warmup.md) — Concurrent cold API requests cannot reuse a write that has not begun returning. Warm shared context once, then launch a bounded independent batch.
 15. [`cc-cache-new-session-after-upgrade`](tips/cc-cache-new-session-after-upgrade.md) — An upgrade can change the system prefix. A concise handoff into a new session may beat resuming a long pre-upgrade thread cold.
 16. [`cc-cache-respect-ttl`](tips/cc-cache-respect-ttl.md) — Current Claude Code uses a one-hour cache for a subscription main session, five minutes for API-style sessions, and five minutes for subagents. Batch related API work, but never rush human review merely to preserve a hit.
@@ -93,7 +93,7 @@ If you only do those five things, you will catch the largest avoidable classes w
 37. [`cc-cache-main-ttl-1h`](tips/cc-cache-main-ttl-1h.md) — On API keys, cloud providers, and usage credits the main conversation cache lasts five minutes; promptCacheTtl 1h keeps it across breaks.
 38. [`cc-context-background-worktree`](tips/cc-context-background-worktree.md) — Run long or parallel work in isolated background sessions and git worktrees instead of crowding one main window.
 39. [`cc-context-background-spend`](tips/cc-context-background-spend.md) — Idle compaction, goal check-ins, prompt suggestions, cross-session messages, and loops can spend tokens between your prompts.
-40. [`cc-context-cap-1m`](tips/cc-context-cap-1m.md) — With a 1M window, auto-compact waits until roughly 967K tokens, and on some plans 1M context is billed to usage credits.
+40. [`cc-context-cap-1m`](tips/cc-context-cap-1m.md) — On current 1M models Claude Code now auto-compacts near 400K by default; roughly 967K applies only if you opt in with `/autocompact 1M`.
 41. [`cc-routing-opusplan`](tips/cc-routing-opusplan.md) — The opusplan alias uses Opus in plan mode and Sonnet for execution, so the expensive model only does the reasoning-heavy part.
 42. [`cc-reasoning-inline-ultrathink`](tips/cc-reasoning-inline-ultrathink.md) — Keep a lower baseline effort and invoke deep thinking only on the single hard turn where architecture or bugs demand it.
 43. [`cc-tools-builtin-subset`](tips/cc-tools-builtin-subset.md) — --tools and --disallowedTools remove unused built-in tool schemas and stop unwanted side paths in -p runs.
