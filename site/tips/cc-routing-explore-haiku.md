@@ -36,7 +36,7 @@ effort: low
 Locate relevant files and return evidence with paths and line numbers. Do not edit.
 ```
 
-**What it costs you**: Haiku can miss abstraction-heavy or unusually named code.; On a Haiku parent, inheritance is already cheap.
+**What it costs you**: Haiku can miss abstraction-heavy or unusually named code.; On a Haiku parent, inheritance is already cheap.; Haiku 5.5 costs more per token when a prompt exceeds 100K tokens, so very long Explore contexts are not as cheap as the benchmark suggests.
 
 **How to verify it worked**: Run one fixed search through Explore and inspect modelUsage in claude -p --output-format json.
 

@@ -38,7 +38,8 @@
     },
     "tradeoffs": [
       "Haiku can miss abstraction-heavy or unusually named code.",
-      "On a Haiku parent, inheritance is already cheap."
+      "On a Haiku parent, inheritance is already cheap.",
+      "Haiku 5.5 costs more per token when a prompt exceeds 100K tokens, so very long Explore contexts are not as cheap as the benchmark suggests."
     ],
     "risk": "low",
     "effort_minutes": 5,
@@ -245,7 +246,7 @@
     "how_to": [
       "Classify the task before launch.",
       "Use low for mechanical work and raise it only when quality evidence demands it.",
-      "Do not switch repeatedly inside one cache-sensitive session."
+      "Prefer choosing effort at the start; on models outside the list in cc-cache-stable-prefix, do not switch repeatedly inside one cache-sensitive session."
     ],
     "copy_paste": "claude --model sonnet --effort low",
     "verify": "Inspect thinking token counts and run the same correctness checks at both efforts.",
@@ -253,13 +254,13 @@
     "anti_pattern": null,
     "measurement_id": null,
     "applies_to": {
-      "tool_versions": "Claude Code 2.1.238",
+      "tool_versions": "Claude Code 2.1.260 and later for the cache exception",
       "billing_modes": [
         "api",
         "subscription",
         "enterprise"
       ],
-      "verified_on": "2026-08-21"
+      "verified_on": "2026-12-06"
     },
     "savings": {
       "type": "unquantified",
@@ -271,7 +272,7 @@
     },
     "tradeoffs": [
       "Low effort can reduce reliability on multi-step debugging.",
-      "Changing effort mid-session breaks the next prompt-cache hit."
+      "On most models changing effort mid-session breaks the next prompt-cache hit; with an API key or a Claude subscription it does not on Fable 5.1 and later, Opus 5.5, Sonnet 5.5, and Haiku 5.5 (since v2.1.260)."
     ],
     "risk": "low",
     "effort_minutes": 5,
@@ -280,19 +281,19 @@
       {
         "url": "https://code.claude.com/docs/en/costs",
         "title": "Manage costs effectively",
-        "accessed": "2026-08-21",
+        "accessed": "2026-12-06",
         "tier": "A"
       },
       {
         "url": "https://code.claude.com/docs/en/model-config",
         "title": "Configure models",
-        "accessed": "2026-08-21",
+        "accessed": "2026-12-06",
         "tier": "A"
       },
       {
         "url": "https://code.claude.com/docs/en/prompt-caching",
         "title": "Prompt caching in Claude Code",
-        "accessed": "2026-08-21",
+        "accessed": "2026-12-06",
         "tier": "A"
       }
     ],
@@ -908,28 +909,28 @@
     "category": "cache-economics",
     "title_en": "Keep the cached prefix stable",
     "title_cs": "Drž cached prefix stabilní",
-    "one_liner_en": "Avoid changing model, effort, fast mode, or tool definitions halfway through a productive session.",
-    "one_liner_cs": "Uprostřed produktivní session neměň model, effort, fast mode ani definice tools.",
+    "one_liner_en": "Avoid changing model, fast mode, or tool definitions halfway through a productive session; changing effort is safe only on newer models.",
+    "one_liner_cs": "Uprostřed produktivní session neměň model, fast mode ani definice tools. Změna effortu cache nerozbije jen u novějších modelů.",
     "problem": "A seemingly small setting change can make the next request reprocess the entire prefix.",
-    "mechanism": "Those settings participate in cache keys or system/tool prefixes; changing them invalidates the matching prefix.",
+    "mechanism": "Model, fast mode and tool definitions participate in cache keys or system/tool prefixes, so changing them invalidates the matching prefix. Effort has its own cache on most models, but with an API key or a Claude subscription the cache stays intact on Fable 5.1 and later, Opus 5.5, Sonnet 5.5, and Haiku 5.5 (since v2.1.260). On Bedrock, Google Cloud, a Claude apps gateway, or with CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS or a HIPAA configuration, effort behaves as on most models.",
     "how_to": [
       "Choose model and effort before the first substantial turn.",
       "Keep the MCP/tool set stable.",
-      "When a switch is necessary, make it at a phase boundary and expect one cold turn."
+      "When a switch of model or fast mode is necessary, make it at a phase boundary and expect one cold turn. Check the model list above before assuming an effort change is free."
     ],
     "copy_paste": "claude --model sonnet --effort medium",
     "verify": "Watch cache_read_input_tokens; after a switch, expect the next turn to lose the prior hit and later turns to warm again.",
     "origin": "seed",
-    "anti_pattern": "Switching effort repeatedly to save a few thinking tokens can destroy much larger cache savings.",
+    "anti_pattern": "On models other than those listed, switching effort repeatedly to save a few thinking tokens can destroy much larger cache savings.",
     "measurement_id": null,
     "applies_to": {
-      "tool_versions": "Claude Code 2.1.238",
+      "tool_versions": "Claude Code 2.1.260 and later for the effort exception",
       "billing_modes": [
         "api",
         "subscription",
         "enterprise"
       ],
-      "verified_on": "2026-08-21"
+      "verified_on": "2026-12-06"
     },
     "savings": {
       "type": "unquantified",
@@ -949,13 +950,13 @@
       {
         "url": "https://code.claude.com/docs/en/prompt-caching",
         "title": "Prompt caching in Claude Code",
-        "accessed": "2026-08-21",
+        "accessed": "2026-12-06",
         "tier": "A"
       },
       {
         "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
         "title": "Prompt caching",
-        "accessed": "2026-08-21",
+        "accessed": "2026-12-06",
         "tier": "A"
       }
     ],
@@ -5298,28 +5299,28 @@
     "category": "context-hygiene",
     "title_en": "Use the 1M context window only on purpose",
     "title_cs": "Kontext 1M používej jen vědomě",
-    "one_liner_en": "With a 1M window, auto-compact waits until roughly 967K tokens, and on some plans 1M context is billed to usage credits.",
-    "one_liner_cs": "S oknem 1M čeká autocompact zhruba do 967K tokenů a na některých tarifech se 1M kontext účtuje z usage credits.",
+    "one_liner_en": "On current 1M models Claude Code now auto-compacts near 400K by default; roughly 967K applies only if you opt in with /autocompact 1M.",
+    "one_liner_cs": "U aktuálních 1M modelů se kontext ve výchozím stavu zhušťuje zhruba u 400K. Zhruba 967K platí, jen když si to sám zapneš příkazem /autocompact 1M.",
     "problem": "Every turn re-reads the whole context, so a session that drifts to hundreds of thousands of tokens costs more per turn and often answers worse.",
-    "mechanism": "CLAUDE_CODE_DISABLE_1M_CONTEXT=1 keeps sessions at a 200K window. On Pro, Opus 4.6 and Sonnet 4.6 with 1M need usage credits; on Max, Ultra, Team, and Enterprise, Sonnet 4.6 with 1M does.",
+    "mechanism": "Anthropic tunes the auto-compact window per model; on current 1M models (the Fable models, Sonnet 5 and later, Haiku 5.5, Opus 4.7 and later) the default auto window is 400K, so compaction runs near 367K. /autocompact 1M restores the full window (compaction near 967K), and CLAUDE_CODE_DISABLE_1M_CONTEXT=1 caps sessions at 200K. Opus 4.6 and Sonnet 4.6 reach 1M only through their [1m] variant, which depends on your plan.",
     "how_to": [
-      "Keep 1M for tasks that truly need a large codebase in view at once.",
-      "Otherwise set CLAUDE_CODE_DISABLE_1M_CONTEXT=1 or pick an earlier /autocompact window.",
-      "Prefer /clear and handoff files over ever-growing sessions."
+      "Leave the default auto window (400K) unless a task truly needs a large codebase in view at once.",
+      "If you want an earlier compaction, set a smaller window with /autocompact 200k or CLAUDE_CODE_DISABLE_1M_CONTEXT=1.",
+      "Use /autocompact 1M only on purpose, and prefer /clear and handoff files over ever-growing sessions."
     ],
-    "copy_paste": "export CLAUDE_CODE_DISABLE_1M_CONTEXT=1\n# or keep 1M but compact earlier:\nclaude --autocompact 200000",
-    "verify": "Run /context in a long session and confirm the window shows 200K.",
+    "copy_paste": "/autocompact 200k\n# or for one launch:\nclaude --autocompact 200k\n# opt in to the full 1M only on purpose:\n/autocompact 1M",
+    "verify": "Run /autocompact to see the current window; on the default you may also see a notice that the session autocompacts near 400k tokens.",
     "origin": "new",
     "anti_pattern": null,
     "measurement_id": null,
     "applies_to": {
-      "tool_versions": "Claude Code 2.1.332",
+      "tool_versions": "Claude Code 2.1.334 and later",
       "billing_modes": [
         "api",
         "subscription",
         "enterprise"
       ],
-      "verified_on": "2026-11-29"
+      "verified_on": "2026-12-06"
     },
     "savings": {
       "type": "unquantified",
@@ -5339,7 +5340,7 @@
       {
         "url": "https://code.claude.com/docs/en/model-config",
         "title": "Configure models",
-        "accessed": "2026-11-29",
+        "accessed": "2026-12-06",
         "tier": "A"
       }
     ],

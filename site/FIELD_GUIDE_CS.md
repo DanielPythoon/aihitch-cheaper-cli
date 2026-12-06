@@ -44,7 +44,7 @@ Enterprise může mít smluvní sazby, cloud-provider markup, sdílené quota ne
 2. [`cc-routing-subagent-env`](tips/cc-routing-subagent-env.md): `CLAUDE_CODE_SUBAGENT_MODEL=haiku` je dočasný procesní default. Má vysokou precedenci, proto ho před náročnou delegací unsetni.
 3. [`cc-routing-subagent-effort`](tips/cc-routing-subagent-effort.md): Aktuální frontmatter agenta umí `effort: low`. Použij ho u locatoru, ne plošně u diagnostiky.
 4. [`cc-routing-sonnet-default`](tips/cc-routing-sonnet-default.md): Běžnou ohraničenou implementaci začni na Sonnetu; eskaluj až při nejasnosti, chybné diagnóze nebo architektonickém riziku.
-5. [`cc-reasoning-low-simple`](tips/cc-reasoning-low-simple.md): Deterministický lookup nebo formátování spusť s `--effort low`. Thinking tokeny jsou output; změna effortu uprostřed session ale zneplatní následující cache hit.
+5. [`cc-reasoning-low-simple`](tips/cc-reasoning-low-simple.md): Deterministický lookup nebo formátování spusť s `--effort low`. Thinking tokeny jsou output; změna effortu uprostřed session u většiny modelů zneplatní následující cache hit, u Fable 5.1 a novějších, Opus 5.5, Sonnet 5.5 a Haiku 5.5 s API klíčem nebo předplatným ne.
 
 ### Context a cache
 
@@ -55,7 +55,7 @@ Enterprise může mít smluvní sazby, cloud-provider markup, sdílené quota ne
 10. [`cc-context-audit`](tips/cc-context-audit.md): `/context` ukáže, jestli problém tvoří historie, instrukce, soubory, nebo tools. Optimalizuj největší zbytečnou vrstvu.
 11. [`cc-context-autocompact`](tips/cc-context-autocompact.md): `/autocompact` nastav vědomě a před dlouhým autonomním během udržuj handoff.
 12. [`cc-context-doctor`](tips/cc-context-doctor.md): `/doctor` pomůže najít staré context items a přerostlé instrukce. Po každé změně znovu ověř chování.
-13. [`cc-cache-stable-prefix`](tips/cc-cache-stable-prefix.md): Model, effort, fast mode, tool definitions a system instructions jsou součást cache prefixu. Produktivní fázi drž stabilní.
+13. [`cc-cache-stable-prefix`](tips/cc-cache-stable-prefix.md): Model, fast mode, tool definitions a system instructions jsou součást cache prefixu, effort u většiny modelů také, u nejnovějších ne (viz tip). Produktivní fázi drž stabilní.
 14. [`cc-cache-serial-warmup`](tips/cc-cache-serial-warmup.md): Současné cold API requesty neumějí sdílet write, který ještě nezačal odpovídat. Nejdřív warm-up, potom malý nezávislý fan-out.
 15. [`cc-cache-new-session-after-upgrade`](tips/cc-cache-new-session-after-upgrade.md): Update může změnit system prefix. Nová session s krátkým handoffem pak může být levnější než cold resume starého dlouhého vlákna.
 16. [`cc-cache-respect-ttl`](tips/cc-cache-respect-ttl.md): Subscription main session dnes používá hodinový TTL, API typicky pět minut a subagenti pět minut. Související API turny dávkuj, ale review neuspěchej kvůli cache.
@@ -91,7 +91,7 @@ Enterprise může mít smluvní sazby, cloud-provider markup, sdílené quota ne
 37. [`cc-cache-main-ttl-1h`](tips/cc-cache-main-ttl-1h.md): Na API klíči, cloudu a usage credits vydrží cache hlavní konverzace pět minut. promptCacheTtl 1h ji udrží přes přestávky.
 38. [`cc-context-background-worktree`](tips/cc-context-background-worktree.md): Dlouhé nebo souběžné úkoly spusť v izolovaných background sessions a git worktree místo zahlcení hlavního okna.
 39. [`cc-context-background-spend`](tips/cc-context-background-spend.md): Idle compaction, goal check-iny, návrhy promptů, zprávy z jiných session a smyčky mohou utrácet tokeny mezi tvými prompty.
-40. [`cc-context-cap-1m`](tips/cc-context-cap-1m.md): S oknem 1M čeká autocompact zhruba do 967K tokenů a na některých tarifech se 1M kontext účtuje z usage credits.
+40. [`cc-context-cap-1m`](tips/cc-context-cap-1m.md): U aktuálních 1M modelů se kontext ve výchozím stavu zhušťuje zhruba u 400K. Zhruba 967K platí, jen když si to sám zapneš příkazem `/autocompact 1M`.
 41. [`cc-routing-opusplan`](tips/cc-routing-opusplan.md): Alias opusplan použije Opus v plan mode a Sonnet pro provedení. Drahý model dělá jen část náročnou na uvažování.
 42. [`cc-reasoning-inline-ultrathink`](tips/cc-reasoning-inline-ultrathink.md): Drž nižší základní effort a hluboké uvažování vyvolej jen v jednom náročném kroku.
 43. [`cc-tools-builtin-subset`](tips/cc-tools-builtin-subset.md): --tools a --disallowedTools odeberou nepotřebná schémata vestavěných nástrojů a brání zbytečným odbočkám.
