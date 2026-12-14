@@ -513,7 +513,7 @@
   #mobile-current-section { @apply truncate text-muted-foreground; }
 
   .noscript-page { @apply mx-auto my-[10vh] max-w-3xl p-8; }
-  .noscript-page h1 { @apply mt-3 text-5xl font-light; letter-spacing: -.04em; }
+  .noscript-page .noscript-title { @apply mt-3 text-5xl font-light; letter-spacing: -.04em; }
   .noscript-page :is(p, ul) { @apply mt-6; }
 }
 

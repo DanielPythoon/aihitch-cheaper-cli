@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-14, v1.1.3
+
+- SEO: removed the `hreflang` alternates (cs, en, x-default). They pointed to `?lang=` URLs that serve the same HTML as the canonical page, so they marked duplicates.
+- SEO: the page now has a single `<h1>`. The title in the `<noscript>` fallback is a paragraph with the same look.
+
 ## 2026-12-06, v1.1.2
 
 - Corrected four tips after the Claude Code 2.1.334 release and the current docs (read on 2026-12-06: [model-config](https://code.claude.com/docs/en/model-config), [prompt-caching](https://code.claude.com/docs/en/prompt-caching)).
