@@ -1,7 +1,7 @@
 {
   "name": "aihitch-cheaper-cli",
   "private": true,
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Cheaper CLI Sessions: a field guide for spending fewer tokens in Claude Code, Codex and Antigravity CLI",
   "license": "MIT",
   "homepage": "https://aihitch.cz/tools/cheaper-cli/",

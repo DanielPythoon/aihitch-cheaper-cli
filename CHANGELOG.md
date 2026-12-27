@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (2.1.0)
+## 2026-12-27, v2.1.0
 
 - Holiday 2026 usage limits at the top of both field guides and Start here (valid until 3 January 2027).
 - Guides refreshed: current versions, models and prices with an "as of" date.
