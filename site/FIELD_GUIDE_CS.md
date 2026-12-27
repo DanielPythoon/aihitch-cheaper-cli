@@ -46,7 +46,7 @@ Enterprise může mít smluvní sazby, cloud-provider markup, sdílené quota ne
 
 `VERIFIED` potvrzuje název, mechanismus, cestu, příkaz nebo zachovaný benchmark. Neslibuje stejné procento v jiném repu. `REPORTED` má dohledatelný původní zdroj, ale tento projekt cost outcome nezopakoval. `Benchmarked` znamená alespoň tři baseline a tři variantní běhy. `Unquantified` není mezera: mechanismus je reálný, jen pro něj neexistuje poctivé univerzální číslo.
 
-## Claude Code: 47 praktických karet
+## Claude Code: praktické karty
 
 ### Model routing a reasoning
 
@@ -207,7 +207,7 @@ Antigravity CLI (`agy`) je terminálový coding agent od Googlu. Má vlastní mo
 76. [`agy-reasoning-effort-budget`](tips/agy-reasoning-effort-budget.md): Pro jednorázovou práci použij --effort při startu, aby mechanické úpravy nepálily hluboký thinking budget. /effort v session uloží úroveň jako výchozí.
 77. [`agy-tools-trim-mcp-and-hooks`](tips/agy-tools-trim-mcp-and-hooks.md): Nepotřebné MCP servery vypni přes agy mcp disable (platí globálně) a deterministické kontroly přesuň do .agents/hooks.json místo dalších kol agenta.
 
-## Praktiky společné pro oba nástroje
+## Praktiky společné pro všechny nástroje
 
 78. [`cross-measure-correct-solve`](tips/cross-measure-correct-solve.md): Fixni fixture a acceptance rubric; publikuj median, rozsah, cache fields a podíl správných běhů.
 79. [`cross-ccusage`](tips/cross-ccusage.md): ccusage agreguje lokální Claude i Codex logy. Je to third-party software a jeho dolary jsou estimates, ne invoice.
