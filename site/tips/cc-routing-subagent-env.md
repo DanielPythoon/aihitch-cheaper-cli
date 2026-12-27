@@ -3,7 +3,7 @@ id: cc-routing-subagent-env
 tool: claude-code
 category: model-routing
 evidence: VERIFIED
-applies_from: ">=2.1.196; FORCE needs 2.1.257+"
+applies_from: ">=2.1.251; FORCE needs 2.1.257+"
 verified: 2026-12-27
 effort: 5 min
 savings: unquantified

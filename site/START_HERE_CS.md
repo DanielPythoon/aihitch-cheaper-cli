@@ -7,7 +7,7 @@ Pět kroků pro každé CLI, stejná páka ve všech třech, čtyři recepty a h
 ### Claude Code
 
 1. Mezi nesouvisejícími úkoly `/clear`. ([`cc-context-clear-unrelated`](tips/cc-context-clear-unrelated.md))
-2. Výchozí model Sonnet, Opus jen na návrh a těžké ladění. ([`cc-routing-sonnet-default`](tips/cc-routing-sonnet-default.md))
+2. Sonnet na lehké, jasně ohraničené úlohy, Opus na složitou vícekrokovou práci. ([`cc-routing-sonnet-default`](tips/cc-routing-sonnet-default.md))
 3. Effort podle úlohy. ([`cc-reasoning-low-simple`](tips/cc-reasoning-low-simple.md))
 4. Vypni zanořené subagenty. ([`cc-delegation-spawn-depth`](tips/cc-delegation-spawn-depth.md))
 5. Sbal málo používané skilly. ([`cc-instructions-skill-overrides`](tips/cc-instructions-skill-overrides.md))
@@ -90,7 +90,7 @@ Společné jádro je ve všech třech stejné. Konfiguraci Vibe jsme ve verzi 3.
 - Before saying done: run the project checks and report what was not verified.
 
 ## Claude Code
-- Default to Sonnet; use Opus for design and hard diagnosis only.
+- Use Sonnet for light, well-scoped tasks; use Opus for complex multi-step work, design and hard diagnosis.
 - After a finished phase use /compact with what must survive.
 ```
 

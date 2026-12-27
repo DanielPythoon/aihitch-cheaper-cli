@@ -21,7 +21,7 @@ title_cs: "Před headless během povol potřebné příkazy"
 
 **Postup**
 
-1. Testovací a build příkazy přidej na seznam povolených příkazů shellu.
+1. Testovací a build příkazy přidej na seznam povolených příkazů shellu v config.toml; seznam v souboru vlastního agenta se ignoruje.
 2. Dej tomu přednost před --auto-approve.
 3. Zamítnutá volání si přečti v deníku session.
 
@@ -42,3 +42,4 @@ allowlist_extra = ["npm test", "npm run build", "rg"]
 **Zdroje**
 
 - [Mistral Vibe programmatic mode](https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/docs/programmatic-mode.md), úroveň A, ověřeno 2026-12-27
+- [Mistral Vibe source: built-in agents (3.2.9)](https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/core/agents/models.py), úroveň A, ověřeno 2026-12-27

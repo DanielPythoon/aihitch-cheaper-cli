@@ -9,22 +9,21 @@ effort: 5 min
 savings: unquantified
 risk: low
 origin: new
-title_cs: "Po upgradu začni novou session"
+title_cs: "Věz, co upgrade udělá s cache"
 ---
-# Po upgradu začni novou session
+# Věz, co upgrade udělá s cache
 
 **Co to řeší**: Pohodlné navázání na starou session může stát víc než stručné písemné uvedení do situace.
 
-**Stručně**: Obnovení dlouhé konverzace z doby před upgradem může vynutit cold reprocess kvůli změně system promptu.
+**Stručně**: Obnovená konverzace si ve výchozím stavu nechává svůj systémový prompt; první nová konverzace po upgradu staví cache od začátku.
 
-**Proč to funguje**: Aktualizace Claude Code mohou změnit systémový prefix, takže předchozí klíč cache už neodpovídá.
+**Proč to funguje**: Nová verze obvykle mění systémový prompt nebo definice nástrojů, takže první nová konverzace po upgradu staví cache od začátku. Obnovená konverzace si nechává prompt, se kterým začala, dokud se nezkompaktuje. Automatická aktualizace se projeví až při dalším spuštění, nikdy uprostřed session.
 
 **Postup**
 
-1. Před aktualizací ulož krátkou předávku.
-2. Po aktualizaci spusť novou session.
-3. Na starou navazuj, jen když by obnovení jejího stavu stálo víc.
-4. Když chceš, aby aktualizace přicházely mezi úlohami a ne uprostřed dlouhé session, nastav DISABLE_AUTOUPDATER=1 a aktualizuj ručně příkazem claude update.
+1. Když potřebuješ stav staré session, obnov ji; samotný upgrade její systémový prompt nemění.
+2. Po pauze delší než životnost cache počítej se studeným prvním tahem a porovnej obnovení s krátkou předávkou.
+3. Když si chceš sám určit, kdy se upgrady projeví, nastav DISABLE_AUTOUPDATER=1 a aktualizuj ručně příkazem claude update.
 
 ```text
 claude --version

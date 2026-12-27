@@ -17,7 +17,7 @@ title_cs: "Nejdřív měř, pak ladi"
 
 **In Czech**: Použij /context v Claude Code a Vibe, codex debug prompt-input v Codexu a porovnávej hotové úkoly, ne jednotlivé tahy.
 
-**Why it works**: Each tool exposes what fills the prompt; run exports add tokens and cost.
+**Why it works**: Each tool exposes what fills the prompt; run exports add token counts, but codex exec --json reports no cost.
 
 **Do this**
 

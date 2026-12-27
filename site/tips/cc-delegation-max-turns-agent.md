@@ -3,7 +3,7 @@ id: cc-delegation-max-turns-agent
 tool: claude-code
 category: delegation
 evidence: VERIFIED
-applies_from: "Claude Code 2.1.238"
+applies_from: "Claude Code 2.1.246+"
 verified: 2026-12-27
 effort: 5 min
 savings: unquantified

@@ -9,21 +9,22 @@ effort: 5 min
 savings: unquantified
 risk: low
 origin: new
-title_cs: "Nastav menší rozpočet webového hledání na session"
+title_cs: "Nastav menší limit webového hledání"
 ---
-# Nastav menší rozpočet webového hledání na session
+# Nastav menší limit webového hledání
 
 **Co to řeší**: Rozvětvená rešerše může spustit desítky vyhledávání, jejichž výsledky všechny skončí v kontextu, mnohem víc, než odpověď potřebuje.
 
 **Stručně**: CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION sníží výchozí strop 200 hledání, který sdílí hlavní konverzace i subagenti.
 
-**Proč to funguje**: Každý výsledek WebSearch jsou vstupní tokeny. Po dosažení stropu další vyhledávání nic neudělají a Claude dostane pokyn pokračovat s tím, co má, uvést to v odpovědi a požádat tě o zvýšení limitu, pokud potřebuje víc. Proměnná přijímá libovolné kladné celé číslo.
+**Proč to funguje**: Každý výsledek WebSearch jsou vstupní tokeny. Po dosažení stropu další vyhledávání nic neudělají a Claude dostane pokyn pokračovat s tím, co má, uvést to v odpovědi a požádat tě o zvýšení limitu, pokud potřebuje víc. Není to pevný rozpočet na session: od v2.1.290 se v interaktivním terminálu doplňuje asi o 100 volání za hodinu a s -p platí pro každý tah zvlášť. Proměnná přijímá libovolné kladné celé číslo.
 
 **Postup**
 
 1. Zvol strop, který odpovídá tvé běžné rešerši, například 20.
 2. Nastav ho v shellu nebo v env v nastavení.
 3. Raději ho zvyš pro jednu session s hlubokou rešerší, než abys všude držel 200.
+4. Když v interaktivní session nechceš doplňování, nastav CLAUDE_CODE_WEB_SEARCH_REFILLS_PER_HOUR=0 (v2.1.290+).
 
 ```text
 export CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION=20

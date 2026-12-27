@@ -27,7 +27,7 @@ title_cs: "Kdy se něco změnilo, najdi přes git log -S"
 
 ```text
 git log -S'featureFlag' --oneline -- src/
-git log -G'timeout\s*=' --oneline -- config/
+git log -G'timeout[[:space:]]*=' --oneline -- config/
 git show <commit> -- <file>
 ```
 

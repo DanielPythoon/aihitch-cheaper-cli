@@ -23,7 +23,7 @@ title_cs: "Ověř, kdo platí běhy vibe -p"
 
 1. Spusť /whoami a zkontroluj přihlášeného uživatele a tarif.
 2. Zkontroluj, jestli je v shellu, který spouští skripty, exportovaný MISTRAL_API_KEY.
-3. Tam, kde má jít spotřeba z tarifu, ho zruš.
+3. Tam, kde má jít spotřeba z tarifu, ho zruš; počítá se i klíč uložený v $VIBE_HOME/.env nebo v klíčence systému.
 
 ```text
 /whoami

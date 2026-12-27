@@ -17,7 +17,7 @@ title_cs: "Useknutou headless odpověď poznáš podle finished_reason"
 
 **In Czech**: S --output-format json má finished_reason hodnotu print_timeout, když odpověď useknul --print-timeout.
 
-**Why it works**: Since 1.4.11 json and stream-json results include finished_reason when a turn ended early: print_timeout, interrupted, or error. The field is omitted on a normal finish.
+**Why it works**: Since 1.4.11 json and stream-json results include finished_reason when a turn ended early: print_timeout, interrupted, or error. The field is omitted on a normal finish. Since 1.5.0 a print timeout also exits with code 3.
 
 **Do this**
 

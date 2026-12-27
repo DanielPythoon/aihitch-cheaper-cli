@@ -21,7 +21,7 @@ title_cs: "Subagenty směruj na Flash a /swarm spouštěj vědomě"
 
 **Do this**
 
-1. Use model: flash in the agent definition for read-only codebase sweeps and fan-outs.
+1. Use model: flash in the agent definition for read-only codebase sweeps and fan-outs; list the allowed tools under tools if read-only must be enforced.
 2. Require compact structured outputs (schema or max bullets) instead of transcripts.
 3. Reserve /swarm for truly parallel edits in share or branch workspaces.
 
@@ -38,7 +38,7 @@ Return at most 10 findings with path:line.
 agy agent
 ```
 
-**What it costs you**: A flash tier can miss subtle semantics on unfamiliar codebases.; A swarm multiplies quota use even when each worker is cheap.
+**What it costs you**: A flash tier can miss subtle semantics on unfamiliar codebases.; A swarm multiplies quota use even when each worker is cheap.; Swarm workers run on the conversation model unless you ask otherwise, not on the subagent pin.
 
 **How to verify it worked**: Inspect /usage before and after a Flash subagent sweep versus an inherited parent run.
 

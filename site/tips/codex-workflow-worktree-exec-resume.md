@@ -23,7 +23,7 @@ title_cs: "Izoluj větve přes --worktree, --output-schema a codex review"
 
 1. Launch parallel tasks with codex --worktree.
 2. Run codex review on dirty trees instead of pasting git diff into chat.
-3. Use --output-schema and -o result.json for machine-checkable automation.
+3. Use codex exec with --output-schema and -o result.json for machine-checkable automation.
 
 ```text
 codex review --uncommitted
@@ -41,6 +41,7 @@ codex exec --output-schema schema.json -o result.json 'Audit diff'
 **Sources**
 
 - [Codex worktrees](https://learn.chatgpt.com/docs/environments/git-worktrees), tier A, accessed 2026-12-27
+- [Codex source: shared CLI options (rust-v0.180.0)](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/utils/cli/src/shared_options.rs), tier A, accessed 2026-12-27
 - [Codex code review](https://learn.chatgpt.com/docs/code-review), tier A, accessed 2026-12-27
 - [Codex non-interactive mode](https://learn.chatgpt.com/docs/non-interactive-mode), tier A, accessed 2026-12-27
 - [Codex CLI releases](https://github.com/openai/codex/releases), tier A, accessed 2026-12-27

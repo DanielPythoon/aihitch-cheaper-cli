@@ -15,7 +15,7 @@ title_cs: "Používej ccusage jako odhad, ne fakturu"
 
 **Co to řeší**: Vestavěné přehledy stačí na jednu session, ale na trendy a týmové audity jsou nepohodlné.
 
-**Stručně**: Third-party nástroj umí agregovat Claude i Codex logy, cache fields, session a blocks.
+**Stručně**: Third-party nástroj umí agregovat Claude i Codex logy, cache fields a session; přehled 5hodinových bloků má jen pro Claude Code.
 
 **Proč to funguje**: ccusage zpracovává lokální záznamy o spotřebě a aplikuje cenové tabulky; je to užitečná telemetrie, ale ne závazné účtování.
 
@@ -26,8 +26,9 @@ title_cs: "Používej ccusage jako odhad, ne fakturu"
 3. Každou dolarovou částku označ jako odhad.
 
 ```text
-npx ccusage@latest claude daily
-npx ccusage@latest codex daily
+# replace VERSION with the release you reviewed
+npx ccusage@VERSION claude daily
+npx ccusage@VERSION codex daily
 ```
 
 **Co tě to stojí**: Je to software třetí strany, který čte lokální logy. Ceny a schémata logů mohou za změnami dodavatele zaostávat.

@@ -21,7 +21,7 @@ title_cs: "Subagenty směruj na Flash a /swarm spouštěj vědomě"
 
 **Postup**
 
-1. Pro prohledávání kódu jen pro čtení a rozvětvené úlohy dej v definici agenta model: flash.
+1. Pro prohledávání kódu jen pro čtení a rozvětvené úlohy dej v definici agenta model: flash; má-li být jen čtení vynucené, vyjmenuj povolené nástroje v tools.
 2. Vyžaduj kompaktní strukturované výstupy (schéma nebo maximální počet odrážek) místo přepisů průběhu.
 3. /swarm si nech na skutečně paralelní úpravy v pracovních prostorech share nebo branch.
 
@@ -38,7 +38,7 @@ Return at most 10 findings with path:line.
 agy agent
 ```
 
-**Co tě to stojí**: Úroveň flash může na neznámém kódu přehlédnout jemné významové souvislosti. Swarm násobí spotřebu kvóty, i když je každý worker levný.
+**Co tě to stojí**: Úroveň flash může na neznámém kódu přehlédnout jemné významové souvislosti. Swarm násobí spotřebu kvóty, i když je každý worker levný. Workery swarmu běží na modelu konverzace, pokud neřekneš jinak, ne na modelu připnutém u subagentů.
 
 **Jak ověřit, že to funguje**: Porovnej /usage před a po prohledávání se subagenty na Flash a u běhu, kde dědí model nadřazené session.
 

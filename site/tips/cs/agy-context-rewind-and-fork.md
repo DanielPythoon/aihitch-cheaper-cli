@@ -7,7 +7,7 @@ applies_from: "Antigravity CLI 1.5.18"
 verified: 2026-12-27
 effort: 5 min
 savings: unquantified
-risk: low
+risk: medium
 origin: new
 title_cs: "Slepé uličky utni přes Esc, /rewind a /fork"
 ---
@@ -15,23 +15,24 @@ title_cs: "Slepé uličky utni přes Esc, /rewind a /fork"
 
 **Co to řeší**: Nechat agenta dál ladit špatnou cestou nebo shrnovat neúspěšné pokusy plýtvá kvótou i přesností budoucího kontextu.
 
-**Stručně**: Zastav zacyklení včas přes Esc, slepou větev vrať přes /rewind a riskantní experiment odděl pomocí /fork.
+**Stručně**: Zastav zacyklení včas přes Esc a slepou větev vrať přes /rewind, který vrátí i změny v souborech. /fork kopíruje jen konverzaci, ne soubory.
 
-**Proč to funguje**: /rewind obnoví stav dřívějšího tahu; /fork naklonuje vlákno, takže pokusy nanečisto nikdy nezanesou hlavní linii.
+**Proč to funguje**: /rewind vrátí konverzaci zpět a v CLI zruší i změny souborů provedené po tom bodě. Dvojí Esc v prázdném promptu umí vrátit jen konverzaci a soubory nechat. /fork naklonuje vlákno konverzace, ne tvůj checkout v Gitu.
 
 **Postup**
 
 1. Stiskni Esc hned, jak agy začne prohledávat nepodstatné adresáře.
-2. Po neúspěšném přístupu použij /rewind místo /compact.
-3. Než zkusíš spekulativní refaktoring, použij /fork.
+2. Po neúspěšném přístupu použij /rewind místo /compact; úpravy, které chceš zachovat, nejdřív commitni nebo zkopíruj.
+3. Než zkusíš spekulativní refaktoring, založ větev nebo worktree v Gitu; samotný /fork soubory neoddělí.
 
 ```text
+# commit or copy the edits you want to keep first
 /rewind
-# Or branch an alternative:
+# Or branch the conversation (the files stay shared):
 /fork
 ```
 
-**Co tě to stojí**: Každé užitečné zjištění z vrácené větve musíš před rewind uložit do poznámky.
+**Co tě to stojí**: /rewind vrátí úpravy souborů provedené po vybrané zprávě. Každé užitečné zjištění z vrácené větve musíš před rewind uložit do poznámky.
 
 **Jak ověřit, že to funguje**: Po /rewind zkontroluj /context a potvrď, že stopy po opuštěných voláních nástrojů zmizely.
 

@@ -17,7 +17,7 @@ title_cs: "Levné nastavení pro jednu úlohu přes --settings"
 
 **In Czech**: agy --settings přijme JSON nebo soubor s klíči settings.json jen pro tuto session a nikdy ho neuloží.
 
-**Why it works**: --settings applies settings.json keys for one session without writing them. The orchestrator choice from /model is one of the keys it accepts, so a headless job can use a cheaper setup while your interactive default stays unchanged.
+**Why it works**: --settings applies settings.json keys for one session without writing them. The orchestrator choice from /model is one of the keys it accepts, so a headless job that runs on Orchestrator can use a cheaper setup while your interactive default stays unchanged.
 
 **Do this**
 
@@ -31,7 +31,7 @@ agy --settings ./agy-job-settings.json -p "Summarize today's failing tests" --ou
 
 **What it costs you**: Key names must match the settings.json schema; copy them from your own file instead of guessing.
 
-**How to verify it worked**: Run the job and check that the status line or JSON output shows the expected model, then confirm settings.json is unchanged.
+**How to verify it worked**: Run the same settings file in an interactive session, check that the status line shows the expected model, then confirm settings.json is unchanged.
 
 **Savings evidence**: unquantified; Mechanism verified; magnitude depends on task and repository.
 

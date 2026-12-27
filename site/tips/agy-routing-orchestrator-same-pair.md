@@ -30,7 +30,7 @@ title_cs: "Jednoagentní režim: Planner i Executor na stejném modelu"
 # Orchestrator: Planner = Executor = <model>, Effort = medium
 ```
 
-**What it costs you**: Without a planning pass, complex multi-file work can need more fixes.; Availability of models and Effort levels depends on your plan.
+**What it costs you**: Without a planning pass, complex multi-file work can need more fixes.; Orchestrator is not available on Free and Plus; models and Effort levels depend on your plan.
 
 **How to verify it worked**: Run the same small task in both modes and compare /usage, the diff, and the test result.
 

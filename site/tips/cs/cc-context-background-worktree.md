@@ -22,8 +22,8 @@ title_cs: "Vedlejší úkoly odděl pomocí --bg a --worktree"
 **Postup**
 
 1. Hlavní interaktivní vlákno drž u jednoho cíle.
-2. Paralelní nezávislé úlohy spouštěj přes -w <branch> --bg.
-3. Dokončené sessions ukliď příkazem claude rm <id> a zastaralé projekty zkontroluj přes claude purge.
+2. Paralelní nezávislé úlohy spouštěj přes -w <name> --bg.
+3. Dokončené sessions ukliď příkazem claude rm <id>. claude purge maže přepisy a historii projektu, takže ho použij jen k tomu a nejdřív si výsledek zobraz přes --dry-run.
 
 ```text
 claude -w fix-tests --bg 'Fix failing API tests and report summary'
@@ -39,6 +39,6 @@ claude -w fix-tests --bg 'Fix failing API tests and report summary'
 
 **Zdroje**
 
-- [Run Claude Code programmatically](https://code.claude.com/docs/en/headless), úroveň A, ověřeno 2026-12-27
-- [Manage costs effectively](https://code.claude.com/docs/en/costs), úroveň A, ověřeno 2026-12-27
-- [Prompt caching in Claude Code](https://code.claude.com/docs/en/prompt-caching), úroveň A, ověřeno 2026-12-27
+- [Claude Code agent view](https://code.claude.com/docs/en/agent-view), úroveň A, ověřeno 2026-12-27
+- [Claude Code worktrees](https://code.claude.com/docs/en/worktrees), úroveň A, ověřeno 2026-12-27
+- [Claude Code CLI reference](https://code.claude.com/docs/en/cli-reference), úroveň A, ověřeno 2026-12-27

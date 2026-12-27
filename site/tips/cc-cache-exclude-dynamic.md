@@ -39,5 +39,5 @@ claude -p --exclude-dynamic-system-prompt-sections --output-format json 'Run rev
 
 **Sources**
 
+- [Claude Code CLI reference](https://code.claude.com/docs/en/cli-reference), tier A, accessed 2026-12-27
 - [Prompt caching in Claude Code](https://code.claude.com/docs/en/prompt-caching), tier A, accessed 2026-12-27
-- [Run Claude Code programmatically](https://code.claude.com/docs/en/headless), tier A, accessed 2026-12-27

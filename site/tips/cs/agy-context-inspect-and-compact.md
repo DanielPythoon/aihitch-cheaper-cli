@@ -17,17 +17,17 @@ title_cs: "Kontroluj /context a spouštěj /compact včas před automatikou"
 
 **Stručně**: /context ukazuje práh automatického kompaktování; včasná kontrola a /compact na konci fáze brání nafouknutí okna.
 
-**Proč to funguje**: /context ukazuje podíly tokenů za zprávy, pravidla a MCP; /compact [message] shrne konverzaci do kontrolního bodu a potom pokračuje se zprávou jako s dalším požadavkem; zpráva není filtr toho, co se zachová.
+**Proč to funguje**: /context ukazuje podíly tokenů za zprávy, pravidla a MCP; /compact [message] shrne konverzaci do kontrolního bodu a potom na zprávu odpoví už se zkompaktovaným kontextem; zpráva zároveň určuje, co má souhrn zdůraznit.
 
 **Postup**
 
 1. Spusť /context, kdykoli session působí zpomaleně nebo po přečtení velkých souborů.
-2. Na hranici fází si zapiš upravené cesty, padající testy a další kroky a pak spusť /compact, případně rovnou s dalším požadavkem.
+2. Na hranici fází si zapiš upravené cesty, padající testy a další kroky a pak spusť /compact, případně s tím, co zachovat, a s dalším požadavkem.
 3. Když sessions pravidelně narůstají příliš, sniž práh přes AGY_CLI_AUTO_COMPACT_OVERRIDE (např. 60%).
 
 ```text
 /context
-/compact Now fix the first failing test
+/compact Keep the failing test names. Now fix the first failing test
 ```
 
 **Co tě to stojí**: Příliš agresivní kompakce může zahodit jemný kontext a vynutit opakované čtení.
@@ -41,5 +41,7 @@ title_cs: "Kontroluj /context a spouštěj /compact včas před automatikou"
 **Zdroje**
 
 - [Antigravity docs: CLI commands](https://antigravity.google/docs/cli/reference), úroveň A, ověřeno 2026-12-27
+- [Antigravity docs: Compact command](https://antigravity.google/docs/commands/compact), úroveň A, ověřeno 2026-12-27
+- [antigravity-cli CHANGELOG](https://github.com/google-antigravity/antigravity-cli/blob/main/CHANGELOG.md), úroveň A, ověřeno 2026-12-27
 - [Antigravity docs: Managing conversations](https://antigravity.google/docs/cli/conversations), úroveň A, ověřeno 2026-12-27
 - [Antigravity docs: CLI best practices](https://antigravity.google/docs/cli/best-practices), úroveň A, ověřeno 2026-12-27

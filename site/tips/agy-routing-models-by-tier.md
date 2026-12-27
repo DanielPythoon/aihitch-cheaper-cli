@@ -13,7 +13,7 @@ title_cs: "Směruj úkoly podle modelového tieru a jednorázového /model"
 ---
 # Route by model tier and use one-shot /model prompts
 
-**What it fixes**: Running every lookup, commit message, or file summary on a heavy Pro/frontier model burns 5-hour or weekly quota unnecessarily.
+**What it fixes**: Running every lookup, commit message, or file summary on a heavy frontier model burns 5-hour or weekly quota unnecessarily.
 
 **In Czech**: Přes agy models zkontroluj dostupné modely a pro jednorázový dotaz použij /model <model> <prompt> bez přepnutí výchozího modelu.
 
@@ -22,18 +22,18 @@ title_cs: "Směruj úkoly podle modelového tieru a jednorázového /model"
 **Do this**
 
 1. Inspect allowed models with agy models.
-2. Start routine sessions on a Flash/lighter tier and escalate only for complex diagnosis.
+2. Start routine sessions on a lighter model, such as Gemini Helium or Gemini Hydrogen, and escalate only for complex diagnosis.
 3. Use /model <stronger-model> <prompt> for a single hard architectural question without changing the whole session.
 
 ```text
 agy models
 # Inside session:
-/model <flash-model-from-agy-models> "Summarize changed files in src/"
+/model <lighter-model-from-agy-models> "Summarize changed files in src/"
 ```
 
 **What it costs you**: Lighter models may miss subtle cross-file bugs.; Model slugs depend on your Google account plan or BYOK provider.
 
-**How to verify it worked**: Run /usage before and after routine Flash work versus Pro work to compare quota drain.
+**How to verify it worked**: Run /usage before and after routine work on a lighter and a stronger model to compare quota drain.
 
 **Savings evidence**: unquantified; Mechanism verified; magnitude depends on task and repository.
 

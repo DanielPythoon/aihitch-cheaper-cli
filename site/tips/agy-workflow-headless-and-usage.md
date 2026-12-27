@@ -22,11 +22,11 @@ title_cs: "Sleduj /usage, /credits a skripty omez přes agy -p --print-timeout"
 **Do this**
 
 1. Check /usage and /credits before launching heavy multi-agent sessions.
-2. Use agy -p with --output-format json and --print-timeout for CI/scripts.
+2. For CI/scripts put the prompt right after -p (it takes the next argument as the prompt), then --output-format json and --print-timeout.
 3. Separate personal Google Sign-In quotas from GEMINI_API_KEY / GCP billing in tests.
 
 ```text
-agy -p --output-format json --print-timeout 5m 'List modified files and test risk'
+agy -p 'List modified files and test risk' --output-format json --print-timeout 5m
 ```
 
 **What it costs you**: Hitting --print-timeout cuts the answer short; JSON output then reports finished_reason print_timeout.
@@ -41,4 +41,6 @@ agy -p --output-format json --print-timeout 5m 'List modified files and test ris
 
 - [Antigravity docs: Headless mode](https://antigravity.google/docs/cli/headless), tier A, accessed 2026-12-27
 - [Antigravity docs: CLI commands](https://antigravity.google/docs/cli/reference), tier A, accessed 2026-12-27
+- [antigravity-cli CHANGELOG](https://github.com/google-antigravity/antigravity-cli/blob/main/CHANGELOG.md), tier A, accessed 2026-12-27
+- [Antigravity docs: Plans](https://antigravity.google/docs/plans), tier A, accessed 2026-12-27
 - [Antigravity pricing](https://antigravity.google/pricing), tier A, accessed 2026-12-27

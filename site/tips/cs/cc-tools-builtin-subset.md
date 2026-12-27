@@ -17,16 +17,16 @@ title_cs: "Omez vestavěné nástroje v úzkých úlohách"
 
 **Stručně**: --tools a --disallowedTools odeberou nepotřebná schémata vestavěných nástrojů a brání zbytečným odbočkám.
 
-**Proč to funguje**: Předání --tools "Read,Grep,Glob" nebo "" zúží aktivní katalog nástrojů a vynutí provoz jen pro čtení.
+**Proč to funguje**: Předání --tools "Read,Grep,Glob" nebo "" omezí, které vestavěné nástroje jsou k dispozici. Nástroje MCP neomezuje.
 
 **Postup**
 
 1. Pro čisté hledání v kódu nebo audit předej --tools "Read,Grep,Glob".
 2. Pro čisté transformace textu použij --tools "".
-3. Když nejsou potřeba externí nástroje, přidej --strict-mcp-config.
+3. Když nejsou potřeba nástroje MCP, přidej --disallowedTools "mcp__*" a --strict-mcp-config a prompt nech hned za -p, protože seznamové přepínače jako --mcp-config seberou i slova za sebou.
 
 ```text
-claude -p --tools "Read,Grep,Glob" --strict-mcp-config --mcp-config '{"mcpServers":{}}' 'Locate auth entry point'
+claude -p 'Locate auth entry point' --tools "Read,Grep,Glob" --disallowedTools "mcp__*" --strict-mcp-config --mcp-config '{"mcpServers":{}}'
 ```
 
 **Co tě to stojí**: Bez Bash nebo Edit nemůže model v daném běhu spouštět testy ani provádět opravy.
@@ -39,5 +39,4 @@ claude -p --tools "Read,Grep,Glob" --strict-mcp-config --mcp-config '{"mcpServer
 
 **Zdroje**
 
-- [Run Claude Code programmatically](https://code.claude.com/docs/en/headless), úroveň A, ověřeno 2026-12-27
-- [Manage costs effectively](https://code.claude.com/docs/en/costs), úroveň A, ověřeno 2026-12-27
+- [Claude Code CLI reference](https://code.claude.com/docs/en/cli-reference), úroveň A, ověřeno 2026-12-27

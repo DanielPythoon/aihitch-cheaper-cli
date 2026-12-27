@@ -23,7 +23,7 @@ title_cs: "Nastav strop concurrency"
 
 1. Nastav nejmenší strop, který pokryje samostatně vymezenou práci.
 2. Zvyšuj ho až po změření souhrnné spotřeby a odezvy.
-3. Každé roli dej podmínku ukončení; úryvek je provozní příklad, ne optimum.
+3. Každé roli dej podmínku ukončení; 3 je už výchozí hodnota ve V2, takže pro další omezení jdi níž.
 
 ```text
 [agents]

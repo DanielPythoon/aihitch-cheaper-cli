@@ -10,12 +10,27 @@ A field guide for spending fewer tokens in AI coding CLIs without losing quality
 
 ![Cheaper CLI Sessions library: filterable tip cards](docs/screenshot.jpg)
 
+## Start in three minutes
+
+1. Open the [library](https://aihitch.cz/tools/cheaper-cli/?view=library&lang=en) and pick your CLI.
+2. Sort by impact and take one tip that matches what you do today.
+3. Apply it, run the check written on the card, and keep it only if the result stays as good.
+
+One habit for each CLI to try first:
+
+| CLI | Habit | Card |
+|---|---|---|
+| Claude Code | `/clear` between unrelated tasks | [cc-context-clear-unrelated](site/tips/cc-context-clear-unrelated.md) |
+| Codex CLI | Low effort for routine work | [codex-reasoning-effort](site/tips/codex-reasoning-effort.md) |
+| Mistral Vibe | Add model prices, or `--max-price` guards nothing | [vibe-budget-price-limit-needs-prices](site/tips/vibe-budget-price-limit-needs-prices.md) |
+| Antigravity CLI and others | All cards, filtered by tool | [library](https://aihitch.cz/tools/cheaper-cli/?view=library&lang=en) |
+
 ## What it is
 
 - **155 tips** in a filterable library: 63 for Claude Code, 33 for Codex CLI, 29 for Mistral Vibe, 15 for Antigravity CLI and 15 that apply across tools, including git techniques that work with every CLI.
 - [Start here](site/START_HERE_EN.md): first five steps, a comparison table, recipes and ready-made rule files.
-- Every tip records what it fixes, why it works, how to apply and verify it, what it costs you, its risk, the tool versions and billing modes it was checked on, and its sources. 95 tips are marked `VERIFIED`, 10 `REPORTED`.
-- Long-form field guides in [English](site/FIELD_GUIDE_EN.md) and [Czech](site/FIELD_GUIDE_CS.md) covering all three tools, a [prompt library](site/PROMPT_LIBRARY.md) and a [changelog watchlist](site/CHANGELOG_WATCH.md).
+- Every tip records what it fixes, why it works, how to apply and verify it, what it costs you, its risk, the tool versions and billing modes it was checked on, and its sources. 143 tips are marked `VERIFIED`, 12 `REPORTED`.
+- Long-form field guides in [English](site/FIELD_GUIDE_EN.md) and [Czech](site/FIELD_GUIDE_CS.md) for Claude Code, Codex CLI and Antigravity CLI (Mistral Vibe is covered in Start here and the library), a [prompt library](site/PROMPT_LIBRARY.md) and a [changelog watchlist](site/CHANGELOG_WATCH.md).
 - A small, reproducible [measurement report](site/research/measurements.md) with the raw runs, the benchmark harness and the fixture generator. Savings are only stated where they were measured; everything else is labelled as a mechanism, not a number.
 
 It is for people who use these CLIs every day, on a subscription or on the API, and want to know which habits actually change the bill.
@@ -67,7 +82,7 @@ New tips and corrections are welcome. Every tip needs a primary source and a loc
 
 - Code (`site/assets/app.js`, `src/`, `scripts/`, the `.py` and `.sh` files in `site/research/`, configuration): [MIT](LICENSE).
 - Content (guides, tips, prompt library, research notes, measurement data): [CC BY 4.0](LICENSE-CONTENT). Reuse it freely, credit “Cheaper CLI Sessions by AI HITCH” with a link to https://aihitch.cz/tools/cheaper-cli/.
-- Images in `site/assets/images/`, the screenshot in `docs/` and the AI HITCH name: all rights reserved. They are here so the site runs locally; do not reuse them elsewhere.
+- Images in `site/assets/images/`, the images in `docs/` and the AI HITCH name: all rights reserved. They are here so the site runs locally; do not reuse them elsewhere.
 
 The soundtrack button links to a track on YouTube; no audio is included in this repository.
 

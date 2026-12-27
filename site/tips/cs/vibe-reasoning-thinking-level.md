@@ -17,7 +17,7 @@ title_cs: "Úroveň uvažování nastavuj podle úlohy"
 
 **Stručně**: /thinking nebo /effort v session a --thinking u nového běhu sníží uvažování u mechanické práce.
 
-**Proč to funguje**: Úroveň je nastavení modelu; --thinking platí pro jednu novou session a neukládá se. Vlastní agent, který má thinking ve svém souboru, přebije výběr v nabídce.
+**Proč to funguje**: Úroveň je nastavení modelu; /thinking <level> v session se ukládá, kdežto --thinking platí pro jednu novou session a neukládá se. Vlastní agent, který má thinking ve svém souboru, přebije výběr v nabídce.
 
 **Postup**
 

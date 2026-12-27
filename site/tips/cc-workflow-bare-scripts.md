@@ -29,7 +29,7 @@ title_cs: "Pro lehké skripty použij --bare"
 claude -p --bare --model haiku --effort low 'Summarize git diff --stat'
 ```
 
-**What it costs you**: Cannot read OAuth or macOS keychain credentials.; Skips project CLAUDE.md and user hooks unless explicitly supplied.
+**What it costs you**: Cannot read OAuth or macOS keychain credentials.; Skips project CLAUDE.md unless you supply it.; Hooks never run in bare mode, even when passed with --settings or a plugin, so do not use --bare where a hook is a safety control.
 
 **How to verify it worked**: Run claude -p --bare --output-format json and confirm startup context and hooks are absent.
 

@@ -21,7 +21,7 @@ title_cs: "Před headless během povol potřebné příkazy"
 
 **Do this**
 
-1. Add test and build commands to the shell allowlist.
+1. Add test and build commands to the shell allowlist in config.toml; an allowlist in a custom agent file is ignored.
 2. Prefer this over --auto-approve.
 3. Read denied calls in the session journal.
 
@@ -42,3 +42,4 @@ allowlist_extra = ["npm test", "npm run build", "rg"]
 **Sources**
 
 - [Mistral Vibe programmatic mode](https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/docs/programmatic-mode.md), tier A, accessed 2026-12-27
+- [Mistral Vibe source: built-in agents (3.2.9)](https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/core/agents/models.py), tier A, accessed 2026-12-27

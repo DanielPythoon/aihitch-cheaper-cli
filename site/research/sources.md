@@ -173,7 +173,10 @@ Sources behind the 22 cards added on 2026-11-30. Local checks on that date: `cla
 | [Claude Code settings reference](https://code.claude.com/docs/en/settings-reference) | A | 2026-11-30 | [`cc-tools-bash-inline-cap`](../tips/cc-tools-bash-inline-cap.md) |
 | [Claude Code tools reference](https://code.claude.com/docs/en/tools-reference) | A | 2026-11-30 | [`cc-tools-bash-inline-cap`](../tips/cc-tools-bash-inline-cap.md), [`cc-tools-failing-output-to-file`](../tips/cc-tools-failing-output-to-file.md), [`cc-tools-web-search-cap`](../tips/cc-tools-web-search-cap.md), [`cc-reading-file-read-cap`](../tips/cc-reading-file-read-cap.md) |
 | [Manage costs effectively](https://code.claude.com/docs/en/costs) | A | 2026-11-30 | [`cc-tools-failing-output-to-file`](../tips/cc-tools-failing-output-to-file.md) |
-| [Claude Code CLI reference](https://code.claude.com/docs/en/cli-reference) | A | 2026-11-30 | [`cc-workflow-max-turns`](../tips/cc-workflow-max-turns.md) |
+| [Claude Code CLI reference](https://code.claude.com/docs/en/cli-reference) | A | 2026-11-30 | [`cc-workflow-max-turns`](../tips/cc-workflow-max-turns.md), [`cc-cache-exclude-dynamic`](../tips/cc-cache-exclude-dynamic.md), [`cc-cache-system-prompt-snapshot`](../tips/cc-cache-system-prompt-snapshot.md), [`cc-tools-builtin-subset`](../tips/cc-tools-builtin-subset.md), [`cc-context-background-worktree`](../tips/cc-context-background-worktree.md) |
+| [Claude Code cross-session messaging](https://code.claude.com/docs/en/cross-session-messaging) | A | 2026-12-27 | [`cc-context-background-spend`](../tips/cc-context-background-spend.md) |
+| [Claude Code worktrees](https://code.claude.com/docs/en/worktrees) | A | 2026-12-27 | [`cc-context-background-worktree`](../tips/cc-context-background-worktree.md) |
+| [Claude Code agent view](https://code.claude.com/docs/en/agent-view) | A | 2026-12-27 | [`cc-context-background-worktree`](../tips/cc-context-background-worktree.md) |
 | [Claude Code environment variables](https://code.claude.com/docs/en/env-vars) | A | 2026-11-30 | [`cc-workflow-max-turns`](../tips/cc-workflow-max-turns.md), [`cc-tools-web-search-cap`](../tips/cc-tools-web-search-cap.md), [`cc-reading-file-read-cap`](../tips/cc-reading-file-read-cap.md), [`cc-delegation-concurrent-subagents-env`](../tips/cc-delegation-concurrent-subagents-env.md) |
 | [Create custom subagents](https://code.claude.com/docs/en/sub-agents) | A | 2026-11-30 | [`cc-delegation-concurrent-subagents-env`](../tips/cc-delegation-concurrent-subagents-env.md) |
 | [Codex source: model_info.rs (rust-v0.166.0)](https://github.com/openai/codex/blob/rust-v0.166.0/codex-rs/models-manager/src/model_info.rs) | A | 2026-11-30 | [`codex-tools-output-token-limit`](../tips/codex-tools-output-token-limit.md), [`codex-measure-debug-models`](../tips/codex-measure-debug-models.md) |
@@ -214,13 +217,13 @@ Sources behind the 22 cards added on 2026-11-30. Local checks on that date: `cla
 | Source | Tier | Cards |
 |---|---|---|
 | [Interactive mode commands](https://code.claude.com/docs/en/commands) | A | 1 |
-| [Manage costs effectively](https://code.claude.com/docs/en/costs) | A | 5 |
+| [Manage costs effectively](https://code.claude.com/docs/en/costs) | A | 5, [`cc-context-background-spend`](../tips/cc-context-background-spend.md) |
 | [Claude Code environment variables](https://code.claude.com/docs/en/env-vars) | A | 6 |
 | [Speed up responses with fast mode](https://code.claude.com/docs/en/fast-mode) | A | 1 |
 | [Connect Claude Code to tools via MCP](https://code.claude.com/docs/en/mcp) | A | 1 |
 | [Manage Claude's memory](https://code.claude.com/docs/en/memory) | A | 1 |
 | [Configure models](https://code.claude.com/docs/en/model-config) | A | 6 |
-| [Prompt caching in Claude Code](https://code.claude.com/docs/en/prompt-caching) | A | 6 |
+| [Prompt caching in Claude Code](https://code.claude.com/docs/en/prompt-caching) | A | 6, [`cc-cache-exclude-dynamic`](../tips/cc-cache-exclude-dynamic.md), [`cc-cache-system-prompt-snapshot`](../tips/cc-cache-system-prompt-snapshot.md), [`cc-context-background-spend`](../tips/cc-context-background-spend.md) |
 | [Claude Code settings reference](https://code.claude.com/docs/en/settings-reference) | A | 7 |
 | [Extend Claude with skills](https://code.claude.com/docs/en/skills) | A | 2 |
 | [Create custom subagents](https://code.claude.com/docs/en/sub-agents) | A | 4 |
@@ -228,9 +231,9 @@ Sources behind the 22 cards added on 2026-11-30. Local checks on that date: `cla
 | [Subagent maxTurns report](https://github.com/anthropics/claude-code/issues/79303) | B | 1 |
 | [Agent summary request share report](https://github.com/anthropics/claude-code/issues/86879) | B | 1 |
 | [Mistral Vibe CHANGELOG](https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/CHANGELOG.md) | A | 4 |
-| [Mistral Vibe programmatic mode](https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/docs/programmatic-mode.md) | A | 7 |
+| [Mistral Vibe programmatic mode](https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/docs/programmatic-mode.md) | A | 8 |
 | [Mistral Vibe source: _runtime.py (3.2.9)](https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/app_server/_runtime.py) | A | 1 |
-| [Mistral Vibe source: built-in agents (3.2.9)](https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/core/agents/models.py) | A | 1 |
+| [Mistral Vibe source: built-in agents (3.2.9)](https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/core/agents/models.py) | A | 2 |
 | [Mistral Vibe source: vibe_schema.py (3.2.9)](https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/core/config/vibe_schema.py) | A | 5 |
 | [Mistral Vibe source: completion_budget.py (3.2.9)](https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/core/llm/completion_budget.py) | A | 2 |
 | [Mistral Vibe 3.2.9 import skill](https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/plugins/builtins/vibe/skills/import/SKILL.md) | A | 1 |
@@ -257,3 +260,23 @@ Sources behind the 22 cards added on 2026-11-30. Local checks on that date: `cla
 | [Codex pricing](https://learn.chatgpt.com/docs/pricing) | A | 2 |
 | [Claude API pricing](https://platform.claude.com/docs/en/about-claude/pricing) | A | 1 |
 | [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) | A | 2 |
+| [Antigravity docs: Choose a model](https://antigravity.google/docs/models) | A | 3 |
+| [Antigravity docs: CLI commands](https://antigravity.google/docs/cli/reference) | A | 9 |
+| [Antigravity pricing](https://antigravity.google/pricing) | A | 2 |
+| [Antigravity docs: Effort command](https://antigravity.google/docs/cli/commands/effort) | A | 1 |
+| [Antigravity docs: Compact command](https://antigravity.google/docs/commands/compact) | A | 2 |
+| [antigravity-cli CHANGELOG](https://github.com/google-antigravity/antigravity-cli/blob/main/CHANGELOG.md) | A | 9 |
+| [Antigravity docs: Managing conversations](https://antigravity.google/docs/cli/conversations) | A | 2 |
+| [Antigravity docs: CLI best practices](https://antigravity.google/docs/cli/best-practices) | A | 3 |
+| [Antigravity docs: Rules](https://antigravity.google/docs/rules) | A | 1 |
+| [Antigravity docs: Agent skills](https://antigravity.google/docs/skills) | A | 1 |
+| [Antigravity docs: MCP](https://antigravity.google/docs/mcp) | A | 1 |
+| [Antigravity docs: Hooks](https://antigravity.google/docs/hooks) | A | 2 |
+| [Antigravity docs: Custom subagents](https://antigravity.google/docs/subagents) | A | 1 |
+| [Antigravity docs: Swarm](https://antigravity.google/docs/swarm) | A | 1 |
+| [Antigravity docs: Headless mode](https://antigravity.google/docs/cli/headless) | A | 3 |
+| [Antigravity docs: Plans](https://antigravity.google/docs/plans) | A | 1 |
+| [Antigravity docs: At mentions](https://antigravity.google/docs/at-mentions) | A | 1 |
+| [Antigravity docs: Choose an execution mode](https://antigravity.google/docs/cli/modes) | A | 1 |
+| [Antigravity docs: Grill-me command](https://antigravity.google/docs/commands/grill-me) | A | 1 |
+| [Mistral Vibe source: model_catalog.py (3.2.9)](https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/core/config/layers/model_catalog.py) | A | 2 |

@@ -2,27 +2,27 @@
 id: cc-routing-sonnet-default
 tool: claude-code
 category: model-routing
-evidence: VERIFIED
+evidence: REPORTED
 applies_from: "Claude Code 2.1.354+ for Sonnet 5.6 and Opus 5.6"
 verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
 origin: seed
-title_cs: "Běžnou implementaci začínej na Sonnetu"
+title_cs: "Na lehké, jasně ohraničené úlohy používej Sonnet"
 ---
-# Běžnou implementaci začínej na Sonnetu
+# Na lehké, jasně ohraničené úlohy používej Sonnet
 
 **Co to řeší**: Když ze zvyku používáš nejsilnější model, platíš víc za rutinní úpravy, testy a procházení repozitáře.
 
-**Stručně**: Opus si nech na práci, kde jeho schopnosti skutečně zvýší šanci na správný výsledek.
+**Stručně**: Oficiální průvodce náklady doporučuje Opus na většinu programování a složitou vícekrokovou práci a Sonnet na lehčí, jasně ohraničené úlohy.
 
 **Proč to funguje**: Volba modelu mění cenu tokenu a často i množství provedeného uvažování. V API má Sonnet 5.6 ceníkovou cenu 2 USD za milion vstupních a 10 USD za milion výstupních tokenů, Opus 5.6 4 a 20 USD (ověřeno 2026-12-27).
 
 **Postup**
 
-1. Ohraničenou implementaci začni na Sonnetu.
-2. Na silnější model přejdi, až když máš doklad o nejednoznačnosti, neúspěšné diagnostice nebo architektonickém riziku.
+1. Na lehké, jasně ohraničené úlohy přepni na Sonnet.
+2. U složité vícekrokové práce, nejednoznačnosti, neúspěšné diagnostiky nebo architektonického rizika zůstaň na Opusu nebo se na něj vrať.
 3. Důvody přechodu zaznamenávej v benchmarcích.
 
 ```text

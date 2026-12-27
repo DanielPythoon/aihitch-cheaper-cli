@@ -22,7 +22,7 @@ title_cs: "Zjisti, zda běh čerpá předplatné, nebo placené API"
 **Postup**
 
 1. Zkontroluj tyto tři proměnné v shellu, který spouští skripty.
-2. Použij /status v Claude Code, codex login status a /whoami ve Vibe.
+2. Použij /status v Claude Code, codex login status (jen uložené přihlášení, CODEX_API_KEY nevidí) a /whoami ve Vibe.
 3. Tam, kde má jít spotřeba z tarifu, klíče zruš.
 
 ```text
@@ -42,4 +42,5 @@ codex login status
 
 - [Claude Code environment variables](https://code.claude.com/docs/en/env-vars), úroveň A, ověřeno 2026-12-27
 - [Codex source: auth manager.rs (rust-v0.180.0)](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/login/src/auth/manager.rs), úroveň A, ověřeno 2026-12-27
+- [Codex source: login status (rust-v0.180.0)](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/cli/src/login.rs), úroveň A, ověřeno 2026-12-27
 - [Mistral Vibe 3.2.9 built-in reference (SKILL.md)](https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/plugins/builtins/vibe/skills/vibe/SKILL.md), úroveň A, ověřeno 2026-12-27

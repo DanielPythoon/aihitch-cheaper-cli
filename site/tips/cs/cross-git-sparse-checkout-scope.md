@@ -15,9 +15,9 @@ title_cs: "Dej agentovi jen část monorepa přes sparse checkout"
 
 **Co to řeší**: Ve velkém monorepu vrací každý grep, glob a výpis i zásahy z nesouvisejících balíčků.
 
-**Stručně**: Worktree se git sparse-checkout obsahuje jen složky, které úkol potřebuje. Vyhledávání a výpisy zůstanou malé.
+**Stručně**: Sparse worktree obsahuje vybrané složky a k nim soubory z kořene a nadřazených složek. Vyhledávání a výpisy zůstanou malé.
 
-**Proč to funguje**: git sparse-checkout set <dirs> omezí pracovní strom na tyto adresáře (cone mode). Agenti hledají v tom, co je na disku, takže vidí jen tuto část, zatímco historie a ostatní větve zůstávají netknuté.
+**Proč to funguje**: git sparse-checkout set <dirs> omezí pracovní strom na tyto adresáře (cone mode) a ponechá i soubory v kořeni a v nadřazených složkách. Agenti hledají v tom, co je na disku, takže vidí jen tuto část, zatímco historie a ostatní větve zůstávají netknuté. Git tento příkaz označuje jako experimentální.
 
 **Postup**
 

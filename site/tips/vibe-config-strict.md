@@ -26,13 +26,14 @@ title_cs: "Přísný režim ověří, že úsporná nastavení opravdu platí"
 3. vibe config schema prints all valid settings.
 
 ```text
-VIBE_STRICT_CONFIG=1 vibe -p 'noop' --trust
+# interactive start: an invalid config is refused before any prompt
+VIBE_STRICT_CONFIG=1 vibe
 vibe config schema > vibe.schema.json
 ```
 
 **What it costs you**: One old key stops the whole job.
 
-**How to verify it worked**: Add a misspelt key such as max_subagnets and confirm the run is refused with a suggestion.
+**How to verify it worked**: Add a misspelt key such as max_subagnets and confirm the session start is refused with a suggestion.
 
 **Savings evidence**: unquantified; Refusal reproduced locally on 3.2.9 without any model call.
 

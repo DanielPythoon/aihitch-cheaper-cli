@@ -13,7 +13,7 @@ title_cs: "Směruj úkoly podle modelového tieru a jednorázového /model"
 ---
 # Směruj úkoly podle modelového tieru a jednorázového /model
 
-**Co to řeší**: Když pouštíš každé vyhledávání, commit message nebo shrnutí souboru na těžkém modelu Pro nebo špičkovém modelu, zbytečně spaluješ pětihodinovou nebo týdenní kvótu.
+**Co to řeší**: Když pouštíš každé vyhledávání, commit message nebo shrnutí souboru na těžkém špičkovém modelu, zbytečně spaluješ pětihodinovou nebo týdenní kvótu.
 
 **Stručně**: Přes agy models zkontroluj dostupné modely a pro jednorázový dotaz použij /model <model> <prompt> bez přepnutí výchozího modelu.
 
@@ -22,18 +22,18 @@ title_cs: "Směruj úkoly podle modelového tieru a jednorázového /model"
 **Postup**
 
 1. Povolené modely si zobraz přes agy models.
-2. Rutinní sessions začínej na Flash nebo lehčí úrovni a výš přecházej jen na složitou diagnostiku.
+2. Rutinní sessions začínej na lehčím modelu, například Gemini Helium nebo Gemini Hydrogen, a výš přecházej jen na složitou diagnostiku.
 3. Na jednu těžkou otázku k architektuře použij /model <stronger-model> <prompt>, aniž bys měnil celou session.
 
 ```text
 agy models
 # Inside session:
-/model <flash-model-from-agy-models> "Summarize changed files in src/"
+/model <lighter-model-from-agy-models> "Summarize changed files in src/"
 ```
 
 **Co tě to stojí**: Lehčí modely mohou přehlédnout nenápadné chyby napříč soubory. Identifikátory modelů závisí na tarifu tvého účtu Google nebo na providerovi BYOK.
 
-**Jak ověřit, že to funguje**: Spusť /usage před rutinní prací na Flash a po ní a totéž u Pro a porovnej úbytek kvóty.
+**Jak ověřit, že to funguje**: Spusť /usage před rutinní prací na lehčím modelu a po ní, totéž u silnějšího, a porovnej úbytek kvóty.
 
 **Doklad úspory**: nevyčíslená; Mechanismus ověřen; velikost úspory závisí na úloze a repozitáři.
 

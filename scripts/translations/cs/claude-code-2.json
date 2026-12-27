@@ -15,8 +15,8 @@
 },
 "cc-cache-new-session-after-upgrade": {
  "problem": "Pohodlné navázání na starou session může stát víc než stručné písemné uvedení do situace.",
- "mechanism": "Aktualizace Claude Code mohou změnit systémový prefix, takže předchozí klíč cache už neodpovídá.",
- "how_to": ["Před aktualizací ulož krátkou předávku.", "Po aktualizaci spusť novou session.", "Na starou navazuj, jen když by obnovení jejího stavu stálo víc.", "Když chceš, aby aktualizace přicházely mezi úlohami a ne uprostřed dlouhé session, nastav DISABLE_AUTOUPDATER=1 a aktualizuj ručně příkazem claude update."],
+ "mechanism": "Nová verze obvykle mění systémový prompt nebo definice nástrojů, takže první nová konverzace po upgradu staví cache od začátku. Obnovená konverzace si nechává prompt, se kterým začala, dokud se nezkompaktuje. Automatická aktualizace se projeví až při dalším spuštění, nikdy uprostřed session.",
+ "how_to": ["Když potřebuješ stav staré session, obnov ji; samotný upgrade její systémový prompt nemění.", "Po pauze delší než životnost cache počítej se studeným prvním tahem a porovnej obnovení s krátkou předávkou.", "Když si chceš sám určit, kdy se upgrady projeví, nastav DISABLE_AUTOUPDATER=1 a aktualizuj ručně příkazem claude update."],
  "verify": "Porovnej čtení z cache v prvním tahu u obnovené staré session a u nové session s předávkou.",
  "tradeoffs": ["Nová session si musí podstatný stav znovu sestavit.", "S vypnutým automatickým aktualizátorem přijdou bezpečnostní opravy a opravy chyb až po ruční aktualizaci."]
 },
@@ -32,7 +32,7 @@
  "mechanism": "--bare nastaví CLAUDE_CODE_SIMPLE=1 a vyžaduje výslovné přepínače pro kontext a k tomu ANTHROPIC_API_KEY nebo apiKeyHelper.",
  "how_to": ["U deterministických úloh claude -p předávej --bare.", "Přes --append-system-prompt nebo --mcp-config dodej jen přesně potřebný kontext.", "Přihlašuj se pomocí ANTHROPIC_API_KEY nebo apiKeyHelper, protože OAuth a klíčenka se přeskakují."],
  "verify": "Spusť claude -p --bare --output-format json a potvrď, že na startu chybí kontext navíc i hooky.",
- "tradeoffs": ["Neumí číst přihlašovací údaje z OAuth ani z klíčenky macOS.", "Vynechá projektový CLAUDE.md a uživatelské hooky, pokud je nedodáš výslovně."]
+ "tradeoffs": ["Neumí číst přihlašovací údaje z OAuth ani z klíčenky macOS.", "Vynechá projektový CLAUDE.md, pokud ho nedodáš.", "Hooky v bare režimu nikdy neběží, ani když je předáš přes --settings nebo plugin, takže --bare nepoužívej tam, kde hook slouží jako bezpečnostní pojistka."]
 },
 "cc-cache-exclude-dynamic": {
  "problem": "Cesty specifické pro stroj uvnitř systémového promptu zneplatňují cache promptů mezi kolegy a CI runnery.",
@@ -58,8 +58,8 @@
 },
 "cc-tools-builtin-subset": {
  "problem": "I s prázdným MCP nabízí úplná sada vestavěných nástrojů Edit, Bash nebo WebFetch, když úloha potřebuje jen Read a Grep.",
- "mechanism": "Předání --tools \"Read,Grep,Glob\" nebo \"\" zúží aktivní katalog nástrojů a vynutí provoz jen pro čtení.",
- "how_to": ["Pro čisté hledání v kódu nebo audit předej --tools \"Read,Grep,Glob\".", "Pro čisté transformace textu použij --tools \"\".", "Když nejsou potřeba externí nástroje, přidej --strict-mcp-config."],
+ "mechanism": "Předání --tools \"Read,Grep,Glob\" nebo \"\" omezí, které vestavěné nástroje jsou k dispozici. Nástroje MCP neomezuje.",
+ "how_to": ["Pro čisté hledání v kódu nebo audit předej --tools \"Read,Grep,Glob\".", "Pro čisté transformace textu použij --tools \"\".", "Když nejsou potřeba nástroje MCP, přidej --disallowedTools \"mcp__*\" a --strict-mcp-config a prompt nech hned za -p, protože seznamové přepínače jako --mcp-config seberou i slova za sebou."],
  "verify": "V --output-format stream-json zkontroluj seznam nástrojů v události init a potvrď, že se načetly jen požadované.",
  "tradeoffs": ["Bez Bash nebo Edit nemůže model v daném běhu spouštět testy ani provádět opravy."]
 },
@@ -72,7 +72,7 @@
 },
 "cc-reasoning-inline-ultrathink": {
  "problem": "Zvýšení effortu pro celou session plýtvá výstupem na uvažování v každém rutinním tahu.",
- "mechanism": "Napsání ultrathink spustí jen daný tah s effortem xhigh (pokud už session není na xhigh nebo max) a effort session nemění.",
+ "mechanism": "Slovo ultrathink si v daném tahu vyžádá hlubší uvažování a effort session nemění. Napsané v promptu na Opus 5.5+, Sonnet 5.5+, Haiku 5.5 nebo Fable 5.1+ (terminál 2.1.311+) navíc zvedne daný tah na xhigh, pokud už úroveň není vyšší nebo to neblokuje strop; jinde jen přidá instrukci.",
  "how_to": ["Rutinní sessions začínej na effortu low nebo medium.", "ultrathink napiš jen do konkrétního promptu o architektuře nebo hledání příčiny.", "Zdrženlivost si ověřuj v /usage nebo na počtech výstupních tokenů."],
  "verify": "Porovnej tokeny na uvažování a výstup u běžných tahů a u tahu se zvýšeným effortem.",
  "tradeoffs": ["Když používáš ultrathink ze zvyku, úspora zmizí."]
@@ -80,7 +80,7 @@
 "cc-context-background-worktree": {
  "problem": "Míchání dvou nesouvisejících úprav nebo dlouhých buildů v jednom chatu vynutí brzkou kompakci a opakované čtení souborů.",
  "mechanism": "claude -w <name> --bg vytvoří izolovaný git worktree a session na pozadí, kterou spravuješ přes claude attach, logs, stop a rm.",
- "how_to": ["Hlavní interaktivní vlákno drž u jednoho cíle.", "Paralelní nezávislé úlohy spouštěj přes -w <branch> --bg.", "Dokončené sessions ukliď příkazem claude rm <id> a zastaralé projekty zkontroluj přes claude purge."],
+ "how_to": ["Hlavní interaktivní vlákno drž u jednoho cíle.", "Paralelní nezávislé úlohy spouštěj přes -w <name> --bg.", "Dokončené sessions ukliď příkazem claude rm <id>. claude purge maže přepisy a historii projektu, takže ho použij jen k tomu a nejdřív si výsledek zobraz přes --dry-run."],
  "verify": "Sleduj je přes claude agents a claude logs <id>, aniž bys sahal na kontext aktivní interaktivní session.",
  "tradeoffs": ["Každý worktree na pozadí začíná s vlastním studeným kontextovým oknem.", "Když staré worktrees neodstraníš, roste obsazené místo na disku."]
 },
@@ -96,7 +96,7 @@
  "mechanism": "Claude Code dokumentuje několik tahů při nečinnosti nebo automatických: /loop a naplánované úlohy posílají při každém spuštění celý kontext, cíle se v nečinnosti hlásí až třikrát, dlouho nečinné konverzace se mohou zkompaktovat a návrhy promptů po každé odpovědi spustí krátký požadavek. Každý z nich jde vypnout.",
  "how_to": ["Zastav /loop a naplánované úlohy, které už nesleduješ.", "Nastav idleCompaction na false (v2.1.290+).", "Když nepoužíváš hlášení cílů, nastav CLAUDE_CODE_GOAL_CHECKIN_MINUTES=0.", "Když návrhy promptů ignoruješ, nastav promptSuggestionEnabled na false.", "Když do této session posílají zprávy jiné sessions, nastav crossSessionInbound na hold."],
  "verify": "Nech session hodinu nečinnou a porovnej /usage před a po, s nastavením i bez něj.",
- "tradeoffs": ["Bez kompakce při nečinnosti se dlouhá session obnoví v plné velikosti.", "Zadržené zprávy z jiných sessions čekají, dokud si je nepřečteš.", "Bez hlášení čeká zaseknutý cíl na tebe."]
+ "tradeoffs": ["Bez kompakce při nečinnosti se dlouhá session obnoví v plné velikosti.", "Zadržené zprávy z jiných sessions se nedoručí, dokud nebude crossSessionInbound nastaveno na accept.", "Bez hlášení čeká zaseknutý cíl na tebe."]
 },
 "cc-tools-hook-filter-tests": {
  "problem": "Ruční filtrování funguje, jen když si na něj někdo vzpomene; jeden nefiltrovaný běh testů může přidat tisíce řádků, které každý další tah znovu čte.",

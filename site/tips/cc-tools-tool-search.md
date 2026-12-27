@@ -2,7 +2,7 @@
 id: cc-tools-tool-search
 tool: claude-code
 category: tool-layer
-evidence: VERIFIED
+evidence: REPORTED
 applies_from: "Claude Code 2.1.238"
 verified: 2026-12-27
 effort: 5 min
@@ -21,7 +21,7 @@ title_cs: "Tool Search nech zapnutý"
 
 **Do this**
 
-1. Keep ENABLE_TOOL_SEARCH at its default/auto behavior.
+1. Keep ENABLE_TOOL_SEARCH at its default behavior.
 2. Use alwaysLoad only for a tiny, frequently used set.
 3. Inspect /context after connecting MCP servers.
 
@@ -33,11 +33,11 @@ unset ENABLE_TOOL_SEARCH
 
 **How to verify it worked**: Run a one-turn fixed task with default behavior and ENABLE_TOOL_SEARCH=false; compare context and cost over three runs.
 
-**Savings evidence**: benchmarked; Three one-turn Haiku runs per variant on Claude Code 2.1.237; disabling Tool Search was 6.3x the default median and had high cache variance.
+**Savings evidence**: benchmarked; Three one-turn Haiku runs per variant on Claude Code 2.1.237. Token traffic only: the dollar medians mixed cold and warm cache and are not a savings figure.
 
 **Quality gate**: complete
 
-**Anti-pattern caught**: ENABLE_TOOL_SEARCH=false loaded definitions up front and failed the intended cost hypothesis.
+**Anti-pattern caught**: ENABLE_TOOL_SEARCH=false loaded every definition up front; median context traffic more than doubled in the recorded runs.
 
 **Sources**
 

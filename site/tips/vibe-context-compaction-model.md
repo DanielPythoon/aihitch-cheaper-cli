@@ -34,7 +34,7 @@ alias = "compaction"
 
 **What it costs you**: A weak summary causes rereads and repeated work.
 
-**How to verify it worked**: Run /compact and check the model and cost in the run export or logs.
+**How to verify it worked**: Run /compact and check that no warning says the active model is used instead.
 
 **Savings evidence**: unquantified; Mechanism verified; magnitude depends on task and repository.
 

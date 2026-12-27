@@ -17,11 +17,11 @@ title_cs: "Před úpravou zuž záběr přes @ zmínky, --mode plan a /grill-me"
 
 **In Czech**: Nasměruj agy rovnou na cílové soubory přes @cesta a nejasnosti vyřeš v --mode plan nebo /grill-me dřív, než začne přepisovat kód.
 
-**Why it works**: @ mentions inject exact files/folders up front; --mode plan and /grill-me lock requirements before write tools run.
+**Why it works**: @ mentions give the agent the exact path, not the file contents, which it reads when needed. Plan mode presents a plan for your approval before writing code; /grill-me interviews you first and then continues with the task.
 
 **Do this**
 
-1. Type @ to attach exact target files or folders in your first prompt.
+1. Type @ and pick the exact target files or folders from the list in your first prompt (a path you type yourself is plain text).
 2. Start ambiguous tasks with agy --mode plan or run /grill-me.
 3. Switch out of plan mode only after the plan matches intent.
 
@@ -31,7 +31,7 @@ agy --mode plan -i "@src/auth.ts Explain the session check and propose the small
 
 **What it costs you**: Extra planning turns add minor upfront cost on obvious one-line fixes.
 
-**How to verify it worked**: Confirm the agent reads only the mentioned files before presenting a plan.
+**How to verify it worked**: Confirm the plan names the intended files and no file is edited before you approve it.
 
 **Savings evidence**: unquantified; Mechanism verified; magnitude depends on task and repository.
 
@@ -39,6 +39,8 @@ agy --mode plan -i "@src/auth.ts Explain the session check and propose the small
 
 **Sources**
 
+- [Antigravity docs: At mentions](https://antigravity.google/docs/at-mentions), tier A, accessed 2026-12-27
+- [Antigravity docs: Choose an execution mode](https://antigravity.google/docs/cli/modes), tier A, accessed 2026-12-27
+- [Antigravity docs: Grill-me command](https://antigravity.google/docs/commands/grill-me), tier A, accessed 2026-12-27
 - [Antigravity docs: CLI best practices](https://antigravity.google/docs/cli/best-practices), tier A, accessed 2026-12-27
 - [Antigravity docs: CLI commands](https://antigravity.google/docs/cli/reference), tier A, accessed 2026-12-27
-- [Antigravity docs: Choose an execution mode](https://antigravity.google/docs/cli/modes), tier A, accessed 2026-12-27

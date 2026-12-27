@@ -2,7 +2,7 @@
 id: cc-tools-trim-mcp
 tool: claude-code
 category: tool-layer
-evidence: VERIFIED
+evidence: REPORTED
 applies_from: "Claude Code 2.1.238"
 verified: 2026-12-27
 effort: 5 min
@@ -33,7 +33,7 @@ claude -p 'YOUR FIXED TASK' --strict-mcp-config --mcp-config '{"mcpServers":{}}'
 
 **Jak ověřit, že to funguje**: Porovnej /context a tři pevně dané běhy s JSON výstupem; pak vrať každý server potřebný pro správný výsledek.
 
-**Doklad úspory**: změřená benchmarkem; Tři jednotahové běhy Haiku, výchozí lokální nastavení MCP proti striktní prázdné konfiguraci; medián nižší o 71,8 %, ale stav cache způsobil u výchozí varianty široké rozpětí.
+**Doklad úspory**: změřená benchmarkem; Tři jednotahové běhy Haiku, výchozí lokální nastavení MCP proti striktní prázdné konfiguraci. Rozdíl v dolarech dělal hlavně stav cache (mezi teplými běhy asi 3 %), proto se uvádí jen přenos tokenů.
 
 **Kontrola kvality**: úplná
 

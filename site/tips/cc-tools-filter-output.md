@@ -26,7 +26,12 @@ title_cs: "Obří logy filtruj před vstupem do contextu"
 3. Tell Claude where the full log is available if needed.
 
 ```text
-your-test-command 2>&1 | rg -n 'error|warning|failed|panic'
+your-test-command > full-output.log 2>&1
+rc=$?
+grep -niE 'error|warning|fail|panic' full-output.log | head -n 50
+tail -n 20 full-output.log
+echo "exit=$rc"
+(exit $rc)
 ```
 
 **What it costs you**: Over-filtering can remove the causal line.; Pipelines must preserve the original command's exit status.

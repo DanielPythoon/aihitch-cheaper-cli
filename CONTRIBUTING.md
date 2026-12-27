@@ -9,7 +9,7 @@ Thanks for helping keep this guide accurate. CLI flags, defaults and pricing cha
 ## Ground rules
 
 1. **Two layers of evidence.** A tip needs (a) a **primary source** (tier `A`: official docs, official changelog or release notes, the tool's own repository) and (b) a **local check** against the CLI itself: `--help`, `/help`, a config reference, or a short run. Community posts and papers are tier `B` and can support a tip, not carry it alone.
-2. **State the version and the billing mode.** Write which CLI version you checked (`claude --version`, `codex --version`, `agy --version`) and whether the tip applies to API, subscription or enterprise billing.
+2. **State the version and the billing mode.** Write which CLI version you checked (`claude --version`, `codex --version`, `vibe --version`, `agy --version`) and whether the tip applies to API, subscription or enterprise billing.
 3. **Name the trade-off.** Every saving costs something: quality, latency, convenience or risk. If you cannot name the cost, the tip is not ready.
 4. **No numbers without a measurement.** Do not write “saves 40 %” unless there is a reproducible measurement in `site/research/`. Otherwise describe the mechanism and leave `savings_type` as `unquantified`.
 5. **Write it so a stranger can verify it.** Include a copy-paste command and a concrete way to confirm it worked.
@@ -29,8 +29,8 @@ Commit the regenerated `site/research/findings.json` and `site/tips/*.md` togeth
 
 ```python
 tip(
-    "cc-category-short-name",         # id: <tool prefix cc|codex|agy|cross>-<category>-<name>
-    "claude-code",                    # tool: claude-code | codex-cli | agy-cli | cross-tool
+    "cc-category-short-name",         # id: <tool prefix cc|codex|vibe|agy|cross>-<category>-<name>
+    "claude-code",                    # tool: claude-code | codex-cli | mistral-vibe | agy-cli | cross-tool
     "context-hygiene",                # category, reuse an existing one if possible
     "Short English title", "Krátký český název",
     "One-sentence English summary.",
@@ -73,7 +73,7 @@ Díky, že pomáháte udržet průvodce přesný. Volby CLI, výchozí nastaven�
 ### Pravidla
 
 1. **Dvě vrstvy ověření.** Tip potřebuje (a) **primární zdroj** (tier `A`: oficiální dokumentace, oficiální changelog nebo release notes, repozitář nástroje) a (b) **lokální ověření** přímo v CLI: `--help`, `/help`, referenci konfigurace nebo krátký běh. Komunitní příspěvky a odborné články jsou tier `B`. Tip mohou podpořit, ale samy ho neunesou.
-2. **Uveďte verzi a tarif.** Napište, kterou verzi CLI jste ověřili (`claude --version`, `codex --version`, `agy --version`), a jestli tip platí pro API, předplatné nebo enterprise.
+2. **Uveďte verzi a tarif.** Napište, kterou verzi CLI jste ověřili (`claude --version`, `codex --version`, `vibe --version`, `agy --version`), a jestli tip platí pro API, předplatné nebo enterprise.
 3. **Pojmenujte kompromis.** Každá úspora něco stojí: kvalitu, čas, pohodlí nebo riziko. Když cenu neumíte pojmenovat, tip ještě není hotový.
 4. **Žádná čísla bez měření.** Nepište „ušetří 40 %“, pokud k tomu v `site/research/` není zopakovatelné měření. Jinak popište mechanismus a `savings_type` nechte `unquantified`.
 5. **Pište tak, aby to ověřil i cizí člověk.** Přidejte příkaz ke zkopírování a konkrétní způsob, jak poznat, že to funguje.

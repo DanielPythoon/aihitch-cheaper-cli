@@ -37,7 +37,7 @@ Before enabling a reducer, benchmark three accepted runs and report cache creati
 
 **Kontrola kvality**: neuplatňuje se
 
-**Zachycený antivzor**: Naivní ořezávání dosáhlo v citované studii méně surových tokenů, ale vyšší párové účtované ceny.
+**Zachycený antivzor**: Počítat odstraněné tokeny jako úsporu: v citované studii největší kompresní nastavení ubralo 38,4 % tokenů z výstupu nástrojů a účtovalo se o 6,8 % víc.
 
 **Zdroje**
 

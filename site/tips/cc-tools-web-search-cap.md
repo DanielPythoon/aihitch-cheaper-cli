@@ -9,21 +9,22 @@ effort: 5 min
 savings: unquantified
 risk: low
 origin: new
-title_cs: "Nastav menší rozpočet webového hledání na session"
+title_cs: "Nastav menší limit webového hledání"
 ---
-# Set a smaller web search budget per session
+# Set a smaller web search limit
 
 **What it fixes**: A research fan-out can run dozens of searches whose results all land in context, far more than the answer needs.
 
 **In Czech**: CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION sníží výchozí strop 200 hledání, který sdílí hlavní konverzace i subagenti.
 
-**Why it works**: Every WebSearch result is input tokens. At the cap, further searches do nothing and Claude is told to continue with what it has, say so in its answer, and ask you to raise the limit if it needs more. The variable accepts any positive whole number.
+**Why it works**: Every WebSearch result is input tokens. At the cap, further searches do nothing and Claude is told to continue with what it has, say so in its answer, and ask you to raise the limit if it needs more. It is not a fixed session budget: since v2.1.290 an interactive terminal session refills it at about 100 calls per hour, and with -p it applies per turn. The variable accepts any positive whole number.
 
 **Do this**
 
 1. Pick a cap that fits your usual research, for example 20.
 2. Set it in the shell or in settings env.
 3. Raise it for a single deep-research session instead of keeping 200 everywhere.
+4. For no refill in an interactive session, set CLAUDE_CODE_WEB_SEARCH_REFILLS_PER_HOUR=0 (v2.1.290+).
 
 ```text
 export CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION=20

@@ -17,7 +17,7 @@ title_cs: "Bez cen u modelu nehlídá --max-price nic"
 
 **In Czech**: Model s cenou 0 se počítá jako zdarma a modely jen z katalogu Mistralu ceny nemají. Limit ceny je pak bez účinku.
 
-**Why it works**: The limit adds up cost from the input_price, output_price and cached_input_price of each [[models]] entry. Prices default to 0, which the run treats as a free model. The built-in Mistral Large 4 entry ships with prices; catalog models do not.
+**Why it works**: The limit adds up cost from the input_price, output_price and cached_input_price of each [[models]] entry. Prices default to 0, which the run treats as a free model. Catalog models carry no prices, and while the catalog lists models it replaces the built-in entries, so even Mistral Large 4 usually needs prices added.
 
 **Do this**
 
@@ -47,3 +47,4 @@ cached_input_price = 0.07
 - [Mistral Vibe 3.2.9 built-in reference (SKILL.md)](https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/plugins/builtins/vibe/skills/vibe/SKILL.md), tier A, accessed 2026-12-27
 - [Mistral Vibe source: completion_budget.py (3.2.9)](https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/core/llm/completion_budget.py), tier A, accessed 2026-12-27
 - [Mistral Vibe source: _runtime.py (3.2.9)](https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/app_server/_runtime.py), tier A, accessed 2026-12-27
+- [Mistral Vibe source: model_catalog.py (3.2.9)](https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/core/config/layers/model_catalog.py), tier A, accessed 2026-12-27

@@ -29,7 +29,7 @@ title_cs: "Pro lehké skripty použij --bare"
 claude -p --bare --model haiku --effort low 'Summarize git diff --stat'
 ```
 
-**Co tě to stojí**: Neumí číst přihlašovací údaje z OAuth ani z klíčenky macOS. Vynechá projektový CLAUDE.md a uživatelské hooky, pokud je nedodáš výslovně.
+**Co tě to stojí**: Neumí číst přihlašovací údaje z OAuth ani z klíčenky macOS. Vynechá projektový CLAUDE.md, pokud ho nedodáš. Hooky v bare režimu nikdy neběží, ani když je předáš přes --settings nebo plugin, takže --bare nepoužívej tam, kde hook slouží jako bezpečnostní pojistka.
 
 **Jak ověřit, že to funguje**: Spusť claude -p --bare --output-format json a potvrď, že na startu chybí kontext navíc i hooky.
 

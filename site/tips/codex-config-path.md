@@ -24,7 +24,7 @@ title_cs: "Upravuj konfiguraci Codexu, ne Claude"
 1. Use user config for personal defaults.
 2. Use project config for checked-in repository policy.
 3. Do not rely on -c: since 0.175 it is deprecated and limited to older keys.
-4. Use codex debug prompt-input or --strict-config to check the effect.
+4. Use codex debug prompt-input to check the effect; --strict-config works with codex, exec and review, not with debug.
 
 ```text
 $EDITOR ~/.codex/config.toml

@@ -22,7 +22,7 @@ title_cs: "Vypni multi-agent, nebo ho zastropuj"
 **Do this**
 
 1. Turn agents off for narrow tasks.
-2. Otherwise set a cap of 3.
+2. Otherwise cap it at 3 or lower; 3 is already the V2 default.
 3. Check codex debug prompt-input to see that the tools are gone.
 
 ```text

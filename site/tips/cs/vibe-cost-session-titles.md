@@ -15,13 +15,13 @@ title_cs: "Vypni generované názvy session, pokud je nepotřebuješ"
 
 **Co to řeší**: Volání na pozadí přidávají požadavky, které na úloze nic neudělají.
 
-**Stručně**: Interaktivní session udělá až dvě volání kvůli názvu. generate_titles = false je zruší.
+**Stručně**: Interaktivní session udělá až dvě volání kvůli názvu. [session_logging] generate_titles = false je zruší.
 
 **Proč to funguje**: Názvy běží na utility_models.title; když není nastavený, Vibe použije malý rychlý model Mistralu tam, kde ho nasazení poskytuje, a jinak model session. Headless běhy a subagenti název nedostávají.
 
 **Postup**
 
-1. Nastav generate_titles = false, nebo utility_models.title nasměruj na malý model.
+1. Nastav [session_logging] generate_titles = false, nebo utility_models.title nasměruj na malý model.
 2. Počítej s tím, že seznam sessions místo toho ukáže náhledy zpráv.
 
 ```text

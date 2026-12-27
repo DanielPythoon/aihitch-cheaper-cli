@@ -23,7 +23,7 @@
 "codex-delegation-disable-agents": {
  "problem": "Delegování se v jedné úloze může rozrůst do mnoha vnořených agentů.",
  "mechanism": "Spouštěná vlákna řídí tabulka agents. Zapnuté nastavení features.multi_agent_v2 má přednost před enabled a V2 ignoruje max_depth.",
- "how_to": ["Pro úzké úlohy agenty vypni.", "Jinak nastav strop 3.", "V codex debug prompt-input zkontroluj, že nástroje zmizely."],
+ "how_to": ["Pro úzké úlohy agenty vypni.", "Jinak nastav strop 3 nebo nižší; 3 je už výchozí hodnota ve V2.", "V codex debug prompt-input zkontroluj, že nástroje zmizely."],
  "verify": "Porovnej codex debug prompt-input s klíčem a bez něj.",
  "tradeoffs": ["Nezávislá práce běží po jednom kroku."],
  "contradictions": ["Jedno uživatelské hlášení popisuje 74 subagentů a 5,39 miliardy zaznamenaných tokenů v jediné úloze; tady to nebylo zopakováno."]
@@ -31,7 +31,7 @@
 "codex-output-verbosity": {
  "problem": "Dlouhé vysvětlování po každé změně jsou výstupní tokeny, které zaplatíš a pak je znovu čteš jako vstup.",
  "mechanism": "Klíč se převádí na parametr požadavku text.verbosity; hodnoty jsou low, medium a high.",
- "how_to": ["Pro rutinní práci ho nastav v profilu.", "Když potřebuješ vysvětlit úvahu, ponech medium."],
+ "how_to": ["Přes codex debug models --bundled zkontroluj default_verbosity svého modelu.", "Pokud už je low, nastavení low nic nezmění.", "Medium nebo high nastav, jen když potřebuješ podrobnější vysvětlení."],
  "verify": "Přes codex exec --json porovnej výstupní tokeny jedné pevně dané úlohy.",
  "tradeoffs": ["Krátké odpovědi mohou vynechat upozornění a výhrady."]
 },

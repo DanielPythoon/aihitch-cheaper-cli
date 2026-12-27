@@ -26,6 +26,12 @@ title_cs: "Drž MCP sadu Codexu specifickou pro úkol"
 3. Měř se stejnými prompty a zdokumentovanou dostupností nástrojů.
 
 ```text
+# ~/.codex/fast.config.toml
+# SERVER_NAME: a server already defined in config.toml
+[mcp_servers.SERVER_NAME]
+enabled = false
+
+# launch
 codex --profile fast
 ```
 

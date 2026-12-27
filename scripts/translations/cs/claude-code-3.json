@@ -1,8 +1,8 @@
 {
 "cc-tools-web-search-cap": {
  "problem": "Rozvětvená rešerše může spustit desítky vyhledávání, jejichž výsledky všechny skončí v kontextu, mnohem víc, než odpověď potřebuje.",
- "mechanism": "Každý výsledek WebSearch jsou vstupní tokeny. Po dosažení stropu další vyhledávání nic neudělají a Claude dostane pokyn pokračovat s tím, co má, uvést to v odpovědi a požádat tě o zvýšení limitu, pokud potřebuje víc. Proměnná přijímá libovolné kladné celé číslo.",
- "how_to": ["Zvol strop, který odpovídá tvé běžné rešerši, například 20.", "Nastav ho v shellu nebo v env v nastavení.", "Raději ho zvyš pro jednu session s hlubokou rešerší, než abys všude držel 200."],
+ "mechanism": "Každý výsledek WebSearch jsou vstupní tokeny. Po dosažení stropu další vyhledávání nic neudělají a Claude dostane pokyn pokračovat s tím, co má, uvést to v odpovědi a požádat tě o zvýšení limitu, pokud potřebuje víc. Není to pevný rozpočet na session: od v2.1.290 se v interaktivním terminálu doplňuje asi o 100 volání za hodinu a s -p platí pro každý tah zvlášť. Proměnná přijímá libovolné kladné celé číslo.",
+ "how_to": ["Zvol strop, který odpovídá tvé běžné rešerši, například 20.", "Nastav ho v shellu nebo v env v nastavení.", "Raději ho zvyš pro jednu session s hlubokou rešerší, než abys všude držel 200.", "Když v interaktivní session nechceš doplňování, nastav CLAUDE_CODE_WEB_SEARCH_REFILLS_PER_HOUR=0 (v2.1.290+)."],
  "verify": "Požádej o širokou rešerši se stropem 3; Claude by měl přestat vyhledávat a uvést, že narazil na limit.",
  "tradeoffs": ["Po dosažení stropu Claude odpovídá z toho, co už našel; otázky citlivé na aktuálnost mohou potřebovat vyšší strop."]
 },

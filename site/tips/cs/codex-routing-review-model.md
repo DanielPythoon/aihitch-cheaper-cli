@@ -26,7 +26,7 @@ title_cs: "Pro /review nastav vlastní model"
 
 ```text
 # ~/.codex/config.toml
-review_model = "gpt-6-luna"
+review_model = "gpt-6.1-terra"
 ```
 
 **Co tě to stojí**: Slabší recenzent přehlédne nenápadné chyby.
@@ -41,3 +41,4 @@ review_model = "gpt-6-luna"
 
 - [Codex config schema (rust-v0.180.0)](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/config.schema.json), úroveň A, ověřeno 2026-12-27
 - [Codex source: review.rs (rust-v0.180.0)](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/tasks/review.rs), úroveň A, ověřeno 2026-12-27
+- [Codex pricing](https://learn.chatgpt.com/docs/pricing), úroveň A, ověřeno 2026-12-27

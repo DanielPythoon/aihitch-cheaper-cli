@@ -17,7 +17,7 @@ title_cs: "Jednorázovou složitost řeš přes ultrathink místo přepínání 
 
 **In Czech**: Drž nižší základní effort a hluboké uvažování vyvolej jen v jednom náročném kroku.
 
-**Why it works**: Typing ultrathink runs only that turn at xhigh effort (unless the session is already at xhigh or max) and leaves the session effort unchanged.
+**Why it works**: The word ultrathink asks for deeper reasoning on that turn without changing the session effort. Typed in the prompt on Opus 5.5+, Sonnet 5.5+, Haiku 5.5 or Fable 5.1+ (terminal 2.1.311+), it also raises that turn to xhigh unless the level is already higher or a cap blocks it; elsewhere it only adds an instruction.
 
 **Do this**
 

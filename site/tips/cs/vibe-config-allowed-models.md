@@ -15,9 +15,9 @@ title_cs: "Výběr modelů omez přes allowed_models"
 
 **Co to řeší**: Ve sdíleném prostředí si někdo na rutinní práci vybere drahý model.
 
-**Stručně**: allowed_models porovnává názvy modelů, ne aliasy, a je to způsob, jak skrýt modely z katalogu.
+**Stručně**: allowed_models porovnává názvy modelů a aliasy z katalogu, ne tvoje lokální aliasy, a je to způsob, jak skrýt modely z katalogu.
 
-**Proč to funguje**: Vzory glob a re: se porovnávají s celými kanonickými názvy; vzor, který ničemu neodpovídá, jen vypíše varování.
+**Proč to funguje**: Vzory glob a re: se porovnávají s celými kanonickými názvy a aliasy z katalogu; vzor, který ničemu neodpovídá, jen vypíše varování.
 
 **Postup**
 

@@ -15,9 +15,9 @@ title_cs: "Jedna úroveň a nejvýš tři paralelní subagenti"
 
 **What it fixes**: Each subagent has its own context, so fan-out multiplies spend.
 
-**In Czech**: Všechna tři CLI umí delegaci omezit. Výchozí hodnoty jsou mnohem výš, než běžná práce potřebuje.
+**In Czech**: Všechna tři CLI umí delegaci omezit, jejich výchozí hodnoty se ale hodně liší.
 
-**Why it works**: Claude Code has concurrency (default 64) and depth (default 3) variables, Codex the [agents] table, Vibe max_subagents (default 32).
+**Why it works**: Claude Code has concurrency (default 64) and depth (default 3) variables, Vibe max_subagents (default 32). Codex has the [agents] table: V2 already defaults to 3 subagents at once, V1 to 6, and depth to 1, which V2 ignores.
 
 **Do this**
 
@@ -48,4 +48,5 @@ max_concurrent_subagents = 3
 
 - [Claude Code environment variables](https://code.claude.com/docs/en/env-vars), tier A, accessed 2026-12-27
 - [Codex config schema (rust-v0.180.0)](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/config.schema.json), tier A, accessed 2026-12-27
+- [Codex source: core config resolution (rust-v0.166.0)](https://github.com/openai/codex/blob/rust-v0.166.0/codex-rs/core/src/config/mod.rs), tier A, accessed 2026-12-27
 - [Mistral Vibe source: vibe_schema.py (3.2.9)](https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/core/config/vibe_schema.py), tier A, accessed 2026-12-27

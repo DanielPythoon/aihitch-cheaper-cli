@@ -30,7 +30,7 @@ title_cs: "Jednoagentní režim: Planner i Executor na stejném modelu"
 # Orchestrator: Planner = Executor = <model>, Effort = medium
 ```
 
-**Co tě to stojí**: Bez plánovacího průchodu může složitá práce napříč soubory potřebovat víc oprav. Dostupnost modelů a úrovní Effort závisí na tvém tarifu.
+**Co tě to stojí**: Bez plánovacího průchodu může složitá práce napříč soubory potřebovat víc oprav. Orchestrator není na tarifech Free a Plus; modely a úrovně Effort závisí na tvém tarifu.
 
 **Jak ověřit, že to funguje**: Spusť stejnou malou úlohu v obou režimech a porovnej /usage, diff a výsledek testů.
 

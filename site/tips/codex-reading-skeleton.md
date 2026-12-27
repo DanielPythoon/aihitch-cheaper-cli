@@ -17,7 +17,7 @@ title_cs: "Před full readem zmapuj symboly"
 
 **In Czech**: Nech Codex nejdřív najít soubory, signatury, importy a reference, teprve potom celé implementace.
 
-**Why it works**: A staged search narrows the evidence set before full contents enter the loop.
+**Why it works**: The idea is that a staged search narrows the evidence set before full contents enter the loop. This is an untested heuristic.
 
 **Do this**
 
@@ -33,11 +33,10 @@ First map candidate paths, symbols, imports, and callers. Open full bodies only 
 
 **How to verify it worked**: Compare correct completion, input, cached input, and number of tool calls against a broad-read prompt.
 
-**Savings evidence**: unquantified; Mechanism verified; magnitude depends on task and repository.
+**Savings evidence**: unquantified; Untested heuristic. The cited page only documents the JSON usage events needed to measure it.
 
 **Quality gate**: not_applicable
 
 **Sources**
 
 - [Codex non-interactive mode](https://learn.chatgpt.com/docs/non-interactive-mode), tier A, accessed 2026-08-21
-- [Token Reduction Is Not Cost Reduction](https://arxiv.org/abs/2607.12161), tier B, accessed 2026-08-21
