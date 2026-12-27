@@ -1,0 +1,204 @@
+{
+"vibe-budget-price-limit-needs-prices": {
+ "problem": "CI úloha nastaví --max-price, model nemá cenu a běh se kvůli nákladům nikdy nezastaví.",
+ "mechanism": "Limit sčítá náklady z input_price, output_price a cached_input_price každé položky [[models]]. Ceny mají výchozí hodnotu 0, kterou běh bere jako model zdarma. Vestavěná položka Mistral Large 4 ceny má; modely z katalogu ne.",
+ "how_to": ["Přidej částečnou položku [[models]] s aliasem a jeho aktuálními cenami z ceníku Mistralu.", "Udělej to pro každý model, který běh může použít, včetně modelů pro subagenty a kompakci.", "Spusť jednou s --output-dir a zkontroluj, že cost_usd v export.json je větší než nula."],
+ "verify": "vibe -p 'small fixed task' --max-price 0.05 --output-dir out a pak v out/export.json přečti cost_usd a outcome.",
+ "tradeoffs": ["Ceny v konfiguraci zastarají, když se ceník změní."]
+},
+"vibe-cache-cached-input-price": {
+ "problem": "Odhad vypadá mnohem dráž než skutečný účet, takže limity zasáhnou brzy a srovnání klamou.",
+ "mechanism": "cached_input_price je nepovinné; když chybí, odhad použije input_price.",
+ "how_to": ["U každého oceněného modelu přidej cached_input_price vedle input_price.", "Po změně ceníku ho znovu zkontroluj."],
+ "verify": "Porovnej cost_usd v export.json u dlouhého běhu před přidáním klíče a po něm.",
+ "tradeoffs": ["Mění se tím odhad, ne to, co provider účtuje."]
+},
+"vibe-budget-ci-limits": {
+ "problem": "Agent bez dohledu může kroužit mezi voláním nástrojů a subagenty tak dlouho, dokud o to model žádá.",
+ "mechanism": "Limity na tokeny a cenu platí pro kořenovou session i její subagenty. Jsou měkké: po dosažení limitu nezačne žádné další volání, ale už přijatá volání doběhnou.",
+ "how_to": ["V CI kroku nastav všechny čtyři limity.", "Návratový kód 3 ber jako nedokončenou práci, ne jako úspěch.", "Limity nastav podle změřených běhů a s rezervou."],
+ "verify": "Spusť běh s velmi nízkým --max-turns a potvrď návratový kód 3 a outcome turn_limit v out/export.json.",
+ "tradeoffs": ["Těsný limit zahodí téměř dokončený běh.", "Cenové limity fungují jen u oceněných modelů."]
+},
+"vibe-measure-output-dir": {
+ "problem": "Bez záznamu za každý běh nepoznáš, jestli nějaká změna něco ušetřila.",
+ "mechanism": "Při každém ukončení zapíše vibe -p do adresáře export.json a kopii deníku session.",
+ "how_to": ["Pro každý běh použij jeden adresář.", "Porovnej aspoň tři výchozí a tři změněné běhy.", "Exporty nedávej do veřejných repozitářů: obsahují tvoji session."],
+ "verify": "Otevři runs/baseline-1/export.json a zkontroluj usage, cost_usd, steps a outcome.",
+ "tradeoffs": ["Deník může obsahovat zdrojový kód a výstup příkazů."]
+},
+"vibe-reasoning-thinking-level": {
+ "problem": "Tokeny na uvažování jsou výstupní tokeny, takže vysoká úroveň u rutinních úprav platí za přemýšlení, které nikdo nepotřebuje.",
+ "mechanism": "Úroveň je nastavení modelu; --thinking platí pro jednu novou session a neukládá se. Vlastní agent, který má thinking ve svém souboru, přebije výběr v nabídce.",
+ "how_to": ["Na vyhledávání, přejmenování a formátování použij low.", "Na diagnostiku a návrh ho zvyš.", "Pro jednorázové a CI běhy použij --thinking."],
+ "verify": "Porovnej výstupní tokeny stejné úlohy na dvou úrovních a zkontroluj, že oba výsledky projdou.",
+ "tradeoffs": ["Nízké uvažování může diagnostiku ukončit příliš brzy.", "Nabídka úrovní závisí na modelu."]
+},
+"vibe-routing-model-one-run": {
+ "problem": "Jednorázové přepnutí na silnější model se potichu stane výchozím pro veškerou další práci.",
+ "mechanism": "Přepsání z příkazové řádky se nikdy neukládá; nabídka modelů umožňuje jak uloženou volbu, tak volbu jen pro session.",
+ "how_to": ["Jednorázové běhy spouštěj s --model.", "V /model stiskni s, ne Enter.", "Když náklady nečekaně rostou, zkontroluj active_model v config.toml."],
+ "verify": "Ukonči vibe, spusť ho znovu a potvrď, že /model pořád ukazuje předchozí výchozí model."
+},
+"vibe-routing-agent-model": {
+ "problem": "Delegovaná vyhledávání běží na stejně drahém modelu jako hlavní úloha.",
+ "mechanism": "Vlastní subagent běží na modelu session, pokud jeho soubor nenastaví active_model na alias z [[models]]. thinking vyžaduje vedle sebe active_model. Soubory agentů to umí nastavit od 3.2.5.",
+ "how_to": ["Levnější model definuj v [[models]].", "V souboru agenta nastav active_model a thinking.", "Na těžkou práci si nech agenta bez omezení."],
+ "verify": "Spusť delegované vyhledávání s --output-dir a v export.json zkontroluj model a cenu v řádku subagenta.",
+ "tradeoffs": ["Slabší model může přehlédnout neobvykle pojmenovaný kód.", "Neznámý alias způsobí odmítnutí celého souboru agenta."]
+},
+"vibe-delegation-precise-description": {
+ "problem": "Vágní nebo ořezaný popis způsobí, že model deleguje špatnou práci, nebo nedeleguje vůbec.",
+ "mechanism": "Na začátku session model vidí jméno a popis explore a každého vlastního subagenta; zbytek je dostupný jen přes agents.list_configs.",
+ "how_to": ["V první větě uveď, kdy agenta použít.", "Napiš, co vrací.", "Popis drž pod 200 znaky a odstraň agenty, které nepoužíváš."],
+ "verify": "Spusť novou session, zadej odpovídající úlohu a zkontroluj, že se spustil správný subagent.",
+ "tradeoffs": ["Změny se projeví až v nové session."]
+},
+"vibe-delegation-explore-with-rg": {
+ "problem": "Hledání jednoho symbolu načte do kontextu mnoho celých souborů.",
+ "mechanism": "Soubor subagenta pojmenovaný explore.toml nahradí vestavěného. Jeho enabled_tools jen zužují nástroje session a volání shellu se dál řídí tvými pravidly schvalování.",
+ "how_to": ["Vytvoř soubor v ~/.vibe/agents nebo v .vibe/agents důvěryhodného projektu.", "Povol jen bash a read_file.", "Zajisti, aby rg v headless bězích běžel bez schvalování, nebo ho přidej na seznam povolených příkazů shellu."],
+ "verify": "Zeptej se na symbol a v zobrazení subagenta zkontroluj, že volá rg, místo aby četl soubor po souboru.",
+ "tradeoffs": ["Shell je širší oprávnění než čtení souborů."]
+},
+"vibe-delegation-cap-subagents": {
+ "problem": "Široce zadaný požadavek se může rozvětvit na desítky agentů, každého s vlastním kontextem.",
+ "mechanism": "max_subagents omezuje, kolik jich je naživu, max_concurrent_subagents, kolik jich provádí tah současně. Spuštění nad limit živých zavře toho, který čeká nejdéle.",
+ "how_to": ["Pro běžnou práci nastav oba na 3.", "U malých repozitářů a úzkých úloh subagenty vypni.", "Limit zvyšuj jen pro záměrné a změřené rozvětvení."],
+ "verify": "VIBE_STRICT_CONFIG=1 klíče přijme; pak požádej o rozdělení na deset větví a potvrď, že neběží víc než tři.",
+ "tradeoffs": ["Široká nezávislá práce skončí později."]
+},
+"vibe-context-compact-threshold": {
+ "problem": "Historie naroste na stovky tisíc tokenů a každý tah ji čte znovu.",
+ "mechanism": "auto_compact_threshold na nejvyšší úrovni je záložní hodnota pro modely bez vlastní. 0 se odmítá: kompakci nelze vypnout.",
+ "how_to": ["Práh přidej do položky [[models]], kterou skutečně používáš.", "Začni kolem 150 000 a sleduj, jestli kompakce neztrácí potřebné detaily."],
+ "verify": "Zkontroluj /context a potvrď, že kompakce začíná blízko nové hodnoty.",
+ "tradeoffs": ["Dřívější kompakce může zahodit detaily a způsobit opakované čtení."]
+},
+"vibe-context-compaction-model": {
+ "problem": "Kompakce dlouhé historie běží na nejsilnějším modelu, i když ho shrnutí potřebuje jen zřídka.",
+ "mechanism": "Model pro kompakci musí používat stejného providera jako aktivní model, jinak Vibe vypíše varování a použije aktivní model.",
+ "how_to": ["Zvol menší model, který uvádí tvůj katalog nebo konfigurace.", "Doplň mu ceny, aby ho limity započítaly.", "Zkontroluj, že první tah po kompakci nečte všechno znovu."],
+ "verify": "Spusť /compact a zkontroluj model a cenu v exportu běhu nebo v lozích.",
+ "tradeoffs": ["Slabé shrnutí způsobí opakované čtení a dvojí práci."]
+},
+"vibe-context-inspect-clear": {
+ "problem": "Stará nesouvisející historie se čte znovu v každém tahu.",
+ "mechanism": "/compact nahradí historii shrnutím v téže session; /clear začne novou konverzaci, která se znovu řídí aktuální konfigurací.",
+ "how_to": ["Než se rozhodneš, spusť /context.", "Otevřená rozhodnutí zapiš do souboru s předávkou.", "Pro novou úlohu použij /clear, uvnitř jedné /compact."],
+ "verify": "Porovnej ukazatel /context před a po.",
+ "tradeoffs": ["Po /clear se nezapsaná rozhodnutí ztratí."]
+},
+"vibe-context-btw": {
+ "problem": "Rychlé upřesnění zůstane v historii a platí se v každém dalším tahu.",
+ "mechanism": "Příkaz otevře pro vedlejší otázku samostatné vlákno.",
+ "how_to": ["/btw používej na vysvětlení, která si agent nemusí pamatovat.", "Když má odpověď ovlivnit práci, ptej se v hlavním vlákně."],
+ "verify": "Zkontroluj /context před vedlejší otázkou a po ní.",
+ "tradeoffs": ["Samotná vedlejší otázka pořád stojí tokeny."]
+},
+"vibe-cost-session-titles": {
+ "problem": "Volání na pozadí přidávají požadavky, které na úloze nic neudělají.",
+ "mechanism": "Názvy běží na utility_models.title; když není nastavený, Vibe použije malý rychlý model Mistralu tam, kde ho nasazení poskytuje, a jinak model session. Headless běhy a subagenti název nedostávají.",
+ "how_to": ["Nastav generate_titles = false, nebo utility_models.title nasměruj na malý model.", "Počítej s tím, že seznam sessions místo toho ukáže náhledy zpráv."],
+ "verify": "Spusť session a potvrď, že seznam ukazuje náhled zprávy.",
+ "tradeoffs": ["Staré sessions se hůř hledají podle názvu.", "Úspora je malá."]
+},
+"vibe-cost-output-retries": {
+ "problem": "Příliš malý strop výstupu může tutéž dlouhou odpověď naúčtovat sedmkrát.",
+ "mechanism": "agent_max_output_tokens omezuje každý požadavek; 0 pošle strop, jen když ho provider vyžaduje. output_limit_retries = 0 ukončí tah při prvním uříznutí.",
+ "how_to": ["Nenastavuj agent_max_output_tokens příliš nízko.", "V CI sniž output_limit_retries na 1 nebo 2.", "Místo jedné obrovské odpovědi žádej menší soubory nebo záplaty."],
+ "verify": "V export.json přečti steps a důvod zastavení; outcome length znamená, že se narazilo na strop.",
+ "tradeoffs": ["S menším počtem opakování selžou některé dlouhé úpravy, které by jinak uspěly."]
+},
+"vibe-budget-goal-tokens": {
+ "problem": "Autonomní cíl bez rozpočtu pracuje dál, dokud si toho někdo nevšimne.",
+ "mechanism": "Když není nastaveno, je povolený jakýkoli rozpočet a cíl bez rozpočtu žádný nemá.",
+ "how_to": ["Nastav strop, který jsi ochotný zaplatit.", "Pro jednotlivý projekt ho zvyšuj jen s důvodem podloženým měřením."],
+ "verify": "Vytvoř cíl bez rozpočtu a zkontroluj, že hlásí tento strop.",
+ "tradeoffs": ["Dlouhá oprávněná úloha se zastaví předčasně."]
+},
+"vibe-config-strict": {
+ "problem": "Nastavení, které vypadá správně, například [tools.grep], nic nedělá a varování se snadno přehlédne.",
+ "mechanism": "Vibe kontroluje uživatelskou konfiguraci, konfiguraci důvěryhodného projektu a aktivní profil agenta. Žádný nástroj grep neexistuje, takže [tools.grep] nemá účinek; hledání se řídí [tools.bash].",
+ "how_to": ["V CI nastav VIBE_STRICT_CONFIG=1.", "Oprav každý nahlášený klíč.", "vibe config schema vypíše všechna platná nastavení."],
+ "verify": "Přidej překlep, například max_subagnets, a potvrď, že běh je odmítnut s návrhem opravy.",
+ "tradeoffs": ["Jediný starý klíč zastaví celou úlohu."],
+ "anti_pattern": "Zkopírovat vylučovací vzory z [tools.grep] a předpokládat, že hledání je teď užší."
+},
+"vibe-config-retired-compaction-prompt": {
+ "problem": "Myslíš si, že se shrnutí řídí tvými pokyny, a přitom se používá vestavěný prompt.",
+ "mechanism": "Klíč se kvůli starším konfiguracím pořád přijímá, nemá žádný účinek a hlásí se jako nepoužívaný.",
+ "how_to": ["Klíč smaž.", "Co musí přežít, dej do AGENTS.md nebo do souboru s předávkou."],
+ "verify": "VIBE_STRICT_CONFIG=1 klíč jmenuje, dokud v konfiguraci je."
+},
+"vibe-tools-disable-skills": {
+ "problem": "Každý nainstalovaný skill přidává do promptu své jméno a popis.",
+ "mechanism": "Modelu se nabízejí jen zapnuté skills.",
+ "how_to": ["Sepiš, co skutečně používáš.", "Zbytek vypni globálně nebo v souboru agenta."],
+ "verify": "V nové session porovnej /context před a po.",
+ "tradeoffs": ["Vypnutý skill nepomůže, ani když by mohl."]
+},
+"vibe-tools-enabled-tools-headless": {
+ "problem": "CI úloha s sebou nese definice nástrojů, které nikdy nevolá, a může do nich zabloudit.",
+ "mechanism": "Přepínač lze opakovat; --disabled-tools po něm odebere další nástroje.",
+ "how_to": ["Vyjmenuj nástroje, které úloha potřebuje.", "Úlohu jednou vyzkoušej a seznam pak nech ve skriptu."],
+ "verify": "V export.json si přečti platnou konfiguraci.",
+ "tradeoffs": ["Chybějící nástroj způsobí, že běh selže nebo ho bude obcházet."]
+},
+"vibe-instructions-per-folder-agents": {
+ "problem": "Jeden velký kořenový soubor se platí v každém tahu, i když se většina pravidel týká jednoho balíčku.",
+ "mechanism": "Vibe vkládá soubory AGENTS.md ležící mezi čteným souborem a kořenem projektu; jedno čtení jich přinese nejvýš 1 MiB.",
+ "how_to": ["Sdílená fakta nech v kořenovém souboru.", "Pravidla balíčku přesuň k balíčku.", "Odstraň duplicity."],
+ "verify": "Porovnej /context na začátku session a po přečtení souboru v jednom balíčku.",
+ "tradeoffs": ["Pravidlo v podsložce není známé, dokud se tam nepřečte nějaký soubor."]
+},
+"vibe-tools-trim-mcp-connectors": {
+ "problem": "Připravené konektory jsou ve výchozím stavu zapnuté a rozšiřují sadu nástrojů.",
+ "mechanism": "S providerem Mistral a klíčem se konektory objevují automaticky. Nástroje MCP se hledají přes tool search, takže jména stojí méně než plné definice, ale nepoužívané servery pořád přidávají riziko a šum.",
+ "how_to": ["Pro lokální práci s kódem konektory vypni.", "Vypni nepoužívané MCP servery nebo jejich nástroje.", "Serverům, které ponecháš, přidej krátký prompt."],
+ "verify": "Spusť /mcp a zkontroluj, které servery a nástroje jsou aktivní.",
+ "tradeoffs": ["Na to, co vypneš, agent nedosáhne."]
+},
+"vibe-context-no-project-context": {
+ "problem": "Obecná otázka s sebou nese podrobnosti o repozitáři, které nevyužije.",
+ "mechanism": "Klíč určuje, jestli se do systémového promptu skládá kontext projektu.",
+ "how_to": ["Pro jednorázové běhy ho použij přes proměnnou prostředí.", "Pro práci s kódem ho nech zapnutý."],
+ "verify": "Porovnej vstupní tokeny v export.json u dvou stejných běhů.",
+ "tradeoffs": ["Model už neví, ve kterém repozitáři je."]
+},
+"vibe-workflow-trust-project-config": {
+ "problem": "Limity a modely, které fungují na tvém stroji, se na CI runneru potichu neuplatní.",
+ "mechanism": "Lokální konfigurace projektu se načítá jen z důvěryhodných složek; --trust označí pracovní adresář za důvěryhodný pro jedno spuštění.",
+ "how_to": ["Do CI běhů nad vlastními repozitáři přidej --trust.", "Nikdy ho nepoužívej na kód, kterému nevěříš: spustily by se projektové hooky."],
+ "verify": "V out/export.json zkontroluj platnou konfiguraci.",
+ "tradeoffs": ["--trust u cizího repozitáře nechá působit jeho hooky a konfiguraci."]
+},
+"vibe-billing-headless-api-key": {
+ "problem": "Platíš za spotřebu API vedle tarifu, o kterém sis myslel, že pokrývá všechno.",
+ "mechanism": "Po přihlášení v prohlížeči interaktivní CLI klíč ze shellu ignoruje, ale vibe -p, CI a VIBE_AUTH_MECHANISM=api_key ho dál respektují.",
+ "how_to": ["Spusť /whoami a zkontroluj přihlášeného uživatele a tarif.", "Zkontroluj, jestli je v shellu, který spouští skripty, exportovaný MISTRAL_API_KEY.", "Tam, kde má jít spotřeba z tarifu, ho zruš."],
+ "verify": "Porovnej stránku spotřeby API účtu před malým během vibe -p a po něm.",
+ "tradeoffs": ["Bez klíče potřebuje headless běh uložené přihlášení."]
+},
+"vibe-workflow-headless-approvals": {
+ "problem": "Agent zkouší varianty zamítnutého příkazu, dokud nevyčerpá limit tahů.",
+ "mechanism": "Výchozí pravidla automaticky schvalují úpravy a u ostatních nástrojů se ptají; v headless režimu dotaz znamená zamítnutí.",
+ "how_to": ["Testovací a build příkazy přidej na seznam povolených příkazů shellu.", "Dej tomu přednost před --auto-approve.", "Zamítnutá volání si přečti v deníku session."],
+ "verify": "Spusť úlohu jednou a potvrď, že žádné volání nebylo zamítnuto.",
+ "tradeoffs": ["Široký seznam povolených příkazů spouští příkazy bez kontroly."]
+},
+"vibe-workflow-import": {
+ "problem": "Při ručním přepisování pravidel se ztratí ta, která držela nízkou spotřebu tokenů.",
+ "mechanism": "Skill projde složky druhého nástroje, navrhne převod a zapíše, co schválíš.",
+ "how_to": ["Spusť ho v projektu.", "Schval jen to, co projekt potřebuje: všechno importované přibude do promptu."],
+ "verify": "Spusť novou session a porovnej /context s prázdným nastavením.",
+ "tradeoffs": ["Samotný import je úloha pro model a stojí tokeny."]
+},
+"vibe-config-allowed-models": {
+ "problem": "Ve sdíleném prostředí si někdo na rutinní práci vybere drahý model.",
+ "mechanism": "Vzory glob a re: se porovnávají s celými kanonickými názvy; vzor, který ničemu neodpovídá, jen vypíše varování.",
+ "how_to": ["Vyjmenuj modely, které tým smí používat.", "Sleduj varování o vzorech, které ničemu neodpovídají.", "Když to musí platit, vynuť to přes spravovanou konfiguraci."],
+ "verify": "Otevři /model a potvrď, že skryté modely zmizely.",
+ "tradeoffs": ["Skrytý model může být i ten levnější, který jsi chtěl.", "Uživatelskou konfiguraci lze upravit; vynutí to jen spravovaná konfigurace."]
+}
+}

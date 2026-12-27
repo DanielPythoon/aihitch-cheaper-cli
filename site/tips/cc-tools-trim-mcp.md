@@ -4,7 +4,7 @@ tool: claude-code
 category: tool-layer
 evidence: VERIFIED
 applies_from: "Claude Code 2.1.238"
-verified: 2026-08-21
+verified: 2026-12-27
 effort: 5 min
 savings: benchmarked
 risk: low
@@ -39,5 +39,5 @@ claude -p 'YOUR FIXED TASK' --strict-mcp-config --mcp-config '{"mcpServers":{}}'
 
 **Sources**
 
-- [Connect Claude Code to tools via MCP](https://code.claude.com/docs/en/mcp), tier A, accessed 2026-08-21
-- [Run Claude Code programmatically](https://code.claude.com/docs/en/headless), tier A, accessed 2026-08-21
+- [Connect Claude Code to tools via MCP](https://code.claude.com/docs/en/mcp), tier A, accessed 2026-12-27
+- [Run Claude Code programmatically](https://code.claude.com/docs/en/headless), tier A, accessed 2026-12-27

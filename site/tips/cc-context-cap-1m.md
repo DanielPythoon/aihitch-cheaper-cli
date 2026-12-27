@@ -4,7 +4,7 @@ tool: claude-code
 category: context-hygiene
 evidence: VERIFIED
 applies_from: "Claude Code 2.1.334 and later"
-verified: 2026-12-06
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -17,7 +17,7 @@ title_cs: "Kontext 1M používej jen vědomě"
 
 **In Czech**: U aktuálních 1M modelů se kontext ve výchozím stavu zhušťuje zhruba u 400K. Zhruba 967K platí, jen když si to sám zapneš příkazem /autocompact 1M.
 
-**Why it works**: Anthropic tunes the auto-compact window per model; on current 1M models (the Fable models, Sonnet 5 and later, Haiku 5.5, Opus 4.7 and later) the default auto window is 400K, so compaction runs near 367K. /autocompact 1M restores the full window (compaction near 967K), and CLAUDE_CODE_DISABLE_1M_CONTEXT=1 caps sessions at 200K. Opus 4.6 and Sonnet 4.6 reach 1M only through their [1m] variant, which depends on your plan.
+**Why it works**: Anthropic tunes the auto-compact window per model; on current 1M models (the Fable models, Sonnet 5 and later including 5.6, Haiku 5.5, Opus 4.7 and later including 5.6) the default auto window is 400K, so compaction runs near 367K. /autocompact 1M restores the full window (compaction near 967K), and CLAUDE_CODE_DISABLE_1M_CONTEXT=1 caps sessions at 200K. Opus 4.6 and Sonnet 4.6 reach 1M only through their [1m] variant, which depends on your plan.
 
 **Do this**
 
@@ -43,4 +43,4 @@ claude --autocompact 200k
 
 **Sources**
 
-- [Configure models](https://code.claude.com/docs/en/model-config), tier A, accessed 2026-12-06
+- [Configure models](https://code.claude.com/docs/en/model-config), tier A, accessed 2026-12-27

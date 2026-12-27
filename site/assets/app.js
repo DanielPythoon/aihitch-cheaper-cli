@@ -7,11 +7,15 @@ const UI = {
     guides: 'Průvodci', evidence: 'Evidence', measurements: 'Měření', sourceLedger: 'Zdroje', tipsLower: 'tipů',
     fieldGuideEyebrow: 'Měřený field guide',
     libraryTitle: 'Levnější CLI sessions bez falešných zkratek',
-    heroStatement: 'Méně bloudění. Více ověřené práce.',
+    heroLineA: 'Méně bloudění.', heroLineB: 'Více ověřené práce.',
+    contextTitle: 'Kontextové okno', contextNote: 'Ilustrace, ne měření',
+    contextWide: 'Celé repo', contextFocused: 'Cílené hledání',
+    contextWidePrompt: 'projdi celé repo a oprav přihlášení', contextWideText: 'Okno plní i soubory, které s úkolem nesouvisí.',
+    contextFocusedText: 'Do okna jde jen to, co úkol potřebuje.', contextUseful: 'k úkolu', contextNoise: 'navíc', contextSkipped: 'vynecháno',
+    contextFill: 'Zaplnění okna', contextFull: 'skoro plné', contextRoom: 'zbývá místo',
     exploreTips: 'Prozkoumat tipy', t3Cta: 'T3 Code', t3Note: 'Agenti z telefonu', t3Href: 'https://aihitch.cz/labs/t3-code/cs/', methodology: 'Metoda AI HITCH',
     repoCta: 'Open source na GitHubu', repoCtaNote: 'Přidejte tip nebo opravu',
-    heroIntent: 'záměr', heroMechanism: 'mechanismus', heroOutcome: 'ověřený výsledek',
-    libraryLead: 'Ověřené postupy pro Claude Code, Codex a Antigravity CLI, které dávají cenu, kapacitu a kvalitu do stejné rovnice.',
+    libraryLead: 'Ověřené postupy pro Claude Code, Codex, Mistral Vibe a Antigravity CLI, které dávají cenu, kapacitu a kvalitu do stejné rovnice.',
     mainGuides: 'Hlavní průvodci', readGuide: 'Číst průvodce',
     methodologyNote: 'Mechanismus, verze a riziko jsou oddělené od marketingového procenta.',
     seeMeasurements: 'Prohlédnout měření', tipLibrary: 'Knihovna tipů', practicalTips: 'praktických tipů',
@@ -20,9 +24,26 @@ const UI = {
     dealInput: 'Vklad', dealContext: 'kontext', dealPrice: 'Cena', dealTokens: 'tokeny / kvóta',
     dealReturn: 'Protihodnota', dealOutcome: 'ověřený výsledek', playOnYouTube: 'Pustit na YouTube',
     openSoundtrack: 'Pustit soundtrack Deal With Us na YouTube (otevře se v novém panelu)',
-    searchTips: 'Hledat v tipech', searchPlaceholder: 'Název, ID nebo příkaz…', tool: 'Nástroj',
+    searchTips: 'Hledat v tipech', searchPlaceholder: 'Slova z názvu, problému nebo příkazu…', tool: 'Nástroj',
+    toolAll: 'Vše', toolCross: 'Společné', toolMore: 'Další', moreFilters: 'Filtry a řazení',
+    impact: 'Dopad', allImpacts: 'Každý dopad', impact_high: 'Vysoký dopad', impact_medium: 'Střední dopad', impact_low: 'Malý dopad',
+    situation: 'Situace', allSituations: 'Všechny situace', 'situation_long-session': 'Dlouhá session', 'situation_large-repo': 'Velké repo',
+    'situation_build-log': 'Drahý log z buildu', situation_ci: 'CI a skripty',
+    sort: 'Řazení', sort_impact: 'Podle dopadu', sort_verified: 'Naposledy zkontrolované', sort_effort: 'Nejrychleji zavedené',
+    copyCommand: 'Kopírovat příkaz', commandCopied: 'Příkaz zkopírován', checkedOn: 'Zkontrolováno {date}', versions: 'Verze: {value}',
+    stale: 'Starší než 90 dní, ověř znovu', startEyebrow: 'Pět kroků na nástroj', startTitle: 'Začni tady',
+    startLead: 'Kroky s největší pákou. Úspory jsme u nich neměřili, pořadí je náš odhad dopadu.', startMore: 'Recepty a pravidla ke zkopírování',
     allTools: 'Všechny nástroje', category: 'Kategorie', allCategories: 'Všechny kategorie',
     allEvidence: 'Všechny úrovně', clearFilters: 'Vymazat filtry', breadcrumbs: 'Drobečková navigace',
+    statVerified: 'ověřených', statNew: 'nových ve 2.0', riskIn: 'Riziko: {value}', effortIn: 'Náročnost: {value}',
+    value_VERIFIED: 'Ověřeno', value_REPORTED: 'Ohlášeno', value_UNVERIFIED: 'Neověřeno',
+    value_low: 'nízké', value_medium: 'střední', value_high: 'vysoké',
+    value_benchmarked: 'změřená', value_unquantified: 'nevyčíslená',
+    'category_model-routing': 'Volba modelu', 'category_reasoning-budget': 'Rozpočet uvažování', 'category_context-hygiene': 'Hygiena kontextu',
+    category_measurement: 'Měření', 'category_instruction-layer': 'Instrukce', 'category_cache-economics': 'Ekonomika cache',
+    'category_tool-layer': 'Nástroje', 'category_output-discipline': 'Stručnost výstupu', 'category_reading-strategy': 'Strategie čtení',
+    category_workflow: 'Postup práce', category_delegation: 'Delegování', category_configuration: 'Nastavení',
+    'category_cost-guardrails': 'Pojistky nákladů', 'category_output-control': 'Řízení výstupu',
     copyLink: 'Kopírovat odkaz', sectionLink: 'Odkaz na sekci {title}', rawMarkdown: 'Zdrojový Markdown', opensNewTab: 'Otevře se v novém panelu',
     onThisPage: 'Na této stránce', documentContents: 'Obsah dokumentu', loadingDocument: 'Načítání dokumentu…',
     backToTop: 'Nahoru', loading: 'Načítání…', resultOne: '1 výsledek', resultMany: '{count} výsledků',
@@ -52,11 +73,15 @@ const UI = {
     guides: 'Guides', evidence: 'Evidence', measurements: 'Measurements', sourceLedger: 'Source ledger', tipsLower: 'tips',
     fieldGuideEyebrow: 'Measured field guide',
     libraryTitle: 'Cheaper CLI sessions without false shortcuts',
-    heroStatement: 'Less wandering. More verified work.',
+    heroLineA: 'Less wandering.', heroLineB: 'More verified work.',
+    contextTitle: 'Context window', contextNote: 'Illustration, not a measurement',
+    contextWide: 'Whole repo', contextFocused: 'Targeted search',
+    contextWidePrompt: 'read the whole repo and fix the login', contextWideText: 'Files that have nothing to do with the task fill the window too.',
+    contextFocusedText: 'Only what the task needs goes into the window.', contextUseful: 'for the task', contextNoise: 'extra', contextSkipped: 'left out',
+    contextFill: 'Window fill', contextFull: 'almost full', contextRoom: 'room left',
     exploreTips: 'Explore the tips', t3Cta: 'T3 Code', t3Note: 'Agents from your phone', t3Href: 'https://aihitch.cz/labs/t3-code/', methodology: 'AI HITCH method',
     repoCta: 'Open source on GitHub', repoCtaNote: 'Suggest a tip or a fix',
-    heroIntent: 'intent', heroMechanism: 'mechanism', heroOutcome: 'verified outcome',
-    libraryLead: 'Verified practices for Claude Code, Codex, and Antigravity CLI that put cost, capacity, and quality into the same equation.',
+    libraryLead: 'Verified practices for Claude Code, Codex, Mistral Vibe, and Antigravity CLI that put cost, capacity, and quality into the same equation.',
     mainGuides: 'Main guides', readGuide: 'Read the guide',
     methodologyNote: 'Mechanism, version, and risk are kept separate from a marketing percentage.',
     seeMeasurements: 'Review the measurements', tipLibrary: 'Tip library', practicalTips: 'practical tips',
@@ -65,9 +90,21 @@ const UI = {
     dealInput: 'Input', dealContext: 'context', dealPrice: 'Price', dealTokens: 'tokens / quota',
     dealReturn: 'Return', dealOutcome: 'verified outcome', playOnYouTube: 'Play on YouTube',
     openSoundtrack: 'Play the Deal With Us soundtrack on YouTube (opens in a new tab)',
-    searchTips: 'Search tips', searchPlaceholder: 'Title, ID, or command…', tool: 'Tool',
+    searchTips: 'Search tips', searchPlaceholder: 'Words from a title, problem, or command…', tool: 'Tool',
+    toolAll: 'All', toolCross: 'Cross-tool', toolMore: 'More', moreFilters: 'Filters and sorting',
+    impact: 'Impact', allImpacts: 'Any impact', impact_high: 'High impact', impact_medium: 'Medium impact', impact_low: 'Low impact',
+    situation: 'Situation', allSituations: 'All situations', 'situation_long-session': 'Long session', 'situation_large-repo': 'Large repository',
+    'situation_build-log': 'Expensive build log', situation_ci: 'CI and scripts',
+    sort: 'Sort by', sort_impact: 'Impact', sort_verified: 'Last checked', sort_effort: 'Quickest to apply',
+    copyCommand: 'Copy command', commandCopied: 'Command copied', checkedOn: 'Checked {date}', versions: 'Versions: {value}',
+    stale: 'Older than 90 days, check again', startEyebrow: 'Five steps per tool', startTitle: 'Start here',
+    startLead: 'The steps with the most leverage. We have not measured their savings; the order is our estimate of impact.', startMore: 'Recipes and copy-ready rules',
     allTools: 'All tools', category: 'Category', allCategories: 'All categories',
     allEvidence: 'All evidence levels', clearFilters: 'Clear filters', breadcrumbs: 'Breadcrumbs',
+    statVerified: 'verified', statNew: 'new in 2.0', riskIn: 'Risk: {value}', effortIn: 'Effort: {value}',
+    value_VERIFIED: 'Verified', value_REPORTED: 'Reported', value_UNVERIFIED: 'Unverified',
+    value_low: 'low', value_medium: 'medium', value_high: 'high',
+    value_benchmarked: 'benchmarked', value_unquantified: 'unquantified',
     copyLink: 'Copy link', sectionLink: 'Link to section {title}', rawMarkdown: 'Raw Markdown', opensNewTab: 'Opens in a new tab',
     onThisPage: 'On this page', documentContents: 'Document contents', loadingDocument: 'Loading document…',
     backToTop: 'Back to top', loading: 'Loading…', resultOne: '1 result', resultMany: '{count} results',
@@ -94,6 +131,8 @@ const UI = {
 const DOCUMENTS = new Map([
   ['FIELD_GUIDE_CS.md', { type: 'guide', language: 'cs', label: 'Levnější CLI Sessions' }],
   ['FIELD_GUIDE_EN.md', { type: 'guide', language: 'en', label: 'Cheaper CLI Sessions' }],
+  ['START_HERE_CS.md', { type: 'guide', language: 'cs', label: 'Začni tady' }],
+  ['START_HERE_EN.md', { type: 'guide', language: 'en', label: 'Start here' }],
   ['PROMPT_LIBRARY.md', { type: 'guide', language: 'en', label: 'Prompt Library' }],
   ['research/measurements.md', { type: 'evidence', language: 'en', label: 'Measurements' }],
   ['research/sources.md', { type: 'evidence', language: 'en', label: 'Source ledger' }],
@@ -103,8 +142,16 @@ const DOCUMENTS = new Map([
 const TOOL_LABELS = {
   'claude-code': 'Claude Code',
   'codex-cli': 'Codex',
+  'mistral-vibe': 'Mistral Vibe',
   'agy-cli': 'Antigravity CLI',
   'cross-tool': 'Cross-tool',
+};
+
+// Retired tip ids: old links open the card that absorbed them.
+const TIP_ALIASES = {
+  'tips/cc-delegation-concurrent-subagents-env.md': 'tips/cc-delegation-cap-fanout.md',
+  'tips/cc-reading-skeleton.md': 'tips/cc-reading-targeted.md',
+  'tips/codex-tools-output-limit-and-web.md': 'tips/codex-tools-output-token-limit.md',
 };
 
 const TIP_SECTION_LABELS = new Set([
@@ -112,6 +159,19 @@ const TIP_SECTION_LABELS = new Set([
   'How to verify it worked', 'Savings evidence', 'Quality gate', 'Sources',
   'Anti-pattern caught', 'Contradictions resolved',
 ]);
+
+// Czech card headings keep the English anchor ids, so ?section= links work in both languages.
+const TIP_SECTION_IDS = new Map([
+  ['Co to řeší', 'What it fixes'], ['Stručně', 'In Czech'], ['Proč to funguje', 'Why it works'], ['Postup', 'Do this'],
+  ['Co tě to stojí', 'What it costs you'], ['Jak ověřit, že to funguje', 'How to verify it worked'],
+  ['Doklad úspory', 'Savings evidence'], ['Kontrola kvality', 'Quality gate'], ['Zdroje', 'Sources'],
+  ['Zachycený antivzor', 'Anti-pattern caught'], ['Vyřešené rozpory', 'Contradictions resolved'],
+]);
+
+// Czech cards live next to the English ones; the address stays tips/<id>.md.
+function documentFile(path) {
+  return state.uiLocale === 'cs' && /^tips\/[^/]+\.md$/.test(path) ? path.replace('tips/', 'tips/cs/') : path;
+}
 
 const els = {
   root: document.documentElement,
@@ -133,7 +193,18 @@ const els = {
   results: document.querySelector('#tip-results'),
   resultSummary: document.querySelector('#result-summary'),
   query: document.querySelector('#tip-query'),
-  tool: document.querySelector('#tool-filter'),
+  toolToggles: document.querySelector('#tool-toggles'),
+  toolMore: document.querySelector('#tool-more'),
+  toolExtra: document.querySelector('#tool-extra'),
+  moreFilters: document.querySelector('#more-filters'),
+  impact: document.querySelector('#impact-filter'),
+  situation: document.querySelector('#situation-filter'),
+  sort: document.querySelector('#sort-order'),
+  filterForm: document.querySelector('#tip-filters'),
+  startHere: document.querySelector('#start-here'),
+  startGrid: document.querySelector('#start-grid'),
+  contextDemo: document.querySelector('#context-demo'),
+  startMore: document.querySelector('#start-more'),
   category: document.querySelector('#category-filter'),
   evidence: document.querySelector('#evidence-filter'),
   clearFilters: document.querySelector('#clear-filters'),
@@ -174,8 +245,16 @@ const state = {
   focusSearchAfterRoute: false,
 };
 
+const FILTER_KEYS = ['q', 'tool', 'category', 'evidence', 'impact', 'situation', 'sort'];
+const IMPACT_ORDER = { high: 0, medium: 1, low: 2 };
+const STALE_AFTER_DAYS = 90;
+const haystacks = new WeakMap();
+const wideStart = matchMedia('(min-width: 64rem)');
+const wideFilters = matchMedia('(min-width: 48rem)');
 const desktopNavigation = matchMedia('(min-width: 64rem)');
 const systemTheme = matchMedia('(prefers-color-scheme: light)');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const EASE_OUT = 'cubic-bezier(.16,1,.3,1)';
 
 function t(key, variables = {}) {
   const template = UI[state.uiLocale]?.[key] ?? UI.en[key] ?? key;
@@ -195,15 +274,59 @@ function escapeHtml(value = '') {
     .replaceAll("'", '&#39;');
 }
 
-function normalizeSearch(value = '') {
+function foldText(value = '') {
   return String(value)
     .normalize('NFD')
     .replace(/\p{Diacritic}/gu, '')
-    .toLocaleLowerCase('en')
-    .trim();
+    .toLocaleLowerCase('en');
+}
+
+function searchWords(query = '') {
+  return foldText(query).split(/\s+/).filter(Boolean);
+}
+
+// Escapes text and wraps diacritic-insensitive matches in <mark>.
+function highlight(text, words) {
+  const value = String(text);
+  if (!words.length) return escapeHtml(value);
+  const chars = Array.from(value);
+  let folded = '';
+  const origin = [];
+  chars.forEach((char, index) => {
+    for (const unit of foldText(char).split('')) { folded += unit; origin.push(index); }
+  });
+  const hit = new Array(chars.length).fill(false);
+  for (const word of words) {
+    for (let at = folded.indexOf(word); at >= 0; at = folded.indexOf(word, at + word.length)) {
+      for (let i = at; i < at + word.length; i++) hit[origin[i]] = true;
+    }
+  }
+  let html = '';
+  for (let start = 0; start < chars.length;) {
+    let end = start + 1;
+    while (end < chars.length && hit[end] === hit[start]) end++;
+    const part = escapeHtml(chars.slice(start, end).join(''));
+    html += hit[start] ? `<mark>${part}</mark>` : part;
+    start = end;
+  }
+  return html;
+}
+
+function valueLabel(value) {
+  const key = `value_${value}`;
+  const label = t(key);
+  return label === key ? value : label;
+}
+
+function versionsLabel(finding) {
+  const applies = finding?.applies_to;
+  return (state.uiLocale === 'cs' && applies?.tool_versions_cs) || applies?.tool_versions;
 }
 
 function categoryLabel(value = '') {
+  const key = `category_${value}`;
+  const translated = t(key);
+  if (translated !== key) return translated;
   return value.split('-').map(part => part ? part[0].toUpperCase() + part.slice(1) : '').join(' ');
 }
 
@@ -242,13 +365,13 @@ function applyStaticTranslations() {
 }
 
 function preferredLocaleForDocument(path) {
-  if (path === 'FIELD_GUIDE_CS.md') return 'cs';
-  if (path === 'FIELD_GUIDE_EN.md') return 'en';
+  if (path === 'FIELD_GUIDE_CS.md' || path === 'START_HERE_CS.md') return 'cs';
+  if (path === 'FIELD_GUIDE_EN.md' || path === 'START_HERE_EN.md') return 'en';
   return null;
 }
 
 function documentLanguage(path) {
-  if (path.startsWith('tips/')) return 'en';
+  if (path.startsWith('tips/')) return state.uiLocale;
   return DOCUMENTS.get(path)?.language || state.uiLocale;
 }
 
@@ -270,6 +393,14 @@ function setUiLocale(locale, { navigateGuide = true } = {}) {
   if (locale !== 'cs' && locale !== 'en') return;
 
   if (navigateGuide && state.route.view === 'reader') {
+    if (state.currentDocPath === 'START_HERE_CS.md' && locale === 'en') {
+      navigate(buildDocHref('START_HERE_EN.md', { locale: 'en' }), { focusMain: true });
+      return;
+    }
+    if (state.currentDocPath === 'START_HERE_EN.md' && locale === 'cs') {
+      navigate(buildDocHref('START_HERE_CS.md', { locale: 'cs' }), { focusMain: true });
+      return;
+    }
     if (state.currentDocPath === 'FIELD_GUIDE_CS.md' && locale === 'en') {
       navigate(buildDocHref('FIELD_GUIDE_EN.md', { locale: 'en' }), { focusMain: true });
       return;
@@ -294,7 +425,9 @@ function setUiLocale(locale, { navigateGuide = true } = {}) {
     els.root.lang = locale;
     renderLibrary();
     updateHeaderContext();
-    document.title = `${t('library')} · AI HITCH`;
+    document.title = `${state.uiLocale === 'cs' ? 'Levnější CLI sessions' : 'Cheaper CLI Sessions'} · AI HITCH`;
+  } else if (state.currentDocPath.startsWith('tips/')) {
+    loadDocument(state.currentDocPath);
   } else if (state.currentRaw) {
     renderCurrentDocument();
   }
@@ -310,7 +443,7 @@ function applyTheme(preference, { persist = false, shouldAnnounce = false } = {}
   els.root.dataset.theme = effectiveTheme(preference);
   document.querySelector('meta[name="theme-color"]')?.setAttribute(
     'content',
-    els.root.dataset.theme === 'light' ? '#f4f1eb' : '#111214',
+    els.root.dataset.theme === 'light' ? '#fafaf4' : '#101013',
   );
   if (persist) {
     try { localStorage.setItem('aihitch-theme', preference); } catch { /* Non-critical. */ }
@@ -459,17 +592,13 @@ function migrateLegacyRoute() {
 
 function currentFilters() {
   const params = new URLSearchParams(location.search);
-  return {
-    q: params.get('q') || '',
-    tool: params.get('tool') || '',
-    category: params.get('category') || '',
-    evidence: params.get('evidence') || '',
-  };
+  return Object.fromEntries(FILTER_KEYS.map(key => [key, params.get(key) || '']));
 }
 
 function parseRoute() {
   const params = new URLSearchParams(location.search);
-  const path = sanitizeDocPath(params.get('doc'));
+  const requested = sanitizeDocPath(params.get('doc'));
+  const path = TIP_ALIASES[requested] || requested;
   if (path) return { view: 'reader', path, section: decodeURIComponent(location.hash.slice(1) || '') };
   return { view: 'library', filters: currentFilters(), focusSearch: params.get('focus') === 'search' };
 }
@@ -478,7 +607,7 @@ function buildLibraryHref(locale = state.uiLocale, filters = {}) {
   const url = new URL(location.pathname, location.origin);
   url.searchParams.set('view', 'library');
   url.searchParams.set('lang', locale);
-  for (const key of ['q', 'tool', 'category', 'evidence']) {
+  for (const key of FILTER_KEYS) {
     if (filters[key]) url.searchParams.set(key, filters[key]);
   }
   return `${url.pathname}${url.search}`;
@@ -539,7 +668,7 @@ function documentInfo(path) {
     const finding = state.findingsById.get(id);
     return {
       type: 'tip',
-      language: 'en',
+      language: state.uiLocale,
       label: finding?.[state.uiLocale === 'cs' ? 'title_cs' : 'title_en'] || id,
     };
   }
@@ -566,6 +695,7 @@ async function loadFindings() {
     state.findingsError = null;
     populateFilterOptions();
     updateFindingCounts();
+    await loadStartHere();
   } catch (error) {
     state.findingsError = error;
     state.findings = [];
@@ -576,7 +706,7 @@ async function loadFindings() {
 function updateFindingCounts() {
   const total = state.findings.length;
   const verified = state.findings.filter(item => item.evidence_tier === 'VERIFIED').length;
-  const fresh = state.findings.filter(item => item.origin === 'new').length;
+  const fresh = state.findings.filter(item => item.added_in === '2.0').length;
   for (const [selector, value] of [
     ['#nav-tip-count', total], ['#summary-total', total], ['#summary-verified', verified],
     ['#summary-new', fresh], ['#library-count-heading', total], ['#hero-total', total],
@@ -584,29 +714,80 @@ function updateFindingCounts() {
   ]) document.querySelector(selector).textContent = value;
 }
 
+// The five steps per tool live in START_HERE_CS.md; the block only mirrors them.
+async function loadStartHere() {
+  try {
+    const response = await fetch('START_HERE_CS.md', { cache: 'no-cache' });
+    if (!response.ok) return;
+    const groups = [];
+    let current = null;
+    for (const line of (await response.text()).split('\n')) {
+      if (line.startsWith('## ')) { if (groups.length) break; continue; }
+      if (line.startsWith('### ')) { current = { name: line.slice(4).trim(), ids: [] }; groups.push(current); continue; }
+      const id = current && line.match(/^\d+\..*\(tips\/([a-z0-9.-]+)\.md\)/)?.[1];
+      if (id && state.findingsById.has(id)) current.ids.push(id);
+    }
+    state.startGroups = groups.filter(group => group.ids.length);
+  } catch { state.startGroups = []; }
+}
+
+function renderStartHere() {
+  const groups = state.startGroups || [];
+  els.startHere.hidden = !groups.length;
+  const path = state.uiLocale === 'cs' ? 'START_HERE_CS.md' : 'START_HERE_EN.md';
+  els.startMore.dataset.doc = path;
+  els.startMore.href = buildDocHref(path, { locale: state.uiLocale });
+  if (!groups.length || els.startGrid.dataset.locale === state.uiLocale) return;
+  els.startGrid.dataset.locale = state.uiLocale;
+  els.startGrid.innerHTML = groups.map(group => `<details class="start-card"${wideStart.matches ? ' open' : ''}>
+    <summary>${escapeHtml(group.name)}</summary>
+    <ol>${group.ids.map(id => {
+      const finding = state.findingsById.get(id);
+      const title = finding[state.uiLocale === 'cs' ? 'title_cs' : 'title_en'] || id;
+      return `<li><a href="${escapeHtml(buildDocHref(`tips/${id}.md`, { locale: state.uiLocale }))}" data-doc="tips/${escapeHtml(id)}.md">${escapeHtml(title)}</a></li>`;
+    }).join('')}</ol>
+  </details>`).join('');
+}
+
+function fillSelect(control, emptyLabel, values, labelFor) {
+  const selected = control.value;
+  const first = emptyLabel ? `<option value="">${escapeHtml(emptyLabel)}</option>` : '';
+  control.innerHTML = first + values.map(([value, label = labelFor(value)]) => `<option value="${escapeHtml(value)}">${escapeHtml(label)}</option>`).join('');
+  control.value = selected;
+  if (control.selectedIndex < 0) control.selectedIndex = 0;
+}
+
 function populateFilterOptions() {
-  const values = {
-    tool: [...new Set(state.findings.map(item => item.tool))].sort(),
-    category: [...new Set(state.findings.map(item => item.category))].sort(),
-    evidence: [...new Set(state.findings.map(item => item.evidence_tier))].sort(),
-  };
-  const controls = { tool: els.tool, category: els.category, evidence: els.evidence };
-  const allKeys = { tool: 'allTools', category: 'allCategories', evidence: 'allEvidence' };
-  for (const [key, options] of Object.entries(values)) {
-    const selected = controls[key].value;
-    controls[key].innerHTML = `<option value="">${escapeHtml(t(allKeys[key]))}</option>${options.map(value => {
-      const label = key === 'tool' ? (TOOL_LABELS[value] || value) : key === 'category' ? categoryLabel(value) : value;
-      return `<option value="${escapeHtml(value)}">${escapeHtml(label)}</option>`;
-    }).join('')}`;
-    controls[key].value = selected;
+  const unique = list => [...new Set(list.filter(Boolean))].sort().map(value => [value]);
+  fillSelect(els.category, t('allCategories'), unique(state.findings.map(item => item.category)), categoryLabel);
+  fillSelect(els.evidence, t('allEvidence'), unique(state.findings.map(item => item.evidence_tier)), valueLabel);
+  fillSelect(els.impact, t('allImpacts'), ['high', 'medium', 'low'].map(value => [value]), value => t(`impact_${value}`));
+  fillSelect(els.situation, t('allSituations'), unique(state.findings.flatMap(item => item.situations || [])), value => t(`situation_${value}`));
+  // The default order has an empty value so it never shows up in the URL.
+  fillSelect(els.sort, '', [['', t('sort_impact')], ['verified', t('sort_verified')], ['effort', t('sort_effort')]]);
+  for (const button of els.toolToggles.querySelectorAll('[data-tool]')) {
+    const tool = button.dataset.tool;
+    button.querySelector('small').textContent = state.findings.filter(item => !tool || item.tool === tool).length;
   }
 }
 
+function syncToolToggles(tool) {
+  for (const button of els.toolToggles.querySelectorAll('[data-tool]')) {
+    button.setAttribute('aria-pressed', String(button.dataset.tool === tool));
+  }
+  if (tool === 'agy-cli') setToolExtra(true);
+}
+
+function setToolExtra(open) {
+  els.toolExtra.hidden = !open;
+  els.toolMore.setAttribute('aria-expanded', String(open));
+}
+
 function syncFilterControls(filters) {
-  els.query.value = filters.q || '';
-  els.tool.value = filters.tool || '';
-  els.category.value = filters.category || '';
-  els.evidence.value = filters.evidence || '';
+  if (els.query.value.trim() !== filters.q) els.query.value = filters.q;
+  syncToolToggles(filters.tool);
+  for (const key of ['category', 'evidence', 'impact', 'situation', 'sort']) els[key].value = filters[key];
+  if (['category', 'evidence', 'impact', 'situation', 'sort'].some(key => filters[key])) els.moreFilters.open = true;
   els.clearFilters.disabled = !Object.values(filters).some(Boolean);
 }
 
@@ -614,13 +795,41 @@ function findingMatches(finding, filters) {
   if (filters.tool && finding.tool !== filters.tool) return false;
   if (filters.category && finding.category !== filters.category) return false;
   if (filters.evidence && finding.evidence_tier !== filters.evidence) return false;
-  const needle = normalizeSearch(filters.q);
-  if (!needle) return true;
-  const haystack = normalizeSearch([
-    finding.id, finding.title_cs, finding.title_en, finding.one_liner_cs, finding.one_liner_en,
-    finding.tool, finding.category, finding.evidence_tier, finding.copy_paste,
-  ].filter(Boolean).join(' '));
-  return haystack.includes(needle);
+  if (filters.impact && finding.impact !== filters.impact) return false;
+  if (filters.situation && !finding.situations?.includes(filters.situation)) return false;
+  const words = searchWords(filters.q);
+  if (!words.length) return true;
+  let haystack = haystacks.get(finding);
+  if (haystack === undefined) {
+    haystack = foldText([
+      finding.id, finding.title_cs, finding.title_en, finding.one_liner_cs, finding.one_liner_en,
+      finding.tool, TOOL_LABELS[finding.tool], finding.category, finding.evidence_tier, finding.copy_paste,
+      finding.problem, ...[finding.how_to].flat(),
+      finding.problem_cs, ...[finding.how_to_cs].flat(),
+    ].filter(Boolean).join(' '));
+    haystacks.set(finding, haystack);
+  }
+  return words.every(word => haystack.includes(word));
+}
+
+function sortFindings(list, order) {
+  const checked = item => item.applies_to?.verified_on || '';
+  const impact = item => IMPACT_ORDER[item.impact] ?? 1;
+  return [...list].sort((a, b) => {
+    if (order === 'verified') return checked(b).localeCompare(checked(a)) || impact(a) - impact(b);
+    if (order === 'effort') return (a.effort_minutes ?? 999) - (b.effort_minutes ?? 999) || impact(a) - impact(b);
+    return impact(a) - impact(b) || checked(b).localeCompare(checked(a));
+  });
+}
+
+function isStale(date) {
+  return Boolean(date) && (Date.now() - Date.parse(date)) / 86400000 > STALE_AFTER_DAYS;
+}
+
+function formatDate(value) {
+  const date = new Date(`${value}T00:00:00Z`);
+  return Number.isNaN(date.getTime()) ? value
+    : new Intl.DateTimeFormat(state.uiLocale === 'cs' ? 'cs-CZ' : 'en-GB', { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(date);
 }
 
 function evidenceClass(tier) {
@@ -632,30 +841,139 @@ function formatEffort(minutes) {
   return `${minutes} min`;
 }
 
-function renderFindingRow(finding) {
+function renderFindingRow(finding, words = []) {
   const title = finding[state.uiLocale === 'cs' ? 'title_cs' : 'title_en'] || finding.title_en || finding.id;
   const description = finding[state.uiLocale === 'cs' ? 'one_liner_cs' : 'one_liner_en'] || finding.problem || '';
   const href = buildDocHref(`tips/${finding.id}.md`, { locale: state.uiLocale });
   const tool = TOOL_LABELS[finding.tool] || finding.tool;
   const effort = formatEffort(finding.effort_minutes);
-  return `<li class="tip-result">
-    <a class="tip-result-link" href="${escapeHtml(href)}" data-doc="tips/${escapeHtml(finding.id)}.md">
-      <span class="tip-result-main">
-        <span class="tip-result-meta"><span>${escapeHtml(tool)}</span><span aria-hidden="true">·</span><span>${escapeHtml(categoryLabel(finding.category))}</span><span aria-hidden="true">·</span><span>${escapeHtml(finding.id)}</span></span>
-        <strong class="tip-result-title">${escapeHtml(title)}</strong>
-        <span class="tip-result-description">${escapeHtml(description)}</span>
-      </span>
-      <span class="tip-result-aside">
-        <span class="evidence-badge ${evidenceClass(finding.evidence_tier)}">${escapeHtml(finding.evidence_tier)}</span>
-        <span>${escapeHtml([effort, finding.risk].filter(Boolean).join(' · '))}</span>
-      </span>
+  const checked = finding.applies_to?.verified_on;
+  const versions = versionsLabel(finding);
+  const id = escapeHtml(finding.id);
+  const action = (name, label) => `<button class="control row-action" type="button" data-row-action="${name}" data-id="${id}" aria-label="${escapeHtml(`${label}: ${title}`)}">${escapeHtml(label)}</button>`;
+  return `<li class="tip-result" data-id="${id}">
+    <a class="tip-result-link" href="${escapeHtml(href)}" data-doc="tips/${id}.md">
+      <span class="tip-result-meta"><span>${escapeHtml(tool)}</span><span aria-hidden="true">·</span><span>${escapeHtml(categoryLabel(finding.category))}</span><span aria-hidden="true">·</span><span>${escapeHtml(t(`impact_${finding.impact || 'medium'}`))}</span></span>
+      <strong class="tip-result-title">${highlight(title, words)}</strong>
+      <span class="tip-result-description">${highlight(description, words)}</span>
     </a>
+    <div class="tip-result-aside">
+      <span class="evidence-badge ${evidenceClass(finding.evidence_tier)}">${escapeHtml(valueLabel(finding.evidence_tier))}</span>
+      ${checked ? `<span class="tip-checked">${escapeHtml(t('checkedOn', { date: formatDate(checked) }))}</span>` : ''}
+      ${versions ? `<span class="tip-checked">${escapeHtml(t('versions', { value: versions }))}</span>` : ''}
+      ${isStale(checked) ? `<span class="tip-stale">${escapeHtml(t('stale'))}</span>` : ''}
+      <span>${escapeHtml([effort && t('effortIn', { value: effort }), finding.risk && t('riskIn', { value: valueLabel(finding.risk) })].filter(Boolean).join(' · '))}</span>
+    </div>
+    <div class="tip-result-actions">${finding.copy_paste ? action('command', t('copyCommand')) : ''}${action('link', t('copyLink'))}</div>
   </li>`;
 }
 
-function renderLibrary() {
+async function handleRowAction(button) {
+  const finding = state.findingsById.get(button.dataset.id);
+  if (!finding) return;
+  const isLink = button.dataset.rowAction === 'link';
+  const value = isLink
+    ? new URL(buildDocHref(`tips/${finding.id}.md`, { locale: state.uiLocale }), location.href).href
+    : finding.copy_paste;
+  try {
+    await copyText(value);
+    button.style.minWidth = `${button.getBoundingClientRect().width}px`; // the shorter label must not move its neighbour
+    button.dataset.state = 'copied';
+    button.textContent = t('copied');
+    announce(t(isLink ? 'linkCopied' : 'commandCopied'));
+  } catch {
+    button.textContent = t('copyFailed');
+    announce(t(isLink ? 'linkCopyFailed' : 'copyFailed'));
+  }
+  clearTimeout(button.resetTimer);
+  button.resetTimer = setTimeout(() => {
+    delete button.dataset.state;
+    button.style.minWidth = '';
+    button.textContent = t(isLink ? 'copyLink' : 'copyCommand');
+  }, 1600);
+}
+
+// Motion only decorates finished content: nothing is hidden while it waits for an animation.
+function rowsInView() {
+  const rows = [];
+  for (const row of els.results.querySelectorAll('.tip-result')) {
+    const { top, bottom } = row.getBoundingClientRect();
+    if (top > innerHeight) break;
+    if (bottom > 0) rows.push({ row, top });
+  }
+  return rows;
+}
+
+function visibleRowTops() {
+  return new Map(reducedMotion.matches ? [] : rowsInView().map(({ row, top }) => [row.dataset.id, top]));
+}
+
+function animateRows(before) {
+  if (reducedMotion.matches) return;
+  for (const { row, top } of rowsInView()) {
+    const from = before.get(row.dataset.id);
+    if (from === undefined) row.animate([{ opacity: .15, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: EASE_OUT });
+    else if (Math.abs(from - top) > 1) row.animate([{ transform: `translateY(${from - top}px)` }, { transform: 'none' }], { duration: 360, easing: EASE_OUT });
+  }
+}
+
+// Sections rise once, when their top edge first scrolls in. What is on screen at load stays still.
+const revealed = new WeakSet();
+const revealObserver = new IntersectionObserver(entries => {
+  let order = 0;
+  for (const { target, isIntersecting, boundingClientRect } of entries) {
+    const firstCheck = !revealed.has(target);
+    revealed.add(target);
+    if (!isIntersecting) continue;
+    revealObserver.unobserve(target);
+    if (firstCheck || reducedMotion.matches || boundingClientRect.top < innerHeight / 2) continue;
+    target.animate([{ opacity: 0, transform: 'translateY(28px)' }, { opacity: 1, transform: 'none' }], { duration: 620, delay: 70 * order++, easing: EASE_OUT, fill: 'backwards' });
+  }
+});
+
+function observeSections() {
+  for (const element of document.querySelectorAll('.start-here > :is(h2, .eyebrow), .start-card, .section-heading-row, .filter-panel, .guide-link, .methodology-note, .soundtrack-note')) {
+    if (!revealed.has(element)) revealObserver.observe(element);
+  }
+}
+
+// Hero illustration: a context window filled by a whole repository, then by a targeted search.
+let contextTimers = [];
+
+function setContextMode(mode) {
+  els.contextDemo.dataset.mode = mode;
+  for (const button of els.contextDemo.querySelectorAll('[data-context-mode]')) button.setAttribute('aria-pressed', String(button.dataset.contextMode === mode));
+  for (const line of els.contextDemo.querySelectorAll('[data-log]')) line.setAttribute('aria-hidden', String(line.dataset.log !== mode));
+}
+
+function stopContextIntro() {
+  contextTimers.forEach(clearTimeout);
+  contextTimers = [];
+}
+
+function setupContextDemo() {
+  els.contextDemo.addEventListener('click', event => {
+    const mode = event.target.closest('[data-context-mode]')?.dataset.contextMode;
+    if (!mode) return;
+    stopContextIntro();
+    setContextMode(mode);
+  });
+  // Plays once, under five seconds, and only while it is on screen.
+  const intro = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    intro.disconnect();
+    if (reducedMotion.matches) return;
+    contextTimers = [setTimeout(setContextMode, 500, 'wide'), setTimeout(setContextMode, 3300, 'focused')];
+  }, { threshold: .6 });
+  intro.observe(els.contextDemo);
+  els.contextDemo.addEventListener('focusin', stopContextIntro);
+}
+
+function renderLibrary({ animate = false } = {}) {
   const filters = currentFilters();
   syncFilterControls(filters);
+  renderStartHere();
+  observeSections();
   if (state.findingsError) {
     els.results.setAttribute('aria-busy', 'false');
     els.resultSummary.textContent = t('findingsUnavailable');
@@ -663,7 +981,7 @@ function renderLibrary() {
     return;
   }
 
-  const filtered = state.findings.filter(finding => findingMatches(finding, filters));
+  const filtered = sortFindings(state.findings.filter(finding => findingMatches(finding, filters)), filters.sort);
   els.results.setAttribute('aria-busy', 'false');
   els.resultSummary.textContent = t('resultOf', { shown: filtered.length, total: state.findings.length });
   els.clearFilters.disabled = !Object.values(filters).some(Boolean);
@@ -671,7 +989,10 @@ function renderLibrary() {
   if (!filtered.length) {
     els.results.innerHTML = `<li class="result-empty"><h3>${escapeHtml(t('noResults'))}</h3><p>${escapeHtml(t('noResultsBody'))}</p><button class="control" type="button" data-action="clear-filters">${escapeHtml(t('clearFilters'))}</button></li>`;
   } else {
-    els.results.innerHTML = filtered.map(renderFindingRow).join('');
+    const words = searchWords(filters.q);
+    const before = visibleRowTops();
+    els.results.innerHTML = filtered.map(finding => renderFindingRow(finding, words)).join('');
+    if (animate) animateRows(before);
   }
 
   clearTimeout(state.filterAnnouncementTimer);
@@ -686,22 +1007,31 @@ function updateFilterUrl() {
   url.searchParams.set('view', 'library');
   url.searchParams.set('lang', state.uiLocale);
   url.searchParams.delete('focus');
-  const values = { q: els.query.value.trim(), tool: els.tool.value, category: els.category.value, evidence: els.evidence.value };
+  const values = {
+    q: els.query.value.trim(), tool: url.searchParams.get('tool') || '',
+    ...Object.fromEntries(['category', 'evidence', 'impact', 'situation', 'sort'].map(key => [key, els[key].value])),
+  };
   for (const [key, value] of Object.entries(values)) {
     if (value) url.searchParams.set(key, value);
     else url.searchParams.delete(key);
   }
   history.replaceState(null, '', url);
   state.route = parseRoute();
-  renderLibrary();
+  renderLibrary({ animate: true });
+}
+
+function setToolFilter(tool) {
+  const url = new URL(location.href);
+  if (tool) url.searchParams.set('tool', tool);
+  else url.searchParams.delete('tool');
+  history.replaceState(null, '', url);
+  updateFilterUrl();
 }
 
 function clearFilters({ focus = true } = {}) {
   els.query.value = '';
-  els.tool.value = '';
-  els.category.value = '';
-  els.evidence.value = '';
-  updateFilterUrl();
+  for (const key of ['category', 'evidence', 'impact', 'situation', 'sort']) els[key].value = '';
+  setToolFilter('');
   if (focus) els.query.focus();
 }
 
@@ -893,9 +1223,9 @@ function renderMarkdown(markdown, base, { tipMode = false, skipFirstH1 = false }
     list = null;
   };
   const flush = () => { flushParagraph(); closeList(); };
-  const headingHtml = (level, rawLabel, attributes = '') => {
+  const headingHtml = (level, rawLabel, attributes = '', anchorLabel = rawLabel) => {
     const text = stripInlineMarkdown(rawLabel);
-    const id = slugger.slug(text);
+    const id = slugger.slug(stripInlineMarkdown(anchorLabel));
     headings.push({ level, text, id });
     lastHeading = text;
     const anchor = level > 1 ? `<a class="heading-anchor" href="${escapeHtml(buildDocHref(base, { locale: state.uiLocale, fragment: id }))}" data-section="${escapeHtml(id)}" aria-label="${escapeHtml(t('sectionLink', { title: text }))}">#</a>` : '';
@@ -938,10 +1268,10 @@ function renderMarkdown(markdown, base, { tipMode = false, skipFirstH1 = false }
       const labeled = line.match(/^\*\*([^*]+)\*\*\s*(?:—|-|:)\s*(.+)$/);
       const standalone = line.match(/^\*\*([^*]+)\*\*\s*$/);
       const label = labeled?.[1] || standalone?.[1];
-      if (label && TIP_SECTION_LABELS.has(label)) {
+      if (label && (TIP_SECTION_LABELS.has(label) || TIP_SECTION_IDS.has(label))) {
         flush();
         const languageAttribute = label === 'In Czech' ? ' lang="en"' : '';
-        output.push(headingHtml(2, label, languageAttribute));
+        output.push(headingHtml(2, label, languageAttribute, TIP_SECTION_IDS.get(label) || label));
         if (labeled?.[2]) output.push(`<p${label === 'In Czech' ? ' lang="cs"' : ''}>${inlineMarkdown(labeled[2], base)}</p>`);
         index++;
         continue;
@@ -1010,7 +1340,7 @@ function tipHeader(metadata, finding, fallbackTitle) {
   const title = localeTitle || fallbackTitle || metadata.id || t('tip');
   const evidence = finding?.evidence_tier || metadata.evidence || 'UNVERIFIED';
   const explanationKey = evidence === 'VERIFIED' ? 'verifiedExplanation' : evidence === 'REPORTED' ? 'reportedExplanation' : 'unverifiedExplanation';
-  const applies = metadata.applies_from || finding?.applies_to?.tool_versions || 'N/A';
+  const applies = versionsLabel(finding) || metadata.applies_from || 'N/A';
   const verified = metadata.verified || finding?.applies_to?.verified_on || 'N/A';
   const effort = metadata.effort || formatEffort(finding?.effort_minutes) || 'N/A';
   const savings = metadata.savings || finding?.savings?.type || 'N/A';
@@ -1024,15 +1354,15 @@ function tipHeader(metadata, finding, fallbackTitle) {
     [t('appliesFrom'), applies],
     [t('verifiedOn'), verified],
     [t('effort'), effort],
-    [t('savings'), savings],
-    [t('risk'), risk],
+    [t('savings'), valueLabel(savings)],
+    [t('risk'), valueLabel(risk)],
   ];
   return {
     title,
     html: `<header class="tip-header" lang="${state.uiLocale}">
       <p class="tip-breadcrumb"><span>${escapeHtml(tool)}</span><span aria-hidden="true">/</span><span>${escapeHtml(category)}</span></p>
       <h1>${escapeHtml(title)}</h1>
-      <div class="tip-status-row"><span class="evidence-badge ${evidenceClass(evidence)}">${escapeHtml(evidence)}</span><span class="tip-status-copy">${escapeHtml(t(explanationKey))}</span></div>
+      <div class="tip-status-row"><span class="evidence-badge ${evidenceClass(evidence)}">${escapeHtml(valueLabel(evidence))}</span><span class="tip-status-copy">${escapeHtml(t(explanationKey))}</span>${isStale(finding?.applies_to?.verified_on) ? `<span class="tip-status-copy">${escapeHtml(t('stale'))}</span>` : ''}</div>
       <dl class="tip-metadata">${items.map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}</dl>
     </header>`,
   };
@@ -1067,7 +1397,7 @@ function renderCurrentDocument() {
     els.content.innerHTML = html;
     els.content.setAttribute('aria-busy', 'false');
     els.root.lang = state.currentDocumentLanguage;
-    els.rawLink.href = state.currentDocPath.split('/').map(encodeURIComponent).join('/');
+    els.rawLink.href = documentFile(state.currentDocPath).split('/').map(encodeURIComponent).join('/');
     els.documentType.textContent = typeLabel(documentInfo(state.currentDocPath).type);
     document.title = `${title} · AI HITCH`;
     updateHeaderContext();
@@ -1099,7 +1429,8 @@ async function loadDocument(path) {
   els.content.lang = documentLanguage(safePath);
   els.content.setAttribute('aria-busy', 'true');
   els.content.innerHTML = `<div class="document-loading" role="status"><span class="spinner" aria-hidden="true"></span><span>${escapeHtml(t('loadingDocument'))}</span></div>`;
-  els.rawLink.href = safePath.split('/').map(encodeURIComponent).join('/');
+  const file = documentFile(safePath);
+  els.rawLink.href = file.split('/').map(encodeURIComponent).join('/');
   renderToc([]);
 
   const requestId = ++state.requestId;
@@ -1107,16 +1438,16 @@ async function loadDocument(path) {
   state.abortController = new AbortController();
 
   try {
-    let raw = state.docCache.get(safePath);
+    let raw = state.docCache.get(file);
     if (raw == null) {
-      const response = await fetch(safePath, { cache: 'no-cache', signal: state.abortController.signal });
+      const response = await fetch(file, { cache: 'no-cache', signal: state.abortController.signal });
       if (!response.ok) {
         const error = new Error(`${response.status} ${response.statusText}`);
         error.status = response.status;
         throw error;
       }
       raw = await response.text();
-      state.docCache.set(safePath, raw);
+      state.docCache.set(file, raw);
     }
     if (requestId !== state.requestId) return;
     state.currentRaw = raw;
@@ -1221,7 +1552,7 @@ function updateScrollState() {
     .filter(item => item.element);
   if (!sectionHeadings.length) return;
   let active = sectionHeadings[0];
-  const threshold = headerHeight + 32;
+  const threshold = headerHeight + 88; // jumped-to headings stop 5rem under the header
   for (const heading of sectionHeadings) {
     if (heading.element.getBoundingClientRect().top <= threshold) active = heading;
     else break;
@@ -1310,7 +1641,7 @@ async function renderRoute() {
     els.root.lang = state.uiLocale;
     renderLibrary();
     updateHeaderContext();
-    document.title = `${t('library')} · AI HITCH`;
+    document.title = `${state.uiLocale === 'cs' ? 'Levnější CLI sessions' : 'Cheaper CLI Sessions'} · AI HITCH`;
     if (!state.route.focusSearch && !state.focusSearchAfterRoute) window.scrollTo({ top: 0, behavior: 'auto' });
     if (state.route.focusSearch || state.focusSearchAfterRoute) requestAnimationFrame(() => els.query.focus());
     if (state.focusMainAfterRoute) requestAnimationFrame(() => els.main.focus({ preventScroll: true }));
@@ -1337,6 +1668,9 @@ document.addEventListener('click', event => {
   const codeButton = event.target.closest('[data-copy-code]');
   if (codeButton) { handleCodeCopy(codeButton); return; }
 
+  const rowButton = event.target.closest('[data-row-action]');
+  if (rowButton) { handleRowAction(rowButton); return; }
+
   const action = event.target.closest('[data-action]')?.dataset.action;
   if (action === 'clear-filters') { clearFilters(); return; }
   if (action === 'retry-findings') {
@@ -1346,7 +1680,7 @@ document.addEventListener('click', event => {
     return;
   }
   if (action === 'retry-document' && state.currentDocPath) {
-    state.docCache.delete(state.currentDocPath);
+    state.docCache.delete(documentFile(state.currentDocPath));
     loadDocument(state.currentDocPath);
     return;
   }
@@ -1383,7 +1717,7 @@ els.drawerClose.addEventListener('click', () => closeNavigation());
 els.backdrop.addEventListener('click', () => closeNavigation());
 els.themeToggle.addEventListener('click', cycleTheme);
 els.copySectionLink.addEventListener('click', copyCurrentSectionLink);
-els.backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+els.backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' }));
 document.querySelector('.skip-link').addEventListener('click', () => {
   requestAnimationFrame(() => els.main.focus({ preventScroll: true }));
 });
@@ -1400,7 +1734,14 @@ els.query.addEventListener('compositionend', () => {
 els.query.addEventListener('input', () => {
   if (!state.isComposingSearch) updateFilterUrl();
 });
-for (const select of [els.tool, els.category, els.evidence]) select.addEventListener('change', updateFilterUrl);
+for (const select of [els.category, els.evidence, els.impact, els.situation, els.sort]) select.addEventListener('change', updateFilterUrl);
+els.filterForm.addEventListener('submit', event => event.preventDefault());
+els.toolToggles.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  if (button === els.toolMore) setToolExtra(els.toolExtra.hidden);
+  else setToolFilter(button.dataset.tool);
+});
 els.clearFilters.addEventListener('click', () => clearFilters());
 
 document.addEventListener('keydown', event => {
@@ -1441,6 +1782,8 @@ async function init() {
   applyTheme(els.root.dataset.themePreference || 'system');
   applyStaticTranslations();
   syncNavigationMode();
+  setupContextDemo();
+  els.moreFilters.open = wideFilters.matches;
   history.scrollRestoration = 'manual';
   await loadFindings();
   await renderRoute();

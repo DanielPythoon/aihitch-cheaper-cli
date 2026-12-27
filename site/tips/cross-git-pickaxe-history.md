@@ -4,7 +4,7 @@ tool: cross-tool
 category: reading-strategy
 evidence: VERIFIED
 applies_from: "git 2.x (checked on 2.54.0)"
-verified: 2026-11-30
+verified: 2026-12-27
 effort: 2 min
 savings: unquantified
 risk: low
@@ -41,4 +41,4 @@ git show <commit> -- <file>
 
 **Sources**
 
-- [git-log documentation](https://git-scm.com/docs/git-log), tier A, accessed 2026-11-30
+- [git-log documentation](https://git-scm.com/docs/git-log), tier A, accessed 2026-12-27

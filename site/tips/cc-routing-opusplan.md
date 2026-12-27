@@ -3,8 +3,8 @@ id: cc-routing-opusplan
 tool: claude-code
 category: model-routing
 evidence: VERIFIED
-applies_from: "Claude Code 2.1.332"
-verified: 2026-11-29
+applies_from: "Claude Code 2.1.354+ (resolves to Opus 5.6 and Sonnet 5.6 on the Anthropic API)"
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -39,5 +39,5 @@ claude --model opusplan
 
 **Sources**
 
-- [Configure models](https://code.claude.com/docs/en/model-config), tier A, accessed 2026-11-29
-- [Prompt caching in Claude Code](https://code.claude.com/docs/en/prompt-caching), tier A, accessed 2026-11-29
+- [Configure models](https://code.claude.com/docs/en/model-config), tier A, accessed 2026-12-27
+- [Prompt caching in Claude Code](https://code.claude.com/docs/en/prompt-caching), tier A, accessed 2026-12-27

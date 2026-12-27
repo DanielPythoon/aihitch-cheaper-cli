@@ -4,7 +4,7 @@ tool: claude-code
 category: tool-layer
 evidence: VERIFIED
 applies_from: "Claude Code 2.1.332"
-verified: 2026-11-29
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -41,5 +41,5 @@ gh auth status
 
 **Sources**
 
-- [Manage costs effectively](https://code.claude.com/docs/en/costs), tier A, accessed 2026-11-29
-- [Connect Claude Code to tools via MCP](https://code.claude.com/docs/en/mcp), tier A, accessed 2026-11-29
+- [Manage costs effectively](https://code.claude.com/docs/en/costs), tier A, accessed 2026-12-27
+- [Connect Claude Code to tools via MCP](https://code.claude.com/docs/en/mcp), tier A, accessed 2026-12-27

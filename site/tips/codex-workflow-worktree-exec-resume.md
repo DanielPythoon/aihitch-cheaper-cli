@@ -4,7 +4,7 @@ tool: codex-cli
 category: workflow
 evidence: VERIFIED
 applies_from: "Codex CLI 0.166.0–0.172.0"
-verified: 2026-11-29
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -40,7 +40,7 @@ codex exec --output-schema schema.json -o result.json 'Audit diff'
 
 **Sources**
 
-- [Codex worktrees](https://learn.chatgpt.com/docs/environments/git-worktrees), tier A, accessed 2026-11-29
-- [Codex code review](https://learn.chatgpt.com/docs/code-review), tier A, accessed 2026-11-29
-- [Codex non-interactive mode](https://learn.chatgpt.com/docs/non-interactive-mode), tier A, accessed 2026-11-29
-- [Codex CLI releases](https://github.com/openai/codex/releases), tier A, accessed 2026-11-29
+- [Codex worktrees](https://learn.chatgpt.com/docs/environments/git-worktrees), tier A, accessed 2026-12-27
+- [Codex code review](https://learn.chatgpt.com/docs/code-review), tier A, accessed 2026-12-27
+- [Codex non-interactive mode](https://learn.chatgpt.com/docs/non-interactive-mode), tier A, accessed 2026-12-27
+- [Codex CLI releases](https://github.com/openai/codex/releases), tier A, accessed 2026-12-27

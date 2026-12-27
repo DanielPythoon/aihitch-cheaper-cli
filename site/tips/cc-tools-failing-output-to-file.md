@@ -4,7 +4,7 @@ tool: claude-code
 category: tool-layer
 evidence: VERIFIED
 applies_from: "Claude Code 2.1.332"
-verified: 2026-11-30
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -40,5 +40,5 @@ npm test > .claude-test.log 2>&1; echo "exit=$?"; grep -nE 'FAIL|Error|error:' .
 
 **Sources**
 
-- [Claude Code tools reference](https://code.claude.com/docs/en/tools-reference), tier A, accessed 2026-11-30
-- [Manage costs effectively](https://code.claude.com/docs/en/costs), tier A, accessed 2026-11-30
+- [Claude Code tools reference](https://code.claude.com/docs/en/tools-reference), tier A, accessed 2026-12-27
+- [Manage costs effectively](https://code.claude.com/docs/en/costs), tier A, accessed 2026-12-27

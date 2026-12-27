@@ -4,7 +4,7 @@ tool: claude-code
 category: cache-economics
 evidence: VERIFIED
 applies_from: "Claude Code 2.1.238"
-verified: 2026-08-21
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -39,4 +39,4 @@ title_cs: "Před paralelním fan-outem nejdřív zahřej společný context"
 
 **Sources**
 
-- [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching), tier A, accessed 2026-08-21
+- [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching), tier A, accessed 2026-12-27

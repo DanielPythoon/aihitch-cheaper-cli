@@ -4,7 +4,7 @@ tool: codex-cli
 category: reasoning-budget
 evidence: VERIFIED
 applies_from: "Codex CLI 0.149.0"
-verified: 2026-08-21
+verified: 2026-12-27
 effort: 5 min
 savings: benchmarked
 risk: low
@@ -17,7 +17,7 @@ title_cs: "Přizpůsob reasoning effort obtížnosti úkolu"
 
 **In Czech**: Low měl v zaznamenaném lookupu menší output; před tvrzením o úspoře ověř kvalitu.
 
-**Why it works**: model_reasoning_effort controls the model's reasoning budget and can be overridden per invocation.
+**Why it works**: model_reasoning_effort controls the model's reasoning budget. Set it in config.toml or a profile; from 0.180 codex exec and codex review also take --effort. The -c form is deprecated since 0.175 but still accepted for this key.
 
 **Do this**
 
@@ -26,7 +26,11 @@ title_cs: "Přizpůsob reasoning effort obtížnosti úkolu"
 3. Escalate only when low fails the rubric.
 
 ```text
-codex exec -c model_reasoning_effort="low" --json 'YOUR FIXED TASK'
+# config.toml
+model_reasoning_effort = "low"
+
+# one run, Codex 0.180+
+codex exec --effort low --json 'YOUR FIXED TASK'
 ```
 
 **What it costs you**: Hard architecture or debugging tasks may need higher effort.
@@ -39,5 +43,7 @@ codex exec -c model_reasoning_effort="low" --json 'YOUR FIXED TASK'
 
 **Sources**
 
-- [Codex configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference), tier A, accessed 2026-08-21
-- [Codex non-interactive mode](https://learn.chatgpt.com/docs/non-interactive-mode), tier A, accessed 2026-08-21
+- [Codex configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference), tier A, accessed 2026-12-27
+- [Codex non-interactive mode](https://learn.chatgpt.com/docs/non-interactive-mode), tier A, accessed 2026-12-27
+- [Codex CLI 0.180.0 release notes](https://github.com/openai/codex/releases/tag/rust-v0.180.0), tier A, accessed 2026-12-27
+- [Codex CLI 0.175.0 release notes](https://github.com/openai/codex/releases/tag/rust-v0.175.0), tier A, accessed 2026-12-27

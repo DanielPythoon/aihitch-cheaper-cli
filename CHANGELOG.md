@@ -1,5 +1,26 @@
 # Changelog
 
+## Unreleased (2.0.0)
+
+- New library intro: a larger two-line headline and an interactive context window illustration (whole repo against targeted search): made-up files with bars and one fill meter. It shows no numbers and is labelled as an illustration.
+- Motion: sections rise once on scroll, rows glide when filters change, buttons confirm copying. Transform and opacity only, content is never hidden while waiting, and `prefers-reduced-motion` turns all of it off.
+- Fixed in the reader: list numbers and bullets are back, and the contents list marks the section you jumped to. The page no longer jumps while the "Start here" block loads.
+- The older cards were checked again against official documentation, changelogs and local CLI help on 2026-12-27. 84 of 85 got the new date; `codex-reading-skeleton` keeps its old one. Fixed: the Codex subagent cap key, the autocompact description, the wording of one study, three broken contradiction lists, subagent model precedence in Claude Code, the Antigravity `/compact` argument and subagent model tiers, an unsupported Codex service tier and a `jq` filter that failed.
+- Card snippets were tested without model calls: TOML against Codex strict config and Vibe, JSON, shell syntax, hook scripts, git commands and CLI flags.
+- Text links in the reader have 44 px touch targets on desktop too.
+- The counter now shows cards added in 2.0 (computed from data) instead of every card of new origin.
+- Czech interface: version notes, categories, evidence, risk and savings type are translated.
+- All 155 tip cards are available in Czech (detail, list and search). Code blocks, commands and source titles are shared with the English cards; `scripts/check.mjs` fails when a translation is missing or the code blocks differ.
+- New social preview image in the section palette.
+- Redesign of the library in a Mistral-inspired palette, light and dark. No external fonts or scripts, no new CSP needs.
+- Search matches all words in any order and also reads the problem and the steps; matches are highlighted.
+- Tool toggles (Antigravity under "More"), filters for impact and situation, sorting, a "Start here" block, copy command and copy link in the list, and a check date with a 90 day warning. New URL parameters: `impact`, `situation`, `sort`; `view`, `lang`, `doc`, `q`, `tool`, `category` and `evidence` work as before.
+- Mistral Vibe added as a tool: 29 cards. New cards for Claude Code (12), Codex CLI (8) and across tools (4). The library has 155 cards.
+- New "Start here" guides (CS and EN): first five steps, comparison table, recipes and rule files.
+- Fixed: subagent concurrency default, effort and cache notes for newer models, deprecated Codex `-c` usage, and the `[profiles.local]` snippet that current Codex refuses.
+- Merged three duplicate cards; old links redirect.
+- No new savings measurements.
+
 ## 2026-12-14, v1.1.3
 
 - SEO: removed the `hreflang` alternates (cs, en, x-default). They pointed to `?lang=` URLs that serve the same HTML as the canonical page, so they marked duplicates.

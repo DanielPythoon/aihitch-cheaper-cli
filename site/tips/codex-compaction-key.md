@@ -3,8 +3,8 @@ id: codex-compaction-key
 tool: codex-cli
 category: context-hygiene
 evidence: VERIFIED
-applies_from: "Codex CLI 0.149.0"
-verified: 2026-08-21
+applies_from: "Codex CLI 0.180.0"
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -17,7 +17,7 @@ title_cs: "Použij skutečný klíč pro compaction a nevymýšlej magický limi
 
 **In Czech**: Dokumentovaný klíč je model_auto_compact_token_limit, ne auto_compact_limit.
 
-**Why it works**: Codex exposes the limit and its total/body_after_prefix scope in current config reference.
+**Why it works**: Codex exposes the limit and its total/body_after_prefix scope, and model_post_turn_compact_threshold_percent for compaction after a final answer (see codex-context-post-turn-compact).
 
 **Do this**
 
@@ -43,108 +43,9 @@ title_cs: "Použij skutečný klíč pro compaction a nevymýšlej magický limi
 
 **Contradictions resolved**
 
-- T
-- h
-- e
--  
-- s
-- e
-- e
-- d
--  
-- n
-- a
-- m
-- e
-- d
--  
-- a
-- u
-- t
-- o
-- _
-- c
-- o
-- m
-- p
-- a
-- c
-- t
-- _
-- l
-- i
-- m
-- i
-- t
-- ;
--  
-- c
-- u
-- r
-- r
-- e
-- n
-- t
--  
-- p
-- r
-- i
-- m
-- a
-- r
-- y
--  
-- d
-- o
-- c
-- u
-- m
-- e
-- n
-- t
-- a
-- t
-- i
-- o
-- n
--  
-- u
-- s
-- e
-- s
--  
-- m
-- o
-- d
-- e
-- l
-- _
-- a
-- u
-- t
-- o
-- _
-- c
-- o
-- m
-- p
-- a
-- c
-- t
-- _
-- t
-- o
-- k
-- e
-- n
-- _
-- l
-- i
-- m
-- i
-- t
-- .
+- The seed named auto_compact_limit; current primary documentation uses model_auto_compact_token_limit.
 
 **Sources**
 
-- [Codex configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference), tier A, accessed 2026-08-21
+- [Codex configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference), tier A, accessed 2026-12-27
+- [Codex config schema (rust-v0.180.0)](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/config.schema.json), tier A, accessed 2026-12-27

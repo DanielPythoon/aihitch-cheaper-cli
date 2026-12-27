@@ -4,7 +4,7 @@ tool: codex-cli
 category: reasoning-budget
 evidence: VERIFIED
 applies_from: "Codex CLI 0.166.0"
-verified: 2026-11-30
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -41,5 +41,5 @@ max_goal_token_budget = 400000
 
 **Sources**
 
-- [Codex source: config_toml.rs (rust-v0.166.0)](https://github.com/openai/codex/blob/rust-v0.166.0/codex-rs/config/src/config_toml.rs), tier A, accessed 2026-11-30
-- [Codex source: goal budget validation (rust-v0.166.0)](https://github.com/openai/codex/blob/rust-v0.166.0/codex-rs/ext/goal/src/api.rs), tier A, accessed 2026-11-30
+- [Codex source: config_toml.rs (rust-v0.166.0)](https://github.com/openai/codex/blob/rust-v0.166.0/codex-rs/config/src/config_toml.rs), tier A, accessed 2026-12-27
+- [Codex source: goal budget validation (rust-v0.166.0)](https://github.com/openai/codex/blob/rust-v0.166.0/codex-rs/ext/goal/src/api.rs), tier A, accessed 2026-12-27

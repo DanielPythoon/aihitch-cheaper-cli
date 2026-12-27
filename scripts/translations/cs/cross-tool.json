@@ -1,0 +1,107 @@
+{
+"cross-measure-correct-solve": {
+ "problem": "Snímky obrazovky s počty tokenů odměňují krátké běhy, i když neprojdou akceptačními testy.",
+ "mechanism": "Pevná kritéria hodnocení dělají z kvality součást jmenovatele a brání falešným úsporám.",
+ "how_to": ["Zmraz úlohu, testovací projekt, verzi a konfiguraci.", "Výchozí i změněnou variantu spusť aspoň třikrát.", "Zveřejni medián, rozpětí, údaje o cache a správnost."],
+ "verify": "Nech druhého hodnotitele použít stejná akceptační kritéria, aniž by věděl, o kterou variantu jde.",
+ "tradeoffs": ["Pořádný benchmark stojí čas a placenou nebo omezenou kapacitu.", "Pevný testovací projekt nemusí platit pro produkční repozitáře."]
+},
+"cross-ccusage": {
+ "problem": "Vestavěné přehledy stačí na jednu session, ale na trendy a týmové audity jsou nepohodlné.",
+ "mechanism": "ccusage zpracovává lokální záznamy o spotřebě a aplikuje cenové tabulky; je to užitečná telemetrie, ale ne závazné účtování.",
+ "how_to": ["Než ho pustíš na citlivé logy, připni verzi balíčku a zkontroluj ho.", "Porovnej jeho tabulku cen modelů s aktuálním ceníkem dodavatele.", "Každou dolarovou částku označ jako odhad."],
+ "verify": "Vzorový běh porovnej s nativními údaji o spotřebě v JSON a s aktuálními oficiálními cenami.",
+ "tradeoffs": ["Je to software třetí strany, který čte lokální logy.", "Ceny a schémata logů mohou za změnami dodavatele zaostávat."]
+},
+"cross-router-caution": {
+ "problem": "Články o nákladech vydávají výměnu providera za neškodnou úpravu konfigurace.",
+ "mechanism": "Routery přeposílají provoz kompatibilní s API a přidávají další hranici důvěry, kompatibility a pravidel.",
+ "how_to": ["Zkontroluj podmínky dodavatele i zaměstnavatele pro přesnou cestu dat.", "Projdi zdrojový kód, nasazení, logování a ukládání přihlašovacích údajů.", "Dokud není prokázaná kompatibilita, používej jen na repozitáře bez citlivých dat."],
+ "verify": "Potvrď umístění dat, dobu uchovávání, rozsah přihlašovacích údajů, identitu modelu, kompatibilitu volání nástrojů a auditovaný postup návratu zpět.",
+ "tradeoffs": ["Možné úspory u providera přinášejí rizika pro soukromí, podmínky služby, spolehlivost a chování modelu."],
+ "contradictions": ["Projekt dokumentuje funkce směrování a nákladů; nedokazuje, že každá kombinace providera a účtu je v souladu s pravidly nebo levnější na jeden správný výsledek."]
+},
+"cross-handoff-file": {
+ "problem": "Předávky mezi nástroji často zdvojují historii chatu a přitom vynechají skutečný stav repozitáře.",
+ "mechanism": "Strukturovaný soubor nese jen cíl, rozhodnutí, změněné soubory, testy a další kroky.",
+ "how_to": ["Piš fakta, ne přepis konverzace.", "Uveď jeden příkaz, který ověří stav, aby ho mohlo zkontrolovat kterékoli ze tří CLI.", "Uveď odkazy na soubory a padající příkazy.", "Přijímající agent ať před akcí ověří stav gitu a worktree."],
+ "verify": "Spusť čistou session z předávky a potvrď, že dokáže správně popsat úlohu i stav repozitáře.",
+ "tradeoffs": ["Špatná předávka může vynechat nevyslovená omezení."]
+},
+"cross-no-naive-truncation": {
+ "problem": "Nástroje na zmenšování tokenů se často hodnotí podle odstraněných bajtů místo podle účtovaného provozu a přesnosti úlohy.",
+ "mechanism": "Párová studie celého průběhu (2 848 analyzovaných běhů) zjistila, že 38% snížení surového výstupu nástrojů provázela o 6,8 % vyšší účtovaná cena a na její podmnožině SWE-bench Go i nižší úspěšnost záplat.",
+ "how_to": ["Zachovej stabilní prefixy a rozhodující doklady.", "Měř účtované zápisy a čtení z cache i opakování.", "Zmenšovače, které neprojdou kritérii správnosti, odmítni."],
+ "verify": "Zopakuj to na svém repozitáři; procenta z článku nezobecňuj nad rámec jeho 103 úloh a sedmi repozitářů.",
+ "tradeoffs": ["Výběrové filtrování zůstává užitečné, když zachová příčinné doklady i strukturu cache."],
+ "anti_pattern": "Naivní ořezávání dosáhlo v citované studii méně surových tokenů, ale vyšší párové účtované ceny."
+},
+"cross-parallel-small-batches": {
+ "problem": "Velké rodiny agentů optimalizují rychlost a přitom skrývají souhrnnou spotřebu.",
+ "mechanism": "Obě CLI používají oddělené kontexty subagentů; zahřívání cache a limity souběhu způsobují, že cena neroste lineárně.",
+ "how_to": ["Děl práci podle nezávislých oblastí dokazování, ne podle libovolného počtu souborů.", "Kde to jde, zahřej sdílené prefixy.", "Omez souběh a sečti spotřebu všech workerů."],
+ "verify": "Porovnej souhrnnou cenu nebo kredity, skutečný čas, duplicitně čtené soubory a kvalitu přijatého výsledku s postupným provedením.",
+ "tradeoffs": ["Malé dávky mohou být pomalejší než maximální rozvětvení."],
+ "anti_pattern": "Paralelizace závislé práce zdvojuje kontext a vytváří tahy na slučování a sjednocování."
+},
+"cross-git-pickaxe-history": {
+ "problem": "Když se agenta zeptáš, proč nebo kdy se kód změnil, listuje logy a diffy a plní kontext nesouvisející historií.",
+ "mechanism": "-S<string> vypíše commity, které mění počet výskytů řetězce; -G<regex> vypíše commity, jejichž řádky diffu odpovídají regulárnímu výrazu. V kombinaci s --oneline a cestou má odpověď pár řádků a podrobnosti dá git show na jeden commit.",
+ "how_to": ["Požádej agenta, aby otázky na historii začínal přes git log -S nebo -G.", "Když to jde, omez hledání na cestu.", "Přes git show otevři jen odpovídající commit."],
+ "verify": "Zeptej se, kdy přibyl známý řetězec, a zkontroluj, že agent dojde ke správnému commitu jedním voláním logu.",
+ "tradeoffs": ["Najde jen textové změny; na přejmenování a přesunutou logiku je potřeba git log --follow nebo -M."]
+},
+"cross-git-diff-stat-first": {
+ "problem": "Review, které začíná celým git diff, natáhne do kontextu lockfiles, generované soubory a snapshoty.",
+ "mechanism": "git diff --stat a --name-only shrnou, které soubory se změnily a jak moc; git diff -- <path> ukáže jeden soubor. Na ukázkovém commitu v našem repozitáři měl stat 105 bajtů proti 3 585 bajtům celého diffu.",
+ "how_to": ["Review začínej přes git diff --stat (nebo --name-only).", "Lockfiles a generované cesty vyluč přes pathspec.", "Vyžádej si diff souborů, na kterých záleží."],
+ "verify": "Udělej stejné review oběma způsoby a zkontroluj, že cílené review najde stejné problémy.",
+ "tradeoffs": ["Agent může přeskočit soubor, který ve statistice vypadal nedůležitě."]
+},
+"cross-git-hooks-deterministic-gate": {
+ "problem": "Agenti nacházejí problémy s formátováním, typy a tajnými údaji pozdě, až po kontrole kódu čtením.",
+ "mechanism": "Git spouští hooky z core.hooksPath při commitu a pushi. Hook, který vypisuje jen neúspěšné kontroly, dává agentovi krátký deterministický signál, se kterým může pracovat, a funguje stejně v Claude Code, Codexu i agy.",
+ "how_to": ["Dej hook do verzované složky, například .githooks.", "Zapni ho přes git config core.hooksPath .githooks.", "Vypisuj jen selhání a návratový kód.", "Řekni agentovi, aby hooky nikdy neobcházel přes --no-verify."],
+ "verify": "Commitni soubor s chybou lintu a zkontroluj, že ho hook zablokuje s krátkou zprávou, podle které to agent dokáže opravit.",
+ "tradeoffs": ["Pomalé hooky zpomalují každý commit; těžkou sadu testů nech v CI.", "Agenti mohou zkusit --no-verify; zakaž to v pokynech."]
+},
+"cross-git-range-diff-rereview": {
+ "problem": "Druhé kolo review čte znovu diff celé větve, i když se změnilo jen několik commitů.",
+ "mechanism": "git range-diff porovná dva rozsahy commitů, spáruje si odpovídající commity a vypíše jen rozdíly mezi jejich záplatami. Je postavený přesně pro tento krok opakovaného review.",
+ "how_to": ["Ponech si starý vrchol větve (vzdálenou větev nebo tag).", "Spusť git range-diff old...new.", "Požádej agenta, aby zkontroloval jen změněné dvojice."],
+ "verify": "Udělej jednu opravu ve zkontrolované větvi a ověř, že range-diff ukáže jen tento commit.",
+ "tradeoffs": ["Na formát výstupu je potřeba si zvyknout; dej agentovi jeden příklad."]
+},
+"cross-git-sparse-checkout-scope": {
+ "problem": "Ve velkém monorepu vrací každý grep, glob a výpis i zásahy z nesouvisejících balíčků.",
+ "mechanism": "git sparse-checkout set <dirs> omezí pracovní strom na tyto adresáře (cone mode). Agenti hledají v tom, co je na disku, takže vidí jen tuto část, zatímco historie a ostatní větve zůstávají netknuté.",
+ "how_to": ["Vytvoř pro úlohu samostatný worktree.", "Spusť git sparse-checkout set s balíčkem a jeho sdíleným kódem.", "Buildy a úplné testy spouštěj v plném checkoutu nebo v CI."],
+ "verify": "Porovnej počet zásahů grep pro běžné slovo v plném checkoutu a ve sparse worktree.",
+ "tradeoffs": ["Agent nevidí závislosti mimo vybrané složky a může přehlédnout volající."]
+},
+"cross-compare-same-job-three-clis": {
+ "problem": "Zvyk, který v jednom nástroji šetří tokeny, po přechodu jinam potichu chybí.",
+ "mechanism": "Každý nástroj má vlastní soubor, příkaz a klíč; konfigurace zkopírovaná mezi nástroji nic nedělá.",
+ "how_to": ["Otevři srovnávací tabulku v průvodci Začni tady.", "Nastav obdobu v každém nástroji, který používáš.", "Nekopíruj klíče mezi nástroji."],
+ "verify": "U každého řádku spusť příkaz v daném nástroji a potvrď, že na tvé verzi existuje."
+},
+"cross-delegation-depth-one-three": {
+ "problem": "Každý subagent má vlastní kontext, takže rozvětvení násobí útratu.",
+ "mechanism": "Claude Code má proměnné pro souběh (výchozí 64) a hloubku (výchozí 3), Codex tabulku [agents], Vibe max_subagents (výchozí 32).",
+ "how_to": ["Limit nastav v každém nástroji, který používáš.", "Deleguj jen nezávislé otázky."],
+ "verify": "Požádej každý nástroj o široké rozvětvení a spočítej běžící agenty.",
+ "tradeoffs": ["Široké úlohy trvají déle."]
+},
+"cross-billing-check-auth": {
+ "problem": "Skripty účtují přes API, zatímco si myslíš, že je pokrývá předplatné.",
+ "mechanism": "claude -p použije ANTHROPIC_API_KEY vždy, když je k dispozici, codex exec dává CODEX_API_KEY přednost před uloženým přihlášením a vibe -p respektuje MISTRAL_API_KEY i po přihlášení v prohlížeči.",
+ "how_to": ["Zkontroluj tyto tři proměnné v shellu, který spouští skripty.", "Použij /status v Claude Code, codex login status a /whoami ve Vibe.", "Tam, kde má jít spotřeba z tarifu, klíče zruš."],
+ "verify": "Příkaz vypíše jen názvy proměnných, nikdy samotné klíče."
+},
+"cross-measure-before-tuning": {
+ "problem": "Nastavení se mění od oka a nikdo neví, jestli klesla cena, nebo kvalita.",
+ "mechanism": "Každý nástroj ukazuje, co plní prompt; exporty z běhů přidávají tokeny a cenu.",
+ "how_to": ["Zaznamenej výchozí stav.", "Změň jednu věc.", "Spusť každou variantu aspoň třikrát a kontroluj výsledek, nejen číslo."],
+ "verify": "Čísla si ulož vedle změny konfigurace, která je vytvořila."
+}
+}

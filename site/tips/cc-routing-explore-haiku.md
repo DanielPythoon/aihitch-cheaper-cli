@@ -4,7 +4,7 @@ tool: claude-code
 category: model-routing
 evidence: VERIFIED
 applies_from: ">=2.1.198; benchmarked on 2.1.237"
-verified: 2026-08-21
+verified: 2026-12-27
 effort: 5 min
 savings: benchmarked
 risk: low
@@ -46,5 +46,5 @@ Locate relevant files and return evidence with paths and line numbers. Do not ed
 
 **Sources**
 
-- [Create custom subagents](https://code.claude.com/docs/en/sub-agents), tier A, accessed 2026-08-21
-- [Explore model inheritance documentation issue](https://github.com/anthropics/claude-code/issues/72940), tier B, accessed 2026-08-21
+- [Create custom subagents](https://code.claude.com/docs/en/sub-agents), tier A, accessed 2026-12-27
+- [Explore model inheritance documentation issue](https://github.com/anthropics/claude-code/issues/72940), tier B, accessed 2026-12-27

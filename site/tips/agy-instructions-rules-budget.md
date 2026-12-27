@@ -4,7 +4,7 @@ tool: agy-cli
 category: instruction-layer
 evidence: VERIFIED
 applies_from: "Antigravity CLI 1.5.16–1.5.18"
-verified: 2026-11-29
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -40,6 +40,6 @@ ls -la .agents/skills/ ~/.agents/skills/
 
 **Sources**
 
-- [Antigravity docs: Rules](https://antigravity.google/docs/rules), tier A, accessed 2026-11-29
-- [Antigravity docs: Agent skills](https://antigravity.google/docs/skills), tier A, accessed 2026-11-29
-- [antigravity-cli CHANGELOG](https://github.com/google-antigravity/antigravity-cli/blob/main/CHANGELOG.md), tier A, accessed 2026-11-29
+- [Antigravity docs: Rules](https://antigravity.google/docs/rules), tier A, accessed 2026-12-27
+- [Antigravity docs: Agent skills](https://antigravity.google/docs/skills), tier A, accessed 2026-12-27
+- [antigravity-cli CHANGELOG](https://github.com/google-antigravity/antigravity-cli/blob/main/CHANGELOG.md), tier A, accessed 2026-12-27

@@ -4,7 +4,7 @@ tool: claude-code
 category: context-hygiene
 evidence: VERIFIED
 applies_from: "Claude Code 2.1.332"
-verified: 2026-11-29
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -39,6 +39,6 @@ claude -w fix-tests --bg 'Fix failing API tests and report summary'
 
 **Sources**
 
-- [Run Claude Code programmatically](https://code.claude.com/docs/en/headless), tier A, accessed 2026-11-29
-- [Manage costs effectively](https://code.claude.com/docs/en/costs), tier A, accessed 2026-11-29
-- [Prompt caching in Claude Code](https://code.claude.com/docs/en/prompt-caching), tier A, accessed 2026-11-29
+- [Run Claude Code programmatically](https://code.claude.com/docs/en/headless), tier A, accessed 2026-12-27
+- [Manage costs effectively](https://code.claude.com/docs/en/costs), tier A, accessed 2026-12-27
+- [Prompt caching in Claude Code](https://code.claude.com/docs/en/prompt-caching), tier A, accessed 2026-12-27

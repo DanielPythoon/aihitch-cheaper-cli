@@ -3,8 +3,8 @@ id: cross-router-caution
 tool: cross-tool
 category: model-routing
 evidence: REPORTED
-applies_from: "Router repository state accessed 2026-08-21"
-verified: 2026-08-21
+applies_from: "Router repository state accessed 2026-12-27"
+verified: 2026-12-27
 effort: 120 min
 savings: unquantified
 risk: high
@@ -39,164 +39,8 @@ title_cs: "Ber third-party router jako bezpečnostní projekt"
 
 **Contradictions resolved**
 
-- T
-- h
-- e
--  
-- p
-- r
-- o
-- j
-- e
-- c
-- t
--  
-- d
-- o
-- c
-- u
-- m
-- e
-- n
-- t
-- s
--  
-- r
-- o
-- u
-- t
-- i
-- n
-- g
--  
-- a
-- n
-- d
--  
-- c
-- o
-- s
-- t
--  
-- f
-- e
-- a
-- t
-- u
-- r
-- e
-- s
-- ;
--  
-- i
-- t
--  
-- d
-- o
-- e
-- s
--  
-- n
-- o
-- t
--  
-- p
-- r
-- o
-- v
-- e
--  
-- t
-- h
-- a
-- t
--  
-- e
-- v
-- e
-- r
-- y
--  
-- p
-- r
-- o
-- v
-- i
-- d
-- e
-- r
-- /
-- a
-- c
-- c
-- o
-- u
-- n
-- t
--  
-- c
-- o
-- m
-- b
-- i
-- n
-- a
-- t
-- i
-- o
-- n
--  
-- i
-- s
--  
-- p
-- o
-- l
-- i
-- c
-- y
-- -
-- c
-- o
-- m
-- p
-- l
-- i
-- a
-- n
-- t
--  
-- o
-- r
--  
-- c
-- h
-- e
-- a
-- p
-- e
-- r
--  
-- p
-- e
-- r
--  
-- c
-- o
-- r
-- r
-- e
-- c
-- t
--  
-- r
-- e
-- s
-- u
-- l
-- t
-- .
+- The project documents routing and cost features; it does not prove that every provider/account combination is policy-compliant or cheaper per correct result.
 
 **Sources**
 
-- [claude-code-router](https://github.com/musistudio/claude-code-router), tier B, accessed 2026-08-21
+- [claude-code-router](https://github.com/musistudio/claude-code-router), tier B, accessed 2026-12-27

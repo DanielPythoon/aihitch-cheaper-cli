@@ -1,0 +1,197 @@
+{
+"cc-routing-explore-haiku": {
+ "problem": "Hledání v repozitáři může běžet na drahém nadřazeném modelu, i když výsledkem je jen umístění souboru.",
+ "mechanism": "Projektový agent pojmenovaný Explore s model: haiku přebije vestavěný zděděný model.",
+ "how_to": ["Vytvoř .claude/agents/explore.md.", "Omez ho na Read, Grep a Glob.", "Používej ho jen na málo rizikové hledání a nejednoznačná hledání zopakuj na nadřazeném modelu."],
+ "verify": "Pusť přes Explore jedno pevně dané hledání a zkontroluj modelUsage v claude -p --output-format json.",
+ "tradeoffs": ["Haiku může přehlédnout kód plný abstrakcí nebo neobvykle pojmenovaný.", "Když je nadřazený model Haiku, je dědění levné už samo o sobě.", "Haiku 5.5 stojí za token víc, když prompt přesáhne 100K tokenů, takže velmi dlouhé kontexty Explore nejsou tak levné, jak naznačuje benchmark."]
+},
+"cc-routing-subagent-env": {
+ "problem": "Upravovat každý soubor agenta je zdlouhavé, když jedna session potřebuje jednotně levné delegování.",
+ "mechanism": "CLAUDE_CODE_SUBAGENT_MODEL je jen výchozí hodnota: model zadaný pro konkrétní volání a pole model v definici agenta mají přednost a vestavění agenti Explore a Plan ji ignorují. Přidání CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1 (v2.1.257+) přebije všechno uvedené.",
+ "how_to": ["Exportuj proměnnou jen pro zamýšlený shell nebo příkaz.", "Na rutinní práci jen pro čtení použij haiku.", "CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1 přidej jen tehdy, když strop musí platit pro každé delegované volání.", "Před složitým delegovaným návrhem nebo laděním obě proměnné zruš."],
+ "verify": "Nech subagenta odpovědět na pevně daný vyhledávací dotaz a zkontroluj záznam spotřeby po modelech.",
+ "tradeoffs": ["Týká se všech dotčených subagentů v daném procesu.", "Varianta FORCE tiše přebije silnější model zvolený ve frontmatteru agenta, a to i u těžké delegované práce."]
+},
+"cc-routing-subagent-effort": {
+ "problem": "I levný model může na mechanické vyhledávání spotřebovat zbytečné tokeny na uvažování.",
+ "mechanism": "Pole effort ve frontmatteru omezuje uvažování daného agenta a nemění každý tah session.",
+ "how_to": ["Deterministickým vyhledávacím agentům přidej effort: low.", "Na diagnostiku a architekturu nech medium nebo vyšší.", "Správnost vyhodnoť na reprezentativních úlohách z repozitáře."],
+ "verify": "Porovnej výstupní tokeny (a output_tokens_details.thinking_tokens tam, kde ho API hlásí) a správnost aspoň ve třech pevně daných bězích.",
+ "tradeoffs": ["Nízký effort může hledání ukončit předčasně."]
+},
+"cc-routing-sonnet-default": {
+ "problem": "Když ze zvyku používáš nejsilnější model, platíš víc za rutinní úpravy, testy a procházení repozitáře.",
+ "mechanism": "Volba modelu mění cenu tokenu a často i množství provedeného uvažování. V API má Sonnet 5.6 ceníkovou cenu 2 USD za milion vstupních a 10 USD za milion výstupních tokenů, Opus 5.6 4 a 20 USD (ověřeno 2026-12-27).",
+ "how_to": ["Ohraničenou implementaci začni na Sonnetu.", "Na silnější model přejdi, až když máš doklad o nejednoznačnosti, neúspěšné diagnostice nebo architektonickém riziku.", "Důvody přechodu zaznamenávej v benchmarcích."],
+ "verify": "Pusť stejnou přijatou úlohu na obou modelech a porovnej cenu za správně dokončený výsledek, ne za jeden tah.",
+ "tradeoffs": ["Neúspěšný levný pokus a následné opakování na Opusu může stát víc než začít rovnou na Opusu."]
+},
+"cc-reasoning-low-simple": {
+ "problem": "Tokeny na přemýšlení se účtují jako výstupní, takže přehnaný effort má přímou cenu.",
+ "mechanism": "Claude Code má pro session přepínač effortu; při nižším nastavení model spotřebuje méně vnitřního uvažování.",
+ "how_to": ["Před spuštěním úlohu zařaď.", "Na mechanickou práci použij low a zvyšuj ho, jen když to vyžadují doklady o kvalitě.", "Effort voli raději na začátku; u modelů mimo seznam v cc-cache-stable-prefix ho v jedné session citlivé na cache nepřepínej opakovaně."],
+ "verify": "Zkontroluj počty tokenů na přemýšlení a při obou úrovních effortu spusť stejné kontroly správnosti.",
+ "tradeoffs": ["Nízký effort může snížit spolehlivost u vícekrokového ladění.", "U většiny modelů rozbije změna effortu uprostřed session další zásah do cache promptů; s API klíčem nebo předplatným Claude se to neděje u Fable 5.1 a novějších, Opus 5.5 a novějších, Sonnet 5.5 a novějších a u Haiku 5.5 (na Bedrocku, v Google Cloudu nebo přes Claude apps gateway to vyžaduje 2.1.347 nebo novější)."]
+},
+"cc-context-clear-unrelated": {
+ "problem": "Každý další tah může dál číst kontext, který aktuálnímu cíli už nepomáhá.",
+ "mechanism": "Nová session odstraní nesouvisející historii, zatímco zkompaktovaná session s sebou dál nese vygenerované shrnutí.",
+ "how_to": ["Ulož rozhodnutí a zbývající práci do krátkého souboru s předávkou.", "Mezi nesouvisejícími cíli spusť /clear.", "Vlož jen předávku a přesná akceptační kritéria."],
+ "verify": "Porovnej procento zaplnění kontextu před a po a potvrď, že nová session má pořád všechny potřebné údaje.",
+ "tradeoffs": ["Nezapsaná rozhodnutí se ztratí.", "První požadavek v nové session zapisuje do cache od nuly."]
+},
+"cc-context-compact-breakpoint": {
+ "problem": "Nouzová kompakce těsně před limitem okna vytvoří hůř řízené shrnutí a sama spotřebuje tokeny.",
+ "mechanism": "Claude vytvoří shrnutí samostatným požadavkem kompatibilním s cache; cílené pokyny zlepšují, co se zachová.",
+ "how_to": ["Nejdřív dokonči ucelenou fázi.", "Zaznamenej stav testů a nevyřešené otázky.", "Spusť /compact s úzce zaměřeným pokynem, co zachovat.", "Do CLAUDE.md dej trvalou sekci '# Compact instructions', aby každá kompakce zachovala stejné podstatné věci.", "Když potřebuješ jen shrnutí ke čtení, použij /recap: připojí shrnutí a prefix v cache nechá netknutý."],
+ "verify": "Po kompakci nech Claude zopakovat omezení a porovnej je s předávkou.",
+ "tradeoffs": ["Kompakce stojí tokeny.", "Stará session se studenou cache může vyžadovat znovu zpracovat celou historii.", "/recap kontext nezmenší, jen shrnuje."]
+},
+"cc-context-rewind-branch": {
+ "problem": "Kompakce neúspěšného zkoumání přenese do další fáze i nepodstatné pokusy.",
+ "mechanism": "Rewind obnoví dřívější bod konverzace a znovu použije prefix, který tam existoval.",
+ "how_to": ["Najdi poslední spolehlivý kontrolní bod.", "Místo kompakce velké neúspěšné větve použij /rewind.", "Znovu formuluj opravený cíl."],
+ "verify": "Zkontroluj, že opuštěné tahy zmizely a že cache_read_input_tokens v dalším tahu zůstává nenulové.",
+ "tradeoffs": ["Užitečné údaje z vrácených tahů musíš předem zkopírovat."]
+},
+"cc-context-btw-side-question": {
+ "problem": "Jednorázové vysvětlení může v dlouhé programovací session zatěžovat každý další požadavek.",
+ "mechanism": "Příkaz /btw odpoví, aniž by výměnu přidal do historie konverzace.",
+ "how_to": ["Používej ho na definice, rychlé kontroly stavu nebo vysvětlení na jedno použití.", "Rozhodnutí, která ovlivňují implementaci, nech v hlavním vlákně."],
+ "verify": "Spusť /context před vedlejší otázkou a po ní a ověř, že hlavní historie o tu výměnu nenarostla.",
+ "tradeoffs": ["Odpověď není trvalou součástí kontextu session."]
+},
+"cc-context-audit": {
+ "problem": "Obecné rady na úsporu tokenů míří na špatnou vrstvu, když je skutečnou příčinou jedno velké schéma MCP nebo importovaný soubor s pokyny.",
+ "mechanism": "Inspektor kontextu ukazuje skutečné aktuální složení, ne odhadovanou příčinu.",
+ "how_to": ["Na začátku session spusť /context.", "Zopakuj to po načtení nástrojů a před kompakcí.", "Měň jen největší kategorii, které se dá vyhnout."],
+ "verify": "Zachyť stav kontextu před a po a potvrď, že se zamýšlená kategorie zmenšila.",
+ "tradeoffs": ["Snímek kontext diagnostikuje, ale nezmenšuje; výklad největší kategorie pořád vyžaduje úsudek podle úlohy."]
+},
+"cc-measure-usage": {
+ "problem": "Dolarový odhad v session s předplatným není částka účtovaná na faktuře.",
+ "mechanism": "Claude hlásí spotřebu tokenů i rozpad po modelech; u předplatného může být zobrazena cena odpovídající API, ne skutečné další účtování.",
+ "how_to": ["Zaznamenej model, verzi CLI, způsob účtování a údaje o cache.", "Obě varianty zopakuj aspoň třikrát.", "Uveď správnost a medián s rozpětím.", "Na tarifech Pro, Max, Ultra, Team nebo Enterprise si v /usage projdi rozpad po skills, subagentech, pluginech a MCP serverech; než stiskem f použiješ doporučení, zkontroluj je (v2.1.305+)."],
+ "verify": "Ověř, že JSON obsahuje usage, modelUsage, total_cost_usd a očekávanou odpověď.",
+ "tradeoffs": ["Opakované benchmarky spotřebovávají skutečné peníze za API nebo kapacitu předplatného.", "Umělé testovací projekty nemusí odpovídat produkčním repozitářům."]
+},
+"cc-measure-statusline": {
+ "problem": "Lidé si nekontrolovaně rostoucího kontextu všimnou až po varování o limitu nebo při kontrole faktury.",
+ "mechanism": "Claude předává lokálnímu skriptu JSON s údaji o kontextu, cache, ceně a limitech; samotný skript nespotřebuje žádné API tokeny.",
+ "how_to": ["Nastav /statusline.", "Zobrazuj procento zaplnění kontextu a čtení z cache.", "Náhlé skoky ber jako podnět podívat se do /context."],
+ "verify": "Potvrď, že se lišta po tahu aktualizuje a v historii nepřibyla žádná zpráva modelu navíc.",
+ "tradeoffs": ["Vlastní stavový skript běží lokálně při aktualizacích a nesmí posílat svůj JSON nedůvěryhodné službě."]
+},
+"cc-instructions-lean-claude-md": {
+ "problem": "Velký soubor s pokyny, který se načítá vždy, platíš a model ho zpracovává v každé session.",
+ "mechanism": "Claude Code načítá CLAUDE.md do kontextu; oficiální doporučení cílí na méně než 200 řádků.",
+ "how_to": ["Ponech stálé příkazy, konvence a neočividná omezení.", "Smaž text, který si Claude dokáže odvodit z repozitáře.", "Opakovatelné postupy přesuň do skills."],
+ "verify": "Spusť /context a /doctor a pak ověř, že každý zbylý řádek mění chování agenta.",
+ "tradeoffs": ["Přehnané ořezání může vést k drahému znovuobjevování nebo chybným úpravám."],
+ "contradictions": ["Kontrolovaná studie zjistila, že pečlivě vybrané pokyny v repozitáři snížily dobu běhu i výstupní tokeny; cílem jsou stručné a užitečné pokyny, ne žádné pokyny."]
+},
+"cc-instructions-skills": {
+ "problem": "Dlouhé kontrolní seznamy pro nasazení nebo review v CLAUDE.md zabírají kontext v každé úloze.",
+ "mechanism": "Claude vypisuje metadata skills a tělo načte až ve chvíli, kdy se skill použije.",
+ "how_to": ["Vyčleň jeden ucelený postup.", "Dej skillu přesný popis, kdy se má spustit.", "Tělo drž stručné a velké referenční materiály dej za výslovné odkazy."],
+ "verify": "Spusť nesouvisející session a použij /context; pak skill vyvolej a potvrď, že se jeho tělo objeví až tehdy.",
+ "tradeoffs": ["Po vyvolání zůstává tělo v kontextu dané session."]
+},
+"cc-instructions-path-rules": {
+ "problem": "Jeden globální soubor s pokyny postupně nasbírá protichůdná a nepodstatná doménová pravidla.",
+ "mechanism": "Vnořené paměťové soubory a pravidla se načítají podle umístění v repozitáři a rozsahu cest.",
+ "how_to": ["Vyčleň doménová pravidla z kořenového CLAUDE.md.", "Umísti vnořené soubory CLAUDE.md blízko jejich kódu nebo použij pravidla vázaná na cesty.", "Průřezová omezení nech v kořeni."],
+ "verify": "Otevři úlohu mimo daný rozsah cest a v /context potvrď, že pravidlo chybí.",
+ "tradeoffs": ["Špatně zvolený rozsah může skrýt pravidlo, které mělo být globální."]
+},
+"cc-cache-stable-prefix": {
+ "problem": "Zdánlivě drobná změna nastavení může způsobit, že další požadavek zpracuje celý prefix znovu.",
+ "mechanism": "Model, fast mode a definice nástrojů vstupují do klíčů cache nebo do systémového prefixu a prefixu nástrojů, takže jejich změna odpovídající prefix zneplatní. Effort má u většiny modelů vlastní cache, ale s API klíčem nebo předplatným Claude zůstává cache zachovaná u Fable 5.1 a novějších, Opus 5.5 a novějších, Sonnet 5.5 a novějších a u Haiku 5.5; na Bedrocku, v Google Cloudu nebo přes Claude apps gateway to vyžaduje 2.1.347 nebo novější. S CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS nebo v konfiguraci HIPAA nemá další požadavek žádné zásahy do cache. Když je aktivní tool search, seznam nástrojů se při připojování a odpojování MCP serverů nemění.",
+ "how_to": ["Model a effort zvol před prvním větším tahem.", "Sadu MCP serverů a nástrojů drž stálou.", "Když je nutné přepnout model nebo fast mode, udělej to na hranici fází a počítej s jedním studeným tahem. Než budeš předpokládat, že změna effortu je zdarma, zkontroluj seznam modelů výše."],
+ "verify": "Sleduj cache_read_input_tokens; po přepnutí čekej, že další tah přijde o předchozí zásah a pozdější tahy cache zase zahřejí.",
+ "tradeoffs": ["Stabilita není důvod zůstávat u nevhodného modelu."],
+ "anti_pattern": "U jiných než uvedených modelů může opakované přepínání effortu kvůli pár tokenům na přemýšlení zničit mnohem větší úsporu z cache."
+},
+"cc-cache-serial-warmup": {
+ "problem": "Když spustíš mnoho stejných workerů najednou, můžeš několikrát zaplatit příplatek za zápis do cache.",
+ "mechanism": "Cache Anthropicu je pro další požadavky dostupná až poté, co začne první odpověď.",
+ "how_to": ["Nejdřív pošli jeden reprezentativní požadavek.", "Počkej, až jeho odpověď začne nebo skončí.", "Teprve potom rozděl do paralelních větví jen skutečně nezávislé úlohy."],
+ "verify": "Porovnej cache_creation_input_tokens u studené souběžné dávky a u dávky zahřáté jedním požadavkem předem.",
+ "tradeoffs": ["Zahřátí předem přidá zpoždění před rozvětvením."]
+},
+"cc-tools-tool-search": {
+ "problem": "Vypnutí Tool Search vypadá jednodušeji, ale může do každého požadavku vložit velký katalog nástrojů.",
+ "mechanism": "Tool Search začíná se jmény a pokyny serverů a úplné definice načítá, až když jsou potřeba.",
+ "how_to": ["Nech ENABLE_TOOL_SEARCH na výchozím chování (auto).", "alwaysLoad použij jen pro malou a často používanou sadu.", "Po připojení MCP serverů zkontroluj /context."],
+ "verify": "Spusť jednotahovou pevně danou úlohu s výchozím chováním a s ENABLE_TOOL_SEARCH=false; porovnej kontext a cenu ve třech bězích.",
+ "tradeoffs": ["Dynamicky objevený nástroj může přidat jeden vyhledávací krok."],
+ "anti_pattern": "ENABLE_TOOL_SEARCH=false načetlo definice předem a očekávaná hypotéza o úspoře se nepotvrdila."
+},
+"cc-tools-trim-mcp": {
+ "problem": "Globální katalog nástrojů zdražuje i práci jen s repozitářem a zvyšuje nejednoznačnost při výběru nástroje.",
+ "mechanism": "Striktní prázdná konfigurace MCP odstraní pro kontrolovaný běh metadata externích serverů.",
+ "how_to": ["Spusť /mcp a najdi servery, které pro danou úlohu nepoužíváš.", "Vypni je v co nejužším rozsahu.", "Pro ty zbylé nech Tool Search zapnutý."],
+ "verify": "Porovnej /context a tři pevně dané běhy s JSON výstupem; pak vrať každý server potřebný pro správný výsledek.",
+ "tradeoffs": ["Nedostupné integrace mohou vynutit ruční práci nebo úlohu úplně znemožnit."]
+},
+"cc-tools-code-intelligence": {
+ "problem": "Textové hledání přetížených názvů vytváří nepodstatný výstup nástrojů a tahy navíc.",
+ "mechanism": "Pluginy pro porozumění kódu vracejí definice a reference přímo, pokud jazykový server projektu rozumí.",
+ "how_to": ["Nainstaluj jen jazykový plugin, který repozitář potřebuje.", "U známých symbolů dej přednost přechodu na definici a referencím.", "U generovaného nebo dynamického kódu se vrať k textovému hledání."],
+ "verify": "Na pevně dané úloze se symboly porovnej volání nástrojů a správnost nalezených míst s pluginem a bez něj.",
+ "tradeoffs": ["Spuštění a indexace jazykového serveru spotřebovávají lokální zdroje.", "Generovaný nebo metaprogramovaný kód se nemusí podařit dohledat."]
+},
+"cc-tools-filter-output": {
+ "problem": "Neomezený výstup testů a buildu se v dalších tazích stává opakovaným vstupem.",
+ "mechanism": "Lokální hooky nebo shellové filtry mohou výstup zmenšit dřív, než se připojí do kontextu modelu.",
+ "how_to": ["Zachovej návratový kód, chyby, varování a krátký konec výstupu.", "Celý log zapiš do souboru mimo prompt.", "Řekni Claude, kde celý log v případě potřeby najde."],
+ "verify": "Potvrď, že filtrovaný příkaz zachová selhání a že se celý log dá dohledat.",
+ "tradeoffs": ["Přehnané filtrování může odstranit řádek s příčinou.", "Roury musí zachovat návratový kód původního příkazu."],
+ "anti_pattern": "Slepé ořezávání výstupu bez zachování chyb může snížit tokeny i správnost zároveň."
+},
+"cc-output-concise": {
+ "problem": "Omezení výstupu se často vydávají za automatickou úsporu, aniž by kdo změřil chování agenta.",
+ "mechanism": "Styl Concise a výslovné požadavky na podobu odpovědi ovlivňují výstup, ale rozptyl v agentní smyčce může převážit.",
+ "how_to": ["Určete pole, která musí odpověď obsahovat.", "Ve vhodných sessions použij výstupní styl Concise.", "Měř celkový výstup, tahy s nástroji, cenu a správnost."],
+ "verify": "Zopakuj jednu pevně danou úlohu třikrát s omezením a bez něj; porovnej celou session, ne délku závěrečného textu.",
+ "tradeoffs": ["Úsečné odpovědi mohou vynechat zdůvodnění potřebné pro kontrolu."],
+ "anti_pattern": "Počítání jen viditelné závěrečné odpovědi skrylo vyšší medián výstupu a více tahů u omezené varianty."
+},
+"cc-reading-targeted": {
+ "problem": "Čtení všech zdrojových souborů vytvoří velký výstup nástrojů dřív, než vůbec víš, co hledáš.",
+ "mechanism": "Hledání zúží množinu kandidátů, takže model čte celý obsah jen tam, kam ukazují stopy.",
+ "how_to": ["Hledej doménové pojmy, symboly a chybové hlášky.", "Nejdřív čti strukturu: cesty, signatury, importy a volající, a teprve pak jen těla, která dokážeš zdůvodnit.", "Otevři nejmenší odpovídající soubory.", "Rozšiřuj, jen když odpověď zůstává nejednoznačná."],
+ "verify": "Zkontroluj, že odpověď uvádí správný soubor a konstanty, a pak porovnej celkovou cenu a počet volání ve třech bězích.",
+ "tradeoffs": ["Špatně zvolené hledané výrazy mohou minout neobvyklé pojmenování.", "Dynamické volání a metaprogramování mohou skrýt závislosti."]
+},
+"cc-workflow-headless-json": {
+ "problem": "Interaktivní sessions skrývají postupné změny promptu a ztěžují porovnávání mezi běhy.",
+ "mechanism": "claude -p s JSON výstupem zpřístupní spotřebu, odhad ceny a údaje o tokenech po modelech.",
+ "how_to": ["Zmraz prompt a testovací projekt.", "Každý běh pouštěj v čistém procesu.", "Než spočítáš mediány, ulož surový JSON."],
+ "verify": "Ověř platnost JSON a k záznamu o běhu ulož verzi CLI.",
+ "tradeoffs": ["Nové neinteraktivní běhy přicházejí o průběžné opravy v konverzaci a mohou začínat se studenou cache."]
+},
+"cc-workflow-plan-complex": {
+ "problem": "Zvykové předávání od plánu k provedení u triviálních úloh zdvojuje čtení i kontext.",
+ "mechanism": "Plánování stojí tokeny, ale může zabránit opakování implementace, když jsou omezení opravdu nejasná.",
+ "how_to": ["Plánuj migrace, změny architektury a riskantní úpravy napříč soubory.", "Ohraničené a zřejmé změny prováděj rovnou.", "Měř celkový počet pokusů do přijatého výsledku."],
+ "verify": "Na reprezentativní sadě úloh porovnej cenu přijatého výsledku a míru předělávek.",
+ "tradeoffs": ["Vynechané plánování u silně provázané práce může způsobit mnohem dražší předělávky."]
+},
+"cc-delegation-isolate-verbose": {
+ "problem": "Dlouhé průzkumné čtení zanáší implementační konverzaci, i když se většina kandidátů zahodí.",
+ "mechanism": "Subagenti mají oddělená kontextová okna a nadřazenému posílají zpět výsledek.",
+ "how_to": ["Dej workerovi jednu ohraničenou výzkumnou otázku.", "Vyžaduj cesty, čísla řádků a míru nejistoty.", "Ať vrací krátké zjištění, ne přepis průběhu."],
+ "verify": "Zkontroluj /context nadřazené session a ověř, že doklady stačí k zopakování závěru.",
+ "tradeoffs": ["Worker za svůj kontext pořád platí.", "Příliš zhuštěná předávka může skrýt protidůkazy."]
+},
+"cc-delegation-cap-fanout": {
+ "problem": "Spustit agenta na každý nápad působí rychle, ale útrata se přitom tiše násobí.",
+ "mechanism": "Každý agent má nezávislý kontext; oficiální dokumentace odhaduje týmy agentů zhruba na sedminásobek běžné session, když členové týmu běží v plan mode. CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS omezuje, kolik subagentů běží současně: výchozí hodnota je 64, nebo 32 při 4 GB paměti a méně (před 2.1.349 mohla být jen 20).",
+ "how_to": ["Pro běžnou práci nastav CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS=3.", "Na každou nezávislou oblast dokazování použij jednoho workera.", "Jakmile je pokrytí dostatečné, workery zastav.", "Kde záleží na cache nebo sdílených zjištěních, dej přednost delegování po jednom."],
+ "verify": "Zaznamenej souhrnné tokeny nadřazené session a všech workerů, skutečný čas a kvalitu odpovědi.",
+ "tradeoffs": ["Menší dávka může prodloužit skutečný čas čekání."],
+ "anti_pattern": "Neomezené týmy agentů optimalizují uplynulý čas a přitom zatemňují celkovou útratu."
+}
+}

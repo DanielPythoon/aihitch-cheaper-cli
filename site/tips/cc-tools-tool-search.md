@@ -4,7 +4,7 @@ tool: claude-code
 category: tool-layer
 evidence: VERIFIED
 applies_from: "Claude Code 2.1.238"
-verified: 2026-08-21
+verified: 2026-12-27
 effort: 5 min
 savings: benchmarked
 risk: low
@@ -41,4 +41,4 @@ unset ENABLE_TOOL_SEARCH
 
 **Sources**
 
-- [Connect Claude Code to tools via MCP](https://code.claude.com/docs/en/mcp), tier A, accessed 2026-08-21
+- [Connect Claude Code to tools via MCP](https://code.claude.com/docs/en/mcp), tier A, accessed 2026-12-27

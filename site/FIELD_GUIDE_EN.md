@@ -1,5 +1,7 @@
 # Cheaper CLI Sessions: a measured field guide for Claude Code, Codex and Antigravity CLI
 
+> New: [Start here](START_HERE_EN.md) with Mistral Vibe, a comparison table, recipes and ready-made rules. The library has 155 cards, extended on 27 December 2026.
+
 First verified 21 August 2026 on Claude Code 2.1.238 and Codex CLI 0.149.0. Extended 29 November 2026 with cards checked on Claude Code 2.1.332, Codex CLI 0.166.0 to 0.172.0 and Antigravity CLI 1.5.18. Extended again 30 November 2026 with 22 deep-corner cards checked on Claude Code 2.1.332, Codex CLI 0.166.0 (source code), Antigravity CLI 1.5.20 and git 2.54.0. Each card states its own verification date and versions. Product defaults change quickly; every recommendation below has a stable card ID, an evidence tier, a version note, a trade-off, and a verification step in [`tips/`](tips/).
 
 ## The problem in one paragraph
@@ -72,7 +74,7 @@ If you only do those five things, you will catch the largest avoidable classes w
 22. [`cc-tools-code-intelligence`](tips/cc-tools-code-intelligence.md) — A language-aware definition/reference jump can replace repeated grep-read-guess loops. It is weak on generated and highly dynamic code.
 23. [`cc-tools-filter-output`](tips/cc-tools-filter-output.md) — Preserve exit status, errors, warnings, and a small tail; store the full log outside the prompt. Blind truncation can remove the cause.
 24. [`cc-reading-targeted`](tips/cc-reading-targeted.md) — Search first and open the justified file set. Our targeted variant cut median cost 37.1% and median turns in half, with every answer correct. Reported context traffic rose through cache reads, so this is not marketed as a raw-token saving.
-25. [`cc-reading-skeleton`](tips/cc-reading-skeleton.md) — Map paths, signatures, imports, and callers before full bodies. This remains `REPORTED`: staged reading can add turns and dynamic dependencies can escape the map.
+25. [`cc-reading-targeted`](tips/cc-reading-targeted.md) — Merged into this card.
 
 ### Output, automation, and delegation
 
@@ -158,7 +160,7 @@ Codex is not configured through Claude files. User defaults live in `~/.codex/co
 51. [`codex-profiles-v2`](tips/codex-profiles-v2.md) — Build `fast`, `default`, and `deep` profile files. Treat old inline profile examples as outdated.
 52. [`codex-model-routing`](tips/codex-model-routing.md) — Current Luna/Terra/Sol tiers have different plan-credit and API economics. Route deterministic work to the smallest validated tier; names and prices need monthly review.
 53. [`codex-subagent-defaults`](tips/codex-subagent-defaults.md) — `[agents]` can set a smaller default subagent model and lower reasoning effort independently of the parent.
-54. [`codex-subagent-cap`](tips/codex-subagent-cap.md) — Set `max_threads` so a broad delegation prompt cannot spawn an unbounded bill or quota drain.
+54. [`codex-subagent-cap`](tips/codex-subagent-cap.md) — Set `max_concurrent_threads_per_session` so a broad delegation prompt cannot spawn an unbounded bill or quota drain.
 
 ### Context, tools, and instructions
 
@@ -176,10 +178,10 @@ Codex is not configured through Claude files. User defaults live in `~/.codex/co
 
 ### Added 29 November 2026 (Codex CLI 0.166.0 to 0.172.0)
 
-63. [`codex-cache-fast-service-tier`](tips/codex-cache-fast-service-tier.md) — Fast tiers trade higher credit or token cost for latency; flex/standard tiers keep unit cost lower when wall time is not critical.
+63. [`codex-cache-fast-service-tier`](tips/codex-cache-fast-service-tier.md) — Fast mode trades higher credit or token cost for latency; the standard tier keeps unit cost lower when wall time is not critical.
 64. [`codex-workflow-oss-local`](tips/codex-workflow-oss-local.md) — Route offline formatting, boilerplate, or sensitive local refactoring to Ollama or LM Studio at zero API or plan-credit cost.
 65. [`codex-tools-lazy-mcp`](tips/codex-tools-lazy-mcp.md) — Since Codex 0.172.0, optional stdio MCP servers with a cached tool list start on first use instead of every session launch.
-66. [`codex-tools-output-limit-and-web`](tips/codex-tools-output-limit-and-web.md) — Bound oversized shell/tool outputs before they flood context and avoid live web searches when cached results suffice.
+66. [`codex-tools-output-token-limit`](tips/codex-tools-output-token-limit.md) — Merged into this card.
 67. [`codex-workflow-ephemeral-clean`](tips/codex-workflow-ephemeral-clean.md) — Run one-off codex exec automation without saving rollout history or inheriting bloated personal config and rules.
 68. [`codex-workflow-worktree-exec-resume`](tips/codex-workflow-worktree-exec-resume.md) — Keep interactive threads clean by running parallel work in --worktree, scripted diff reviews via codex review, and resuming headless steps with preserved sandbox.
 
@@ -187,9 +189,9 @@ Codex is not configured through Claude files. User defaults live in `~/.codex/co
 
 Antigravity CLI (`agy`) is Google's terminal coding agent. It has its own models, rules, MCP configuration, subagents and usage reporting, so Claude and Codex settings do not carry over. The cards below were checked against `agy` 1.5.18 and the official Antigravity documentation on 29 November 2026.
 
-69. [`agy-context-inspect-and-compact`](tips/agy-context-inspect-and-compact.md) — /context shows the auto-compaction threshold; inspecting it and compacting with focus instructions at phase boundaries cuts bloat early.
+69. [`agy-context-inspect-and-compact`](tips/agy-context-inspect-and-compact.md) — /context shows the auto-compaction threshold; check it and run /compact at phase boundaries.
 70. [`agy-context-rewind-and-fork`](tips/agy-context-rewind-and-fork.md) — Stop runaway loops early with Esc, roll back failed branches with /rewind, or isolate risky experiments with /fork.
-71. [`agy-delegation-subagents-and-workflows`](tips/agy-delegation-subagents-and-workflows.md) — Pin read-only subagents and run_workflow fan-outs to flash or flash_lite with strict schemas, and start /swarm only for truly parallel work.
+71. [`agy-delegation-subagents-and-workflows`](tips/agy-delegation-subagents-and-workflows.md) — Pin read-only subagents to the flash tier with compact outputs, and start /swarm only for truly parallel work.
 72. [`agy-instructions-rules-budget`](tips/agy-instructions-rules-budget.md) — Always-on rules share a 20,000-token defaultRulesBudget (24,000 bytes per file); move runbooks into progressive-disclosure .agents/skills/.
 73. [`agy-workflow-headless-and-usage`](tips/agy-workflow-headless-and-usage.md) — Monitor 5-hour rolling quotas or AI credits via /usage and /credits, and cap non-interactive agy -p jobs with --print-timeout and --json-schema.
 74. [`agy-routing-models-by-tier`](tips/agy-routing-models-by-tier.md) — Run agy models to inspect plan tiers and use /model <model> <prompt> for one-off queries without switching your session default.
@@ -222,7 +224,8 @@ Safe defaults from this section. Each line links to its card; read the trade-off
 
 # Codex: ~/.codex/config.toml
 tool_output_token_limit = 4000
-[profiles.local]
+
+# Codex: ~/.codex/local.config.toml, codex --profile local
 web_search = "disabled"
 
 # Antigravity CLI: /model -> Orchestrator, same model and Effort for Planner and Executor
@@ -239,7 +242,7 @@ git log -S'<text>' --oneline
 86. [`cc-workflow-max-turns`](tips/cc-workflow-max-turns.md) — claude -p --max-turns N or CLAUDE_CODE_MAX_TURNS stops a scripted run that would otherwise loop on a task it cannot finish.
 87. [`cc-tools-web-search-cap`](tips/cc-tools-web-search-cap.md) — CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION lowers the default cap of 200 searches, shared by the main conversation and its subagents.
 88. [`cc-reading-file-read-cap`](tips/cc-reading-file-read-cap.md) — CLAUDE_CODE_FILE_READ_MAX_OUTPUT_TOKENS below the 25,000-token default makes Claude page through large files instead of pulling them in whole. `REPORTED`
-89. [`cc-delegation-concurrent-subagents-env`](tips/cc-delegation-concurrent-subagents-env.md) — CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS caps how many subagents can run at once; the default of 20 allows a costly fan-out.
+89. [`cc-delegation-cap-fanout`](tips/cc-delegation-cap-fanout.md) — Merged into this card.
 
 ### Codex CLI 0.166.0 (read from the source code)
 

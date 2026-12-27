@@ -3,8 +3,8 @@ id: codex-config-path
 tool: codex-cli
 category: configuration
 evidence: VERIFIED
-applies_from: "Codex CLI 0.149.0"
-verified: 2026-08-21
+applies_from: "Codex CLI 0.175.0+ for the -c deprecation"
+verified: 2026-12-27
 effort: 2 min
 savings: unquantified
 risk: low
@@ -23,7 +23,8 @@ title_cs: "Upravuj konfiguraci Codexu, ne Claude"
 
 1. Use user config for personal defaults.
 2. Use project config for checked-in repository policy.
-3. Confirm effective behavior with a one-off -c override.
+3. Do not rely on -c: since 0.175 it is deprecated and limited to older keys.
+4. Use codex debug prompt-input or --strict-config to check the effect.
 
 ```text
 $EDITOR ~/.codex/config.toml
@@ -31,7 +32,7 @@ $EDITOR ~/.codex/config.toml
 
 **What it costs you**: User config is global, while project config is honored only under the documented trust rules.
 
-**How to verify it worked**: Run codex with one harmless -c override and confirm the session reports the intended setting.
+**How to verify it worked**: Run codex debug prompt-input before and after a change to project_doc_max_bytes.
 
 **Savings evidence**: unquantified; Mechanism verified; magnitude depends on task and repository.
 
@@ -41,5 +42,6 @@ $EDITOR ~/.codex/config.toml
 
 **Sources**
 
-- [Codex configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference), tier A, accessed 2026-08-21
-- [Codex basic configuration](https://learn.chatgpt.com/docs/config-file/config-basic), tier A, accessed 2026-08-21
+- [Codex configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference), tier A, accessed 2026-12-27
+- [Codex basic configuration](https://learn.chatgpt.com/docs/config-file/config-basic), tier A, accessed 2026-12-27
+- [Codex CLI 0.175.0 release notes](https://github.com/openai/codex/releases/tag/rust-v0.175.0), tier A, accessed 2026-12-27

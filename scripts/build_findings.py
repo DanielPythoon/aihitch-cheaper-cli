@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
 
 
@@ -17,6 +18,7 @@ ACCESSED = "2026-08-21"
 ACCESSED_NOV = "2026-11-29"
 ACCESSED_DEEP = "2026-11-30"
 ACCESSED_DEC = "2026-12-06"
+ACCESSED_V2 = "2026-12-27"
 
 SOURCES = {
     "cc_costs": ("https://code.claude.com/docs/en/costs", "Manage costs effectively", "A"),
@@ -72,6 +74,29 @@ SOURCES = {
     "codex_src_config": ("https://github.com/openai/codex/blob/rust-v0.166.0/codex-rs/core/src/config/mod.rs", "Codex source: core config resolution (rust-v0.166.0)", "A"),
     "codex_src_goal_api": ("https://github.com/openai/codex/blob/rust-v0.166.0/codex-rs/ext/goal/src/api.rs", "Codex source: goal budget validation (rust-v0.166.0)", "A"),
     "codex_src_rollout": ("https://github.com/openai/codex/blob/rust-v0.166.0/codex-rs/core/src/rollout_budget.rs", "Codex source: rollout_budget.rs (rust-v0.166.0)", "A"),
+    "vibe_skill": ("https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/plugins/builtins/vibe/skills/vibe/SKILL.md", "Mistral Vibe 3.2.9 built-in reference (SKILL.md)", "A"),
+    "vibe_cli_skill": ("https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/plugins/cli/vibe-cli/skills/cli/SKILL.md", "Mistral Vibe 3.2.9 CLI reference (SKILL.md)", "A"),
+    "vibe_import_skill": ("https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/plugins/builtins/vibe/skills/import/SKILL.md", "Mistral Vibe 3.2.9 import skill", "A"),
+    "vibe_programmatic": ("https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/docs/programmatic-mode.md", "Mistral Vibe programmatic mode", "A"),
+    "vibe_changelog": ("https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/CHANGELOG.md", "Mistral Vibe CHANGELOG", "A"),
+    "vibe_src_schema": ("https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/core/config/vibe_schema.py", "Mistral Vibe source: vibe_schema.py (3.2.9)", "A"),
+    "vibe_src_budget": ("https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/core/llm/completion_budget.py", "Mistral Vibe source: completion_budget.py (3.2.9)", "A"),
+    "vibe_src_runtime": ("https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/app_server/_runtime.py", "Mistral Vibe source: _runtime.py (3.2.9)", "A"),
+    "vibe_src_agents": ("https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/core/agents/models.py", "Mistral Vibe source: built-in agents (3.2.9)", "A"),
+    "codex_schema_180": ("https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/config.schema.json", "Codex config schema (rust-v0.180.0)", "A"),
+    "codex_src_window": ("https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/session/context_window.rs", "Codex source: context_window.rs (rust-v0.180.0)", "A"),
+    "codex_src_review": ("https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/tasks/review.rs", "Codex source: review.rs (rust-v0.180.0)", "A"),
+    "codex_src_auth": ("https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/login/src/auth/manager.rs", "Codex source: auth manager.rs (rust-v0.180.0)", "A"),
+    "codex_src_prompt_input": ("https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/cli/src/main.rs", "Codex source: debug prompt-input (rust-v0.180.0)", "A"),
+    "codex_src_profiles": ("https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/config/src/loader/mod.rs", "Codex source: profile loading (rust-v0.180.0)", "A"),
+    "codex_src_models_180": ("https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/models-manager/models.json", "Codex shipped model catalog (rust-v0.180.0)", "A"),
+    "codex_release_180": ("https://github.com/openai/codex/releases/tag/rust-v0.180.0", "Codex CLI 0.180.0 release notes", "A"),
+    "codex_release_175": ("https://github.com/openai/codex/releases/tag/rust-v0.175.0", "Codex CLI 0.175.0 release notes", "A"),
+    "codex_issue_runaway": ("https://github.com/openai/codex/issues/38989", "Codex runaway delegation report", "B"),
+    "cc_issue_summary": ("https://github.com/anthropics/claude-code/issues/86879", "Agent summary request share report", "B"),
+    "cc_issue_maxturns": ("https://github.com/anthropics/claude-code/issues/79303", "Subagent maxTurns report", "B"),
+    "cc_issue_subcache": ("https://github.com/anthropics/claude-code/issues/74318", "Subagent prompt-cache cost report", "B"),
+    "api_pricing": ("https://platform.claude.com/docs/en/about-claude/pricing", "Claude API pricing", "A"),
     "git_log": ("https://git-scm.com/docs/git-log", "git-log documentation", "A"),
     "git_diff": ("https://git-scm.com/docs/git-diff", "git-diff documentation", "A"),
     "git_range_diff": ("https://git-scm.com/docs/git-range-diff", "git-range-diff documentation", "A"),
@@ -131,6 +156,8 @@ def tip(
             versions = "Claude Code 2.1.238"
         elif tool == "codex-cli":
             versions = "Codex CLI 0.149.0"
+        elif tool == "mistral-vibe":
+            versions = "Mistral Vibe 3.2.9"
         elif tool == "agy-cli":
             versions = "Antigravity CLI 1.5.18"
         else:
@@ -196,11 +223,11 @@ TIPS = [
         "CLAUDE_CODE_SUBAGENT_MODEL provides one temporary default for delegated work.",
         "CLAUDE_CODE_SUBAGENT_MODEL dá delegované práci jeden dočasný default.",
         "Editing every agent file is slow when one session needs uniformly cheap delegation.",
-        "CLAUDE_CODE_SUBAGENT_MODEL sets the subagent model; on 2.1.332 a per-call model parameter can still override it, while CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1 also overrides per-call and frontmatter model choices.",
+        "CLAUDE_CODE_SUBAGENT_MODEL is only a default: a per-call model and a model field in the agent definition win over it, and the built-in Explore and Plan agents ignore it. Adding CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1 (v2.1.257+) overrides all of these.",
         ["Export the variable only for the intended shell or command.", "Use haiku for routine read-only work.", "Add CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1 only when the ceiling must hold for every delegated call.", "Unset both before complex delegated design or debugging."],
         "CLAUDE_CODE_SUBAGENT_MODEL=haiku claude\n# hard ceiling, ignores per-call and frontmatter model:\nCLAUDE_CODE_SUBAGENT_MODEL=haiku CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1 claude",
         "Ask a subagent to answer a fixed lookup and inspect the per-model usage record.",
-        ("cc_subagents", "cc_model"), versions=">=2.1.196; FORCE semantics verified on 2.1.332", accessed=ACCESSED_NOV,
+        ("cc_subagents", "cc_model"), versions=">=2.1.196; FORCE needs 2.1.257+", accessed=ACCESSED_NOV,
         tradeoffs=("It affects all eligible subagents in that process.", "The FORCE variant silently defeats a stronger agent frontmatter choice, including for hard delegated work."),
         risk="medium",
     ),
@@ -213,7 +240,7 @@ TIPS = [
         "The effort frontmatter field bounds reasoning for that agent without changing every session turn.",
         ["Add effort: low to deterministic lookup agents.", "Keep medium or higher for diagnosis and architecture.", "Evaluate correctness on representative repository tasks."],
         "---\nname: locator\ndescription: Finds symbols and files only\ntools: Read, Grep, Glob\nmodel: haiku\neffort: low\n---",
-        "Compare output_tokens_details.thinking_tokens and correctness across at least three fixed runs.",
+        "Compare output tokens (and output_tokens_details.thinking_tokens where the API reports it) and correctness across at least three fixed runs.",
         ("cc_subagents",), origin="new", tradeoffs=("Low effort may stop search early.",),
     ),
     tip(
@@ -222,15 +249,15 @@ TIPS = [
         "Reserve Opus for work where its extra capability changes the probability of a correct result.",
         "Opus si nech na práci, kde jeho schopnosti skutečně zvýší šanci na správný výsledek.",
         "Using the strongest model by habit spends more on routine edits, tests, and repository navigation.",
-        "Model choice changes both token price and often the amount of reasoning performed.",
+        "Model choice changes both token price and often the amount of reasoning performed. On the API, Sonnet 5.6 lists at 2 USD input and 10 USD output per million tokens, Opus 5.6 at 4 and 20 (checked 2026-12-27).",
         ["Begin bounded implementation on Sonnet.", "Escalate after evidence of ambiguity, failed diagnosis, or architecture risk.", "Record escalation reasons in benchmarks."],
         "claude --model sonnet",
         "Run the same accepted task on both models and compare cost per correct completion, not one turn.",
-        ("cc_costs", "cc_model"), tradeoffs=("A failed cheap attempt plus an Opus retry can cost more than starting on Opus.",),
+        ("cc_costs", "cc_model", "api_pricing"), accessed=ACCESSED_V2, versions="Claude Code 2.1.354+ for Sonnet 5.6 and Opus 5.6", tradeoffs=("A failed cheap attempt plus an Opus retry can cost more than starting on Opus.",),
     ),
     tip(
         "cc-reasoning-low-simple", "claude-code", "reasoning-budget",
-        "Use low effort for deterministic work", "Pro deterministickou práci použij low effort",
+        "Use low effort for deterministic work", "Na deterministickou práci nastav nízký effort",
         "Formatting, lookup, and narrow edits rarely need the maximum reasoning budget.",
         "Formátování, lookup a úzké editace obvykle nepotřebují maximální reasoning budget.",
         "Thinking tokens are billed output tokens, so excessive effort has a direct cost.",
@@ -238,7 +265,7 @@ TIPS = [
         ["Classify the task before launch.", "Use low for mechanical work and raise it only when quality evidence demands it.", "Prefer choosing effort at the start; on models outside the list in cc-cache-stable-prefix, do not switch repeatedly inside one cache-sensitive session."],
         "claude --model sonnet --effort low",
         "Inspect thinking token counts and run the same correctness checks at both efforts.",
-        ("cc_costs", "cc_model", "cc_cache"), tradeoffs=("Low effort can reduce reliability on multi-step debugging.", "On most models changing effort mid-session breaks the next prompt-cache hit; with an API key or a Claude subscription it does not on Fable 5.1 and later, Opus 5.5, Sonnet 5.5, and Haiku 5.5 (since v2.1.260)."), versions="Claude Code 2.1.260 and later for the cache exception", accessed=ACCESSED_DEC,
+        ("cc_costs", "cc_model", "cc_cache"), tradeoffs=("Low effort can reduce reliability on multi-step debugging.", "On most models changing effort mid-session breaks the next prompt-cache hit; with an API key or a Claude subscription it does not on Fable 5.1 and later, Opus 5.5 and later, Sonnet 5.5 and later, and Haiku 5.5 (on Bedrock, Google Cloud or a Claude apps gateway this needs 2.1.347 or later)."), versions="Claude Code 2.1.260 and later for the cache exception", accessed=ACCESSED_V2,
     ),
     tip(
         "cc-context-clear-unrelated", "claude-code", "context-hygiene",
@@ -372,11 +399,11 @@ TIPS = [
         "Avoid changing model, fast mode, or tool definitions halfway through a productive session; changing effort is safe only on newer models.",
         "Uprostřed produktivní session neměň model, fast mode ani definice tools. Změna effortu cache nerozbije jen u novějších modelů.",
         "A seemingly small setting change can make the next request reprocess the entire prefix.",
-        "Model, fast mode and tool definitions participate in cache keys or system/tool prefixes, so changing them invalidates the matching prefix. Effort has its own cache on most models, but with an API key or a Claude subscription the cache stays intact on Fable 5.1 and later, Opus 5.5, Sonnet 5.5, and Haiku 5.5 (since v2.1.260). On Bedrock, Google Cloud, a Claude apps gateway, or with CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS or a HIPAA configuration, effort behaves as on most models.",
+        "Model, fast mode and tool definitions participate in cache keys or system/tool prefixes, so changing them invalidates the matching prefix. Effort has its own cache on most models, but with an API key or a Claude subscription the cache stays intact on Fable 5.1 and later, Opus 5.5 and later, Sonnet 5.5 and later, and Haiku 5.5; on Bedrock, Google Cloud or a Claude apps gateway that needs 2.1.347 or later. With CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS or a HIPAA configuration the next request has no cache hits. With tool search active, the tool list stays fixed when MCP servers come and go.",
         ["Choose model and effort before the first substantial turn.", "Keep the MCP/tool set stable.", "When a switch of model or fast mode is necessary, make it at a phase boundary and expect one cold turn. Check the model list above before assuming an effort change is free."],
         "claude --model sonnet --effort medium",
         "Watch cache_read_input_tokens; after a switch, expect the next turn to lose the prior hit and later turns to warm again.",
-        ("cc_cache", "api_cache"), tradeoffs=("Stability is not a reason to stay on an unsuitable model.",), versions="Claude Code 2.1.260 and later for the effort exception", accessed=ACCESSED_DEC,
+        ("cc_cache", "api_cache"), tradeoffs=("Stability is not a reason to stay on an unsuitable model.",), versions="Claude Code 2.1.260 and later for the effort exception", accessed=ACCESSED_V2,
         anti_pattern="On models other than those listed, switching effort repeatedly to save a few thinking tokens can destroy much larger cache savings.",
     ),
     tip(
@@ -454,7 +481,7 @@ TIPS = [
         ["Specify the fields the answer must contain.", "Use the Concise output style for suitable sessions.", "Measure total output, tool turns, cost, and correctness."],
         "/output-style Concise",
         "Repeat one fixed task three times with and without the constraint; compare the complete session, not final prose length.",
-        ("cc_styles",), versions=">=2.1.237 for built-in Concise style",
+        ("cc_styles",), versions=">=2.1.237 for built-in Concise style; /output-style command needs 2.1.269+",
         savings_type="benchmarked", metric="mixed session telemetry", before="$0.0268 median; 708 median output tokens; 4 turns", after="$0.0176 median; 931 median output tokens; 7 turns",
         conditions="Three Sonnet runs per variant; all correct. Dollar median fell 34.3%, but output tokens and turns increased, so the hypothesis did not hold cleanly.",
         tradeoffs=("Terse answers can omit reasoning needed for review.",), anti_pattern="Counting only the visible final answer hid higher median output and more turns in the constrained variant.", measurement_id="M2",
@@ -466,25 +493,12 @@ TIPS = [
         "Úzká cesta grep-open může snížit cenu i počet tool turnů bez ztráty kvality.",
         "Reading every source file creates large tool output before the target is even known.",
         "Search reduces the candidate set, so the model reads full content only where evidence points.",
-        ["Search for domain terms, symbols, and error strings.", "Open the smallest matching files.", "Expand only when the answer remains ambiguous."],
+        ["Search for domain terms, symbols, and error strings.", "Read structure first: paths, signatures, imports and callers, then only the bodies you can justify.", "Open the smallest matching files.", "Expand only when the answer remains ambiguous."],
         "Use Grep to locate the relevant symbol, open only matching files, and do not read unrelated files.",
         "Check that the answer cites the correct file and constants, then compare total cost and calls over three runs.",
         ("cc_costs",), savings_type="benchmarked", metric="median API-equivalent session cost", before="$0.0286", after="$0.0180",
         conditions="Three Sonnet runs per variant on a 27-file fixture; 37.1% lower median cost and 5 versus 10 median turns; all correct. Cached-context totals were paradoxically higher, so do not market this as a raw-token reduction.",
-        tradeoffs=("Poor search terms can miss unconventional naming.",), measurement_id="M3",
-    ),
-    tip(
-        "cc-reading-skeleton", "claude-code", "reading-strategy",
-        "Read structure before implementation detail", "Před detailem implementace čti strukturu",
-        "Start with paths, signatures, imports, and callers; request bodies only when needed.",
-        "Začni cestami, signaturami, importy a callers; těla si vyžádej až podle potřeby.",
-        "Full-file reads multiply context in unfamiliar large repositories.",
-        "Structural evidence narrows the set of implementation bodies that can affect the answer.",
-        ["List candidate paths.", "Inspect definitions and call sites.", "Read complete bodies only for the final candidate set."],
-        "Map relevant files, exported symbols, and callers first. Read complete bodies only for candidates you can justify.",
-        "Sample missed dependencies and compare correctness against a full-read baseline.",
-        ("token_paper",), evidence="REPORTED", tradeoffs=("Dynamic dispatch and metaprogramming can hide dependencies.",),
-        contradictions=("Naive tool-output reduction has increased billed cost in a large observational study; skeleton reads must be quality-checked.",),
+        tradeoffs=("Poor search terms can miss unconventional naming.", "Dynamic dispatch and metaprogramming can hide dependencies."), measurement_id="M3",
     ),
     tip(
         "cc-workflow-headless-json", "claude-code", "workflow",
@@ -529,11 +543,11 @@ TIPS = [
         "Parallel agents buy latency with duplicate context and tool work; keep the batch small and bounded.",
         "Paralelní agenti kupují rychlost za duplicitní context a tool práci; batch drž malý a ohraničený.",
         "Launching an agent per idea feels fast while silently multiplying spend.",
-        "Each agent has an independent context; official guidance estimates agent teams at roughly seven times a standard session in plan mode.",
-        ["Use one worker per independent evidence domain.", "Stop workers once coverage is sufficient.", "Prefer sequential delegation where cache or shared findings matter."],
-        "Delegate at most three independent read-only questions; do not duplicate repository scans.",
+        "Each agent has an independent context; official guidance estimates agent teams at roughly seven times a standard session when teammates run in plan mode. CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS caps how many subagents run at once: the default is 64, or 32 with 4 GB of memory or less (before 2.1.349 it could be as low as 20).",
+        ["Set CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS=3 for everyday work.", "Use one worker per independent evidence domain.", "Stop workers once coverage is sufficient.", "Prefer sequential delegation where cache or shared findings matter."],
+        "export CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS=3\n# and in the prompt:\nDelegate at most three independent read-only questions; do not duplicate repository scans.",
         "Record aggregate tokens across parent and every worker, plus wall-clock time and answer quality.",
-        ("cc_costs", "cc_subagents"), tradeoffs=("A smaller batch can increase wall-clock latency.",), anti_pattern="Unbounded agent teams optimize elapsed time while obscuring total spend.",
+        ("cc_costs", "cc_subagents", "cc_envvars"), accessed=ACCESSED_V2, versions="Claude Code 2.1.358 (variable needs 2.1.217+)", tradeoffs=("A smaller batch can increase wall-clock latency.",), anti_pattern="Unbounded agent teams optimize elapsed time while obscuring total spend.",
     ),
     tip(
         "cc-context-autocompact", "claude-code", "context-hygiene",
@@ -541,12 +555,12 @@ TIPS = [
         "Use /autocompact as a visible policy, not an emergency surprise near the limit.",
         "Používej /autocompact jako viditelnou politiku, ne nouzové překvapení u limitu.",
         "Unexpected automatic summaries can lose critical decisions or occur repeatedly in long sessions.",
-        "Current Claude Code exposes an autocompact control and a context inspector.",
+        "/autocompact sets the auto-compact window, meaning how full the context gets before Claude Code compacts. Without a value it shows the current window.",
         ["Inspect /context first.", "Choose the policy for the task.", "Keep a handoff file before long autonomous runs."],
         "/autocompact",
         "Confirm the displayed policy and review retained constraints after any automatic compact.",
         ("cc_commands", "cc_cache"), origin="new", versions=">=2.1.221; verified on 2.1.238",
-        tradeoffs=("Turning it off risks hitting the context limit.",),
+        tradeoffs=("A window that is too small refills soon after each compaction, and a large one lets every turn carry more context.",),
     ),
     tip(
         "cc-context-doctor", "claude-code", "measurement",
@@ -594,10 +608,10 @@ TIPS = [
         "Codex čte ~/.codex/config.toml a důvěryhodné projektové .codex/config.toml soubory.",
         "Cross-tool articles often put Codex keys into ~/.claude/settings.json, where they do nothing.",
         "Codex has its own TOML hierarchy and precedence rules.",
-        ["Use user config for personal defaults.", "Use project config for checked-in repository policy.", "Confirm effective behavior with a one-off -c override."],
+        ["Use user config for personal defaults.", "Use project config for checked-in repository policy.", "Do not rely on -c: since 0.175 it is deprecated and limited to older keys.", "Use codex debug prompt-input or --strict-config to check the effect."],
         "$EDITOR ~/.codex/config.toml",
-        "Run codex with one harmless -c override and confirm the session reports the intended setting.",
-        ("codex_ref", "codex_basic"), effort=2, anti_pattern="Editing ~/.claude/settings.json cannot configure Codex CLI.",
+        "Run codex debug prompt-input before and after a change to project_doc_max_bytes.",
+        ("codex_ref", "codex_basic", "codex_release_175"), effort=2, accessed=ACCESSED_V2, versions="Codex CLI 0.175.0+ for the -c deprecation", anti_pattern="Editing ~/.claude/settings.json cannot configure Codex CLI.",
         tradeoffs=("User config is global, while project config is honored only under the documented trust rules.",),
     ),
     tip(
@@ -606,11 +620,11 @@ TIPS = [
         "Low produced less output in the recorded lookup; validate quality before treating that as a saving.",
         "Low měl v zaznamenaném lookupu menší output; před tvrzením o úspoře ověř kvalitu.",
         "Maximum effort on routine work increases reasoning output without guaranteeing a better answer.",
-        "model_reasoning_effort controls the model's reasoning budget and can be overridden per invocation.",
+        "model_reasoning_effort controls the model's reasoning budget. Set it in config.toml or a profile; from 0.180 codex exec and codex review also take --effort. The -c form is deprecated since 0.175 but still accepted for this key.",
         ["Create a correctness rubric.", "Benchmark low and your normal level on the same task.", "Escalate only when low fails the rubric."],
-        "codex exec -c model_reasoning_effort=\"low\" --json 'YOUR FIXED TASK'",
+        "# config.toml\nmodel_reasoning_effort = \"low\"\n\n# one run, Codex 0.180+\ncodex exec --effort low --json 'YOUR FIXED TASK'",
         "Inspect turn.completed usage.reasoning_output_tokens and verify the answer.",
-        ("codex_ref", "codex_exec"), savings_type="benchmarked", metric="median output and reasoning tokens", before="528 output / 139 reasoning at max", after="374 output / 0 reasoning at low",
+        ("codex_ref", "codex_exec", "codex_release_180", "codex_release_175"), accessed=ACCESSED_V2, savings_type="benchmarked", metric="median output and reasoning tokens", before="528 output / 139 reasoning at max", after="374 output / 0 reasoning at low",
         conditions="Three usage runs per effort on Codex CLI 0.149.0; low used 29.2% fewer median output tokens than max. The loop discarded those nine answer texts, so their quality gate is not auditable. A separate archived low-effort event sample answered correctly. No dollar conversion because the runs used subscription capacity.",
         tradeoffs=("Hard architecture or debugging tasks may need higher effort.",), measurement_id="CX1",
         quality_gate="incomplete: nine usage events survived, but their answer events did not; one separate low-effort sample passed",
@@ -638,7 +652,7 @@ TIPS = [
         "# ~/.codex/fast.config.toml\nmodel_reasoning_effort = \"low\"\nplan_mode_reasoning_effort = \"low\"\n\n# launch\ncodex --profile fast",
         "Run codex --profile fast and confirm it does not report an unknown legacy table.",
         ("codex_advanced",), origin="seed-corrected", versions=">=0.134.0; verified on 0.149.0",
-        tradeoffs=("Project config cannot override profile-level provider choices.",), anti_pattern="The legacy [profiles.name] table and top-level profile key no longer work on current Codex.",
+        tradeoffs=("A trusted project .codex/config.toml overrides profile values, and it may not set provider or credential keys.",), anti_pattern="The legacy [profiles.name] table and top-level profile key no longer work on current Codex.",
         contradictions=("The seed assumed profiles were tables in config.toml; current primary documentation explicitly replaces that syntax.",),
     ),
     tip(
@@ -647,13 +661,13 @@ TIPS = [
         "The documented key is model_auto_compact_token_limit, not auto_compact_limit.",
         "Dokumentovaný klíč je model_auto_compact_token_limit, ne auto_compact_limit.",
         "Copied blog snippets can be ignored as unknown keys or trigger compaction at a poorly chosen point.",
-        "Codex exposes the limit and its total/body_after_prefix scope in current config reference.",
+        "Codex exposes the limit and its total/body_after_prefix scope, and model_post_turn_compact_threshold_percent for compaction after a final answer (see codex-context-post-turn-compact).",
         ["Keep the default until telemetry shows a problem.", "If tuning, record model window and compaction frequency.", "Change one variable and validate long-session correctness."],
         "# Schematic only; keep commented until you have a measured integer.\n# model_auto_compact_token_limit = YOUR_MEASURED_INTEGER\n# model_auto_compact_token_limit_scope = \"total\"",
         "Use strict config validation, then monitor actual compactions and post-compact rereads.",
-        ("codex_ref",), origin="seed-corrected", anti_pattern="Publishing 150k-200k as a universal optimum has no primary evidence.",
+        ("codex_ref", "codex_schema_180"), accessed=ACCESSED_V2, versions="Codex CLI 0.180.0", origin="seed-corrected", anti_pattern="Publishing 150k-200k as a universal optimum has no primary evidence.",
         tradeoffs=("Too low compacts repeatedly; too high risks an abrupt window limit.",),
-        contradictions=("The seed named auto_compact_limit; current primary documentation uses model_auto_compact_token_limit."),
+        contradictions=("The seed named auto_compact_limit; current primary documentation uses model_auto_compact_token_limit.",),
     ),
     tip(
         "codex-reading-skeleton", "codex-cli", "reading-strategy",
@@ -717,7 +731,7 @@ TIPS = [
         "Compare accepted-result runtime and output on representative tasks before and after editing.",
         ("codex_agents", "agents_paper", "smells_paper"),
         tradeoffs=("Over-pruning makes the agent rediscover repository facts.",),
-        contradictions=("One study reports lower runtime and output with AGENTS.md; another finds frequent context-bloat smells. Both support concise, curated instructions rather than deletion."),
+        contradictions=("One study reports lower runtime and output with AGENTS.md; another finds frequent context-bloat smells. Both support concise, curated instructions rather than deletion.",),
     ),
     tip(
         "codex-subagent-defaults", "codex-cli", "model-routing",
@@ -727,9 +741,9 @@ TIPS = [
         "Routine delegated scans can inherit a frontier parent model and high reasoning budget.",
         "The [agents] table provides explicit default model and effort settings for spawned roles.",
         ["Choose a smaller current model for deterministic read-only roles.", "Set low or medium reasoning.", "Override demanding specialist roles individually."],
-        "[agents]\ndefault_subagent_model = \"gpt-5.6-luna\"\ndefault_subagent_reasoning_effort = \"low\"",
+        "[agents]\ndefault_subagent_model = \"gpt-6-luna\"\ndefault_subagent_reasoning_effort = \"low\"",
         "Spawn a read-only role and inspect its model/usage; test it against hard repository naming cases.",
-        ("codex_ref", "codex_subagents", "codex_pricing"), origin="new",
+        ("codex_ref", "codex_subagents", "codex_pricing", "codex_schema_180"), origin="new", accessed=ACCESSED_V2, versions="Codex CLI 0.180.0",
         tradeoffs=("A weak default can reduce delegated recall and increase retries.",),
     ),
     tip(
@@ -738,9 +752,9 @@ TIPS = [
         "Limit simultaneous Codex workers so a planning mistake cannot multiply context consumption unchecked.",
         "Omez současné Codex workery, aby chyba v plánu nekontrolovaně nenásobila spotřebu contextu.",
         "A broad delegation prompt can spawn more workers than the budget justifies.",
-        "The [agents] configuration exposes max_threads for aggregate subagent concurrency.",
+        "agents.max_concurrent_threads_per_session limits how many subagent threads run at once, not counting the primary thread; max_threads is its legacy alias.",
         ["Set the smallest ceiling that covers the independently scoped work.", "Raise only after measuring aggregate usage and latency.", "Give every role a stop condition; the snippet is an operational example, not an optimum."],
-        "[agents]\nmax_threads = 3",
+        "[agents]\nmax_concurrent_threads_per_session = 3",
         "Run one bounded delegation and count simultaneous workers plus aggregate turn usage.",
         ("codex_ref", "codex_subagents"), origin="new", tradeoffs=("Lower concurrency increases wall-clock time.",),
     ),
@@ -750,11 +764,11 @@ TIPS = [
         "Use the smaller current Codex model for bounded work and frontier models when failure would trigger expensive rework.",
         "Pro ohraničenou práci použij menší aktuální Codex model; frontier model nech tam, kde by chyba znamenala drahé předělávání.",
         "One model default ignores the large price/capacity gap between routine and difficult tasks.",
-        "Current Codex pricing assigns different token/credit rates to Luna, Terra, and Sol tiers.",
+        "Codex pricing assigns different rates to the model tiers; in the GPT-6 family Luna is the small one, Sol, Terra and Astra are larger.",
         ["Build fast/default/deep profile files.", "Route lookup and formatting to the smallest validated model.", "Escalate on failed acceptance tests, not on instinct."],
-        "# ~/.codex/fast.config.toml\nmodel = \"gpt-5.6-luna\"\nmodel_reasoning_effort = \"low\"",
+        "# ~/.codex/fast.config.toml\nmodel = \"gpt-6-luna\"\nmodel_reasoning_effort = \"low\"",
         "Benchmark cost or subscription credits per accepted task across the tiers.",
-        ("codex_pricing", "codex_advanced"), origin="new", tradeoffs=("Model availability and names change; revisit monthly.", "A failed cheap attempt can erase the saving."),
+        ("codex_pricing", "codex_advanced", "codex_src_models_180"), origin="new", accessed=ACCESSED_V2, versions="Codex CLI 0.180.0", tradeoffs=("Model availability and names change; revisit monthly.", "A failed cheap attempt can erase the saving."),
     ),
     tip(
         "codex-instructions-byte-cap", "codex-cli", "instruction-layer",
@@ -806,7 +820,7 @@ TIPS = [
         ["Pin and review the package before running it on sensitive logs.", "Compare its model pricing table with current vendor pricing.", "Label every dollar figure estimated."],
         "npx ccusage@latest claude daily\nnpx ccusage@latest codex daily",
         "Reconcile a sample run with native JSON usage and current official pricing.",
-        ("ccusage", "cc_costs", "codex_pricing"), origin="new", versions="Current repository state accessed 2026-08-21",
+        ("ccusage", "cc_costs", "codex_pricing"), origin="new", versions="Current repository state accessed 2026-12-27",
         tradeoffs=("It is third-party software reading local logs.", "Prices and log schemas can lag vendor changes."), risk="medium",
     ),
     tip(
@@ -819,9 +833,9 @@ TIPS = [
         ["Check vendor and employer terms for the exact data path.", "Review source, deployment, logging, and credential storage.", "Use only with non-sensitive repositories until compatibility is proven."],
         "# No universal copy-paste recommendation: perform a security and policy review first.",
         "Confirm data residency, retention, credential scope, model identity, tool-call compatibility, and an audited rollback path.",
-        ("router",), origin="new", evidence="REPORTED", versions="Router repository state accessed 2026-08-21", risk="high", effort=120,
+        ("router",), origin="new", evidence="REPORTED", versions="Router repository state accessed 2026-12-27", risk="high", effort=120,
         tradeoffs=("Potential provider savings come with privacy, ToS, reliability, and model-behavior risks.",),
-        contradictions=("The project documents routing and cost features; it does not prove that every provider/account combination is policy-compliant or cheaper per correct result."),
+        contradictions=("The project documents routing and cost features; it does not prove that every provider/account combination is policy-compliant or cheaper per correct result.",),
     ),
     tip(
         "cross-handoff-file", "cross-tool", "workflow",
@@ -830,10 +844,10 @@ TIPS = [
         "Malý trvalý state soubor je levnější a auditovatelnější než přehrát obří konverzaci jinému agentovi.",
         "Cross-tool handoffs often duplicate chat history while omitting actual repository state.",
         "A structured file carries only objective, decisions, changed files, tests, and next actions.",
-        ["Write facts, not a transcript.", "Link files and failing commands.", "Have the receiving agent verify git/worktree state before acting."],
-        "Create HANDOFF.md with: objective; acceptance criteria; decisions; changed files; test results; unresolved risks; next three actions.",
+        ["Write facts, not a transcript.", "Name one command that verifies the state, so any of the three CLIs can check it.", "Link files and failing commands.", "Have the receiving agent verify git/worktree state before acting."],
+        "# HANDOFF.md, readable by Claude Code, Codex and Vibe\nObjective and acceptance criteria\nState and decisions\nFiles touched\nVerify with: <command>\nOpen risks\nNext step",
         "Start a clean session from the handoff and confirm it can state the task and repository status correctly.",
-        ("cc_costs", "codex_agents"), origin="new", evidence="REPORTED", versions="Cross-tool practice; verified structurally 2026-08-21",
+        ("cc_costs", "codex_agents", "vibe_skill"), origin="new", accessed=ACCESSED_V2, evidence="REPORTED", versions="Cross-tool practice",
         tradeoffs=("A bad handoff can omit tacit constraints.",),
     ),
     tip(
@@ -842,11 +856,11 @@ TIPS = [
         "Compression can destroy cache reuse or evidence and increase retries even when tool output shrinks.",
         "Komprese může zničit cache reuse nebo důkazy a zvýšit retry, i když tool output klesne.",
         "Token reducers are often evaluated on bytes removed rather than billed traffic and task accuracy.",
-        "A 2,848-run observational study found a tested 38% raw-output reduction corresponded to 6.8% higher paired cost and lower correctness.",
+        "A paired end-to-end study (2,848 analyzed runs) found that a 38% cut in raw tool output came with 6.8% higher billed cost, and with lower patch success on its SWE-bench Go subset.",
         ["Preserve stable prefixes and decisive evidence.", "Measure billed cache writes/reads and retries.", "Reject reducers that fail the correctness rubric."],
         "Before enabling a reducer, benchmark three accepted runs and report cache creation, cache reads, total output, retries, and correctness.",
         "Reproduce on your repository; do not generalize the paper's percentages beyond its 103 tasks and seven repositories.",
-        ("token_paper",), origin="new", versions="Study published 2026-07; local tools verified 2026-08-21",
+        ("token_paper",), origin="new", versions="Study published 2026-07; rechecked 2026-12-27",
         tradeoffs=("Selective filtering remains useful when it preserves causal evidence and cache structure.",), anti_pattern="Naive truncation achieved fewer raw tokens but higher paired billed cost in the cited study.",
     ),
     tip(
@@ -910,10 +924,11 @@ TIPS = [
         "Subagenti mají i na předplatném výchozí 5minutové TTL; hodinové TTL brání opakovanému studenému zápisu u delších běhů.",
         "Long test suites or user pauses between subagent turns expire the 5-minute cache and trigger full re-writes.",
         "Setting subagentPromptCacheTtl to 1h (or CLAUDE_CODE_SUBAGENT_PROMPT_CACHE_TTL=1h) extends subagent prefix retention.",
-        ["Keep the 5m default for quick one-shot lookups.", "Set subagentPromptCacheTtl to 1h only for persistent multi-turn workers or teams.", "Monitor cache_creation_input_tokens versus cache_read_input_tokens."],
+        ["Keep the 5m default for quick one-shot lookups.", "Set 1h only for persistent workers that pause longer than 5 minutes between turns, not for every subagent.", "Monitor cache_creation_input_tokens versus cache_read_input_tokens."],
         "CLAUDE_CODE_SUBAGENT_PROMPT_CACHE_TTL=1h claude",
         "Check JSON telemetry on a subagent resumed after 6 minutes to verify cache reads instead of cold writes.",
-        ("cc_cache", "api_cache", "cc_subagents"), origin="new", versions="Claude Code 2.1.332", accessed=ACCESSED_NOV,
+        ("cc_cache", "api_cache", "cc_subagents", "cc_issue_subcache"), origin="new", versions="Claude Code 2.1.242+", accessed=ACCESSED_V2,
+        contradictions=("A user report measured a blanket 1h TTL for all subagents as 8.6% more expensive in subagent prompt cost; not reproduced here.",),
         tradeoffs=("One-hour cache writes carry a higher write multiplier than five-minute writes if the subagent is only called once.",),
     ),
     tip(
@@ -1002,25 +1017,12 @@ TIPS = [
         "Run one-off codex exec automation without saving rollout history or inheriting bloated personal config and rules.",
         "Jednorázové skripty přes codex exec spouštěj bez ukládání historie a bez balastu z osobní konfigurace.",
         "Global ~/.codex/config.toml MCP servers and rules quietly inflate headless jobs that should be deterministic and lean.",
-        "--ephemeral skips disk session persistence; --ignore-user-config and --ignore-rules isolate the run to explicit -c flags.",
-        ["Add --ephemeral to CI and one-shot shell pipelines.", "Add --ignore-user-config when personal MCP servers are not needed.", "Pass explicit -m, -s read-only, and -c overrides."],
-        "codex exec --ephemeral --ignore-user-config -s read-only -c model_reasoning_effort=\"low\" --json 'Check package scripts'",
+        "--ephemeral skips disk session persistence; --ignore-user-config and --ignore-rules keep personal config and rules out, so the run follows its command line flags.",
+        ["Add --ephemeral to CI and one-shot shell pipelines.", "Add --ignore-user-config when personal MCP servers are not needed.", "Pass explicit -m, -s read-only and, on 0.180+, --effort."],
+        "codex exec --ephemeral --ignore-user-config -s read-only --effort low --json 'Check package scripts'",
         "Verify no new session rollout file is written and only explicit flags apply.",
-        ("codex_exec", "codex_ref"), origin="new", versions="Codex CLI 0.166.0+", accessed=ACCESSED_NOV,
+        ("codex_exec", "codex_ref", "codex_release_180"), origin="new", versions="Codex CLI 0.180.0+ for --effort", accessed=ACCESSED_V2,
         tradeoffs=("Cannot resume an --ephemeral run later.", "Auth still reads from CODEX_HOME."),
-    ),
-    tip(
-        "codex-tools-output-limit-and-web", "codex-cli", "tool-layer",
-        "Cap tool_output_token_limit and keep web_search cached", "Omez tool_output_token_limit a nech web_search v režimu cached",
-        "Bound oversized shell/tool outputs before they flood context and avoid live web searches when cached results suffice.",
-        "Zastropuj přerostlé výstupy nástrojů dřív, než zahltí okno, a používej cached vyhledávání místo živého webu.",
-        "A single verbose test log or repeated live web fetch can consume tens of thousands of cached/input tokens on every subsequent turn.",
-        "tool_output_token_limit caps stored per-tool output; web_search = \"cached\" prefers cached search over live fetches.",
-        ["Set tool_output_token_limit conservatively in ~/.codex/config.toml.", "Keep web_search = \"cached\" unless you explicitly pass --search for fresh web data.", "Write full command logs to /tmp and read only failing lines."],
-        "# ~/.codex/config.toml\ntool_output_token_limit = 8000\nweb_search = \"cached\"",
-        "Run codex --strict-config to validate keys and confirm verbose tool output truncates cleanly.",
-        ("codex_ref", "codex_basic"), origin="new", versions="Codex CLI 0.166.0+", accessed=ACCESSED_NOV,
-        tradeoffs=("Low tool_output_token_limit can hide tail errors unless tests redirect full logs to a file.",),
     ),
     tip(
         "codex-workflow-worktree-exec-resume", "codex-cli", "workflow",
@@ -1038,15 +1040,15 @@ TIPS = [
     tip(
         "codex-cache-fast-service-tier", "codex-cli", "cache-economics",
         "Separate speed from savings on service_tier and fast_mode", "Nezaměňuj rychlost za úsporu u service_tier a fast_mode",
-        "Fast tiers trade higher credit or token cost for latency; flex/standard tiers keep unit cost lower when wall time is not critical.",
-        "Rychlé tiery vyměňují vyšší cenu či čerpání kreditů za latenci; běžný nebo flex tier drží jednotkovou cenu níž.",
+        "Fast mode trades higher credit or token cost for latency; the standard tier keeps unit cost lower when wall time is not critical.",
+        "Rychlé tiery vyměňují vyšší cenu či čerpání kreditů za latenci; běžný tier drží jednotkovou cenu níž.",
         "Enabling fast_mode or service_tier = \"fast\" globally makes everyday vibe-coding burn plan capacity faster.",
         "service_tier and [features] fast_mode alter backend routing priority and billing/credit burn rate.",
-        ["Keep fast_mode off in default profiles.", "Use a dedicated fast-tier profile only for time-critical interactive debugging.", "Use flex or standard service tiers for batch or background jobs where latency is secondary."],
+        ["Keep fast_mode off in default profiles.", "Use a dedicated fast-tier profile only for time-critical interactive debugging.", "Leave batch and background jobs on the standard tier, where latency is secondary."],
         "# ~/.codex/config.toml\n[features]\nfast_mode = false",
         "Compare /status credit burn before and after disabling fast_mode on comparable tasks.",
         ("codex_pricing", "codex_ref"), origin="new", versions="Codex CLI 0.166.0+", accessed=ACCESSED_NOV,
-        tradeoffs=("Standard and flex tiers respond slower under peak load.",),
+        tradeoffs=("The standard tier answers more slowly than fast mode.",),
     ),
 
     tip(
@@ -1057,7 +1059,7 @@ TIPS = [
         "Running every lookup, commit message, or file summary on a heavy Pro/frontier model burns 5-hour or weekly quota unnecessarily.",
         "Antigravity CLI supports --model at launch and /model <model> <prompt> inside a session for single-turn routing.",
         ["Inspect allowed models with agy models.", "Start routine sessions on a Flash/lighter tier and escalate only for complex diagnosis.", "Use /model <stronger-model> <prompt> for a single hard architectural question without changing the whole session."],
-        "agy models\n# Inside session:\n/model gemini-3.8-flash-low \"Summarize changed files in src/\"",
+        "agy models\n# Inside session:\n/model <flash-model-from-agy-models> \"Summarize changed files in src/\"",
         "Run /usage before and after routine Flash work versus Pro work to compare quota drain.",
         ("ag_models", "ag_reference", "ag_pricing"), origin="new", versions="Antigravity CLI 1.5.18", accessed=ACCESSED_NOV,
         tradeoffs=("Lighter models may miss subtle cross-file bugs.", "Model slugs depend on your Google account plan or BYOK provider."),
@@ -1078,12 +1080,12 @@ TIPS = [
     tip(
         "agy-context-inspect-and-compact", "agy-cli", "context-hygiene",
         "Audit /context and run proactive /compact before auto-compaction", "Kontroluj /context a spouštěj /compact včas před automatikou",
-        "/context shows the auto-compaction threshold; inspecting it and compacting with focus instructions at phase boundaries cuts bloat early.",
-        "/context ukazuje práh automatického kompaktování; včasná kontrola a cílené /compact na konci fáze brání nafouknutí okna.",
+        "/context shows the auto-compaction threshold; inspecting it and compacting at phase boundaries cuts bloat early.",
+        "/context ukazuje práh automatického kompaktování; včasná kontrola a /compact na konci fáze brání nafouknutí okna.",
         "Waiting for late background compaction drags megabytes of stale tool output through dozens of expensive turns.",
-        "/context shows message, rule, and MCP token shares; /compact [message] compresses history around what the next phase needs.",
-        ["Run /context whenever a session feels sluggish or after large file reads.", "Run /compact Keep modified paths, failing tests, and next 3 steps at phase boundaries.", "Lower the threshold with AGY_CLI_AUTO_COMPACT_OVERRIDE (e.g. 60%) if sessions routinely grow too large."],
-        "/context\n/compact Preserve modified files, failing test output, and next two tasks.",
+        "/context shows message, rule, and MCP token shares; /compact [message] summarizes the conversation into a checkpoint and then continues with the message as the next request; the message is not a preservation filter.",
+        ["Run /context whenever a session feels sluggish or after large file reads.", "At a phase boundary write down modified paths, failing tests and next steps, then run /compact, optionally followed by the next request.", "Lower the threshold with AGY_CLI_AUTO_COMPACT_OVERRIDE (e.g. 60%) if sessions routinely grow too large."],
+        "/context\n/compact Now fix the first failing test",
         "Re-run /context right after /compact and confirm active token count dropped while constraints stayed intact.",
         ("ag_reference", "ag_conversations", "ag_best"), origin="new", versions="Antigravity CLI 1.5.18", accessed=ACCESSED_NOV,
         tradeoffs=("Over-aggressive compacting can drop nuanced context and force re-reads.",),
@@ -1129,16 +1131,16 @@ TIPS = [
     ),
     tip(
         "agy-delegation-subagents-and-workflows", "agy-cli", "delegation",
-        "Pin subagents and run_workflow to Flash / Flash-Lite; start /swarm deliberately", "Subagenty a run_workflow směruj na Flash / Flash-Lite a /swarm spouštěj vědomě",
-        "Pin read-only subagents and run_workflow fan-outs to flash or flash_lite with strict schemas, and start /swarm only for truly parallel work.",
-        "Read-only subagenty a fan-out v run_workflow připni na flash nebo flash_lite se schématem a /swarm spouštěj jen na skutečně paralelní práci.",
+        "Pin subagents to Flash; start /swarm deliberately", "Subagenty směruj na Flash a /swarm spouštěj vědomě",
+        "Pin read-only subagents to the flash tier with compact outputs, and start /swarm only for truly parallel work.",
+        "Read-only subagenty připni na tier flash se stručným výstupem a /swarm spouštěj jen na skutečně paralelní práci.",
         "Default inherit subagents and unbounded /swarm teams burn 5-hour quotas fast on multi-file sweeps.",
-        "Subagents (.agents/agents/*.md) and run_workflow support model tiers (flash_lite, flash, pro) plus JSON schema outputs; Antigravity notes a swarm can use far more quota than a single agent.",
-        ["Use model: flash or flash_lite for read-only codebase sweeps and fan-outs.", "Require compact structured outputs (schema or max bullets) instead of transcripts.", "Reserve /swarm for truly parallel edits in share or branch workspaces."],
-        "agy agent\n# In run_workflow: agent(..., model=\"flash_lite\", schema={\"type\": \"string\"})",
-        "Inspect /usage before and after a Flash-Lite subagent sweep versus an inherited parent run.",
+        "Subagents (.agents/agents/*.md) take a model tier: inherit, flash or pro; Antigravity notes a swarm can use far more quota than a single agent.",
+        ["Use model: flash in the agent definition for read-only codebase sweeps and fan-outs.", "Require compact structured outputs (schema or max bullets) instead of transcripts.", "Reserve /swarm for truly parallel edits in share or branch workspaces."],
+        "# .agents/agents/scout.md\n---\nname: scout\ndescription: Read-only codebase search, returns paths and line numbers\nmodel: flash\n---\nReturn at most 10 findings with path:line.\n\n# list agents\nagy agent",
+        "Inspect /usage before and after a Flash subagent sweep versus an inherited parent run.",
         ("ag_subagents", "ag_swarm", "ag_reference"), origin="new", versions="Antigravity CLI 1.5.18", accessed=ACCESSED_NOV,
-        tradeoffs=("Flash-Lite can miss subtle semantics on unfamiliar codebases.", "A swarm multiplies quota use even when each worker is cheap."),
+        tradeoffs=("A flash tier can miss subtle semantics on unfamiliar codebases.", "A swarm multiplies quota use even when each worker is cheap."),
     ),
     tip(
         "agy-workflow-headless-and-usage", "agy-cli", "measurement",
@@ -1151,7 +1153,7 @@ TIPS = [
         "agy -p --output-format json --print-timeout 5m 'List modified files and test risk'",
         "Verify JSON output validates against schema and exits cleanly within the timeout.",
         ("ag_headless", "ag_reference", "ag_pricing"), origin="new", versions="Antigravity CLI 1.5.18", accessed=ACCESSED_NOV,
-        tradeoffs=("Hitting --print-timeout aborts the turn without saving a completed artifact.",),
+        tradeoffs=("Hitting --print-timeout cuts the answer short; JSON output then reports finished_reason print_timeout.",),
     ),
     tip(
         "agy-reading-at-mentions-and-plan", "agy-cli", "reading-strategy",
@@ -1174,11 +1176,11 @@ TIPS = [
         "Each model and each speed has its own cache, so a mid-session switch re-reads the whole conversation uncached.",
         "Každý model i rychlost mají vlastní cache. Přepnutí uprostřed práce znovu načte celou konverzaci bez cache.",
         "A late /model or /fast toggle in a long session silently pays for the entire history again at full input price.",
-        "Prompt cache keys include the model and speed; /model, /fast, and on most models an effort change make the next request miss the cache. With an API key or subscription, effort changes keep the cache on Fable 5.1+, Opus 5.5, Sonnet 5.5, and Haiku 5.5. Dropping old images from a long conversation also reprocesses history from that point.",
+        "Prompt cache keys include the model and speed; /model, /fast, and on most models an effort change make the next request miss the cache. With an API key or subscription, effort changes keep the cache on Fable 5.1+, Opus 5.5+, Sonnet 5.5+, and Haiku 5.5. Dropping old images from a long conversation also reprocesses history from that point.",
         ["Decide model and fast mode before the first real prompt.", "If a task needs a different model, write a handoff and start a new session with that model instead of switching late.", "Turn fast mode on at session start, never halfway through.", "Attach screenshots and PDFs sparingly in long sessions."],
         "claude --model sonnet --effort medium\n# need Opus for a hard step? handoff + new session:\nclaude --model opus",
         "Compare cache_read_input_tokens on the turn after a /model switch with the turn before it in /usage or JSON telemetry.",
-        ("cc_cache", "cc_model", "cc_fast"), origin="new", versions="Claude Code 2.1.332", accessed=ACCESSED_NOV,
+        ("cc_cache", "cc_model", "cc_fast"), origin="new", versions="Claude Code 2.1.358", accessed=ACCESSED_V2,
         tradeoffs=("Staying on a weaker model to protect the cache is a false saving when the task needs a stronger one; switch deliberately, early, or via a new session.",),
     ),
     tip(
@@ -1232,7 +1234,7 @@ TIPS = [
         ["Start with claude --model opusplan.", "Plan once, approve, then let Sonnet execute.", "Avoid toggling plan mode back and forth; each toggle rebuilds the cache."],
         "claude --model opusplan",
         "Check /usage per-model tokens: Opus should appear only for planning turns.",
-        ("cc_model", "cc_cache"), origin="new", versions="Claude Code 2.1.332", accessed=ACCESSED_NOV,
+        ("cc_model", "cc_cache"), origin="new", versions="Claude Code 2.1.354+ (resolves to Opus 5.6 and Sonnet 5.6 on the Anthropic API)", accessed=ACCESSED_V2,
         tradeoffs=("Frequent plan-mode toggles cost more than they save.", "Hard implementation steps may still need Opus; escalate deliberately."),
     ),
     tip(
@@ -1241,11 +1243,11 @@ TIPS = [
         "On current 1M models Claude Code now auto-compacts near 400K by default; roughly 967K applies only if you opt in with /autocompact 1M.",
         "U aktuálních 1M modelů se kontext ve výchozím stavu zhušťuje zhruba u 400K. Zhruba 967K platí, jen když si to sám zapneš příkazem /autocompact 1M.",
         "Every turn re-reads the whole context, so a session that drifts to hundreds of thousands of tokens costs more per turn and often answers worse.",
-        "Anthropic tunes the auto-compact window per model; on current 1M models (the Fable models, Sonnet 5 and later, Haiku 5.5, Opus 4.7 and later) the default auto window is 400K, so compaction runs near 367K. /autocompact 1M restores the full window (compaction near 967K), and CLAUDE_CODE_DISABLE_1M_CONTEXT=1 caps sessions at 200K. Opus 4.6 and Sonnet 4.6 reach 1M only through their [1m] variant, which depends on your plan.",
+        "Anthropic tunes the auto-compact window per model; on current 1M models (the Fable models, Sonnet 5 and later including 5.6, Haiku 5.5, Opus 4.7 and later including 5.6) the default auto window is 400K, so compaction runs near 367K. /autocompact 1M restores the full window (compaction near 967K), and CLAUDE_CODE_DISABLE_1M_CONTEXT=1 caps sessions at 200K. Opus 4.6 and Sonnet 4.6 reach 1M only through their [1m] variant, which depends on your plan.",
         ["Leave the default auto window (400K) unless a task truly needs a large codebase in view at once.", "If you want an earlier compaction, set a smaller window with /autocompact 200k or CLAUDE_CODE_DISABLE_1M_CONTEXT=1.", "Use /autocompact 1M only on purpose, and prefer /clear and handoff files over ever-growing sessions."],
         "/autocompact 200k\n# or for one launch:\nclaude --autocompact 200k\n# opt in to the full 1M only on purpose:\n/autocompact 1M",
         "Run /autocompact to see the current window; on the default you may also see a notice that the session autocompacts near 400k tokens.",
-        ("cc_model",), origin="new", versions="Claude Code 2.1.334 and later", accessed=ACCESSED_DEC,
+        ("cc_model",), origin="new", versions="Claude Code 2.1.334 and later", accessed=ACCESSED_V2,
         tradeoffs=("Tasks that need very large context compact earlier and may lose detail.",),
     ),
     tip(
@@ -1318,10 +1320,10 @@ TIPS = [
     tip(
         "cc-reading-file-read-cap", "claude-code", "reading-strategy",
         "Shrink the per-read token limit for big files", "Zmenši limit tokenů na jedno čtení velkých souborů",
-        "CLAUDE_CODE_FILE_READ_MAX_OUTPUT_TOKENS below the 25,000-token default makes Claude page through large files instead of pulling them in whole.",
+        "CLAUDE_CODE_FILE_READ_MAX_OUTPUT_TOKENS below the default limit (at least 25,000 tokens) makes Claude page through large files instead of pulling them in whole.",
         "CLAUDE_CODE_FILE_READ_MAX_OUTPUT_TOKENS pod výchozími 25 000 tokeny přiměje Clauda číst velké soubory po částech, ne celé najednou.",
         "One Read of a large generated or vendored file can add up to 25,000 tokens that the rest of the session carries.",
-        "A single Read returns at most 25,000 tokens by default, or the value of this variable, and Claude reads larger files in pages with offset and limit. A lower cap pushes it to read only the pages it needs.",
+        "A single Read is limited to a default of at least 25,000 tokens, or the value of this variable, and Claude reads larger files in pages with offset and limit. A lower cap pushes it to read only the pages it needs.",
         ["Use it in repositories with large generated, data, or log files.", "Start around 10000 and watch whether tasks need many extra read turns.", "Pair it with targeted reading (grep first, then a range)."],
         "export CLAUDE_CODE_FILE_READ_MAX_OUTPUT_TOKENS=10000",
         "Ask Claude about one function in a very large file and check the Read calls use offset and limit instead of one full read.",
@@ -1329,19 +1331,6 @@ TIPS = [
         tradeoffs=("More, smaller reads can cost extra turns when Claude really needs the whole file.", "A read with allow_large can still exceed the cap when context has room."),
         evidence="REPORTED",
         conditions="Documented mechanism; the effect on 2.1.332 was not run locally, and an older issue reported the Read tool ignoring the variable.",
-    ),
-    tip(
-        "cc-delegation-concurrent-subagents-env", "claude-code", "delegation",
-        "Lower the concurrent subagent ceiling", "Sniž strop souběžných subagentů",
-        "CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS caps how many subagents can run at once; the default of 20 allows a costly fan-out.",
-        "CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS omezí, kolik subagentů běží najednou. Výchozích 20 dovolí drahý fan-out.",
-        "A broad request spawns many parallel subagents, each with its own context, so spend multiplies before you can react.",
-        "The Agent tool refuses to spawn another subagent once this many are running in the session (default 20, v2.1.217+). It accepts a positive whole number only, so it can lower the cap but not disable it.",
-        ["Set it to 3 for everyday work.", "Raise it only for a deliberate, measured fan-out.", "Combine with explicit instructions on batch size."],
-        "export CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS=3",
-        "Ask for a task that would fan out to ten subagents and confirm no more than three run at the same time.",
-        ("cc_envvars", "cc_subagents"), origin="new", versions="Claude Code 2.1.332 (needs 2.1.217+)", accessed=ACCESSED_DEEP,
-        tradeoffs=("Wide independent tasks finish later because subagents queue.",),
     ),
 
     tip(
@@ -1351,10 +1340,10 @@ TIPS = [
         "Klíč v config.toml přepíše výchozí ořezávání výstupů nástrojů daného modelu. Dodávaný katalog používá 10 000 tokenů.",
         "Large shell, grep, or test outputs enter the context manager at up to the model's default budget and are re-sent on every later turn.",
         "tool_output_token_limit is the token budget applied when tool and function outputs are stored in the context manager. When set, it replaces the model's truncation_policy. codex debug models shows the shipped default (tokens, limit 10000 for current models).",
-        ["Check the current default with codex debug models.", "Set a lower value globally or in a profile, for example 4000.", "Keep a higher profile for log-heavy debugging."],
-        "# ~/.codex/config.toml\ntool_output_token_limit = 4000\n# one run only:\ncodex -c tool_output_token_limit=4000",
+        ["Check the current default with codex debug models.", "Redirect long command output to a log file and read only the failing lines.", "Set a lower value globally or in a profile, for example 4000.", "Keep a higher profile for log-heavy debugging."],
+        "# ~/.codex/config.toml\ntool_output_token_limit = 4000\n# one run only:\ncodex -c tool_output_token_limit=4000  # deprecated form",
         "Run a task with a large command output at both values and compare input tokens in codex exec --json usage events and whether the task still succeeds.",
-        ("codex_src_model_info", "codex_src_config_toml"), origin="new", versions="Codex CLI 0.166.0", accessed=ACCESSED_DEEP,
+        ("codex_schema_180", "codex_src_models_180"), origin="new", versions="Codex CLI 0.180.0", accessed=ACCESSED_V2,
         tradeoffs=("Truncated outputs can hide the line the model needed; it may rerun a narrower command.",),
     ),
     tip(
@@ -1377,10 +1366,11 @@ TIPS = [
         "web_search = \"disabled\" v config.toml má přednost před feature flagy. Přes profily ho necháš zapnuté jen tam, kde je potřeba.",
         "Search results are input tokens; on refactors and local fixes they rarely change the answer.",
         "Codex resolves the web search mode from the explicit web_search key first (disabled, cached, indexed, or live), then from the deprecated web_search_cached and web_search_request features. --search enables live search for a run.",
-        ["Set web_search = \"disabled\" in a profile for local coding work.", "Keep a research profile with cached or live search.", "Use --search for a one-off run that needs fresh docs."],
-        "# ~/.codex/config.toml\n[profiles.local]\nweb_search = \"disabled\"\n\ncodex --profile local",
+        ["Set web_search = \"disabled\" in a profile file such as ~/.codex/local.config.toml.", "Keep a research profile with cached or live search.", "Use --search for a one-off run that needs fresh docs."],
+        "# ~/.codex/local.config.toml\nweb_search = \"disabled\"\n\ncodex --profile local",
         "Ask a question that would normally trigger a search under the local profile and confirm no web search tool call appears.",
-        ("codex_src_config", "codex_src_config_toml", "codex_cli"), origin="new", versions="Codex CLI 0.166.0", accessed=ACCESSED_DEEP,
+        ("codex_src_config", "codex_schema_180", "codex_src_profiles", "codex_cli"), origin="new", versions="Codex CLI 0.174.0+", accessed=ACCESSED_V2,
+        anti_pattern="A [profiles.local] table in config.toml no longer works: current Codex refuses it and asks for local.config.toml.",
         tradeoffs=("Without search Codex cannot check current documentation and may rely on outdated knowledge.",),
     ),
     tip(
@@ -1406,7 +1396,7 @@ TIPS = [
         "People tune settings that are already the default, or miss a default that quietly costs more.",
         "The catalog is the ModelInfo the local build ships. It shows, for example, that current models truncate tool output at 10,000 tokens and default to low verbosity, so setting those values again changes nothing.",
         ["Run it after every upgrade.", "Compare the defaults with your config.toml and delete overrides that only repeat them.", "Keep the JSON next to your measurements."],
-        "codex debug models > codex-models.json\njq '.[] | {slug, context_window, truncation_policy, default_verbosity}' codex-models.json",
+        "codex debug models > codex-models.json\njq '.models[] | {slug, context_window, truncation_policy, default_verbosity}' codex-models.json",
         "The command exits 0 without network spend; compare a field with a real session's codex exec --json output.",
         ("codex_cli", "codex_src_model_info"), origin="new", versions="Codex CLI 0.166.0", accessed=ACCESSED_DEEP,
         tradeoffs=("The local catalog can differ from what the server applies; confirm with a real run.",),
@@ -1473,11 +1463,11 @@ TIPS = [
         "Kompaktování zachová deklarace nástrojů, takže API modelu může znovu použít cacheovaný začátek promptu.",
         "Users restart and paste context back in, paying for an uncached prefix, when compaction would keep it.",
         "Since 1.4.4, /compact and automatic compaction retain tool declarations on summarization requests so the model API reuses its cached prompt prefix. A fresh session with pasted context starts that prefix from zero.",
-        ["Compact at phase boundaries with a focus instruction.", "Start a new session only when the task really changes.", "Check /context before and after."],
-        "/compact Keep the failing test names, the files changed, and the next step",
+        ["Compact at phase boundaries; keep the facts you must not lose in a note or handoff file.", "Start a new session only when the task really changes.", "Check /context before and after."],
+        "/compact Continue with the next failing test",
         "Compare /context before and after compaction and check that the next turn responds without a long cold start.",
         ("ag_changelog", "ag_conversations"), origin="new", versions="Antigravity CLI 1.5.20 (needs 1.4.4+)", accessed=ACCESSED_DEEP,
-        tradeoffs=("The summary is lossy; details not named in the focus instruction can disappear.",),
+        tradeoffs=("The summary is lossy; details that are not written down elsewhere can disappear.",),
         evidence="REPORTED",
         conditions="Changelog states the cache reuse; the cache hit itself was not measured.",
     ),
@@ -1570,6 +1560,855 @@ TIPS = [
 ]
 
 
+def v2(id, tool, category, title_en, title_cs, one_en, one_cs, problem, mechanism, how_to, copy_paste, verify, source_keys, **kw):
+    """Cards added in the 2026-12-27 research pass."""
+    kw.setdefault("origin", "new")
+    kw.setdefault("accessed", ACCESSED_V2)
+    added = tip(id, tool, category, title_en, title_cs, one_en, one_cs, problem, mechanism, how_to, copy_paste, verify, source_keys, **kw)
+    added["added_in"] = "2.0"
+    return added
+
+
+VIBE_TIPS = [
+    v2(
+        "vibe-budget-price-limit-needs-prices", "mistral-vibe", "cost-guardrails",
+        "Give every model a price or --max-price guards nothing", "Bez cen u modelu nehlídá --max-price nic",
+        "A model priced at 0 counts as free, and models that come only from the Mistral model catalog carry no prices.",
+        "Model s cenou 0 se počítá jako zdarma a modely jen z katalogu Mistralu ceny nemají. Limit ceny je pak bez účinku.",
+        "A CI job sets --max-price, the model has no price, and the run is never stopped by cost.",
+        "The limit adds up cost from the input_price, output_price and cached_input_price of each [[models]] entry. Prices default to 0, which the run treats as a free model. The built-in Mistral Large 4 entry ships with prices; catalog models do not.",
+        ["Add a partial [[models]] entry with the alias and its current prices from the Mistral price list.", "Do this for every model the run can use, subagent and compaction models included.", "Run once with --output-dir and check that cost_usd in export.json is above zero."],
+        "# ~/.vibe/config.toml (check the current price list before copying)\n[[models]]\nalias = \"mistral-large-4-0\"\ninput_price = 0.7\noutput_price = 2.1\ncached_input_price = 0.07",
+        "vibe -p 'small fixed task' --max-price 0.05 --output-dir out, then read cost_usd and outcome in out/export.json.",
+        ("vibe_skill", "vibe_src_budget", "vibe_src_runtime"), risk="medium",
+        tradeoffs=("Prices in the config go stale when the price list changes.",),
+        conditions="Mechanism read in the 3.2.9 source; no paid run was made.",
+    ),
+    v2(
+        "vibe-cache-cached-input-price", "mistral-vibe", "measurement",
+        "Set cached_input_price so estimates count the cache", "Vyplň cached_input_price, ať odhad počítá cache",
+        "Without cached_input_price, cached input tokens are billed at the full input price in /status, --max-price and goal estimates.",
+        "Bez cached_input_price se tokeny z cache v /status, --max-price i v odhadu cílů počítají za plnou cenu.",
+        "The estimate looks far more expensive than the real bill, so limits fire early and comparisons mislead.",
+        "cached_input_price is optional; when it is omitted the estimate falls back to input_price.",
+        ["Add cached_input_price next to input_price for each priced model.", "Recheck it after a price change."],
+        "[[models]]\nalias = \"mistral-large-4-0\"\ninput_price = 0.7\noutput_price = 2.1\ncached_input_price = 0.07",
+        "Compare cost_usd in export.json of a long run before and after adding the key.",
+        ("vibe_skill", "vibe_src_budget"), tradeoffs=("It changes the estimate, not what the provider charges.",),
+    ),
+    v2(
+        "vibe-budget-ci-limits", "mistral-vibe", "cost-guardrails",
+        "Put four limits on every headless run", "Každý běh v CI omez čtyřmi limity",
+        "--max-turns, --max-tokens, --max-price and --time-limit stop a runaway vibe -p run; a stopped run exits with code 3.",
+        "--max-turns, --max-tokens, --max-price a --time-limit zastaví běh vibe -p, který se rozjel. Zastavený běh končí kódem 3.",
+        "An unattended agent can loop through tool calls and subagents for as long as the model keeps asking.",
+        "Token and price limits cover the root session and its subagents. They are soft: no further call starts once the limit is reached, but calls already admitted finish.",
+        ["Set all four limits in the CI step.", "Treat exit code 3 as unfinished work, not as success.", "Set the limits from measured runs, with headroom."],
+        "vibe -p 'fix the failing test' --trust --max-turns 30 --max-tokens 800000 --max-price 1.50 --time-limit 900 --output-dir out",
+        "Run with a very low --max-turns and confirm exit code 3 and outcome turn_limit in out/export.json.",
+        ("vibe_programmatic",), tradeoffs=("A tight limit throws away a nearly finished run.", "Price limits work only with priced models."),
+    ),
+    v2(
+        "vibe-measure-output-dir", "mistral-vibe", "measurement",
+        "Export every run with --output-dir", "Každý běh exportuj přes --output-dir",
+        "export.json records token usage, cost, model calls, stop reason and the effective config; subagents are listed too.",
+        "export.json zapíše spotřebu tokenů, cenu, počet volání modelu, důvod ukončení i platnou konfiguraci, včetně subagentů.",
+        "Without a record per run you cannot tell whether a change saved anything.",
+        "On every exit vibe -p writes export.json and a copy of the session journal into the directory.",
+        ["Use one directory per run.", "Compare at least three baseline and three changed runs.", "Keep the exports out of public repositories: they contain your session."],
+        "vibe -p 'fixed task' --trust --output-dir runs/baseline-1",
+        "Open runs/baseline-1/export.json and check usage, cost_usd, steps and outcome.",
+        ("vibe_programmatic", "vibe_changelog"), tradeoffs=("The journal can contain source code and command output.",),
+    ),
+    v2(
+        "vibe-reasoning-thinking-level", "mistral-vibe", "reasoning-budget",
+        "Set the thinking level per task", "Úroveň uvažování nastavuj podle úlohy",
+        "/thinking or /effort in a session and --thinking on a new run lower reasoning for mechanical work.",
+        "/thinking nebo /effort v session a --thinking u nového běhu sníží uvažování u mechanické práce.",
+        "Reasoning tokens are output tokens, so a high level on routine edits pays for thought nobody needs.",
+        "The level is a model setting; --thinking applies to one new session and is not saved. A custom agent that sets thinking in its file overrides the picker.",
+        ["Use low for lookups, renames and formatting.", "Raise it for diagnosis and design.", "Use --thinking for one-off and CI runs."],
+        "vibe --thinking low\n# in a session:\n/thinking low",
+        "Compare output tokens of the same task at two levels and check that both results pass.",
+        ("vibe_cli_skill", "vibe_skill"), tradeoffs=("Low reasoning can stop a diagnosis too early.", "The levels on offer depend on the model."),
+    ),
+    v2(
+        "vibe-routing-model-one-run", "mistral-vibe", "model-routing",
+        "Switch models for one run without saving it", "Model přepni jen na jeden běh",
+        "--model ALIAS applies to one run; in the /model picker the s key keeps the choice for the session only, while Enter saves it.",
+        "--model ALIAS platí na jeden běh. Ve výběru /model klávesa s nechá volbu jen pro session, Enter ji uloží.",
+        "A one-off switch to a stronger model silently becomes the default for all later work.",
+        "The command line override is never persisted; the picker offers both a saved and a session-only choice.",
+        ["Start one-off runs with --model.", "In /model press s, not Enter.", "Check active_model in config.toml if costs rise unexpectedly."],
+        "vibe --model mistral-large-4-0\n# in the /model picker: s = this session only",
+        "Exit, start vibe again and confirm /model still shows the previous default.",
+        ("vibe_cli_skill", "vibe_programmatic"), effort=1,
+    ),
+    v2(
+        "vibe-routing-agent-model", "mistral-vibe", "model-routing",
+        "Pin a cheaper model and level in an agent file", "Levnější model a úroveň připni v souboru agenta",
+        "An agent file can set active_model and thinking, so routine work and subagents stop inheriting the session model.",
+        "Soubor agenta umí nastavit active_model i thinking, takže rutina a subagenti nedědí model session.",
+        "Delegated searches run on the same expensive model as the main task.",
+        "A custom subagent runs on the session model unless its file sets active_model to an alias from [[models]]. thinking requires active_model next to it. Agent files can set this since 3.2.5.",
+        ["Define the cheaper model in [[models]].", "Set active_model and thinking in the agent file.", "Keep an unrestricted agent for hard work."],
+        "# ~/.vibe/agents/locator.toml\nagent_type = \"subagent\"\ndescription = \"Finds files and symbols. Returns paths and line numbers only.\"\nactive_model = \"<cheaper-model-alias>\"\nthinking = \"low\"\nenabled_tools = [\"bash\", \"read_file\"]",
+        "Run a delegated search with --output-dir and check the model and cost of the subagent row in export.json.",
+        ("vibe_skill", "vibe_changelog"), versions="Mistral Vibe 3.2.5+",
+        tradeoffs=("A weaker model can miss unusually named code.", "An unknown alias rejects the whole agent file."), risk="medium",
+    ),
+    v2(
+        "vibe-delegation-precise-description", "mistral-vibe", "delegation",
+        "Write short, precise subagent descriptions", "Popisy subagentů piš krátce a přesně",
+        "The system prompt lists at most 30 subagents and cuts each description to 200 characters.",
+        "Systémový prompt vypíše nejvýš 30 subagentů a každý popis ořízne na 200 znaků.",
+        "A vague or truncated description makes the model delegate the wrong work or not delegate at all.",
+        "The model sees name and description of explore and of each custom subagent at session start; the rest is only reachable through agents.list_configs.",
+        ["State when to use the agent in the first sentence.", "Say what it returns.", "Keep the description under 200 characters and remove agents you do not use."],
+        "description = \"Use to locate files or symbols. Searches with rg and returns path:line only, no file dumps.\"",
+        "Start a new session, give a matching task and check that the right subagent is spawned.",
+        ("vibe_skill",), tradeoffs=("Changes show up only in a new session.",),
+    ),
+    v2(
+        "vibe-delegation-explore-with-rg", "mistral-vibe", "delegation",
+        "Replace the built-in explore agent with one that has rg", "Vestavěný explore nahraď vlastním s rg",
+        "The built-in explore subagent has no shell, so it finds text by reading files; a custom explore.toml can search with rg.",
+        "Vestavěný subagent explore nemá shell, text hledá čtením souborů. Vlastní explore.toml může hledat přes rg.",
+        "A search for one symbol reads many whole files into context.",
+        "A subagent file named explore.toml replaces the built-in one. Its enabled_tools only narrow the tools of the session, and shell calls still follow your approval rules.",
+        ["Create the file in ~/.vibe/agents or .vibe/agents of a trusted project.", "Allow bash and read_file only.", "Make sure rg runs without approval in headless runs, or add it to the shell allowlist."],
+        "# ~/.vibe/agents/explore.toml\nagent_type = \"subagent\"\ndescription = \"Read-only repository search with rg. Returns paths and line numbers.\"\nenabled_tools = [\"bash\", \"read_file\"]\ninstructions = \"Search with rg first, then read only the matching ranges. Never edit.\"",
+        "Ask for a symbol and check in the subagent view that it calls rg instead of reading file after file.",
+        ("vibe_skill", "vibe_src_agents"), tradeoffs=("A shell is a wider permission than file reading.",), risk="medium", effort=10,
+        conditions="The file loads in 3.2.9 and the built-in toolset was read in the source; savings were not measured.",
+    ),
+    v2(
+        "vibe-delegation-cap-subagents", "mistral-vibe", "delegation",
+        "Lower the subagent limits from 32", "Sniž limity subagentů z 32",
+        "max_subagents and max_concurrent_subagents both default to 32; enable_subagents = false removes delegation entirely.",
+        "max_subagents i max_concurrent_subagents mají výchozí hodnotu 32. enable_subagents = false delegaci vypne úplně.",
+        "A broad request can fan out to dozens of agents, each with its own context.",
+        "max_subagents caps how many are alive, max_concurrent_subagents how many run a turn at once. A spawn over the alive limit closes the longest waiting one.",
+        ["Set both to 3 for everyday work.", "Turn subagents off for small repositories and narrow tasks.", "Raise the limit only for a deliberate, measured fan-out."],
+        "# ~/.vibe/config.toml\nmax_subagents = 3\nmax_concurrent_subagents = 3\n# or: enable_subagents = false",
+        "VIBE_STRICT_CONFIG=1 accepts the keys; then ask for a ten-way fan-out and confirm no more than three run.",
+        ("vibe_src_schema",), tradeoffs=("Wide independent work finishes later.",),
+    ),
+    v2(
+        "vibe-context-compact-threshold", "mistral-vibe", "context-hygiene",
+        "Set auto_compact_threshold on the model entry", "auto_compact_threshold nastav u modelu",
+        "A per-model threshold wins over the global key; the built-in Mistral Large 4 has its own (400,000), so a global value alone does not move it.",
+        "Práh u modelu má přednost před globálním. Vestavěný Mistral Large 4 má vlastní (400 000), takže samotný globální klíč ho nezmění.",
+        "History grows to hundreds of thousands of tokens and every turn re-reads it.",
+        "The top-level auto_compact_threshold is a fallback for models without their own. 0 is rejected: compaction cannot be turned off.",
+        ["Add the threshold to the [[models]] entry you actually use.", "Start around 150,000 and watch whether compaction loses needed detail."],
+        "[[models]]\nalias = \"mistral-large-4-0\"\nauto_compact_threshold = 150000",
+        "Check /context and confirm compaction starts near the new value.",
+        ("vibe_skill", "vibe_src_schema"), tradeoffs=("Earlier compaction can drop details and cause rereads.",), risk="medium",
+    ),
+    v2(
+        "vibe-context-compaction-model", "mistral-vibe", "model-routing",
+        "Summarize with a cheaper compaction model", "Souhrny nech psát levnějším modelem",
+        "compaction_model lets another model of the same provider write the compaction summary.",
+        "compaction_model nechá psát souhrn historie jiný model stejného poskytovatele.",
+        "Compaction of a long history runs on the strongest model although a summary rarely needs it.",
+        "The compaction model must use the same provider as the active model, otherwise Vibe warns and uses the active model.",
+        ["Pick a smaller model your catalog or config lists.", "Give it prices so limits count it.", "Check that the first turn after compaction does not reread everything."],
+        "[compaction_model]\nname = \"<smaller-model-id>\"\nprovider = \"mistral\"\nalias = \"compaction\"",
+        "Run /compact and check the model and cost in the run export or logs.",
+        ("vibe_src_schema",), tradeoffs=("A weak summary causes rereads and repeated work.",), risk="medium",
+    ),
+    v2(
+        "vibe-context-inspect-clear", "mistral-vibe", "context-hygiene",
+        "Look at /context, then /compact or /clear", "Nejdřív /context, pak /compact nebo /clear",
+        "/context shows what fills the window; compact after a phase and clear between unrelated tasks.",
+        "/context ukáže, co plní okno. Po fázi /compact, mezi nesouvisejícími úkoly /clear.",
+        "Old, unrelated history is re-read on every turn.",
+        "/compact replaces history with a summary inside the same session; /clear starts a new conversation that follows the current config again.",
+        ["Run /context before deciding.", "Write open decisions to a handoff file.", "Use /clear for a new task and /compact inside one."],
+        "/context\n/compact\n/clear",
+        "Compare the /context gauge before and after.",
+        ("vibe_cli_skill", "vibe_skill"), effort=1, tradeoffs=("Unwritten decisions are lost after /clear.",),
+    ),
+    v2(
+        "vibe-context-btw", "mistral-vibe", "context-hygiene",
+        "Ask side questions with /btw", "Vedlejší otázky polož přes /btw",
+        "/btw answers a question about the conversation in its own thread instead of adding it to the main history.",
+        "/btw odpoví na otázku ke konverzaci ve vlastním vlákně, nepřidá ji do hlavní historie.",
+        "A quick clarification stays in the history and is paid for on every later turn.",
+        "The command opens a separate thread for the side question.",
+        ["Use /btw for explanations you do not need the agent to remember.", "Ask in the main thread when the answer should shape the work."],
+        "/btw why did you choose this approach?",
+        "Check /context before and after the side question.",
+        ("vibe_cli_skill",), effort=1, tradeoffs=("The side question itself still costs tokens.",),
+    ),
+    v2(
+        "vibe-cost-session-titles", "mistral-vibe", "cache-economics",
+        "Turn off generated session titles if you do not need them", "Vypni generované názvy session, pokud je nepotřebuješ",
+        "Interactive sessions make up to two title calls; generate_titles = false removes them.",
+        "Interaktivní session udělá až dvě volání kvůli názvu. generate_titles = false je zruší.",
+        "Background calls add requests that do no work on the task.",
+        "Titles run on utility_models.title; unset, Vibe uses a small fast Mistral model where the deployment serves one and the session model otherwise. Headless runs and subagents get no title.",
+        ["Set generate_titles = false, or point utility_models.title at a small model.", "Expect the session list to show message previews instead."],
+        "[session_logging]\ngenerate_titles = false",
+        "Start a session and confirm the list shows the message preview.",
+        ("vibe_skill",), effort=1, tradeoffs=("Old sessions are harder to find by name.", "The saving is small."),
+    ),
+    v2(
+        "vibe-cost-output-retries", "mistral-vibe", "cost-guardrails",
+        "Watch retries after truncated answers", "Hlídej opakování po uříznutých odpovědích",
+        "An answer cut at the output limit is discarded and asked again, up to output_limit_retries times (6 by default).",
+        "Odpověď uříznutá na limitu výstupu se zahodí a vyžádá znovu, až output_limit_retries krát (výchozí 6).",
+        "A too small output cap can bill the same long answer seven times.",
+        "agent_max_output_tokens caps each request; 0 sends a cap only where the provider requires one. output_limit_retries = 0 ends the turn on the first cut.",
+        ["Do not set agent_max_output_tokens too low.", "Lower output_limit_retries to 1 or 2 in CI.", "Ask for smaller files or patches instead of one huge answer."],
+        "output_limit_retries = 1\n# agent_max_output_tokens = 32000",
+        "Read steps and the stop reason in export.json; outcome length means the cap was hit.",
+        ("vibe_skill", "vibe_programmatic"), tradeoffs=("Fewer retries fail some long edits that would have succeeded.",),
+    ),
+    v2(
+        "vibe-budget-goal-tokens", "mistral-vibe", "cost-guardrails",
+        "Cap the token budget of /goal", "Zastropuj rozpočet tokenů pro /goal",
+        "max_goal_token_budget limits what a /goal may set and is the budget of a goal created without one.",
+        "max_goal_token_budget omezí, co smí /goal nastavit, a platí i pro cíl bez rozpočtu.",
+        "An autonomous goal without a budget keeps working until someone notices.",
+        "Unset, any budget is allowed and a goal without one has none.",
+        ["Set a ceiling you are willing to pay for.", "Raise it per project only with a measured reason."],
+        "max_goal_token_budget = 2000000",
+        "Create a goal without a budget and check that it reports this ceiling.",
+        ("vibe_skill",), effort=1, tradeoffs=("A long legitimate task stops early.",),
+    ),
+    v2(
+        "vibe-config-strict", "mistral-vibe", "configuration",
+        "Use strict config so savings settings really apply", "Přísný režim ověří, že úsporná nastavení opravdu platí",
+        "strict_config = true or VIBE_STRICT_CONFIG=1 refuses misspelt, retired and ineffective settings instead of only warning.",
+        "strict_config = true nebo VIBE_STRICT_CONFIG=1 odmítne překlepy, zrušené a neúčinné klíče, ne jen varuje.",
+        "A setting that looks right, such as [tools.grep], does nothing and the warning is easy to miss.",
+        "Vibe checks user config, trusted project config and the active agent profile. There is no grep tool, so [tools.grep] has no effect; search follows [tools.bash].",
+        ["Set VIBE_STRICT_CONFIG=1 in CI.", "Fix every reported key.", "vibe config schema prints all valid settings."],
+        "VIBE_STRICT_CONFIG=1 vibe -p 'noop' --trust\nvibe config schema > vibe.schema.json",
+        "Add a misspelt key such as max_subagnets and confirm the run is refused with a suggestion.",
+        ("vibe_skill",), effort=2, tradeoffs=("One old key stops the whole job.",),
+        anti_pattern="Copying [tools.grep] exclude patterns and assuming the search is now narrower.",
+        conditions="Refusal reproduced locally on 3.2.9 without any model call.",
+    ),
+    v2(
+        "vibe-config-retired-compaction-prompt", "mistral-vibe", "configuration",
+        "Remove compaction_prompt_id: it does nothing", "Smaž compaction_prompt_id, nic nedělá",
+        "The setting is retired; custom compaction prompts no longer apply.",
+        "Nastavení je zrušené, vlastní prompt pro souhrn už neplatí.",
+        "You believe summaries follow your instructions while the built-in prompt is used.",
+        "The key is still accepted for older configs, has no effect and is reported as no longer used.",
+        ["Delete the key.", "Put what must survive into AGENTS.md or a handoff file."],
+        "# remove this line:\n# compaction_prompt_id = \"my-compact\"",
+        "VIBE_STRICT_CONFIG=1 names the key while it is present.",
+        ("vibe_src_schema", "vibe_changelog"), effort=1,
+    ),
+    v2(
+        "vibe-tools-disable-skills", "mistral-vibe", "tool-layer",
+        "Turn off skills the task does not need", "Vypni skilly, které úloha nepotřebuje",
+        "enabled_skills and disabled_skills work globally and per agent and accept glob patterns.",
+        "enabled_skills a disabled_skills fungují globálně i pro agenta a berou i vzory.",
+        "Every installed skill adds its name and description to the prompt.",
+        "Only enabled skills are offered to the model.",
+        ["List what you really use.", "Disable the rest globally or in the agent file."],
+        "disabled_skills = [\"experimental-*\"]\n# or allow only a few:\n# enabled_skills = [\"vibe\", \"review-*\"]",
+        "Compare /context before and after in a new session.",
+        ("vibe_skill",), effort=2, tradeoffs=("A disabled skill cannot help even when it would.",),
+    ),
+    v2(
+        "vibe-tools-enabled-tools-headless", "mistral-vibe", "tool-layer",
+        "Give headless runs only the tools they need", "Neinteraktivním běhům dej jen potřebné nástroje",
+        "In headless mode --enabled-tools disables every other tool.",
+        "V headless režimu --enabled-tools vypne všechny ostatní nástroje.",
+        "A CI job carries the definitions of tools it never calls and may wander into them.",
+        "The flag is repeatable; --disabled-tools removes further tools after it.",
+        ["Name the tools the job needs.", "Test the job once, then keep the list in the script."],
+        "vibe -p 'run tests and fix failures' --trust --enabled-tools bash --enabled-tools read_file --enabled-tools edit",
+        "Read the effective config in export.json.",
+        ("vibe_programmatic",), tradeoffs=("A missing tool makes the run fail or work around it.",),
+    ),
+    v2(
+        "vibe-instructions-per-folder-agents", "mistral-vibe", "instruction-layer",
+        "Split AGENTS.md by folder", "AGENTS.md rozděl po složkách",
+        "Files in subfolders load only when a file below them is read; the root file and ~/.vibe/AGENTS.md load at start.",
+        "Soubory v podsložkách se načtou až při čtení souboru pod nimi. Kořenový a ~/.vibe/AGENTS.md se načtou na začátku.",
+        "One large root file is paid for on every turn although most rules concern one package.",
+        "Vibe injects AGENTS.md files between the read file and the project root; one read brings in at most 1 MiB of them.",
+        ["Keep shared facts in the root file.", "Move package rules next to the package.", "Cut duplicates."],
+        "AGENTS.md\npackages/api/AGENTS.md\npackages/web/AGENTS.md",
+        "Compare /context at session start and after reading a file in one package.",
+        ("vibe_skill",), effort=15, tradeoffs=("A rule in a subfolder is not known before a file there is read.",),
+    ),
+    v2(
+        "vibe-tools-trim-mcp-connectors", "mistral-vibe", "tool-layer",
+        "Disable unused connectors and MCP tools", "Vypni nepoužívané konektory a MCP nástroje",
+        "enable_connectors = false turns off Mistral connectors; disabled and disabled_tools hide single servers or tools.",
+        "enable_connectors = false vypne konektory Mistralu. disabled a disabled_tools skryjí server nebo jednotlivý nástroj.",
+        "Ready connectors are enabled by default and widen the tool surface.",
+        "Connectors are discovered automatically with a Mistral provider and key. MCP tools are found through tool search, so names cost less than full definitions, but unused servers still add risk and noise.",
+        ["Turn connectors off for local coding work.", "Disable unused MCP servers or their tools.", "Add a short prompt to the servers you keep."],
+        "enable_connectors = false\n\n[[mcp_servers]]\nname = \"tracker\"\ntransport = \"http\"\nurl = \"https://mcp.example.com\"\ndisabled_tools = [\"delete_issue\"]",
+        "Run /mcp and check which servers and tools are active.",
+        ("vibe_skill",), effort=3, tradeoffs=("The agent cannot reach what you switched off.",),
+    ),
+    v2(
+        "vibe-context-no-project-context", "mistral-vibe", "context-hygiene",
+        "Skip project context for one-off questions", "U jednorázových dotazů vynech kontext projektu",
+        "include_project_context = false leaves git information and working directory details out of the system prompt.",
+        "include_project_context = false vynechá ze systémového promptu informace o gitu a pracovní složce.",
+        "A general question carries repository details it does not use.",
+        "The key controls whether project context is composed into the system prompt.",
+        ["Use it through an environment variable for one-off runs.", "Keep it on for coding work."],
+        "VIBE_INCLUDE_PROJECT_CONTEXT=false vibe -p 'explain this error message: ...'",
+        "Compare input tokens in export.json of two identical runs.",
+        ("vibe_skill",), effort=1, tradeoffs=("The model no longer knows which repository it is in.",),
+    ),
+    v2(
+        "vibe-workflow-trust-project-config", "mistral-vibe", "workflow",
+        "Pass --trust in CI or the project config is ignored", "V CI přidej --trust, jinak se konfigurace projektu ignoruje",
+        "vibe -p never asks about trust, so .vibe/config.toml of an untrusted folder, with its savings settings, is not loaded.",
+        "vibe -p se na důvěru neptá, takže .vibe/config.toml nedůvěryhodné složky i s úspornými pravidly nenačte.",
+        "Limits and models that work on your machine silently do not apply on the CI runner.",
+        "Project-local configuration loads only from trusted folders; --trust trusts the working directory for one invocation.",
+        ["Add --trust to CI runs of your own repositories.", "Never use it on code you do not trust: project hooks would run."],
+        "vibe -p 'task' --trust --output-dir out",
+        "Check the effective config in out/export.json.",
+        ("vibe_skill",), effort=1, risk="medium", tradeoffs=("--trust on a foreign repository lets its hooks and config act.",),
+    ),
+    v2(
+        "vibe-billing-headless-api-key", "mistral-vibe", "measurement",
+        "Check who pays for vibe -p", "Ověř, kdo platí běhy vibe -p",
+        "Headless and CI runs use an exported MISTRAL_API_KEY even when the interactive CLI is signed in to your account.",
+        "Headless a CI běhy použijí exportovaný MISTRAL_API_KEY, i když interaktivní CLI jede přes přihlášený účet.",
+        "You pay for API usage next to a plan you assumed covered everything.",
+        "After a browser sign-in the interactive CLI ignores the shell key, but vibe -p, CI and VIBE_AUTH_MECHANISM=api_key still honor it.",
+        ["Run /whoami to see the signed-in user and plan.", "Check whether MISTRAL_API_KEY is exported in the shell that runs scripts.", "Unset it where plan usage is intended."],
+        "/whoami\n# in the shell:\ntest -n \"$MISTRAL_API_KEY\" && echo 'API key is exported'",
+        "Compare the usage page of the API account before and after a small vibe -p run.",
+        ("vibe_skill", "vibe_cli_skill"), effort=2, risk="medium", tradeoffs=("Without the key a headless run needs a stored sign-in.",),
+    ),
+    v2(
+        "vibe-workflow-headless-approvals", "mistral-vibe", "workflow",
+        "Allow the needed commands before a headless run", "Před headless během povol potřebné příkazy",
+        "Without --auto-approve a call that would ask is denied, which wastes turns; allowlist the commands the job needs.",
+        "Bez --auto-approve se volání, které by se ptalo, zamítne a tah je zbytečný. Potřebné příkazy dej na allowlist.",
+        "The agent retries variants of a denied command until the turn limit.",
+        "The default policy auto-approves edits and asks for other tools; in headless mode asking means denial.",
+        ["Add test and build commands to the shell allowlist.", "Prefer this over --auto-approve.", "Read denied calls in the session journal."],
+        "# ~/.vibe/config.toml\n[tools.bash]\nallowlist_extra = [\"npm test\", \"npm run build\", \"rg\"]",
+        "Run the job once and confirm no call was denied.",
+        ("vibe_programmatic",), tradeoffs=("A broad allowlist runs commands without review.",), risk="medium",
+    ),
+    v2(
+        "vibe-workflow-import", "mistral-vibe", "workflow",
+        "Bring your Claude Code or Codex setup over with /vibe:import", "Nastavení z Claude Code nebo Codexu přenes přes /vibe:import",
+        "The built-in import skill translates instructions, skills, subagents, commands, hooks and MCP servers from other CLIs.",
+        "Vestavěný skill převede instrukce, skilly, subagenty, příkazy, hooky a MCP servery z jiných CLI.",
+        "Rewriting rules by hand loses the ones that kept token use low.",
+        "The skill scans the other tool's folders, proposes a translation and writes what you approve.",
+        ["Run it in the project.", "Approve only what the project needs: everything imported adds to the prompt."],
+        "/vibe:import",
+        "Start a new session and compare /context with an empty setup.",
+        ("vibe_import_skill", "vibe_changelog"), effort=10, tradeoffs=("The import itself is a model task and costs tokens.",),
+    ),
+    v2(
+        "vibe-config-allowed-models", "mistral-vibe", "model-routing",
+        "Restrict selectable models with allowed_models", "Výběr modelů omez přes allowed_models",
+        "allowed_models matches model names, not aliases, and is the way to hide catalog models.",
+        "allowed_models porovnává názvy modelů, ne aliasy, a je to způsob, jak skrýt modely z katalogu.",
+        "In a shared setup someone picks an expensive model for routine work.",
+        "Glob and re: patterns are matched in full against canonical names; a pattern matching nothing only warns.",
+        ["List the models the team may use.", "Watch the warning about patterns that match nothing.", "Enforce through managed config if it must hold."],
+        "allowed_models = [\"mistral-large-*\"]",
+        "Open /model and confirm hidden models are gone.",
+        ("vibe_skill",), effort=2, tradeoffs=("A hidden model can also be the cheaper one you wanted.", "A user config can be edited; only managed config enforces it."),
+    ),
+]
+
+
+CC_TIPS_V2 = [
+    v2(
+        "cc-delegation-spawn-depth", "claude-code", "delegation",
+        "Turn off nested subagents", "Vypni zanořené subagenty",
+        "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH defaults to 3 layers; 1 stops subagents from spawning their own.",
+        "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH je výchozí 3 vrstvy. Hodnota 1 subagentům zakáže spouštět další.",
+        "Each layer multiplies the number of contexts, and the deepest ones are hard to see.",
+        "The variable sets how many subagent layers are allowed below the main conversation. It can be adjusted but not removed.",
+        ["Set it to 1 for everyday work.", "Raise it only for an orchestration you designed and measured."],
+        "export CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=1",
+        "Ask a subagent to delegate further and confirm it cannot.",
+        ("cc_envvars", "cc_subagents"), versions="Claude Code 2.1.219+ (default 3)", effort=1,
+        tradeoffs=("Workflows that rely on nested delegation stop working.",),
+    ),
+    v2(
+        "cc-delegation-progress-summaries", "claude-code", "delegation",
+        "Disable subagent progress summaries", "Vypni průběžné souhrny subagentů",
+        "CLAUDE_CODE_DISABLE_AGENT_PROGRESS_SUMMARIES=1 stops the extra requests that write the spinner text of running subagents.",
+        "CLAUDE_CODE_DISABLE_AGENT_PROGRESS_SUMMARIES=1 zastaví požadavky navíc, které píšou popisky běžících subagentů.",
+        "Subagent-heavy sessions send many small background requests that do no work on the task.",
+        "Progress summaries are separate API requests with query_source agent_summary; subagents run without them.",
+        ["Export the variable.", "Keep summaries if you rely on them to watch long agents."],
+        "export CLAUDE_CODE_DISABLE_AGENT_PROGRESS_SUMMARIES=1",
+        "With OpenTelemetry on, confirm there are no API requests with query_source agent_summary.",
+        ("cc_envvars", "cc_issue_summary"), versions="Claude Code 2.1.318+", effort=1,
+        tradeoffs=("The spinner no longer says what each subagent is doing.",),
+        contradictions=("A user report measured the summaries at 22.7% of requests in one subagent-heavy session on 2.1.233; that figure was not reproduced here.",),
+    ),
+    v2(
+        "cc-routing-web-search-model", "claude-code", "model-routing",
+        "Run web search on a cheaper model", "Hledání na webu nech levnějšímu modelu",
+        "CLAUDE_CODE_WEB_SEARCH_MODEL picks the model that runs WebSearch and summarizes its results.",
+        "CLAUDE_CODE_WEB_SEARCH_MODEL vybere model, který hledá na webu a shrnuje výsledky.",
+        "Search summarizing runs on the expensive model that asked for it.",
+        "The variable takes an alias, a model ID or inherit, in local sessions.",
+        ["Set it to sonnet or a smaller model.", "Check important claims on the source page."],
+        "export CLAUDE_CODE_WEB_SEARCH_MODEL=sonnet",
+        "Run one search and check the per-model usage in /usage.",
+        ("cc_envvars",), versions="Claude Code 2.1.349+", effort=1,
+        tradeoffs=("A smaller model can summarize sources less faithfully.",), risk="medium",
+    ),
+    v2(
+        "cc-instructions-skill-overrides", "claude-code", "instruction-layer",
+        "Collapse rarely used skills with skillOverrides", "Málo používané skilly sbal přes skillOverrides",
+        "name-only drops a skill description from the listing; user-invocable-only hides it from Claude but keeps the slash command.",
+        "name-only vyřadí popis skillu z výpisu. user-invocable-only ho před Claudem skryje, ale lomítkový příkaz zůstane.",
+        "Every turn carries the descriptions of skills that are almost never used.",
+        "skillOverrides changes what Claude sees without editing SKILL.md; values are on, name-only, user-invocable-only and off.",
+        ["Set manual workflows to user-invocable-only.", "Set rare helpers to name-only.", "The /skills menu writes the same setting."],
+        "{\n  \"skillOverrides\": {\n    \"deploy\": \"user-invocable-only\",\n    \"legacy-context\": \"name-only\"\n  }\n}",
+        "Compare the skills line of /context in a new session.",
+        ("cc_settings_ref", "cc_skills"), effort=3, tradeoffs=("Claude is less likely to pick a skill it sees without a description.",),
+    ),
+    v2(
+        "cc-instructions-skill-listing-budget", "claude-code", "instruction-layer",
+        "Cap the skill listing", "Zastropuj výpis skillů",
+        "skillListingBudgetFraction (default 0.01) and skillListingMaxDescChars limit how much context the skill list takes.",
+        "skillListingBudgetFraction (výchozí 0,01) a skillListingMaxDescChars omezují, kolik kontextu zabere seznam skillů.",
+        "Plugins add many long descriptions that sit in every request.",
+        "When the listing is over its share of the window, names stay and descriptions of the least used skills are dropped.",
+        ["Run /doctor to see the listing size.", "Lower the per-skill character cap before lowering the fraction.", "Remove unused plugins first."],
+        "{\n  \"skillListingBudgetFraction\": 0.005,\n  \"skillListingMaxDescChars\": 200\n}",
+        "Run /doctor and /context before and after.",
+        ("cc_settings_ref", "cc_skills"), effort=3, tradeoffs=("Cut descriptions make automatic skill selection worse.",),
+    ),
+    v2(
+        "cc-reasoning-max-effort-cap", "claude-code", "reasoning-budget",
+        "Set maxEffortLevel as a ceiling", "Strop effortu nastav přes maxEffortLevel",
+        "maxEffortLevel caps /effort, --effort, frontmatter and model defaults; per-model caps go in modelSettings.",
+        "maxEffortLevel zastropuje /effort, --effort, frontmatter i výchozí úroveň modelu. Strop pro model patří do modelSettings.",
+        "One forgotten xhigh keeps spending on every later task.",
+        "The cap is applied by the client, so it can be exceeded by some requests; the lowest cap across scopes wins.",
+        ["Set the ceiling you want for daily work.", "Exempt a model for design work through modelSettings.", "Use managed settings for a team."],
+        "{\n  \"maxEffortLevel\": \"high\"\n}",
+        "Try /effort max and confirm it is limited.",
+        ("cc_settings_ref",), versions="Claude Code 2.1.267+", effort=2,
+        tradeoffs=("A hard problem may need the level you just blocked.",),
+    ),
+    v2(
+        "cc-reasoning-check-after-model-change", "claude-code", "reasoning-budget",
+        "Check effort and compact window after a model upgrade", "Po přechodu na nový model zkontroluj effort a okno",
+        "Saved effort and compact window are stored per model, so moving to 5.6 starts from that model's defaults.",
+        "Uložený effort i okno autokompaktu se ukládají pro každý model, takže po přechodu na 5.6 platí výchozí hodnoty.",
+        "You expect your old low effort or 200K window and get the defaults of the new model.",
+        "Effort is saved under modelSettings per model, and user-level effortLevel is ignored for Opus 5.5, Sonnet 5.5 and newer. Their default effort is medium.",
+        ["After a model change run /status, /effort and /autocompact.", "Save the values again where you want them."],
+        "/status\n/effort\n/autocompact",
+        "Read the values the commands report and the modelSettings block of your settings.",
+        ("cc_model", "cc_settings_ref"), versions="Claude Code 2.1.354+ (Opus 5.6, Sonnet 5.6)", effort=2,
+    ),
+    v2(
+        "cc-workflow-disable-recap", "claude-code", "workflow",
+        "Turn off the session recap", "Vypni rekapitulaci po návratu",
+        "awaySummaryEnabled: false stops the one-line recap shown when you return after a few minutes.",
+        "awaySummaryEnabled: false zruší jednořádkovou rekapitulaci po návratu k terminálu.",
+        "A recap you do not read is an extra background request.",
+        "The recap is on by default in interactive sessions and never shown with -p.",
+        ["Set the key, or turn off Session recap in /config."],
+        "{\n  \"awaySummaryEnabled\": false\n}",
+        "Leave the terminal for a few minutes and confirm no recap appears.",
+        ("cc_settings_ref",), effort=1, tradeoffs=("You reread the last messages yourself. The saving is small.",),
+    ),
+    v2(
+        "cc-instructions-exclude-claude-md", "claude-code", "instruction-layer",
+        "Exclude other teams' CLAUDE.md files in a monorepo", "V monorepu vyřaď cizí CLAUDE.md",
+        "claudeMdExcludes skips matching memory files so foreign rules stay out of your prefix.",
+        "claudeMdExcludes přeskočí vyhovující soubory, takže cizí pravidla nevstoupí do prefixu.",
+        "Instructions of unrelated packages load into your context.",
+        "Patterns match absolute paths; managed policy files cannot be excluded.",
+        ["Add patterns to .claude/settings.local.json or user settings.", "Keep your own package files."],
+        "{\n  \"claudeMdExcludes\": [\"**/other-team/**/CLAUDE.md\"]\n}",
+        "Run /context and confirm the excluded files are not listed.",
+        ("cc_settings_ref", "cc_memory"), effort=3, tradeoffs=("You may miss a shared convention from an excluded file.",),
+    ),
+    v2(
+        "cc-tools-disable-claudeai-connectors", "claude-code", "tool-layer",
+        "Do not fetch claude.ai connectors for coding", "Na programování nestahuj konektory z claude.ai",
+        "disableClaudeAiConnectors: true keeps connectors from your claude.ai account out of Claude Code.",
+        "disableClaudeAiConnectors: true nepustí do Claude Code konektory z účtu claude.ai.",
+        "Mail, calendar or drive tools ride along into a code session.",
+        "A true in any settings file applies; servers passed with --mcp-config are unaffected. ENABLE_CLAUDEAI_MCP_SERVERS=false does it for one session.",
+        ["Set it in the project settings of code repositories.", "Block single connectors with deniedMcpServers when you need some."],
+        "{\n  \"disableClaudeAiConnectors\": true\n}",
+        "Run /mcp and /context and confirm the connectors are gone.",
+        ("cc_settings_ref", "cc_mcp"), effort=1, tradeoffs=("Claude can no longer read those sources.",),
+    ),
+    v2(
+        "cc-delegation-max-turns-agent", "claude-code", "delegation",
+        "Give subagents a maxTurns limit and test it", "Subagentům dej maxTurns a otestuj ho",
+        "maxTurns in agent frontmatter stops a subagent and marks its output as partial.",
+        "maxTurns ve frontmatter agenta subagenta zastaví a jeho výstup označí jako částečný.",
+        "A lookup agent can keep searching long after it has the answer.",
+        "At the limit Claude Code returns the output marked partial and can resume the agent. Unknown field names are ignored without an error, so spelling matters.",
+        ["Add maxTurns to narrow agents.", "Run a canary that needs more turns and confirm it stops."],
+        "---\nname: locator\ndescription: Finds files and symbols only\ntools: Read, Grep, Glob\nmaxTurns: 8\n---",
+        "Give the agent a task that needs more turns and check for the partial marker.",
+        ("cc_subagents", "cc_issue_maxturns"), effort=5, risk="medium",
+        tradeoffs=("Resuming a stopped agent can cost more than letting it finish.",),
+        contradictions=("A user report said maxTurns was not honored on 2.1.214; the issue is closed. Test it on your version.",),
+    ),
+    v2(
+        "cc-cache-tool-changes-without-tool-search", "claude-code", "cache-economics",
+        "Without tool search, set tools and MCP before the first message", "Bez tool search nastav nástroje a MCP před první zprávou",
+        "When tool definitions are loaded upfront, connecting or removing an MCP server or denying a whole tool mid-session breaks the cache.",
+        "Když se definice nástrojů načítají předem, připojení či odebrání MCP nebo zákaz celého nástroje uprostřed session rozbije cache.",
+        "A small permission change makes the next request reprocess the whole prefix.",
+        "With tool search active, the default on supported models, the tool list stays fixed and the cache survives. Without it (switched off or unavailable) a changed definition list invalidates the cache.",
+        ["Check whether tool search is on for your platform.", "If it is not, choose servers and deny rules before starting.", "Scoped rules such as Bash(rm *) are safe."],
+        "# deny whole tools before the session starts, not during it\n# .claude/settings.json\n{\n  \"permissions\": { \"deny\": [\"WebFetch\"] }\n}",
+        "Watch cache_read_input_tokens on the turn after a change.",
+        ("cc_cache",), effort=3, tradeoffs=("You cannot adjust tools freely during a session.",),
+    ),
+]
+
+
+CODEX_TIPS_V2 = [
+    v2(
+        "codex-measure-prompt-input", "codex-cli", "measurement",
+        "Measure the prompt without calling a model", "Změř prompt bez volání modelu",
+        "codex debug prompt-input prints the model-visible input list, so a config change can be measured for free.",
+        "codex debug prompt-input vypíše vstup, který uvidí model, takže změnu konfigurace změříš zdarma.",
+        "You tune instructions and skills without knowing what they add to every request.",
+        "The command renders the input list locally. Its size changes with AGENTS.md, skills and agent settings.",
+        ["Save the output size before a change.", "Change one thing and compare.", "Tool definitions and instructions are both in the list."],
+        "codex debug prompt-input hi | wc -c",
+        "Temporarily move AGENTS.md away and confirm the number drops.",
+        ("codex_src_prompt_input",), versions="Codex CLI 0.174.0 (tested locally)", effort=2,
+        conditions="On 0.174.0 with an empty CODEX_HOME, a 400-line AGENTS.md raised the output from 68,190 to 99,593 bytes. Bytes, not tokens or cost.",
+    ),
+    v2(
+        "codex-context-post-turn-compact", "codex-cli", "context-hygiene",
+        "Compact after the answer, not in the middle of work", "Kompakci pusť po odpovědi, ne uprostřed práce",
+        "model_post_turn_compact_threshold_percent compacts after a final response once the window is that full.",
+        "model_post_turn_compact_threshold_percent spustí kompakci po finální odpovědi, když je okno takto zaplněné.",
+        "Automatic compaction can hit in the middle of a task and force rereads.",
+        "The key takes 0 to 100 percent of the usable window; 0 or unset disables turn-end compaction. Existing auto-compact limits still apply.",
+        ["Set it in config.toml.", "Start around 70 and watch whether the next turn rereads files."],
+        "# ~/.codex/config.toml\nmodel_post_turn_compact_threshold_percent = 70",
+        "Fill a session past the threshold and confirm compaction runs after the answer.",
+        ("codex_schema_180", "codex_src_window"), versions="Codex CLI 0.174.0+", effort=2,
+        tradeoffs=("Compaction costs tokens and drops detail even when you were about to finish.",),
+    ),
+    v2(
+        "codex-context-compact-limit-scope", "codex-cli", "context-hygiene",
+        "Count only growth after the carried prefix", "Do limitu počítej jen růst nad stálý prefix",
+        "model_auto_compact_token_limit_scope = body_after_prefix applies the limit to what was added after the carried prefix.",
+        "model_auto_compact_token_limit_scope = body_after_prefix uplatní limit jen na to, co přibylo po přeneseném prefixu.",
+        "A large fixed prefix uses up a low limit and causes repeated compaction.",
+        "total counts the whole context; body_after_prefix counts sampled output and later growth in the current window.",
+        ["Set the scope together with a measured token limit.", "Watch how often compaction runs."],
+        "model_auto_compact_token_limit = 120000\nmodel_auto_compact_token_limit_scope = \"body_after_prefix\"",
+        "Count compaction events in a long session before and after.",
+        ("codex_schema_180",), versions="Codex CLI 0.174.0+", effort=3,
+        tradeoffs=("The full context can grow larger than the number suggests.",), risk="medium",
+    ),
+    v2(
+        "codex-routing-review-model", "codex-cli", "model-routing",
+        "Run /review on its own model", "Pro /review nastav vlastní model",
+        "review_model overrides the model used by /review; unset, the session model reviews.",
+        "review_model určuje model pro /review. Bez něj reviduje model session.",
+        "A routine review runs on the frontier model you used for design.",
+        "The review runs as a separate sub-agent with multi-agent tools off; review_model sets its model.",
+        ["Set a mid-tier model.", "Keep the strong model for security-relevant changes."],
+        "# ~/.codex/config.toml\nreview_model = \"gpt-6-luna\"",
+        "Run /review and check the model and usage of the run.",
+        ("codex_schema_180", "codex_src_review"), versions="Codex CLI 0.174.0+", effort=2,
+        tradeoffs=("A weaker reviewer misses subtle defects.",), risk="medium",
+    ),
+    v2(
+        "codex-instructions-skill-catalog-budget", "codex-cli", "instruction-layer",
+        "Cap the skill catalog", "Zastropuj katalog skillů",
+        "[skills] max_context_tokens limits the available-skills list; the default is 2% of the context window.",
+        "[skills] max_context_tokens omezí seznam dostupných skillů. Výchozí je 2 % kontextového okna.",
+        "Many installed skills put their descriptions into every request.",
+        "The catalog is trimmed to the token cap; a set value is itself capped at 10,000.",
+        ["Set a small cap.", "Measure with codex debug prompt-input.", "Uninstall skills you never use."],
+        "[skills]\nmax_context_tokens = 1000",
+        "Compare codex debug prompt-input | wc -c before and after.",
+        ("codex_schema_180",), versions="Codex CLI 0.174.0+", effort=2,
+        tradeoffs=("Trimmed descriptions make Codex pick skills less reliably.",),
+        conditions="On 0.174.0 with 12 test skills, a cap of 100 tokens shrank the rendered input by about 6,000 bytes.",
+    ),
+    v2(
+        "codex-delegation-disable-agents", "codex-cli", "delegation",
+        "Turn multi-agent off or cap it", "Vypni multi-agent, nebo ho zastropuj",
+        "[agents] enabled = false removes the agent tools; max_concurrent_threads_per_session caps them.",
+        "[agents] enabled = false odstraní nástroje pro agenty. max_concurrent_threads_per_session je zastropuje.",
+        "Delegation can expand into many nested agents inside one task.",
+        "The agents table controls spawned threads. An enabled features.multi_agent_v2 setting takes precedence over enabled, and max_depth is ignored by V2.",
+        ["Turn agents off for narrow tasks.", "Otherwise set a cap of 3.", "Check codex debug prompt-input to see that the tools are gone."],
+        "[agents]\nenabled = false\n# or:\n# max_concurrent_threads_per_session = 3",
+        "Compare codex debug prompt-input with and without the key.",
+        ("codex_schema_180", "codex_issue_runaway"), versions="Codex CLI 0.174.0+", effort=2,
+        tradeoffs=("Independent work runs one step at a time.",),
+        conditions="On 0.174.0, enabled = false shrank the rendered input by about 12,000 bytes in a test setup.",
+        contradictions=("One user report describes 74 subagents and 5.39 billion recorded tokens in a single task; it was not reproduced here.",),
+    ),
+    v2(
+        "codex-output-verbosity", "codex-cli", "output-control",
+        "Lower model_verbosity for terse work", "Pro stručnou práci sniž model_verbosity",
+        "model_verbosity = low asks GPT-5 and newer models for shorter text answers.",
+        "model_verbosity = low říká novějším modelům, ať odpovídají kratším textem.",
+        "Long explanations after every change are output tokens you pay for and then re-read as input.",
+        "The key maps to the text.verbosity request parameter; values are low, medium and high.",
+        ["Set it in a profile for routine work.", "Keep medium when you need the reasoning explained."],
+        "# ~/.codex/quiet.config.toml\nmodel_verbosity = \"low\"\n\ncodex --profile quiet",
+        "Compare output tokens of one fixed task with codex exec --json.",
+        ("codex_schema_180",), versions="Codex CLI 0.174.0+", effort=1,
+        tradeoffs=("Short answers can leave out caveats.",),
+    ),
+    v2(
+        "codex-reasoning-exec-effort-flag", "codex-cli", "reasoning-budget",
+        "Use the new exec flags instead of -c", "Místo -c použij nové přepínače exec",
+        "Codex 0.180 adds --effort to codex exec and codex review, plus --verbosity and --reasoning-summary for local runs.",
+        "Codex 0.180 přidal do codex exec a review přepínač --effort, pro lokální běhy i --verbosity a --reasoning-summary.",
+        "Scripts that use -c print deprecation warnings since 0.175 and may stop working later.",
+        "-c/--config is deprecated and limited to legacy keys; dedicated flags and config.toml replace it.",
+        ["Update to 0.180 or newer.", "Replace -c model_reasoning_effort with --effort."],
+        "codex exec --effort low --verbosity low 'check package scripts'",
+        "codex exec --help lists --effort.",
+        ("codex_release_180", "codex_release_175"), versions="Codex CLI 0.180.0+", effort=2,
+        conditions="Taken from the release notes and source; not run here (the local install is 0.174.0, which lacks the flags).",
+    ),
+]
+
+
+CROSS_TIPS_V2 = [
+    v2(
+        "cross-compare-same-job-three-clis", "cross-tool", "workflow",
+        "Know the equivalent control in all three CLIs", "Znej stejnou páku ve všech třech CLI",
+        "Rules, context view, reasoning level, compaction, subagent limits and headless mode exist in Claude Code, Codex and Vibe under different names.",
+        "Pravidla, pohled na kontext, úroveň uvažování, zhuštění, limity subagentů a headless režim mají Claude Code, Codex i Vibe, jen pod jinými jmény.",
+        "A habit that saves tokens in one tool is silently missing after you switch.",
+        "Each tool has its own file, command and key; a config copied across tools does nothing.",
+        ["Open the comparison table in the Start here guide.", "Set the equivalent in every tool you use.", "Do not copy keys between tools."],
+        "Claude Code: CLAUDE.md, /context, /effort, /compact, claude -p\nCodex: AGENTS.md, codex debug prompt-input, model_reasoning_effort, /compact, codex exec\nVibe: AGENTS.md, /context, /thinking, /compact, vibe -p",
+        "For each row, run the command in the tool and confirm it exists on your version.",
+        ("cc_commands", "codex_cli", "vibe_cli_skill"), effort=10,
+    ),
+    v2(
+        "cross-delegation-depth-one-three", "cross-tool", "delegation",
+        "One level, at most three parallel subagents", "Jedna úroveň a nejvýš tři paralelní subagenti",
+        "All three CLIs let you bound delegation; the defaults are far above what everyday work needs.",
+        "Všechna tři CLI umí delegaci omezit. Výchozí hodnoty jsou mnohem výš, než běžná práce potřebuje.",
+        "Each subagent has its own context, so fan-out multiplies spend.",
+        "Claude Code has concurrency (default 64) and depth (default 3) variables, Codex the [agents] table, Vibe max_subagents (default 32).",
+        ["Apply the limit in every tool you use.", "Delegate only independent questions."],
+        "# Claude Code\nexport CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS=3\nexport CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=1\n# Codex config.toml\n[agents]\nmax_concurrent_threads_per_session = 3\n# Vibe config.toml\nmax_subagents = 3\nmax_concurrent_subagents = 3",
+        "Ask each tool for a wide fan-out and count the running agents.",
+        ("cc_envvars", "codex_schema_180", "vibe_src_schema"), effort=10,
+        tradeoffs=("Wide tasks take longer.",),
+    ),
+    v2(
+        "cross-billing-check-auth", "cross-tool", "measurement",
+        "Check whether a run uses your plan or a paid API key", "Zjisti, zda běh čerpá předplatné, nebo placené API",
+        "An exported API key takes over in headless runs: ANTHROPIC_API_KEY, CODEX_API_KEY and MISTRAL_API_KEY.",
+        "Exportovaný API klíč v neinteraktivních bězích přebije účet: ANTHROPIC_API_KEY, CODEX_API_KEY i MISTRAL_API_KEY.",
+        "Scripts bill the API while you believe the subscription covers them.",
+        "claude -p always uses ANTHROPIC_API_KEY when present, codex exec gives CODEX_API_KEY precedence over saved logins, and vibe -p honors MISTRAL_API_KEY after a browser sign-in.",
+        ["Check the three variables in the shell that runs scripts.", "Use /status in Claude Code, codex login status, and /whoami in Vibe.", "Unset keys where plan usage is intended."],
+        "env | grep -o -E '^(ANTHROPIC|CODEX|OPENAI|MISTRAL)_API_KEY'\ncodex login status",
+        "The command prints only variable names, never the keys.",
+        ("cc_envvars", "codex_src_auth", "vibe_skill"), effort=2, risk="medium",
+    ),
+    v2(
+        "cross-measure-before-tuning", "cross-tool", "measurement",
+        "Measure before you tune", "Nejdřív měř, pak ladi",
+        "Use /context in Claude Code and Vibe, codex debug prompt-input in Codex, and compare accepted tasks, not single turns.",
+        "Použij /context v Claude Code a Vibe, codex debug prompt-input v Codexu a porovnávej hotové úkoly, ne jednotlivé tahy.",
+        "Settings are changed on a hunch and nobody knows whether cost went down or quality did.",
+        "Each tool exposes what fills the prompt; run exports add tokens and cost.",
+        ["Record a baseline.", "Change one thing.", "Run at least three times each way and check the result, not only the number."],
+        "Claude Code: /context\nCodex: codex debug prompt-input hi | wc -c\nVibe: vibe -p 'task' --output-dir out",
+        "Keep the numbers next to the config change that produced them.",
+        ("cc_costs", "codex_src_prompt_input", "vibe_programmatic"), effort=10,
+    ),
+]
+
+TIPS += VIBE_TIPS + CC_TIPS_V2 + CODEX_TIPS_V2 + CROSS_TIPS_V2
+
+# Retired ids and the card that absorbed each one. Old links keep working.
+ALIASES = {
+    "cc-delegation-concurrent-subagents-env": "cc-delegation-cap-fanout",
+    "cc-reading-skeleton": "cc-reading-targeted",
+    "codex-tools-output-limit-and-web": "codex-tools-output-token-limit",
+}
+
+# Impact is an editorial estimate used for ordering, not a measured saving.
+HIGH_IMPACT = {
+    "cc-context-clear-unrelated", "cc-routing-sonnet-default", "cc-reasoning-low-simple", "cc-delegation-spawn-depth",
+    "cc-delegation-cap-fanout", "cc-instructions-skill-overrides", "cc-reading-targeted", "cc-cache-no-midsession-switch",
+    "codex-measure-prompt-input", "codex-reasoning-effort", "codex-context-post-turn-compact", "codex-delegation-disable-agents",
+    "codex-tools-web-search-disabled", "vibe-budget-price-limit-needs-prices", "vibe-budget-ci-limits", "vibe-measure-output-dir",
+    "vibe-reasoning-thinking-level", "vibe-routing-agent-model", "vibe-delegation-explore-with-rg", "vibe-delegation-cap-subagents",
+    "vibe-context-compact-threshold", "vibe-context-inspect-clear", "vibe-billing-headless-api-key",
+    "cross-compare-same-job-three-clis", "cross-handoff-file", "cross-delegation-depth-one-three", "cross-billing-check-auth",
+}
+LOW_IMPACT = {
+    "cc-workflow-disable-recap", "codex-output-verbosity", "codex-reasoning-rollout-budget", "vibe-cost-session-titles",
+    "vibe-context-no-project-context", "vibe-config-retired-compaction-prompt",
+}
+SITUATIONS = {
+    "long-session": ["cc-context-clear-unrelated", "cc-context-compact-breakpoint", "cc-context-cap-1m", "cc-cache-no-midsession-switch",
+                     "codex-context-post-turn-compact", "codex-context-compact-limit-scope", "codex-compaction-key",
+                     "vibe-context-inspect-clear", "vibe-context-compact-threshold", "vibe-context-compaction-model", "cross-handoff-file"],
+    "build-log": ["cc-tools-filter-output", "cc-tools-failing-output-to-file", "cc-tools-hook-filter-tests", "cc-tools-bash-inline-cap",
+                  "codex-tools-output-token-limit"],
+    "large-repo": ["cc-reading-targeted", "cc-instructions-exclude-claude-md", "cc-instructions-path-rules", "codex-reading-skeleton",
+                   "vibe-instructions-per-folder-agents", "vibe-delegation-explore-with-rg"],
+    "ci": ["cc-workflow-max-budget", "cc-workflow-max-turns", "cc-workflow-headless-json", "codex-workflow-ephemeral-clean",
+           "codex-reasoning-exec-effort-flag", "vibe-budget-ci-limits", "vibe-budget-price-limit-needs-prices",
+           "vibe-workflow-trust-project-config", "vibe-workflow-headless-approvals", "cross-billing-check-auth"],
+}
+
+_by_id = {t["id"]: t for t in TIPS}
+for _id in HIGH_IMPACT | LOW_IMPACT | set(ALIASES.values()) | {i for ids in SITUATIONS.values() for i in ids}:
+    if _id not in _by_id:
+        raise SystemExit(f"unknown tip id in metadata: {_id}")
+# Older cards checked again against official documentation, the Claude Code changelog
+# or the cited repository on ACCESSED_V2. Benchmarks were not re-run.
+# codex-reading-skeleton is left out: its sources do not prove the heuristic.
+RECHECKED = """
+cc-routing-explore-haiku cc-routing-subagent-effort cc-context-clear-unrelated cc-context-rewind-branch
+cc-context-btw-side-question cc-context-audit cc-measure-statusline cc-instructions-lean-claude-md
+cc-instructions-skills cc-instructions-path-rules cc-cache-serial-warmup cc-tools-tool-search cc-tools-trim-mcp
+cc-tools-code-intelligence cc-tools-filter-output cc-output-concise cc-reading-targeted cc-workflow-headless-json
+cc-workflow-plan-complex cc-delegation-isolate-verbose cc-context-autocompact cc-context-doctor cc-cache-respect-ttl
+codex-plan-effort codex-profiles-v2 codex-tools-trim-mcp codex-measure-status codex-measure-exec-json
+codex-instructions-lean-agents codex-subagent-cap codex-instructions-byte-cap codex-context-stop-runaway
+cross-measure-correct-solve cross-ccusage cross-router-caution cross-no-naive-truncation cross-parallel-small-batches
+cc-routing-subagent-env cc-context-compact-breakpoint cc-measure-usage cc-cache-new-session-after-upgrade
+cc-workflow-bare-scripts cc-cache-exclude-dynamic cc-cache-system-prompt-snapshot cc-tools-builtin-subset
+cc-workflow-max-budget cc-reasoning-inline-ultrathink cc-context-background-worktree cc-context-background-spend
+cc-tools-hook-filter-tests cc-cache-main-ttl-1h cc-tools-cli-over-mcp cc-tools-bash-inline-cap
+cc-tools-failing-output-to-file cc-workflow-max-turns cc-tools-web-search-cap cc-reading-file-read-cap
+codex-tools-lazy-mcp codex-workflow-oss-local codex-workflow-worktree-exec-resume codex-cache-fast-service-tier
+codex-reasoning-goal-token-budget codex-reasoning-rollout-budget codex-measure-debug-models
+agy-routing-models-by-tier agy-reasoning-effort-budget agy-context-inspect-and-compact agy-context-rewind-and-fork
+agy-instructions-rules-budget agy-tools-trim-mcp-and-hooks agy-delegation-subagents-and-workflows
+agy-workflow-headless-and-usage agy-reading-at-mentions-and-plan agy-routing-orchestrator-same-pair
+agy-tools-preinvocation-turn-cap agy-workflow-conversation-fail-fast agy-configuration-settings-per-job
+agy-cache-compact-keeps-prefix agy-measure-headless-finished-reason cross-git-pickaxe-history
+cross-git-diff-stat-first cross-git-hooks-deterministic-gate cross-git-range-diff-rereview
+cross-git-sparse-checkout-scope
+""".split()
+
+# Czech wording of the version notes shown in the Czech interface.
+VERSION_PHRASES_CS = (
+    (r"^Verified on (\S+); minimum version not established$", r"Ověřeno na \1, minimální verze není zjištěná"),
+    (r"^Current repository state accessed (\S+)$", r"Stav repozitáře k \1"),
+    (r"^Router repository state accessed (\S+)$", r"Stav repozitáře routeru k \1"),
+    (r"^Study published (\S+); rechecked (\S+)$", r"Studie zveřejněná \1, znovu zkontrolováno \2"),
+    (r"^Cross-tool practice$", "Postup společný pro více nástrojů"),
+    (r"^Cross-tool (\S+)$", r"Pro více nástrojů, stav \1"),
+    (r"FORCE semantics verified on", "chování FORCE ověřeno na"),
+    (r"benchmarked on", "změřeno na"),
+    (r"verified on", "ověřeno na"),
+    (r"checked on", "zkontrolováno na"),
+    (r"tested locally", "vyzkoušeno lokálně"),
+    (r"under development", "ve vývoji"),
+    (r"for built-in Concise style", "pro vestavěný styl Concise"),
+    (r"/output-style command needs", "příkaz /output-style vyžaduje"),
+    (r"flag documented; not listed in claude --help", "přepínač je v dokumentaci, v claude --help chybí"),
+    (r"resolves to (.+) on the Anthropic API", r"na API Anthropicu to jsou \1"),
+    (r"and later for the cache exception", "a novější pro výjimku u cache"),
+    (r"and later for the effort exception", "a novější pro výjimku u effortu"),
+    (r"and later", "a novější"),
+    (r"for the -c deprecation", "kvůli zastaralému -c"),
+    (r"for --effort", "kvůli --effort"),
+    (r"variable needs", "proměnná vyžaduje"),
+    (r"setting needs", "nastavení vyžaduje"),
+    (r"(idleCompaction) needs", r"\1 vyžaduje"),
+    (r"needs", "vyžaduje"),
+    (r"default", "výchozí"),
+    (r" and ", " a "),
+    (r" for ", " pro "),
+)
+
+
+def versions_cs(value: str) -> str:
+    for pattern, replacement in VERSION_PHRASES_CS:
+        value = re.sub(pattern, replacement, value)
+    leftover = re.search(r"\b(and|for|on|needs|later|verified|accessed|the|not)\b", value)
+    if leftover:
+        raise SystemExit(f"untranslated version note: {value}")
+    return value
+
+
+if set(RECHECKED) - {t["id"] for t in TIPS}:
+    raise SystemExit("unknown id in RECHECKED")
+for _t in TIPS:
+    if _t["id"] in RECHECKED:
+        _t["applies_to"]["verified_on"] = ACCESSED_V2
+        for _s in _t["sources"]:
+            _s["accessed"] = ACCESSED_V2
+    _t["applies_to"]["tool_versions_cs"] = versions_cs(_t["applies_to"]["tool_versions"])
+for _t in TIPS:
+    _t["impact"] = "high" if _t["id"] in HIGH_IMPACT else "low" if _t["id"] in LOW_IMPACT else "medium"
+    _t["situations"] = [name for name, ids in SITUATIONS.items() if _t["id"] in ids]
+    _t["aliases"] = [old for old, target in ALIASES.items() if target == _t["id"]]
+
+
+# Czech card texts live in scripts/translations/cs/*.json. Code blocks (copy_paste),
+# commands and source titles are shared with the English card and never translated.
+TRANSLATIONS_DIR = Path(__file__).resolve().parent / "translations" / "cs"
+TEXT_FIELDS = ("problem", "mechanism", "how_to", "verify", "tradeoffs", "contradictions", "anti_pattern")
+
+
+def apply_translations() -> None:
+    shared = json.loads((TRANSLATIONS_DIR / "shared.json").read_text(encoding="utf-8"))
+    cards: dict[str, dict] = {}
+    for path in sorted(TRANSLATIONS_DIR.glob("*.json")):
+        if path.name == "shared.json":
+            continue
+        for card_id, texts in json.loads(path.read_text(encoding="utf-8")).items():
+            if card_id in cards:
+                raise SystemExit(f"duplicate translation: {card_id} ({path.name})")
+            cards[card_id] = texts
+    unknown = set(cards) - set(_by_id)
+    if unknown:
+        raise SystemExit(f"translation for unknown id: {sorted(unknown)}")
+    for item in TIPS:
+        texts = cards.get(item["id"], {})
+        extra = set(texts) - set(TEXT_FIELDS)
+        if extra:
+            raise SystemExit(f"unknown translation field in {item['id']}: {sorted(extra)}")
+        for field in TEXT_FIELDS:
+            if field in texts:
+                item[f"{field}_cs"] = texts[field]
+        for field in ("conditions", "quality_gate"):
+            value = shared[field].get(item["savings"][field])
+            if value:
+                item["savings"] = {**item["savings"], f"{field}_cs": value}
+
+
+apply_translations()
+
+
+def alias_card(old: str, target: str) -> str:
+    return f"# Merged tip\n\nThis tip was merged into [{_by_id[target]['title_en']}]({target}.md).\n"
+
+
 def card(item: dict) -> str:
     def yaml(value: object) -> str:
         return json.dumps(value, ensure_ascii=False)
@@ -1623,6 +2462,50 @@ def card(item: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def card_cs(item: dict) -> str:
+    # Same front matter and code block as the English card, Czech prose.
+    english = card(item)
+    front = english[: english.index("\n---\n") + 5]
+    lines = [
+        f"# {item['title_cs']}",
+        "",
+        f"**Co to řeší**: {item['problem_cs']}",
+        "",
+        f"**Stručně**: {item['one_liner_cs']}",
+        "",
+        f"**Proč to funguje**: {item['mechanism_cs']}",
+        "",
+        "**Postup**",
+        "",
+    ]
+    lines.extend(f"{n}. {step}" for n, step in enumerate(item["how_to_cs"], 1))
+    if item["copy_paste"]:
+        lines.extend(["", "```text", item["copy_paste"], "```"])
+    tradeoffs = item.get("tradeoffs_cs")
+    trade = " ".join(tradeoffs) if tradeoffs else "Kromě času na ověření jsme žádný podstatný kompromis nenašli."
+    lines.extend([
+        "",
+        f"**Co tě to stojí**: {trade}",
+        "",
+        f"**Jak ověřit, že to funguje**: {item['verify_cs']}",
+        "",
+        f"**Doklad úspory**: {SAVINGS_TYPE_CS[item['savings']['type']]}; {item['savings']['conditions_cs']}",
+        "",
+        f"**Kontrola kvality**: {item['savings']['quality_gate_cs']}",
+    ])
+    if item.get("anti_pattern_cs"):
+        lines.extend(["", f"**Zachycený antivzor**: {item['anti_pattern_cs']}"])
+    if item.get("contradictions_cs"):
+        lines.extend(["", "**Vyřešené rozpory**", ""])
+        lines.extend(f"- {c}" for c in item["contradictions_cs"])
+    lines.extend(["", "**Zdroje**", ""])
+    lines.extend(f"- [{s['title']}]({s['url']}), úroveň {s['tier']}, ověřeno {s['accessed']}" for s in item["sources"])
+    return front + "\n".join(lines) + "\n"
+
+
+SAVINGS_TYPE_CS = {"unquantified": "nevyčíslená", "benchmarked": "změřená benchmarkem"}
+
+
 def main() -> None:
     global ROOT
     parser = argparse.ArgumentParser(description="Generate research/findings.json and tips/*.md")
@@ -1639,11 +2522,18 @@ def main() -> None:
     )
     tips_dir = ROOT / "tips"
     tips_dir.mkdir(exist_ok=True)
-    for old in tips_dir.glob("*.md"):
+    cs_dir = tips_dir / "cs"
+    cs_dir.mkdir(exist_ok=True)
+    for old in [*tips_dir.glob("*.md"), *cs_dir.glob("*.md")]:
         old.unlink()
+    translated = [t for t in TIPS if "problem_cs" in t]
+    for item in translated:
+        (cs_dir / f"{item['id']}.md").write_text(card_cs(item), encoding="utf-8")
     for item in TIPS:
         (tips_dir / f"{item['id']}.md").write_text(card(item), encoding="utf-8")
-    print(f"wrote {len(TIPS)} findings and {len(TIPS)} cards")
+    for old, target in ALIASES.items():
+        (tips_dir / f"{old}.md").write_text(alias_card(old, target), encoding="utf-8")
+    print(f"wrote {len(TIPS)} findings, {len(TIPS)} cards, {len(translated)} Czech cards and {len(ALIASES)} redirects")
 
 
 if __name__ == "__main__":

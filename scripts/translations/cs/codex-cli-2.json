@@ -1,0 +1,44 @@
+{
+"codex-context-compact-limit-scope": {
+ "problem": "Velký pevný prefix vyčerpá nízký limit a způsobí opakovanou kompakci.",
+ "mechanism": "total počítá celý kontext; body_after_prefix počítá vygenerovaný výstup a pozdější nárůst v aktuálním okně.",
+ "how_to": ["Rozsah nastav spolu se změřeným tokenovým limitem.", "Sleduj, jak často kompakce probíhá."],
+ "verify": "V dlouhé session spočítej události kompakce před změnou a po ní.",
+ "tradeoffs": ["Celý kontext může narůst víc, než číslo napovídá."]
+},
+"codex-routing-review-model": {
+ "problem": "Rutinní review běží na špičkovém modelu, který jsi použil na návrh.",
+ "mechanism": "Review běží jako samostatný subagent s vypnutými nástroji pro více agentů; jeho model určuje review_model.",
+ "how_to": ["Nastav model střední třídy.", "Pro změny týkající se bezpečnosti ponech silný model."],
+ "verify": "Spusť /review a zkontroluj model a spotřebu daného běhu.",
+ "tradeoffs": ["Slabší recenzent přehlédne nenápadné chyby."]
+},
+"codex-instructions-skill-catalog-budget": {
+ "problem": "Spousta nainstalovaných skills dává své popisy do každého požadavku.",
+ "mechanism": "Katalog se ořízne na tokenový strop; nastavená hodnota je sama omezená na 10 000.",
+ "how_to": ["Nastav malý strop.", "Měř přes codex debug prompt-input.", "Odinstaluj skills, které nikdy nepoužíváš."],
+ "verify": "Porovnej codex debug prompt-input | wc -c před změnou a po ní.",
+ "tradeoffs": ["Ořezané popisy způsobí, že Codex vybírá skills méně spolehlivě."]
+},
+"codex-delegation-disable-agents": {
+ "problem": "Delegování se v jedné úloze může rozrůst do mnoha vnořených agentů.",
+ "mechanism": "Spouštěná vlákna řídí tabulka agents. Zapnuté nastavení features.multi_agent_v2 má přednost před enabled a V2 ignoruje max_depth.",
+ "how_to": ["Pro úzké úlohy agenty vypni.", "Jinak nastav strop 3.", "V codex debug prompt-input zkontroluj, že nástroje zmizely."],
+ "verify": "Porovnej codex debug prompt-input s klíčem a bez něj.",
+ "tradeoffs": ["Nezávislá práce běží po jednom kroku."],
+ "contradictions": ["Jedno uživatelské hlášení popisuje 74 subagentů a 5,39 miliardy zaznamenaných tokenů v jediné úloze; tady to nebylo zopakováno."]
+},
+"codex-output-verbosity": {
+ "problem": "Dlouhé vysvětlování po každé změně jsou výstupní tokeny, které zaplatíš a pak je znovu čteš jako vstup.",
+ "mechanism": "Klíč se převádí na parametr požadavku text.verbosity; hodnoty jsou low, medium a high.",
+ "how_to": ["Pro rutinní práci ho nastav v profilu.", "Když potřebuješ vysvětlit úvahu, ponech medium."],
+ "verify": "Přes codex exec --json porovnej výstupní tokeny jedné pevně dané úlohy.",
+ "tradeoffs": ["Krátké odpovědi mohou vynechat upozornění a výhrady."]
+},
+"codex-reasoning-exec-effort-flag": {
+ "problem": "Skripty, které používají -c, od 0.175 vypisují varování o zastarání a později mohou přestat fungovat.",
+ "mechanism": "-c/--config je zastaralé a omezené na starší klíče; nahrazují ho vyhrazené přepínače a config.toml.",
+ "how_to": ["Aktualizuj na 0.180 nebo novější.", "-c model_reasoning_effort nahraď za --effort."],
+ "verify": "codex exec --help vypisuje --effort."
+}
+}

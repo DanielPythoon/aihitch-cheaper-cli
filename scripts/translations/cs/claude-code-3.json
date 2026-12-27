@@ -1,0 +1,101 @@
+{
+"cc-tools-web-search-cap": {
+ "problem": "Rozvětvená rešerše může spustit desítky vyhledávání, jejichž výsledky všechny skončí v kontextu, mnohem víc, než odpověď potřebuje.",
+ "mechanism": "Každý výsledek WebSearch jsou vstupní tokeny. Po dosažení stropu další vyhledávání nic neudělají a Claude dostane pokyn pokračovat s tím, co má, uvést to v odpovědi a požádat tě o zvýšení limitu, pokud potřebuje víc. Proměnná přijímá libovolné kladné celé číslo.",
+ "how_to": ["Zvol strop, který odpovídá tvé běžné rešerši, například 20.", "Nastav ho v shellu nebo v env v nastavení.", "Raději ho zvyš pro jednu session s hlubokou rešerší, než abys všude držel 200."],
+ "verify": "Požádej o širokou rešerši se stropem 3; Claude by měl přestat vyhledávat a uvést, že narazil na limit.",
+ "tradeoffs": ["Po dosažení stropu Claude odpovídá z toho, co už našel; otázky citlivé na aktuálnost mohou potřebovat vyšší strop."]
+},
+"cc-reading-file-read-cap": {
+ "problem": "Jedno Read velkého generovaného nebo převzatého souboru může přidat až 25 000 tokenů, které pak nese zbytek session.",
+ "mechanism": "Jedno Read je omezené výchozím limitem nejméně 25 000 tokenů, nebo hodnotou této proměnné, a větší soubory Claude čte po stránkách pomocí offset a limit. Nižší strop ho tlačí číst jen stránky, které potřebuje.",
+ "how_to": ["Použij ho v repozitářích s velkými generovanými, datovými nebo logovými soubory.", "Začni kolem 10000 a sleduj, jestli úlohy nepotřebují mnoho čtecích tahů navíc.", "Spoj to s cíleným čtením (nejdřív grep, pak rozsah)."],
+ "verify": "Zeptej se Claude na jednu funkci ve velmi velkém souboru a zkontroluj, že volání Read používají offset a limit místo jednoho úplného přečtení.",
+ "tradeoffs": ["Víc menších čtení může stát tahy navíc, když Claude opravdu potřebuje celý soubor.", "Čtení s allow_large může strop přesto překročit, když je v kontextu místo."]
+},
+"cc-delegation-spawn-depth": {
+ "problem": "Každá vrstva násobí počet kontextů a ty nejhlubší jsou špatně vidět.",
+ "mechanism": "Proměnná určuje, kolik vrstev subagentů je povoleno pod hlavní konverzací. Dá se upravit, ale ne odstranit.",
+ "how_to": ["Pro běžnou práci nastav 1.", "Zvyš ji jen pro orchestraci, kterou jsi navrhl a změřil."],
+ "verify": "Požádej subagenta, aby delegoval dál, a potvrď, že nemůže.",
+ "tradeoffs": ["Postupy, které spoléhají na vnořené delegování, přestanou fungovat."]
+},
+"cc-delegation-progress-summaries": {
+ "problem": "Sessions s mnoha subagenty posílají spoustu malých požadavků na pozadí, které na úloze nic neudělají.",
+ "mechanism": "Shrnutí průběhu jsou samostatné požadavky na API s query_source agent_summary; subagenti běží i bez nich.",
+ "how_to": ["Exportuj proměnnou.", "Shrnutí ponech, pokud se na ně spoléháš při sledování dlouho běžících agentů."],
+ "verify": "Se zapnutým OpenTelemetry potvrď, že neexistují žádné požadavky na API s query_source agent_summary.",
+ "tradeoffs": ["Indikátor běhu už neříká, co který subagent dělá."],
+ "contradictions": ["Jedno uživatelské hlášení naměřilo, že shrnutí tvořila 22,7 % požadavků v jedné session s mnoha subagenty na 2.1.233; tady ten údaj nebyl zopakován."]
+},
+"cc-routing-web-search-model": {
+ "problem": "Shrnování výsledků vyhledávání běží na drahém modelu, který o ně požádal.",
+ "mechanism": "Proměnná přijímá alias, ID modelu nebo inherit, v lokálních sessions.",
+ "how_to": ["Nastav ji na sonnet nebo menší model.", "Důležitá tvrzení ověřuj na zdrojové stránce."],
+ "verify": "Spusť jedno vyhledávání a v /usage zkontroluj spotřebu po modelech.",
+ "tradeoffs": ["Menší model může shrnout zdroje méně věrně."]
+},
+"cc-instructions-skill-overrides": {
+ "problem": "Každý tah s sebou nese popisy skills, které se skoro nikdy nepoužívají.",
+ "mechanism": "skillOverrides mění, co Claude vidí, bez úprav SKILL.md; hodnoty jsou on, name-only, user-invocable-only a off.",
+ "how_to": ["Ručně spouštěné postupy nastav na user-invocable-only.", "Zřídka používané pomocníky nastav na name-only.", "Nabídka /skills zapisuje totéž nastavení."],
+ "verify": "V nové session porovnej řádek se skills v /context.",
+ "tradeoffs": ["Skill, který Claude vidí bez popisu, si vybere méně pravděpodobně."]
+},
+"cc-instructions-skill-listing-budget": {
+ "problem": "Pluginy přidávají spoustu dlouhých popisů, které jsou v každém požadavku.",
+ "mechanism": "Když seznam přesáhne svůj podíl okna, jména zůstanou a popisy nejméně používaných skills se vypustí.",
+ "how_to": ["Spusť /doctor a podívej se na velikost seznamu.", "Než snížíš podíl, sniž strop znaků na jeden skill.", "Nejdřív odstraň nepoužívané pluginy."],
+ "verify": "Spusť /doctor a /context před změnou a po ní.",
+ "tradeoffs": ["Zkrácené popisy zhoršují automatický výběr skillu."]
+},
+"cc-reasoning-max-effort-cap": {
+ "problem": "Jedno zapomenuté xhigh utrácí u každé další úlohy.",
+ "mechanism": "Strop uplatňuje klient, takže ho některé požadavky mohou překročit; vyhrává nejnižší strop napříč úrovněmi nastavení.",
+ "how_to": ["Nastav strop, který chceš pro každodenní práci.", "Model pro návrhovou práci ze stropu vyjmi přes modelSettings.", "Pro tým použij spravovaná nastavení."],
+ "verify": "Zkus /effort max a potvrď, že je omezený.",
+ "tradeoffs": ["Těžký problém může potřebovat právě úroveň, kterou jsi zablokoval."]
+},
+"cc-reasoning-check-after-model-change": {
+ "problem": "Čekáš svůj starý nízký effort nebo okno 200K a dostaneš výchozí hodnoty nového modelu.",
+ "mechanism": "Effort se ukládá do modelSettings pro každý model zvlášť a uživatelský effortLevel se u Opus 5.5, Sonnet 5.5 a novějších ignoruje. Jejich výchozí effort je medium.",
+ "how_to": ["Po změně modelu spusť /status, /effort a /autocompact.", "Hodnoty znovu ulož tam, kde je chceš."],
+ "verify": "Přečti si hodnoty, které příkazy hlásí, a blok modelSettings ve svém nastavení."
+},
+"cc-workflow-disable-recap": {
+ "problem": "Rekapitulace, kterou nečteš, je požadavek na pozadí navíc.",
+ "mechanism": "Rekapitulace je v interaktivních sessions ve výchozím stavu zapnutá a s -p se nikdy nezobrazuje.",
+ "how_to": ["Nastav daný klíč, nebo v /config vypni Session recap."],
+ "verify": "Odejdi od terminálu na pár minut a potvrď, že se žádná rekapitulace neobjeví.",
+ "tradeoffs": ["Poslední zprávy si přečteš sám. Úspora je malá."]
+},
+"cc-instructions-exclude-claude-md": {
+ "problem": "Do tvého kontextu se načítají pokyny nesouvisejících balíčků.",
+ "mechanism": "Vzory se porovnávají s absolutními cestami; soubory spravovaných pravidel vyloučit nejde.",
+ "how_to": ["Přidej vzory do .claude/settings.local.json nebo do uživatelského nastavení.", "Soubory svého vlastního balíčku ponech."],
+ "verify": "Spusť /context a potvrď, že vyloučené soubory v seznamu nejsou.",
+ "tradeoffs": ["Můžeš přijít o společnou konvenci z vyloučeného souboru."]
+},
+"cc-tools-disable-claudeai-connectors": {
+ "problem": "Do session s kódem se s tebou svezou nástroje pro poštu, kalendář nebo disk.",
+ "mechanism": "Hodnota true v kterémkoli souboru s nastavením platí; serverů předaných přes --mcp-config se to netýká. ENABLE_CLAUDEAI_MCP_SERVERS=false udělá totéž pro jednu session.",
+ "how_to": ["Nastav to v projektovém nastavení repozitářů s kódem.", "Když některé konektory potřebuješ, blokuj jednotlivé přes deniedMcpServers."],
+ "verify": "Spusť /mcp a /context a potvrď, že konektory zmizely.",
+ "tradeoffs": ["Claude už z těchto zdrojů nemůže číst."]
+},
+"cc-delegation-max-turns-agent": {
+ "problem": "Vyhledávací agent může hledat ještě dlouho poté, co má odpověď.",
+ "mechanism": "Po dosažení limitu Claude Code vrátí výstup označený jako částečný a agenta může obnovit. Neznámé názvy polí se ignorují bez chyby, takže na pravopisu záleží.",
+ "how_to": ["Úzce zaměřeným agentům přidej maxTurns.", "Spusť zkušební úlohu, která potřebuje víc tahů, a potvrď, že se zastaví."],
+ "verify": "Dej agentovi úlohu, která potřebuje víc tahů, a zkontroluj označení částečného výsledku.",
+ "tradeoffs": ["Obnovení zastaveného agenta může stát víc než ho nechat doběhnout."],
+ "contradictions": ["Jedno uživatelské hlášení tvrdilo, že maxTurns se na 2.1.214 nerespektoval; hlášení je uzavřené. Vyzkoušej to na své verzi."]
+},
+"cc-cache-tool-changes-without-tool-search": {
+ "problem": "Drobná změna oprávnění způsobí, že další požadavek zpracuje celý prefix znovu.",
+ "mechanism": "Když je aktivní tool search, což je na podporovaných modelech výchozí stav, seznam nástrojů se nemění a cache přežije. Bez něj (vypnutý nebo nedostupný) změněný seznam definic cache zneplatní.",
+ "how_to": ["Zkontroluj, jestli je tool search na tvé platformě zapnutý.", "Pokud není, servery a zakazující pravidla zvol před startem.", "Pravidla s rozsahem, například Bash(rm *), jsou bezpečná."],
+ "verify": "Sleduj cache_read_input_tokens v tahu po změně.",
+ "tradeoffs": ["Během session nemůžeš volně upravovat nástroje."]
+}
+}

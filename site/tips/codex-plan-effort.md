@@ -4,7 +4,7 @@ tool: codex-cli
 category: reasoning-budget
 evidence: VERIFIED
 applies_from: "Codex CLI 0.149.0"
-verified: 2026-08-21
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -40,4 +40,4 @@ plan_mode_reasoning_effort = "medium"
 
 **Sources**
 
-- [Codex configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference), tier A, accessed 2026-08-21
+- [Codex configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference), tier A, accessed 2026-12-27

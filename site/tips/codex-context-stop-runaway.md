@@ -4,7 +4,7 @@ tool: codex-cli
 category: context-hygiene
 evidence: REPORTED
 applies_from: "Codex CLI 0.149.0"
-verified: 2026-08-21
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: medium
@@ -41,4 +41,4 @@ If you compact twice without completing a new acceptance criterion, stop and wri
 
 **Sources**
 
-- [Codex repeated compaction issue report](https://github.com/openai/codex/issues/36664), tier B, accessed 2026-08-21
+- [Codex repeated compaction issue report](https://github.com/openai/codex/issues/36664), tier B, accessed 2026-12-27

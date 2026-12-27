@@ -4,7 +4,7 @@ tool: claude-code
 category: context-hygiene
 evidence: VERIFIED
 applies_from: "Claude Code 2.1.332 (idleCompaction needs 2.1.290+)"
-verified: 2026-11-29
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -48,7 +48,7 @@ export CLAUDE_CODE_GOAL_CHECKIN_MINUTES=0
 
 **Sources**
 
-- [Manage costs effectively](https://code.claude.com/docs/en/costs), tier A, accessed 2026-11-29
-- [Prompt caching in Claude Code](https://code.claude.com/docs/en/prompt-caching), tier A, accessed 2026-11-29
-- [Claude Code settings](https://code.claude.com/docs/en/settings), tier A, accessed 2026-11-29
-- [Interactive mode](https://code.claude.com/docs/en/interactive-mode), tier A, accessed 2026-11-29
+- [Manage costs effectively](https://code.claude.com/docs/en/costs), tier A, accessed 2026-12-27
+- [Prompt caching in Claude Code](https://code.claude.com/docs/en/prompt-caching), tier A, accessed 2026-12-27
+- [Claude Code settings](https://code.claude.com/docs/en/settings), tier A, accessed 2026-12-27
+- [Interactive mode](https://code.claude.com/docs/en/interactive-mode), tier A, accessed 2026-12-27

@@ -4,7 +4,7 @@ tool: agy-cli
 category: model-routing
 evidence: VERIFIED
 applies_from: "Antigravity CLI 1.5.18"
-verified: 2026-11-29
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -28,7 +28,7 @@ title_cs: "Směruj úkoly podle modelového tieru a jednorázového /model"
 ```text
 agy models
 # Inside session:
-/model gemini-3.8-flash-low "Summarize changed files in src/"
+/model <flash-model-from-agy-models> "Summarize changed files in src/"
 ```
 
 **What it costs you**: Lighter models may miss subtle cross-file bugs.; Model slugs depend on your Google account plan or BYOK provider.
@@ -41,6 +41,6 @@ agy models
 
 **Sources**
 
-- [Antigravity docs: Choose a model](https://antigravity.google/docs/models), tier A, accessed 2026-11-29
-- [Antigravity docs: CLI commands](https://antigravity.google/docs/cli/reference), tier A, accessed 2026-11-29
-- [Antigravity pricing](https://antigravity.google/pricing), tier A, accessed 2026-11-29
+- [Antigravity docs: Choose a model](https://antigravity.google/docs/models), tier A, accessed 2026-12-27
+- [Antigravity docs: CLI commands](https://antigravity.google/docs/cli/reference), tier A, accessed 2026-12-27
+- [Antigravity pricing](https://antigravity.google/pricing), tier A, accessed 2026-12-27

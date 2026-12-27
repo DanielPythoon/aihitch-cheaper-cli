@@ -4,7 +4,7 @@ tool: claude-code
 category: measurement
 evidence: VERIFIED
 applies_from: "Claude Code 2.1.238"
-verified: 2026-11-29
+verified: 2026-12-27
 effort: 10 min
 savings: unquantified
 risk: low
@@ -42,5 +42,5 @@ claude -p 'YOUR FIXED TASK' --output-format json
 
 **Sources**
 
-- [Manage costs effectively](https://code.claude.com/docs/en/costs), tier A, accessed 2026-11-29
-- [Run Claude Code programmatically](https://code.claude.com/docs/en/headless), tier A, accessed 2026-11-29
+- [Manage costs effectively](https://code.claude.com/docs/en/costs), tier A, accessed 2026-12-27
+- [Run Claude Code programmatically](https://code.claude.com/docs/en/headless), tier A, accessed 2026-12-27

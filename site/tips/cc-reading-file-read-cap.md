@@ -4,7 +4,7 @@ tool: claude-code
 category: reading-strategy
 evidence: REPORTED
 applies_from: "Claude Code 2.1.332"
-verified: 2026-11-30
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -17,7 +17,7 @@ title_cs: "Zmenši limit tokenů na jedno čtení velkých souborů"
 
 **In Czech**: CLAUDE_CODE_FILE_READ_MAX_OUTPUT_TOKENS pod výchozími 25 000 tokeny přiměje Clauda číst velké soubory po částech, ne celé najednou.
 
-**Why it works**: A single Read returns at most 25,000 tokens by default, or the value of this variable, and Claude reads larger files in pages with offset and limit. A lower cap pushes it to read only the pages it needs.
+**Why it works**: A single Read is limited to a default of at least 25,000 tokens, or the value of this variable, and Claude reads larger files in pages with offset and limit. A lower cap pushes it to read only the pages it needs.
 
 **Do this**
 
@@ -39,5 +39,5 @@ export CLAUDE_CODE_FILE_READ_MAX_OUTPUT_TOKENS=10000
 
 **Sources**
 
-- [Claude Code environment variables](https://code.claude.com/docs/en/env-vars), tier A, accessed 2026-11-30
-- [Claude Code tools reference](https://code.claude.com/docs/en/tools-reference), tier A, accessed 2026-11-30
+- [Claude Code environment variables](https://code.claude.com/docs/en/env-vars), tier A, accessed 2026-12-27
+- [Claude Code tools reference](https://code.claude.com/docs/en/tools-reference), tier A, accessed 2026-12-27

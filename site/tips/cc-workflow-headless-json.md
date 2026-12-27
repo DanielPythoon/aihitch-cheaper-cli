@@ -4,7 +4,7 @@ tool: claude-code
 category: workflow
 evidence: VERIFIED
 applies_from: "Claude Code 2.1.238"
-verified: 2026-08-21
+verified: 2026-12-27
 effort: 15 min
 savings: unquantified
 risk: low
@@ -39,5 +39,5 @@ claude -p 'YOUR FIXED TASK' --output-format json --json-schema '{"type":"object"
 
 **Sources**
 
-- [Run Claude Code programmatically](https://code.claude.com/docs/en/headless), tier A, accessed 2026-08-21
-- [Manage costs effectively](https://code.claude.com/docs/en/costs), tier A, accessed 2026-08-21
+- [Run Claude Code programmatically](https://code.claude.com/docs/en/headless), tier A, accessed 2026-12-27
+- [Manage costs effectively](https://code.claude.com/docs/en/costs), tier A, accessed 2026-12-27

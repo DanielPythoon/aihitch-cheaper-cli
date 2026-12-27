@@ -208,3 +208,52 @@ Sources behind the 22 cards added on 2026-11-30. Local checks on that date: `cla
 - Codex `model_auto_compact_token_limit_scope = "body_after_prefix"` as a saving: real key, but the direction of the cost effect is unmeasured.
 - Antigravity CLI `conversations compact` and `clean` as token savings: the changelog describes disk use only.
 - An Antigravity Stop hook returning `decision: "continue"` adds turns; it is a cost risk, not a saving.
+
+## Sources checked on 2026-12-27
+
+| Source | Tier | Cards |
+|---|---|---|
+| [Interactive mode commands](https://code.claude.com/docs/en/commands) | A | 1 |
+| [Manage costs effectively](https://code.claude.com/docs/en/costs) | A | 5 |
+| [Claude Code environment variables](https://code.claude.com/docs/en/env-vars) | A | 6 |
+| [Speed up responses with fast mode](https://code.claude.com/docs/en/fast-mode) | A | 1 |
+| [Connect Claude Code to tools via MCP](https://code.claude.com/docs/en/mcp) | A | 1 |
+| [Manage Claude's memory](https://code.claude.com/docs/en/memory) | A | 1 |
+| [Configure models](https://code.claude.com/docs/en/model-config) | A | 6 |
+| [Prompt caching in Claude Code](https://code.claude.com/docs/en/prompt-caching) | A | 6 |
+| [Claude Code settings reference](https://code.claude.com/docs/en/settings-reference) | A | 7 |
+| [Extend Claude with skills](https://code.claude.com/docs/en/skills) | A | 2 |
+| [Create custom subagents](https://code.claude.com/docs/en/sub-agents) | A | 4 |
+| [Subagent prompt-cache cost report](https://github.com/anthropics/claude-code/issues/74318) | B | 1 |
+| [Subagent maxTurns report](https://github.com/anthropics/claude-code/issues/79303) | B | 1 |
+| [Agent summary request share report](https://github.com/anthropics/claude-code/issues/86879) | B | 1 |
+| [Mistral Vibe CHANGELOG](https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/CHANGELOG.md) | A | 4 |
+| [Mistral Vibe programmatic mode](https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/docs/programmatic-mode.md) | A | 7 |
+| [Mistral Vibe source: _runtime.py (3.2.9)](https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/app_server/_runtime.py) | A | 1 |
+| [Mistral Vibe source: built-in agents (3.2.9)](https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/core/agents/models.py) | A | 1 |
+| [Mistral Vibe source: vibe_schema.py (3.2.9)](https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/core/config/vibe_schema.py) | A | 5 |
+| [Mistral Vibe source: completion_budget.py (3.2.9)](https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/core/llm/completion_budget.py) | A | 2 |
+| [Mistral Vibe 3.2.9 import skill](https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/plugins/builtins/vibe/skills/import/SKILL.md) | A | 1 |
+| [Mistral Vibe 3.2.9 built-in reference (SKILL.md)](https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/plugins/builtins/vibe/skills/vibe/SKILL.md) | A | 21 |
+| [Mistral Vibe 3.2.9 CLI reference (SKILL.md)](https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/plugins/cli/vibe-cli/skills/cli/SKILL.md) | A | 6 |
+| [Codex source: core config resolution (rust-v0.166.0)](https://github.com/openai/codex/blob/rust-v0.166.0/codex-rs/core/src/config/mod.rs) | A | 1 |
+| [Codex source: debug prompt-input (rust-v0.180.0)](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/cli/src/main.rs) | A | 2 |
+| [Codex source: profile loading (rust-v0.180.0)](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/config/src/loader/mod.rs) | A | 1 |
+| [Codex config schema (rust-v0.180.0)](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/config.schema.json) | A | 11 |
+| [Codex source: context_window.rs (rust-v0.180.0)](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/session/context_window.rs) | A | 1 |
+| [Codex source: review.rs (rust-v0.180.0)](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/tasks/review.rs) | A | 1 |
+| [Codex source: auth manager.rs (rust-v0.180.0)](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/login/src/auth/manager.rs) | A | 1 |
+| [Codex shipped model catalog (rust-v0.180.0)](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/models-manager/models.json) | A | 2 |
+| [Codex runaway delegation report](https://github.com/openai/codex/issues/38989) | B | 1 |
+| [Codex CLI 0.175.0 release notes](https://github.com/openai/codex/releases/tag/rust-v0.175.0) | A | 3 |
+| [Codex CLI 0.180.0 release notes](https://github.com/openai/codex/releases/tag/rust-v0.180.0) | A | 3 |
+| [Codex AGENTS.md guidance](https://learn.chatgpt.com/docs/agent-configuration/agents-md) | A | 1 |
+| [Codex subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents) | A | 1 |
+| [Codex CLI documentation](https://learn.chatgpt.com/docs/codex/cli) | A | 2 |
+| [Codex advanced configuration](https://learn.chatgpt.com/docs/config-file/config-advanced) | A | 1 |
+| [Codex basic configuration](https://learn.chatgpt.com/docs/config-file/config-basic) | A | 1 |
+| [Codex configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference) | A | 5 |
+| [Codex non-interactive mode](https://learn.chatgpt.com/docs/non-interactive-mode) | A | 2 |
+| [Codex pricing](https://learn.chatgpt.com/docs/pricing) | A | 2 |
+| [Claude API pricing](https://platform.claude.com/docs/en/about-claude/pricing) | A | 1 |
+| [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) | A | 2 |

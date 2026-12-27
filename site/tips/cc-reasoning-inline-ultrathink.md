@@ -4,7 +4,7 @@ tool: claude-code
 category: reasoning-budget
 evidence: VERIFIED
 applies_from: "Claude Code 2.1.332"
-verified: 2026-11-29
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -39,6 +39,6 @@ ultrathink: trace why the webhook signature check fails only under retries.
 
 **Sources**
 
-- [Manage costs effectively](https://code.claude.com/docs/en/costs), tier A, accessed 2026-11-29
-- [Configure models](https://code.claude.com/docs/en/model-config), tier A, accessed 2026-11-29
-- [Prompt caching in Claude Code](https://code.claude.com/docs/en/prompt-caching), tier A, accessed 2026-11-29
+- [Manage costs effectively](https://code.claude.com/docs/en/costs), tier A, accessed 2026-12-27
+- [Configure models](https://code.claude.com/docs/en/model-config), tier A, accessed 2026-12-27
+- [Prompt caching in Claude Code](https://code.claude.com/docs/en/prompt-caching), tier A, accessed 2026-12-27

@@ -4,7 +4,7 @@ tool: agy-cli
 category: configuration
 evidence: VERIFIED
 applies_from: "Antigravity CLI 1.5.20"
-verified: 2026-11-30
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -39,5 +39,5 @@ agy --settings ./agy-job-settings.json -p "Summarize today's failing tests" --ou
 
 **Sources**
 
-- [Antigravity docs: CLI commands](https://antigravity.google/docs/cli/reference), tier A, accessed 2026-11-30
-- [antigravity-cli CHANGELOG](https://github.com/google-antigravity/antigravity-cli/blob/main/CHANGELOG.md), tier A, accessed 2026-11-30
+- [Antigravity docs: CLI commands](https://antigravity.google/docs/cli/reference), tier A, accessed 2026-12-27
+- [antigravity-cli CHANGELOG](https://github.com/google-antigravity/antigravity-cli/blob/main/CHANGELOG.md), tier A, accessed 2026-12-27

@@ -249,15 +249,15 @@ Minimal verified shape, for orientation only:
 
 ```toml
 # ~/.codex/fast.config.toml
-model = "gpt-5.6-luna"
+model = "gpt-6-luna"
 model_reasoning_effort = "low"
 plan_mode_reasoning_effort = "low"
 
 [agents]
-default_subagent_model = "gpt-5.6-luna"
+default_subagent_model = "gpt-6-luna"
 default_subagent_reasoning_effort = "low"
 # Example safety ceiling, not a measured optimum.
-max_threads = 3
+max_concurrent_threads_per_session = 3
 ```
 
 Launch with:

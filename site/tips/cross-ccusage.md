@@ -3,8 +3,8 @@ id: cross-ccusage
 tool: cross-tool
 category: measurement
 evidence: VERIFIED
-applies_from: "Current repository state accessed 2026-08-21"
-verified: 2026-08-21
+applies_from: "Current repository state accessed 2026-12-27"
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: medium
@@ -40,6 +40,6 @@ npx ccusage@latest codex daily
 
 **Sources**
 
-- [ccusage token and cost analyzer](https://github.com/ccusage/ccusage), tier B, accessed 2026-08-21
-- [Manage costs effectively](https://code.claude.com/docs/en/costs), tier A, accessed 2026-08-21
-- [Codex pricing](https://learn.chatgpt.com/docs/pricing), tier A, accessed 2026-08-21
+- [ccusage token and cost analyzer](https://github.com/ccusage/ccusage), tier B, accessed 2026-12-27
+- [Manage costs effectively](https://code.claude.com/docs/en/costs), tier A, accessed 2026-12-27
+- [Codex pricing](https://learn.chatgpt.com/docs/pricing), tier A, accessed 2026-12-27

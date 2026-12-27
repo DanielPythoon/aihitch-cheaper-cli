@@ -4,7 +4,7 @@ tool: agy-cli
 category: tool-layer
 evidence: VERIFIED
 applies_from: "Antigravity CLI 1.5.20"
-verified: 2026-11-30
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -50,5 +50,5 @@ fi
 
 **Sources**
 
-- [Antigravity docs: Hooks](https://antigravity.google/docs/hooks), tier A, accessed 2026-11-30
-- [antigravity-cli CHANGELOG](https://github.com/google-antigravity/antigravity-cli/blob/main/CHANGELOG.md), tier A, accessed 2026-11-30
+- [Antigravity docs: Hooks](https://antigravity.google/docs/hooks), tier A, accessed 2026-12-27
+- [antigravity-cli CHANGELOG](https://github.com/google-antigravity/antigravity-cli/blob/main/CHANGELOG.md), tier A, accessed 2026-12-27

@@ -4,7 +4,7 @@ tool: claude-code
 category: context-hygiene
 evidence: VERIFIED
 applies_from: ">=2.1.221; verified on 2.1.238"
-verified: 2026-08-21
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -17,7 +17,7 @@ title_cs: "Autocompact nastav záměrně"
 
 **In Czech**: Používej /autocompact jako viditelnou politiku, ne nouzové překvapení u limitu.
 
-**Why it works**: Current Claude Code exposes an autocompact control and a context inspector.
+**Why it works**: /autocompact sets the auto-compact window, meaning how full the context gets before Claude Code compacts. Without a value it shows the current window.
 
 **Do this**
 
@@ -29,7 +29,7 @@ title_cs: "Autocompact nastav záměrně"
 /autocompact
 ```
 
-**What it costs you**: Turning it off risks hitting the context limit.
+**What it costs you**: A window that is too small refills soon after each compaction, and a large one lets every turn carry more context.
 
 **How to verify it worked**: Confirm the displayed policy and review retained constraints after any automatic compact.
 
@@ -39,5 +39,5 @@ title_cs: "Autocompact nastav záměrně"
 
 **Sources**
 
-- [Interactive mode commands](https://code.claude.com/docs/en/commands), tier A, accessed 2026-08-21
-- [Prompt caching in Claude Code](https://code.claude.com/docs/en/prompt-caching), tier A, accessed 2026-08-21
+- [Interactive mode commands](https://code.claude.com/docs/en/commands), tier A, accessed 2026-12-27
+- [Prompt caching in Claude Code](https://code.claude.com/docs/en/prompt-caching), tier A, accessed 2026-12-27

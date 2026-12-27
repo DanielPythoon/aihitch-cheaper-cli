@@ -4,7 +4,7 @@ tool: claude-code
 category: context-hygiene
 evidence: VERIFIED
 applies_from: "Claude Code 2.1.238"
-verified: 2026-11-29
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -45,8 +45,8 @@ title_cs: "Compact pouštěj v přirozeném předělu"
 
 **Sources**
 
-- [Prompt caching in Claude Code](https://code.claude.com/docs/en/prompt-caching), tier A, accessed 2026-11-29
-- [Interactive mode commands](https://code.claude.com/docs/en/commands), tier A, accessed 2026-11-29
-- [Prompt caching is everything](https://claude.com/blog/lessons-from-building-claude-code-prompt-caching-is-everything), tier A, accessed 2026-11-29
-- [Manage costs effectively](https://code.claude.com/docs/en/costs), tier A, accessed 2026-11-29
-- [Interactive mode](https://code.claude.com/docs/en/interactive-mode), tier A, accessed 2026-11-29
+- [Prompt caching in Claude Code](https://code.claude.com/docs/en/prompt-caching), tier A, accessed 2026-12-27
+- [Interactive mode commands](https://code.claude.com/docs/en/commands), tier A, accessed 2026-12-27
+- [Prompt caching is everything](https://claude.com/blog/lessons-from-building-claude-code-prompt-caching-is-everything), tier A, accessed 2026-12-27
+- [Manage costs effectively](https://code.claude.com/docs/en/costs), tier A, accessed 2026-12-27
+- [Interactive mode](https://code.claude.com/docs/en/interactive-mode), tier A, accessed 2026-12-27

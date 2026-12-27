@@ -3,8 +3,8 @@ id: cross-no-naive-truncation
 tool: cross-tool
 category: cache-economics
 evidence: VERIFIED
-applies_from: "Study published 2026-07; local tools verified 2026-08-21"
-verified: 2026-08-21
+applies_from: "Study published 2026-07; rechecked 2026-12-27"
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -17,7 +17,7 @@ title_cs: "Nezaměňuj méně raw tokenů za nižší cenu"
 
 **In Czech**: Komprese může zničit cache reuse nebo důkazy a zvýšit retry, i když tool output klesne.
 
-**Why it works**: A 2,848-run observational study found a tested 38% raw-output reduction corresponded to 6.8% higher paired cost and lower correctness.
+**Why it works**: A paired end-to-end study (2,848 analyzed runs) found that a 38% cut in raw tool output came with 6.8% higher billed cost, and with lower patch success on its SWE-bench Go subset.
 
 **Do this**
 
@@ -41,4 +41,4 @@ Before enabling a reducer, benchmark three accepted runs and report cache creati
 
 **Sources**
 
-- [Token Reduction Is Not Cost Reduction](https://arxiv.org/abs/2607.12161), tier B, accessed 2026-08-21
+- [Token Reduction Is Not Cost Reduction](https://arxiv.org/abs/2607.12161), tier B, accessed 2026-12-27

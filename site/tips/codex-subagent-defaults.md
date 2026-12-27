@@ -3,8 +3,8 @@ id: codex-subagent-defaults
 tool: codex-cli
 category: model-routing
 evidence: VERIFIED
-applies_from: "Codex CLI 0.149.0"
-verified: 2026-08-21
+applies_from: "Codex CLI 0.180.0"
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -27,7 +27,7 @@ title_cs: "Dej Codex subagentům levnější defaulty"
 
 ```text
 [agents]
-default_subagent_model = "gpt-5.6-luna"
+default_subagent_model = "gpt-6-luna"
 default_subagent_reasoning_effort = "low"
 ```
 
@@ -41,6 +41,7 @@ default_subagent_reasoning_effort = "low"
 
 **Sources**
 
-- [Codex configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference), tier A, accessed 2026-08-21
-- [Codex subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents), tier A, accessed 2026-08-21
-- [Codex pricing](https://learn.chatgpt.com/docs/pricing), tier A, accessed 2026-08-21
+- [Codex configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference), tier A, accessed 2026-12-27
+- [Codex subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents), tier A, accessed 2026-12-27
+- [Codex pricing](https://learn.chatgpt.com/docs/pricing), tier A, accessed 2026-12-27
+- [Codex config schema (rust-v0.180.0)](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/config.schema.json), tier A, accessed 2026-12-27

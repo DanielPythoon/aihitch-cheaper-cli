@@ -4,7 +4,7 @@ tool: agy-cli
 category: reasoning-budget
 evidence: VERIFIED
 applies_from: "Antigravity CLI 1.5.18"
-verified: 2026-11-29
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -39,5 +39,5 @@ agy --effort low -i "Format and add types to utils.ts"
 
 **Sources**
 
-- [Antigravity docs: CLI commands](https://antigravity.google/docs/cli/reference), tier A, accessed 2026-11-29
-- [Antigravity docs: Choose a model](https://antigravity.google/docs/models), tier A, accessed 2026-11-29
+- [Antigravity docs: CLI commands](https://antigravity.google/docs/cli/reference), tier A, accessed 2026-12-27
+- [Antigravity docs: Choose a model](https://antigravity.google/docs/models), tier A, accessed 2026-12-27
