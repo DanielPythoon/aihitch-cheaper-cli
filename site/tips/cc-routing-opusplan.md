@@ -17,7 +17,7 @@ title_cs: "Plánuj na Opusu, prováděj na Sonnetu přes opusplan"
 
 **In Czech**: Alias opusplan použije Opus v plan mode a Sonnet pro provedení. Drahý model dělá jen část náročnou na uvažování.
 
-**Why it works**: opusplan resolves to Opus during plan mode and Sonnet during execution. Each plan-mode toggle is therefore a model switch and starts a fresh cache.
+**Why it works**: opusplan resolves to Opus during plan mode and Sonnet during execution. Each plan-mode toggle is therefore a model switch and starts a fresh cache. Since 2.1.326 automatic compaction in plan mode uses the model that is answering, so under opusplan it can run on Opus and cost more.
 
 **Do this**
 
@@ -41,3 +41,4 @@ claude --model opusplan
 
 - [Configure models](https://code.claude.com/docs/en/model-config), tier A, accessed 2026-12-27
 - [Prompt caching in Claude Code](https://code.claude.com/docs/en/prompt-caching), tier A, accessed 2026-12-27
+- [Claude Code CHANGELOG.md](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), tier A, accessed 2026-12-27

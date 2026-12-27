@@ -1,8 +1,16 @@
 # Levnější CLI session: měřený field guide pro Claude Code, Codex a Antigravity CLI
 
-> Nové: [Začni tady](START_HERE_CS.md) s Mistral Vibe, srovnávací tabulkou, recepty a hotovými pravidly. Knihovna má 155 karet, doplnění z 27. prosince 2026.
+> **Sváteční limity (platí do 3. ledna 2027, 16:00 PT, tedy 4. ledna 01:00 našeho času)**
+> - **Claude, předplatné:** od 21. prosince 2026 se spotřeba počítá do pětihodinových i týdenních limitů jen z poloviny. Tarify Pro, Max, Ultra, Team a Enterprise s licencí na místo, na webu, v aplikacích i v Claude Code. Účet nebo organizace musely vzniknout před 21. prosincem 2026, 10:00 PT. Nic se nezapíná.
+> - **Nevztahuje se na:** API, kredity za usage, Bedrock, Claude Platform on AWS, Google Cloud, Microsoft Foundry, tarif Free a některé typy Enterprise.
+> - **API a turny:** pro API jsme žádnou sváteční akci nenašli. `--max-turns` a `--max-budget-usd` fungují jen v režimu `-p` a samy od sebe limit nenastavují; rozpočet se může o něco překročit.
+> - **Codex, Mistral Vibe, Antigravity:** k 27. prosinci 2026 jsme oficiální sváteční nabídku nenašli.
+>
+> Zdroj: [Holiday 2026 usage promotion](https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion), ověřeno 27. prosince 2026. Po 4. lednu tento box neplatí.
 
-Poprvé ověřeno 21. srpna 2026 na Claude Code 2.1.238 a Codex CLI 0.149.0. Doplněno 29. listopadu 2026 o karty ověřené na Claude Code 2.1.332, Codex CLI 0.166.0 až 0.172.0 a Antigravity CLI 1.5.18. Znovu doplněno 30. listopadu 2026 o 22 karet z hlubokých zákoutí, ověřených na Claude Code 2.1.332, Codex CLI 0.166.0 (zdrojový kód), Antigravity CLI 1.5.20 a gitu 2.54.0. Každá karta uvádí vlastní datum ověření a verze. Každý tip má stejné ID jako anglická verze, evidence tier, datum, verzí omezenou platnost, trade-off a kontrolní krok v adresáři [`tips/`](tips/).
+> Nové: [Začni tady](START_HERE_CS.md) s Mistral Vibe, srovnávací tabulkou, recepty a hotovými pravidly. Knihovna má 156 karet, doplnění z 27. prosince 2026.
+
+Poprvé ověřeno 21. srpna 2026 na Claude Code 2.1.238 a Codex CLI 0.149.0. Doplněno 29. listopadu 2026 o karty ověřené na Claude Code 2.1.332, Codex CLI 0.166.0 až 0.172.0 a Antigravity CLI 1.5.18. Znovu doplněno 30. listopadu 2026 o 22 karet z hlubokých zákoutí, ověřených na Claude Code 2.1.332, Codex CLI 0.166.0 (zdrojový kód), Antigravity CLI 1.5.20 a gitu 2.54.0. Karty jsme znovu fakticky zkontrolovali 27. prosince 2026 (jedna, `codex-reading-skeleton`, si nechává datum 21. srpna). Verze, výchozí hodnoty, ceny a názvy modelů v tomto průvodci platí k 27. prosinci 2026, pokud není uvedeno jiné datum. Každá karta uvádí vlastní datum ověření a verze. Každý tip má stejné ID jako anglická verze, evidence tier, datum, verzí omezenou platnost, trade-off a kontrolní krok v adresáři [`tips/`](tips/).
 
 ## Kde se cena skutečně bere
 
@@ -20,7 +28,7 @@ Input, cache write, cache read, output a reasoning output nejsou jedna sazba. U 
 
 Claude Pro/Max i ChatGPT plány zahrnují CLI v rámci limitů. Claude může ukázat API-equivalent dollar estimate, ale to není další položka na kartě. Codex `/status` ukazuje zbývající kapacitu plánu, ne API fakturu.
 
-Pro český kontext: Claude je v Česku oficiálně dostupný a ChatGPT uvádí Česko mezi podporovanými zeměmi. K 21. 8. 2026 uvádí Claude Pro $20 měsíčně, Max 5x $100 a Max 20x $200; ceny se mohou v regionu lišit a daň může být zahrnuta nebo přidána v checkoutu. Poslední dostupný kurz ČNB z 20. 8. byl 20,670 Kč/USD. Jako hrubá kotva je tedy $20 asi 413 Kč, $100 asi 2 067 Kč a $200 asi 4 134 Kč **před případnou DPH, kurzem banky a poplatkem**. Rozhoduj se podle skutečné ceny v checkoutu, ne podle této orientační konverze.
+Pro český kontext: Claude je v Česku oficiálně dostupný a ChatGPT uvádí Česko mezi podporovanými zeměmi. K 27. 12. 2026 uvádí claude.com/pricing Claude Pro $20 měsíčně (při roční platbě $17), Max $100 a Ultra $200; ceny se mohou v regionu lišit a daň může být zahrnuta nebo přidána v checkoutu. Kurz ČNB z 23. 12. 2026 byl 22,915 Kč/USD. Jako hrubá kotva je tedy $20 asi 458 Kč, $100 asi 2 292 Kč a $200 asi 4 583 Kč **před případnou DPH, kurzem banky a poplatkem**. Rozhoduj se podle skutečné ceny v checkoutu, ne podle této orientační konverze.
 
 ### Firma: cena modelu je jen část nákladu
 
@@ -43,10 +51,10 @@ Enterprise může mít smluvní sazby, cloud-provider markup, sdílené quota ne
 ### Model routing a reasoning
 
 1. [`cc-routing-explore-haiku`](tips/cc-routing-explore-haiku.md): Od verze 2.1.198 vestavěný Explore dědí model session. Projektový agent Explore může read-only hledání připnout na Haiku. V malém benchmarku se Sonnet parentem klesl medián o 11,3 %; Haiku ale může minout abstraktní nebo nekonvenčně pojmenovaný kód.
-2. [`cc-routing-subagent-env`](tips/cc-routing-subagent-env.md): `CLAUDE_CODE_SUBAGENT_MODEL=haiku` je dočasný procesní default. Má vysokou precedenci, proto ho před náročnou delegací unsetni.
+2. [`cc-routing-subagent-env`](tips/cc-routing-subagent-env.md): `CLAUDE_CODE_SUBAGENT_MODEL=haiku` je jen dočasný procesní default: model zadaný u volání nebo pole `model` v definici agenta má přednost a vestavěné Explore a Plan ho ignorují. S `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1` (2.1.257+) přebije všechny, proto ho před náročnou delegací unsetni.
 3. [`cc-routing-subagent-effort`](tips/cc-routing-subagent-effort.md): Aktuální frontmatter agenta umí `effort: low`. Použij ho u locatoru, ne plošně u diagnostiky.
 4. [`cc-routing-sonnet-default`](tips/cc-routing-sonnet-default.md): Na lehké, jasně ohraničené úlohy používej Sonnet. Oficiální průvodce náklady doporučuje Opus na většinu programování a složitou vícekrokovou práci a pravidlo „nejdřív levně“ se po opakovaných pokusech může prodražit.
-5. [`cc-reasoning-low-simple`](tips/cc-reasoning-low-simple.md): Deterministický lookup nebo formátování spusť s `--effort low`. Thinking tokeny jsou output; změna effortu uprostřed session u většiny modelů zneplatní následující cache hit, u Fable 5.1 a novějších, Opus 5.5, Sonnet 5.5 a Haiku 5.5 s API klíčem nebo předplatným ne.
+5. [`cc-reasoning-low-simple`](tips/cc-reasoning-low-simple.md): Deterministický lookup nebo formátování spusť s `--effort low`. Thinking tokeny jsou output; změna effortu uprostřed session u většiny modelů zneplatní následující cache hit, u Fable 5.1 a novějších, Opus 5.5 a novějších, Sonnet 5.5 a novějších a Haiku 5.5 s API klíčem nebo předplatným ne.
 
 ### Context a cache
 
@@ -60,7 +68,7 @@ Enterprise může mít smluvní sazby, cloud-provider markup, sdílené quota ne
 13. [`cc-cache-stable-prefix`](tips/cc-cache-stable-prefix.md): Model, fast mode, tool definitions a system instructions jsou součást cache prefixu, effort u většiny modelů také, u nejnovějších ne (viz tip). Produktivní fázi drž stabilní.
 14. [`cc-cache-serial-warmup`](tips/cc-cache-serial-warmup.md): Současné cold API requesty neumějí sdílet write, který ještě nezačal odpovídat. Nejdřív warm-up, potom malý nezávislý fan-out.
 15. [`cc-cache-new-session-after-upgrade`](tips/cc-cache-new-session-after-upgrade.md): Obnovená session si ve výchozím stavu nechává svůj system prompt; první nová konverzace po updatu staví cache od začátku.
-16. [`cc-cache-respect-ttl`](tips/cc-cache-respect-ttl.md): Subscription main session dnes používá hodinový TTL, API typicky pět minut a subagenti pět minut. Související API turny dávkuj, ale review neuspěchej kvůli cache.
+16. [`cc-cache-respect-ttl`](tips/cc-cache-respect-ttl.md): K 27. 12. 2026 používá subscription main session hodinový TTL, API typicky pět minut a subagenti pět minut. Související API turny dávkuj, ale review neuspěchej kvůli cache.
 
 ### Instrukce, tools a čtení repa
 
@@ -93,7 +101,7 @@ Enterprise může mít smluvní sazby, cloud-provider markup, sdílené quota ne
 37. [`cc-cache-main-ttl-1h`](tips/cc-cache-main-ttl-1h.md): Na API klíči, cloudu a usage credits vydrží cache hlavní konverzace pět minut. promptCacheTtl 1h ji udrží přes přestávky.
 38. [`cc-context-background-worktree`](tips/cc-context-background-worktree.md): Dlouhé nebo souběžné úkoly spusť v izolovaných background sessions a git worktree místo zahlcení hlavního okna.
 39. [`cc-context-background-spend`](tips/cc-context-background-spend.md): Idle compaction, goal check-iny, návrhy promptů, zprávy z jiných session a smyčky mohou utrácet tokeny mezi tvými prompty.
-40. [`cc-context-cap-1m`](tips/cc-context-cap-1m.md): U aktuálních 1M modelů se kontext ve výchozím stavu zhušťuje zhruba u 400K. Zhruba 967K platí, jen když si to sám zapneš příkazem `/autocompact 1M`.
+40. [`cc-context-cap-1m`](tips/cc-context-cap-1m.md): K 27. 12. 2026 je u 1M modelů výchozí okno autokompakce 400K, takže se kontext zhušťuje zhruba u 367K. Zhruba 967K platí, jen když si to sám zapneš příkazem `/autocompact 1M`.
 41. [`cc-routing-opusplan`](tips/cc-routing-opusplan.md): Alias opusplan použije Opus v plan mode a Sonnet pro provedení. Drahý model dělá jen část náročnou na uvažování.
 42. [`cc-reasoning-inline-ultrathink`](tips/cc-reasoning-inline-ultrathink.md): Drž nižší základní effort a hluboké uvažování vyvolej jen v jednom náročném kroku.
 43. [`cc-tools-builtin-subset`](tips/cc-tools-builtin-subset.md): --tools a --disallowedTools odeberou nepotřebná schémata vestavěných nástrojů a brání zbytečným odbočkám.
@@ -104,7 +112,7 @@ Enterprise může mít smluvní sazby, cloud-provider markup, sdílené quota ne
 
 ## Co jsme skutečně změřili
 
-Podrobný protokol, prompty, rozsahy a raw JSONL jsou v [`research/measurements.md`](research/measurements.md).
+Podrobný protokol, prompty, rozsahy a raw JSONL jsou v [`research/measurements.md`](research/measurements.md). Jde o datovaný záznam: běhy jsou z 20. srpna 2026 na Claude Code 2.1.237 a Codex CLI 0.149.0, modely i ceny se od té doby změnily.
 
 | Experiment | Baseline | Varianta | Poctivý závěr |
 |---|---:|---:|---|
@@ -158,9 +166,9 @@ Codex nečte Claude konfiguraci. User defaults patří do `~/.codex/config.toml`
 49. [`codex-reasoning-effort`](tips/codex-reasoning-effort.md): V devíti usage záznamech měl low o 29,2 % nižší median outputu než max. Odpovědi se neuchovaly; správný je jen samostatný low sample. Před nasazením úsporu zopakuj s quality rubric.
 50. [`codex-plan-effort`](tips/codex-plan-effort.md): `plan_mode_reasoning_effort` je aktuální samostatný klíč. Silnější plán nemusí zdražit mechanickou exekuci.
 51. [`codex-profiles-v2`](tips/codex-profiles-v2.md): Vytvoř `fast`, `default` a `deep` jako tři `.config.toml` soubory. Inline tabulky ze starých článků už neplatí.
-52. [`codex-model-routing`](tips/codex-model-routing.md): Dnešní Luna/Terra/Sol tiery mají rozdílnou ekonomiku. Deterministickou práci dej nejmenšímu ověřenému tieru a ceny i názvy kontroluj měsíčně.
+52. [`codex-model-routing`](tips/codex-model-routing.md): K 27. 12. 2026 je v rodině GPT-6 malým tierem Luna a většími Sol, Terra a Astra, každý s jinou ekonomikou. Deterministickou práci dej nejmenšímu ověřenému tieru a ceny i názvy kontroluj měsíčně.
 53. [`codex-subagent-defaults`](tips/codex-subagent-defaults.md): `[agents]` umí levnější default model a reasoning effort oddělený od parenta.
-54. [`codex-subagent-cap`](tips/codex-subagent-cap.md): `max_concurrent_threads_per_session` zabrání tomu, aby příliš široká delegace nekontrolovaně rozmnožila workery.
+54. [`codex-subagent-cap`](tips/codex-subagent-cap.md): `max_concurrent_threads_per_session` zabrání tomu, aby příliš široká delegace nekontrolovaně rozmnožila workery. 3 je už výchozí hodnota ve V2; pro přísnější omezení jdi níž.
 
 ### Context, MCP a instrukce
 
@@ -169,7 +177,7 @@ Codex nečte Claude konfiguraci. User defaults patří do `~/.codex/config.toml`
 57. [`codex-tools-trim-mcp`](tips/codex-tools-trim-mcp.md): Každý profil a workflow má mít jen MCP servery, které reálně použije.
 58. [`codex-instructions-lean-agents`](tips/codex-instructions-lean-agents.md): AGENTS.md nech konkrétní: příkazy, hranice, konvence. Duplicity a generated inventory odstraň.
 59. [`codex-instructions-byte-cap`](tips/codex-instructions-byte-cap.md): Codex skládá AGENTS.md od rootu k cwd, bližší soubor má vyšší prioritu a default combined cap je 32 KiB.
-60. [`codex-context-stop-runaway`](tips/codex-context-stop-runaway.md): Aktuální issue popisuje 5,9hodinový běh se 74 compactions. Není to incidence rate, ale je to dostatečný důvod pro stop condition.
+60. [`codex-context-stop-runaway`](tips/codex-context-stop-runaway.md): Issue přečtené v srpnu 2026 popisuje 5,9hodinový běh se 74 compactions. Není to incidence rate, ale je to dostatečný důvod pro stop condition.
 
 ### Měření
 
@@ -187,13 +195,13 @@ Codex nečte Claude konfiguraci. User defaults patří do `~/.codex/config.toml`
 
 ## Antigravity CLI
 
-Antigravity CLI (`agy`) je terminálový coding agent od Googlu. Má vlastní modely, pravidla, konfiguraci MCP, subagenty i přehled spotřeby, nastavení z Claude Code ani Codexu se proto nepřenáší. Karty níže jsou ověřené 29. listopadu 2026 na `agy` 1.5.18 a v oficiální dokumentaci Antigravity.
+Antigravity CLI (`agy`) je terminálový coding agent od Googlu. Má vlastní modely, pravidla, konfiguraci MCP, subagenty i přehled spotřeby, nastavení z Claude Code ani Codexu se proto nepřenáší. Karty níže jsou ověřené 29. listopadu 2026 na `agy` 1.5.18 a v oficiální dokumentaci Antigravity, znovu zkontrolované 27. prosince 2026.
 
 69. [`agy-context-inspect-and-compact`](tips/agy-context-inspect-and-compact.md): /context ukazuje práh autokompakce, podívej se na něj a na konci fáze spusť /compact.
 70. [`agy-context-rewind-and-fork`](tips/agy-context-rewind-and-fork.md): Zastav zacyklení včas přes Esc a slepou větev vrať přes /rewind, který vrátí i změny v souborech. /fork kopíruje jen konverzaci, ne soubory.
 71. [`agy-delegation-subagents-and-workflows`](tips/agy-delegation-subagents-and-workflows.md): Read-only subagenty připni na tier flash se stručným výstupem a /swarm spouštěj jen na skutečně paralelní práci.
 72. [`agy-instructions-rules-budget`](tips/agy-instructions-rules-budget.md): Trvalá pravidla sdílejí rozpočet 20 000 tokenů (24 000 bajtů na soubor); postupy přesuň do .agents/skills/, které se načítají až při použití.
-73. [`agy-workflow-headless-and-usage`](tips/agy-workflow-headless-and-usage.md): Kvóty a kredity hlídej přes /usage a /credits a skriptované běhy agy -p ohranič pomocí --print-timeout a --json-schema.
+73. [`agy-workflow-headless-and-usage`](tips/agy-workflow-headless-and-usage.md): 5hodinové a týdenní kvóty (na Free a Plus jen týdenní) i kredity hlídej přes /usage a /credits a skriptované běhy agy -p ohranič pomocí --print-timeout a --json-schema.
 74. [`agy-routing-models-by-tier`](tips/agy-routing-models-by-tier.md): Přes agy models zkontroluj dostupné modely a pro jednorázový dotaz použij /model <model> <prompt> bez přepnutí výchozího modelu.
 75. [`agy-reading-at-mentions-and-plan`](tips/agy-reading-at-mentions-and-plan.md): Nasměruj agy rovnou na cílové soubory přes @cesta a nejasnosti vyřeš v --mode plan nebo /grill-me dřív, než začne přepisovat kód.
 76. [`agy-reasoning-effort-budget`](tips/agy-reasoning-effort-budget.md): Pro jednorázovou práci použij --effort při startu, aby mechanické úpravy nepálily hluboký thinking budget. /effort v session uloží úroveň jako výchozí.
@@ -240,8 +248,8 @@ git log -S'<text>' --oneline
 84. [`cc-tools-bash-inline-cap`](tips/cc-tools-bash-inline-cap.md): bashOutputMaxChars pod výchozí hranicí 30 000 znaků pošle dlouhý úspěšný výstup do souboru s krátkým náhledem. Claude ho otevře, jen když ho potřebuje.
 85. [`cc-tools-failing-output-to-file`](tips/cc-tools-failing-output-to-file.md): Padající příkaz dostane jen výřez začátku a konce, zhruba 10 000 znaků, a žádnou cestu k souboru. Střed logu se ztratí.
 86. [`cc-workflow-max-turns`](tips/cc-workflow-max-turns.md): claude -p --max-turns N nebo CLAUDE_CODE_MAX_TURNS zastaví skriptovaný běh, který by jinak dokola zkoušel úkol, jenž nedokončí.
-87. [`cc-tools-web-search-cap`](tips/cc-tools-web-search-cap.md): CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION sníží výchozí strop 200 hledání, který sdílí hlavní konverzace i subagenti.
-88. [`cc-reading-file-read-cap`](tips/cc-reading-file-read-cap.md): CLAUDE_CODE_FILE_READ_MAX_OUTPUT_TOKENS pod výchozími 25 000 tokeny přiměje Clauda číst velké soubory po částech, ne celé najednou. `REPORTED`
+87. [`cc-tools-web-search-cap`](tips/cc-tools-web-search-cap.md): CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION sníží výchozí strop 200 hledání, který sdílí hlavní konverzace i subagenti. Od 2.1.290 se v interaktivní session doplňuje zhruba 100 voláními za hodinu, s `-p` platí na každý turn.
+88. [`cc-reading-file-read-cap`](tips/cc-reading-file-read-cap.md): CLAUDE_CODE_FILE_READ_MAX_OUTPUT_TOKENS pod výchozím limitem (aspoň 25 000 tokenů) přiměje Clauda číst velké soubory po částech, ne celé najednou. `REPORTED`
 89. [`cc-delegation-cap-fanout`](tips/cc-delegation-cap-fanout.md): Sloučeno do této karty.
 
 ### Codex CLI 0.166.0 (ze zdrojového kódu)
@@ -279,6 +287,6 @@ Konkrétní URL a kadence jsou v [`CHANGELOG_WATCH.md`](CHANGELOG_WATCH.md). Cop
 
 - [Claude Code costs](https://code.claude.com/docs/en/costs), [subagents](https://code.claude.com/docs/en/sub-agents), [prompt caching](https://code.claude.com/docs/en/prompt-caching) a [MCP](https://code.claude.com/docs/en/mcp), přístup 21. 8. 2026.
 - [Codex config reference](https://learn.chatgpt.com/docs/config-file/config-reference), [advanced config](https://learn.chatgpt.com/docs/config-file/config-advanced), [non-interactive mode](https://learn.chatgpt.com/docs/non-interactive-mode) a [pricing](https://learn.chatgpt.com/docs/pricing), přístup 21. 8. 2026.
-- [Claude pricing](https://claude.com/pricing), [dostupnost Claude v Česku](https://support.claude.com/en/articles/8461763-where-can-i-access-claude), [podporované země ChatGPT](https://help.openai.com/cs-cz/articles/7947663-podporovan%C3%A9-zem%C4%9B-pro-chatgpt) a [kurz USD/CZK ČNB](https://www.cnb.cz/cs/financni-trhy/devizovy-trh/kurzy-devizoveho-trhu/kurzy-devizoveho-trhu/vybrane.html?do=31.12.2026&mena=USD&od=01.01.2026), ověřeno 21. 8. 2026.
+- [Claude pricing](https://claude.com/pricing), [dostupnost Claude v Česku](https://support.claude.com/en/articles/8461763-where-can-i-access-claude), [podporované země ChatGPT](https://help.openai.com/cs-cz/articles/7947663-podporovan%C3%A9-zem%C4%9B-pro-chatgpt) a [kurz USD/CZK ČNB](https://www.cnb.cz/cs/financni-trhy/devizovy-trh/kurzy-devizoveho-trhu/kurzy-devizoveho-trhu/vybrane.html?do=31.12.2026&mena=USD&od=01.01.2026), ověřeno 21. 8. 2026; ceny Claude a kurz znovu 27. 12. 2026.
 - [Token Reduction Is Not Cost Reduction](https://arxiv.org/abs/2607.12161), procenta použita jen v mezích dané studie.
 - [Antigravity CLI reference](https://antigravity.google/docs/cli/reference), [modely](https://antigravity.google/docs/models), [ceník](https://antigravity.google/pricing) a [changelog Antigravity CLI](https://github.com/google-antigravity/antigravity-cli/blob/main/CHANGELOG.md).

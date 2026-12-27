@@ -115,7 +115,7 @@
 },
 "cc-routing-opusplan": {
  "problem": "Když celou úlohu pustíš na Opusu, platíš prémiovou sazbu i za rutinní úpravy; když celou na Sonnetu, může oslabit návrh.",
- "mechanism": "opusplan znamená Opus během plan mode a Sonnet během provádění. Každé přepnutí plan mode je proto změna modelu a začíná novou cache.",
+ "mechanism": "opusplan znamená Opus během plan mode a Sonnet během provádění. Každé přepnutí plan mode je proto změna modelu a začíná novou cache. Od 2.1.326 používá automatická kompakce v plan mode model, který zrovna odpovídá, takže u opusplan může běžet na Opusu a stát víc.",
  "how_to": ["Začni příkazem claude --model opusplan.", "Jednou naplánuj, schval a nech Sonnet provést.", "Nepřepínej plan mode tam a zpět; každé přepnutí staví cache znovu."],
  "verify": "V /usage zkontroluj tokeny po modelech: Opus by se měl objevit jen u plánovacích tahů.",
  "tradeoffs": ["Časté přepínání plan mode stojí víc, než ušetří.", "Těžké implementační kroky mohou Opus pořád potřebovat; přejdi na něj záměrně."]

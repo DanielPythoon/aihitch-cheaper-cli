@@ -1,6 +1,10 @@
 # Changelog watchlist
 
-Watchlist created 2026-08-21, Antigravity CLI added 2026-11-29. Maintained by AI HITCH; changes are tracked in this repository. A dated guide without a maintainer is already stale.
+Watchlist created 2026-08-21, Antigravity CLI added 2026-11-29, last reviewed 2026-12-27. Maintained by AI HITCH; changes are tracked in this repository. A dated guide without a maintainer is already stale.
+
+## After 3 January 2027
+
+Remove the holiday limits box from both field guides and both Start here pages.
 
 ## Weekly: five-minute release skim
 
@@ -154,11 +158,12 @@ rg -n 'UNVERIFIED|REPORTED|verified_on|tool_versions' site/research/findings.jso
 claude --version
 codex --version
 agy --version
+vibe --version
 ```
 
 ## Current high-risk claims
 
-Review these first because they are most likely to age:
+As of 2026-12-27, review these first because they are most likely to age:
 
 - `cc-routing-explore-haiku`: inheritance and model caps changed recently.
 - `cc-routing-subagent-effort`: per-agent effort is a current, relatively new capability.
@@ -168,4 +173,7 @@ Review these first because they are most likely to age:
 - `codex-compaction-key`: schema names and scopes are version-sensitive.
 - `codex-model-routing`: model names and prices are inherently temporary.
 - `codex-context-stop-runaway`: issue-derived and only `REPORTED`.
+- `cc-context-cap-1m`, `cc-tools-web-search-cap` and `cc-delegation-cap-fanout`: default windows and caps have changed between releases.
+- `codex-config-path` and `codex-reasoning-exec-effort-flag`: `-c` is deprecated since 0.175.
+- `vibe-budget-price-limit-needs-prices` and `vibe-cache-cached-input-price`: the example prices are temporary.
 - `cross-ccusage` and `cross-router-caution`: third-party schemas, security posture, and compatibility can drift independently of both vendors.

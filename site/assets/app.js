@@ -1310,7 +1310,7 @@ function renderMarkdown(markdown, base, { tipMode = false, skipFirstH1 = false }
       flush();
       const quote = [];
       while (index < lines.length && /^>\s?/.test(lines[index])) quote.push(lines[index++].replace(/^>\s?/, ''));
-      output.push(`<blockquote><p>${inlineMarkdown(quote.join(' '), base)}</p></blockquote>`);
+      output.push(`<blockquote>${quoteHtml(quote, base)}</blockquote>`);
       continue;
     }
 
@@ -1333,6 +1333,33 @@ function renderMarkdown(markdown, base, { tipMode = false, skipFirstH1 = false }
 
   flush();
   return { html: output.join('\n'), headings, title: headings.find(heading => heading.level === 1)?.text || '' };
+}
+
+/* Quoted blocks keep their paragraphs and bullet lists. */
+function quoteHtml(lines, base) {
+  const out = [];
+  let text = [];
+  let items = [];
+  const flush = () => {
+    if (text.length) out.push(`<p>${inlineMarkdown(text.join(' '), base)}</p>`);
+    if (items.length) out.push(`<ul>${items.map(item => `<li>${inlineMarkdown(item, base)}</li>`).join('')}</ul>`);
+    text = [];
+    items = [];
+  };
+  for (const line of lines) {
+    const item = line.match(/^\s*[-*+]\s+(.+)$/);
+    if (item) {
+      if (text.length) flush();
+      items.push(item[1]);
+    } else if (!line.trim()) {
+      flush();
+    } else {
+      if (items.length) flush();
+      text.push(line.trim());
+    }
+  }
+  flush();
+  return out.join('');
 }
 
 function tipHeader(metadata, finding, fallbackTitle) {

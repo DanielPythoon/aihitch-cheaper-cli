@@ -3,7 +3,7 @@ id: agy-workflow-headless-and-usage
 tool: agy-cli
 category: measurement
 evidence: VERIFIED
-applies_from: "Antigravity CLI 1.5.18"
+applies_from: "Antigravity CLI 1.5.18 (agy usage needs 1.5.22+)"
 verified: 2026-12-27
 effort: 5 min
 savings: unquantified
@@ -17,13 +17,14 @@ title_cs: "Sleduj /usage, /credits a skripty omez přes agy -p --print-timeout"
 
 **Stručně**: Kvóty a kredity hlídej přes /usage a /credits a skriptované běhy agy -p ohranič pomocí --print-timeout a --json-schema.
 
-**Proč to funguje**: agy -p podporuje --output-format json|stream-json, --json-schema a --print-timeout; /usage a /credits hlásí aktuální zbývající limity.
+**Proč to funguje**: agy -p podporuje --output-format json|stream-json, --json-schema a --print-timeout; /usage a /credits hlásí aktuální zbývající limity. Od 1.5.22 zjistí podpříkaz agy usage kvótu přímo z shellu bez založení konverzace, pro skripty s přepínačem --json.
 
 **Postup**
 
 1. Před spuštěním těžkých sessions s více agenty zkontroluj /usage a /credits.
-2. V CI a skriptech dej prompt hned za -p (další argument bere jako prompt) a teprve potom --output-format json a --print-timeout.
-3. V testech odděluj kvóty osobního přihlášení přes Google od účtování GEMINI_API_KEY / GCP.
+2. Ve skriptech si před náročnou úlohou přečti kvótu přes agy usage --json (1.5.22+).
+3. V CI a skriptech dej prompt hned za -p (další argument bere jako prompt) a teprve potom --output-format json a --print-timeout.
+4. V testech odděluj kvóty osobního přihlášení přes Google od účtování GEMINI_API_KEY / GCP.
 
 ```text
 agy -p 'List modified files and test risk' --output-format json --print-timeout 5m

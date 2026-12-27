@@ -55,8 +55,8 @@
 },
 "codex-measure-status": {
  "problem": "Ceny API a limity zahrnuté v tarifu jsou dva různé ekonomické systémy.",
- "mechanism": "Codex ukazuje zbývající limity v /status; při použití API klíče se naopak účtuje podle ceny tokenů.",
- "how_to": ["Zaznamenej, jestli session používá kredity ChatGPT, nebo API klíč.", "Zachyť /status před blokem benchmarků a po něm.", "Nepřepočítávej tokeny z předplatného na smyšlenou fakturovanou cenu."],
+ "mechanism": "Codex ukazuje zbývající limity v /status; při použití API klíče se naopak účtuje podle ceny tokenů. V tarifech Plus, Pro a Business mohou ChatGPT a Codex čerpat jeden společný příděl (textové chaty na Instant se nepočítají). Plus a standardní Business mají pětihodinové i týdenní okno, Pro a prémiový Business jen týdenní. Od 0.178.0 ukazuje /status u podporovaných poskytovatelů a bran i měsíční útratu a varuje při 70 % a 85 % limitu útraty.",
+ "how_to": ["Zaznamenej, jestli session používá kredity ChatGPT, nebo API klíč.", "Zachyť /status před blokem benchmarků a po něm.", "Během měření nepouštěj na stejném účtu jinou práci v ChatGPT, může čerpat stejný příděl.", "Nepřepočítávej tokeny z předplatného na smyšlenou fakturovanou cenu."],
  "verify": "Potvrď, že zobrazené okno limitu a způsob účtování odpovídají skutečně používanému účtu.",
  "tradeoffs": ["Zobrazení stavu ukazuje kapacitu, ne to, který prompt nebo nástroj spotřebu způsobil."]
 },
@@ -141,8 +141,8 @@
 },
 "codex-cache-fast-service-tier": {
  "problem": "Když necháš vybranou rychlou úroveň (service_tier = \"fast\" nebo /fast), běžná práce pálí kapacitu tarifu rychleji.",
- "mechanism": "Úroveň rychlosti vybírá service_tier nebo příkaz /fast a CLI si volbu uloží. [features] fast_mode jen zapíná ovládání Fast (ve výchozím stavu zapnuté) a žádnou úroveň nevybírá. Vyšší sazby platí při přihlášení přes ChatGPT; v ChatGPT Business se Fast do 31. prosince 2026 účtuje standardní sazbou.",
- "how_to": ["Pro běžnou práci nech výchozí úroveň Standard.", "/fast používej jen pro časově kritické interaktivní ladění a potom ho zadej znovu, čímž se vrátíš na Standard.", "Zkontroluj, že žádná konfigurace ani profil nenastavuje service_tier = \"fast\" pro dávkové úlohy a úlohy na pozadí."],
+ "mechanism": "Úroveň rychlosti vybírá service_tier nebo příkaz /fast a CLI si volbu uloží. [features] fast_mode jen zapíná ovládání Fast (ve výchozím stavu zapnuté) a žádnou úroveň nevybírá. Vyšší sazby platí při přihlášení přes ChatGPT; v ChatGPT Business se Fast do 31. prosince 2026 účtuje standardní sazbou. K 27. prosinci 2026 čerpá Fast zahrnutý limit 2x až 2,5x rychleji než Standard. Ultrafast ho čerpá 6x (GPT-6.2 Astra a Sol) nebo 8x (GPT-6 Astra, GPT-6.1 Sol); z dokoupených kreditů stojí Ultrafast u GPT-6.2 do 28. února 2027 trojnásobek a od 1. března 2027 šestinásobek.",
+ "how_to": ["Pro běžnou práci nech výchozí úroveň Standard.", "Ultrafast ber jako výjimku pro urgentní tahy a nejdřív si ověř aktuální násobitel.", "/fast používej jen pro časově kritické interaktivní ladění a potom ho zadej znovu, čímž se vrátíš na Standard.", "Zkontroluj, že žádná konfigurace ani profil nenastavuje service_tier = \"fast\" pro dávkové úlohy a úlohy na pozadí."],
  "verify": "Na srovnatelných úlohách porovnej v /status spotřebu kreditů na úrovni Standard a Fast.",
  "tradeoffs": ["Standardní úroveň odpovídá pomaleji než fast mode."]
 },

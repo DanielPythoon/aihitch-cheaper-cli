@@ -50,8 +50,8 @@
 },
 "agy-workflow-headless-and-usage": {
  "problem": "Neomezené headless běhy nebo nepozorované vyčerpání kvóty přeruší práci uprostřed úlohy bez strukturovaného výstupu.",
- "mechanism": "agy -p podporuje --output-format json|stream-json, --json-schema a --print-timeout; /usage a /credits hlásí aktuální zbývající limity.",
- "how_to": ["Před spuštěním těžkých sessions s více agenty zkontroluj /usage a /credits.", "V CI a skriptech dej prompt hned za -p (další argument bere jako prompt) a teprve potom --output-format json a --print-timeout.", "V testech odděluj kvóty osobního přihlášení přes Google od účtování GEMINI_API_KEY / GCP."],
+ "mechanism": "agy -p podporuje --output-format json|stream-json, --json-schema a --print-timeout; /usage a /credits hlásí aktuální zbývající limity. Od 1.5.22 zjistí podpříkaz agy usage kvótu přímo z shellu bez založení konverzace, pro skripty s přepínačem --json.",
+ "how_to": ["Před spuštěním těžkých sessions s více agenty zkontroluj /usage a /credits.", "Ve skriptech si před náročnou úlohou přečti kvótu přes agy usage --json (1.5.22+).", "V CI a skriptech dej prompt hned za -p (další argument bere jako prompt) a teprve potom --output-format json a --print-timeout.", "V testech odděluj kvóty osobního přihlášení přes Google od účtování GEMINI_API_KEY / GCP."],
  "verify": "Ověř, že JSON výstup odpovídá schématu a běh čistě skončí v rámci timeoutu.",
  "tradeoffs": ["Dosažení --print-timeout odpověď uřízne; JSON výstup pak hlásí finished_reason print_timeout."]
 },

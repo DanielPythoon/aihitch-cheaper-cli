@@ -112,10 +112,10 @@
 },
 "vibe-budget-goal-tokens": {
  "problem": "Autonomní cíl bez rozpočtu pracuje dál, dokud si toho někdo nevšimne.",
- "mechanism": "Když není nastaveno, je povolený jakýkoli rozpočet a cíl bez rozpočtu žádný nemá.",
- "how_to": ["Nastav strop, který jsi ochotný zaplatit.", "Pro jednotlivý projekt ho zvyšuj jen s důvodem podloženým měřením."],
+ "mechanism": "Když není nastaveno, je povolený jakýkoli rozpočet a cíl bez rozpočtu žádný nemá. Od 3.2.5 může mít cíl i rozpočet v amerických dolarech, který se zadává v /goal edit; po dosažení odhadované ceny se zastaví se stavem budget_limited a potřebuje model s cenami.",
+ "how_to": ["Nastav strop, který jsi ochotný zaplatit.", "U běžícího cíle přidej v /goal edit (3.2.5+) dolarový rozpočet, pokud má model ceny.", "Pro jednotlivý projekt ho zvyšuj jen s důvodem podloženým měřením."],
  "verify": "Vytvoř cíl bez rozpočtu a zkontroluj, že hlásí tento strop.",
- "tradeoffs": ["Dlouhá oprávněná úloha se zastaví předčasně."]
+ "tradeoffs": ["Dlouhá oprávněná úloha se zastaví předčasně.", "Cena je odhad z nastavených cen, ne faktura."]
 },
 "vibe-config-strict": {
  "problem": "Nastavení, které vypadá správně, například [tools.grep], nic nedělá a varování se snadno přehlédne.",
@@ -200,5 +200,12 @@
  "how_to": ["Vyjmenuj modely, které tým smí používat.", "Sleduj varování o vzorech, které ničemu neodpovídají.", "Když to musí platit, vynuť to přes spravovanou konfiguraci."],
  "verify": "Otevři /model a potvrď, že skryté modely zmizely.",
  "tradeoffs": ["Skrytý model může být i ten levnější, který jsi chtěl.", "Uživatelskou konfiguraci lze upravit; vynutí to jen spravovaná konfigurace."]
+},
+"vibe-measure-weekly-limit": {
+ "problem": "Když sleduješ jen měsíční ukazatel, může tě uprostřed úlohy zastavit týdenní limit.",
+ "mechanism": "Od 3.2.8 přidává /usage ukazatel za týden, pokud má tarif týdenní limit. U vyčerpaného týdne uvede čas obnovení v UTC a pro pokračování za příplatek lze zapnout pay-as-you-go.",
+ "how_to": ["Před dlouhou session nebo velkou delegovanou úlohou otevři /usage.", "Zapiš si měsíční i týdenní ukazatel a čas obnovení.", "Předem se rozhodni, jestli počkáš na obnovení, nebo budeš platit podle spotřeby."],
+ "verify": "Otevři /usage s klíčem tarifu Vibe a zkontroluj, že část o tarifu ukazuje týden; tarif bez týdenního limitu ukazuje jen měsíc.",
+ "tradeoffs": ["Ukazatel říká, kolik kapacity zbývá, ne která úloha ji spotřebovala.", "U API a Codestral klíčů pohled na tarif není."]
 }
 }

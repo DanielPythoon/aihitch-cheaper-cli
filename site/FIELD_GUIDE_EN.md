@@ -1,8 +1,16 @@
 # Cheaper CLI Sessions: a measured field guide for Claude Code, Codex and Antigravity CLI
 
-> New: [Start here](START_HERE_EN.md) with Mistral Vibe, a comparison table, recipes and ready-made rules. The library has 155 cards, extended on 27 December 2026.
+> **Holiday limits (valid until 3 January 2027, 4pm PT)**
+> - **Claude subscriptions:** from 21 December 2026 usage counts only half toward five-hour and weekly limits. Pro, Max, Ultra, Team and seat-based Enterprise, on web, desktop, mobile and Claude Code. The account or organization must have been created before 21 December 2026, 10am PT. Nothing to switch on.
+> - **Not covered:** the API, usage credits, Bedrock, Claude Platform on AWS, Google Cloud, Microsoft Foundry, Free plans and some Enterprise types.
+> - **API and turns:** we found no holiday offer for the API. `--max-turns` and `--max-budget-usd` work only with `-p` and set no limit unless you pass them; the budget can be overshot slightly.
+> - **Codex, Mistral Vibe, Antigravity:** as of 27 December 2026 we found no official holiday offer.
+>
+> Source: [Holiday 2026 usage promotion](https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion), checked 27 December 2026. This box expires after 3 January.
 
-First verified 21 August 2026 on Claude Code 2.1.238 and Codex CLI 0.149.0. Extended 29 November 2026 with cards checked on Claude Code 2.1.332, Codex CLI 0.166.0 to 0.172.0 and Antigravity CLI 1.5.18. Extended again 30 November 2026 with 22 deep-corner cards checked on Claude Code 2.1.332, Codex CLI 0.166.0 (source code), Antigravity CLI 1.5.20 and git 2.54.0. Each card states its own verification date and versions. Product defaults change quickly; every recommendation below has a stable card ID, an evidence tier, a version note, a trade-off, and a verification step in [`tips/`](tips/).
+> New: [Start here](START_HERE_EN.md) with Mistral Vibe, a comparison table, recipes and ready-made rules. The library has 156 cards, extended on 27 December 2026.
+
+First verified 21 August 2026 on Claude Code 2.1.238 and Codex CLI 0.149.0. Extended 29 November 2026 with cards checked on Claude Code 2.1.332, Codex CLI 0.166.0 to 0.172.0 and Antigravity CLI 1.5.18. Extended again 30 November 2026 with 22 deep-corner cards checked on Claude Code 2.1.332, Codex CLI 0.166.0 (source code), Antigravity CLI 1.5.20 and git 2.54.0. The cards were fact-checked again on 27 December 2026 (one, `codex-reading-skeleton`, still carries its 21 August date). Versions, defaults, prices and model names in this guide are as of 27 December 2026 unless another date is given. Each card states its own verification date and versions. Product defaults change quickly; every recommendation below has a stable card ID, an evidence tier, a version note, a trade-off, and a verification step in [`tips/`](tips/).
 
 ## The problem in one paragraph
 
@@ -45,10 +53,10 @@ If you only do those five things, you will catch the largest avoidable classes w
 ### Model routing and reasoning
 
 1. [`cc-routing-explore-haiku`](tips/cc-routing-explore-haiku.md) — Since 2.1.198, built-in Explore inherits the session model. A project agent named Explore can pin routine read-only search to Haiku. Our small Sonnet-parent benchmark lowered median API-equivalent cost 11.3%; the answer remained correct. Haiku can still miss abstraction-heavy code, and a Haiku parent has little to save.
-2. [`cc-routing-subagent-env`](tips/cc-routing-subagent-env.md) — `CLAUDE_CODE_SUBAGENT_MODEL=haiku` provides a process-wide ceiling for eligible workers. It has high precedence, so unset it before complex delegated reasoning.
+2. [`cc-routing-subagent-env`](tips/cc-routing-subagent-env.md) — `CLAUDE_CODE_SUBAGENT_MODEL=haiku` is only a process-wide default: a per-call model or a `model` field in the agent definition wins, and built-in Explore and Plan ignore it. Adding `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1` (2.1.257+) overrides all of these, so unset it before complex delegated reasoning.
 3. [`cc-routing-subagent-effort`](tips/cc-routing-subagent-effort.md) — Current agent frontmatter supports `effort: low`. Pair it with a read-only locator rather than lowering every worker indiscriminately.
 4. [`cc-routing-sonnet-default`](tips/cc-routing-sonnet-default.md) — Use Sonnet for light, well-scoped tasks. The official cost guide suggests Opus for most coding and complex multi-step work, and an automatic cheap-first rule can cost more after retries.
-5. [`cc-reasoning-low-simple`](tips/cc-reasoning-low-simple.md) — Thinking tokens are output. Launch deterministic tasks with `--effort low`, but choose the setting before a cache-sensitive phase: on most models changing effort invalidates the next cache hit, while with an API key or subscription it does not on Fable 5.1 and later, Opus 5.5, Sonnet 5.5, and Haiku 5.5.
+5. [`cc-reasoning-low-simple`](tips/cc-reasoning-low-simple.md) — Thinking tokens are output. Launch deterministic tasks with `--effort low`, but choose the setting before a cache-sensitive phase: on most models changing effort invalidates the next cache hit, while with an API key or subscription it does not on Fable 5.1 and later, Opus 5.5 and later, Sonnet 5.5 and later, and Haiku 5.5.
 
 ### Context and cache economics
 
@@ -62,7 +70,7 @@ If you only do those five things, you will catch the largest avoidable classes w
 13. [`cc-cache-stable-prefix`](tips/cc-cache-stable-prefix.md) — Model, fast mode, tool definitions, and system instructions shape the cache key; effort does too on most models, but not on the newest ones (see the tip). Stable productive phases are valuable.
 14. [`cc-cache-serial-warmup`](tips/cc-cache-serial-warmup.md) — Concurrent cold API requests cannot reuse a write that has not begun returning. Warm shared context once, then launch a bounded independent batch.
 15. [`cc-cache-new-session-after-upgrade`](tips/cc-cache-new-session-after-upgrade.md) — A resumed session keeps its system prompt by default; the first new conversation after an upgrade builds its cache from the top.
-16. [`cc-cache-respect-ttl`](tips/cc-cache-respect-ttl.md) — Current Claude Code uses a one-hour cache for a subscription main session, five minutes for API-style sessions, and five minutes for subagents. Batch related API work, but never rush human review merely to preserve a hit.
+16. [`cc-cache-respect-ttl`](tips/cc-cache-respect-ttl.md) — As of 27 December 2026, Claude Code uses a one-hour cache for a subscription main session, five minutes for API-style sessions, and five minutes for subagents. Batch related API work, but never rush human review merely to preserve a hit.
 
 ### Instructions, tools, and reading
 
@@ -95,7 +103,7 @@ If you only do those five things, you will catch the largest avoidable classes w
 37. [`cc-cache-main-ttl-1h`](tips/cc-cache-main-ttl-1h.md) — On API keys, cloud providers, and usage credits the main conversation cache lasts five minutes; promptCacheTtl 1h keeps it across breaks.
 38. [`cc-context-background-worktree`](tips/cc-context-background-worktree.md) — Run long or parallel work in isolated background sessions and git worktrees instead of crowding one main window.
 39. [`cc-context-background-spend`](tips/cc-context-background-spend.md) — Idle compaction, goal check-ins, prompt suggestions, cross-session messages, and loops can spend tokens between your prompts.
-40. [`cc-context-cap-1m`](tips/cc-context-cap-1m.md) — On current 1M models Claude Code now auto-compacts near 400K by default; roughly 967K applies only if you opt in with `/autocompact 1M`.
+40. [`cc-context-cap-1m`](tips/cc-context-cap-1m.md) — As of 27 December 2026, the default auto-compact window on 1M models is 400K, so compaction runs near 367K; roughly 967K applies only if you opt in with `/autocompact 1M`.
 41. [`cc-routing-opusplan`](tips/cc-routing-opusplan.md) — The opusplan alias uses Opus in plan mode and Sonnet for execution, so the expensive model only does the reasoning-heavy part.
 42. [`cc-reasoning-inline-ultrathink`](tips/cc-reasoning-inline-ultrathink.md) — Keep a lower baseline effort and invoke deep thinking only on the single hard turn where architecture or bugs demand it.
 43. [`cc-tools-builtin-subset`](tips/cc-tools-builtin-subset.md) — --tools and --disallowedTools remove unused built-in tool schemas and stop unwanted side paths in -p runs.
@@ -106,7 +114,7 @@ If you only do those five things, you will catch the largest avoidable classes w
 
 ## Measured, not estimated
 
-The complete protocol and raw ranges are in [`research/measurements.md`](research/measurements.md). Five experiment families covered six published recommendations:
+The complete protocol and raw ranges are in [`research/measurements.md`](research/measurements.md). Five experiment families covered six published recommendations. This is a dated record: the runs are from 20 August 2026 on Claude Code 2.1.237 and Codex CLI 0.149.0, and models and prices have changed since.
 
 | Experiment | Baseline | Variant | Honest result |
 |---|---:|---:|---|
@@ -158,9 +166,9 @@ Codex is not configured through Claude files. User defaults live in `~/.codex/co
 49. [`codex-reasoning-effort`](tips/codex-reasoning-effort.md) — Our nine-run telemetry put low median output 29.2% below max. The loop failed to preserve those answers; only a separate low sample is quality-auditable. Re-run with a correctness rubric before adopting the saving.
 50. [`codex-plan-effort`](tips/codex-plan-effort.md) — `plan_mode_reasoning_effort` is a real separate key. A stronger plan does not require every execution turn to use the same effort.
 51. [`codex-profiles-v2`](tips/codex-profiles-v2.md) — Build `fast`, `default`, and `deep` profile files. Treat old inline profile examples as outdated.
-52. [`codex-model-routing`](tips/codex-model-routing.md) — Current Luna/Terra/Sol tiers have different plan-credit and API economics. Route deterministic work to the smallest validated tier; names and prices need monthly review.
+52. [`codex-model-routing`](tips/codex-model-routing.md) — As of 27 December 2026, the GPT-6 family has Luna as the small tier and Sol, Terra and Astra as larger ones, with different plan-credit and API economics. Route deterministic work to the smallest validated tier; names and prices need monthly review.
 53. [`codex-subagent-defaults`](tips/codex-subagent-defaults.md) — `[agents]` can set a smaller default subagent model and lower reasoning effort independently of the parent.
-54. [`codex-subagent-cap`](tips/codex-subagent-cap.md) — Set `max_concurrent_threads_per_session` so a broad delegation prompt cannot spawn an unbounded bill or quota drain.
+54. [`codex-subagent-cap`](tips/codex-subagent-cap.md) — Set `max_concurrent_threads_per_session` so a broad delegation prompt cannot spawn an unbounded bill or quota drain. 3 is already the V2 default; go lower to restrict it further.
 
 ### Context, tools, and instructions
 
@@ -169,7 +177,7 @@ Codex is not configured through Claude files. User defaults live in `~/.codex/co
 57. [`codex-tools-trim-mcp`](tips/codex-tools-trim-mcp.md) — Keep the MCP set specific to the profile and workflow; current official pricing guidance explicitly recommends fewer servers for longer limits.
 58. [`codex-instructions-lean-agents`](tips/codex-instructions-lean-agents.md) — Keep exact commands and constraints, remove duplication, and scope rules down the tree.
 59. [`codex-instructions-byte-cap`](tips/codex-instructions-byte-cap.md) — Codex layers AGENTS.md files root-to-directory under a default combined 32 KiB budget. Nearer files override earlier guidance.
-60. [`codex-context-stop-runaway`](tips/codex-context-stop-runaway.md) — A current issue reports a 5.9-hour, 74-compaction failure. It is not a rate, but it justifies a stop condition for repeated compact-and-reread loops.
+60. [`codex-context-stop-runaway`](tips/codex-context-stop-runaway.md) — An issue read in August 2026 reports a 5.9-hour, 74-compaction failure. It is not a rate, but it justifies a stop condition for repeated compact-and-reread loops.
 
 ### Measurement
 
@@ -187,7 +195,7 @@ Codex is not configured through Claude files. User defaults live in `~/.codex/co
 
 ## Antigravity CLI
 
-Antigravity CLI (`agy`) is Google's terminal coding agent. It has its own models, rules, MCP configuration, subagents and usage reporting, so Claude and Codex settings do not carry over. The cards below were checked against `agy` 1.5.18 and the official Antigravity documentation on 29 November 2026.
+Antigravity CLI (`agy`) is Google's terminal coding agent. It has its own models, rules, MCP configuration, subagents and usage reporting, so Claude and Codex settings do not carry over. The cards below were checked against `agy` 1.5.18 and the official Antigravity documentation on 29 November 2026, and rechecked on 27 December 2026.
 
 69. [`agy-context-inspect-and-compact`](tips/agy-context-inspect-and-compact.md) — /context shows the auto-compaction threshold; check it and run /compact at phase boundaries.
 70. [`agy-context-rewind-and-fork`](tips/agy-context-rewind-and-fork.md) — Stop runaway loops early with Esc and roll back failed branches with /rewind, which also reverts file changes; /fork copies only the conversation, not your files.
@@ -240,8 +248,8 @@ git log -S'<text>' --oneline
 84. [`cc-tools-bash-inline-cap`](tips/cc-tools-bash-inline-cap.md) — bashOutputMaxChars below the 30,000-character default sends long successful output to a file with a short preview, so Claude reads it only when needed.
 85. [`cc-tools-failing-output-to-file`](tips/cc-tools-failing-output-to-file.md) — A failing command gets only a head-and-tail excerpt of about 10,000 characters and no file path, so the middle of the log is gone.
 86. [`cc-workflow-max-turns`](tips/cc-workflow-max-turns.md) — claude -p --max-turns N or CLAUDE_CODE_MAX_TURNS stops a scripted run that would otherwise loop on a task it cannot finish.
-87. [`cc-tools-web-search-cap`](tips/cc-tools-web-search-cap.md) — CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION lowers the default cap of 200 searches, shared by the main conversation and its subagents.
-88. [`cc-reading-file-read-cap`](tips/cc-reading-file-read-cap.md) — CLAUDE_CODE_FILE_READ_MAX_OUTPUT_TOKENS below the 25,000-token default makes Claude page through large files instead of pulling them in whole. `REPORTED`
+87. [`cc-tools-web-search-cap`](tips/cc-tools-web-search-cap.md) — CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION lowers the default cap of 200 searches, shared by the main conversation and its subagents. Since 2.1.290 an interactive session refills it at about 100 calls per hour; with `-p` it applies per turn.
+88. [`cc-reading-file-read-cap`](tips/cc-reading-file-read-cap.md) — CLAUDE_CODE_FILE_READ_MAX_OUTPUT_TOKENS below the default limit (at least 25,000 tokens) makes Claude page through large files instead of pulling them in whole. `REPORTED`
 89. [`cc-delegation-cap-fanout`](tips/cc-delegation-cap-fanout.md) — Merged into this card.
 
 ### Codex CLI 0.166.0 (read from the source code)
