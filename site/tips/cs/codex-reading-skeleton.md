@@ -17,7 +17,7 @@ title_cs: "Před full readem zmapuj symboly"
 
 **Stručně**: Nech Codex nejdřív najít soubory, signatury, importy a reference, teprve potom celé implementace.
 
-**Proč to funguje**: Postupné hledání zúží množinu dokladů dřív, než se do smyčky dostane celý obsah.
+**Proč to funguje**: Myšlenka je, že postupné hledání zúží množinu dokladů dřív, než se do smyčky dostane celý obsah. Je to neověřená heuristika.
 
 **Postup**
 
@@ -33,11 +33,10 @@ First map candidate paths, symbols, imports, and callers. Open full bodies only 
 
 **Jak ověřit, že to funguje**: Porovnej správné dokončení, vstup, vstup z cache a počet volání nástrojů s promptem, který čte naširoko.
 
-**Doklad úspory**: nevyčíslená; Mechanismus ověřen; velikost úspory závisí na úloze a repozitáři.
+**Doklad úspory**: nevyčíslená; Neověřená heuristika. Citovaná stránka jen popisuje události JSON se spotřebou, které jsou potřeba k jejímu změření.
 
 **Kontrola kvality**: neuplatňuje se
 
 **Zdroje**
 
 - [Codex non-interactive mode](https://learn.chatgpt.com/docs/non-interactive-mode), úroveň A, ověřeno 2026-08-21
-- [Token Reduction Is Not Cost Reduction](https://arxiv.org/abs/2607.12161), úroveň B, ověřeno 2026-08-21

@@ -22,7 +22,7 @@ title_cs: "Vypni multi-agent, nebo ho zastropuj"
 **Postup**
 
 1. Pro úzké úlohy agenty vypni.
-2. Jinak nastav strop 3.
+2. Jinak nastav strop 3 nebo nižší; 3 je už výchozí hodnota ve V2.
 3. V codex debug prompt-input zkontroluj, že nástroje zmizely.
 
 ```text

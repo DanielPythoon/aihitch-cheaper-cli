@@ -38,7 +38,7 @@ title_cs: "Vypni spotřebu na pozadí, o kterou nestojíš"
 export CLAUDE_CODE_GOAL_CHECKIN_MINUTES=0
 ```
 
-**What it costs you**: Without idle compaction a long session resumes at full size.; Held cross-session messages wait until you read them.; Without check-ins a stalled goal waits for you.
+**What it costs you**: Without idle compaction a long session resumes at full size.; Held cross-session messages are not delivered until crossSessionInbound becomes accept.; Without check-ins a stalled goal waits for you.
 
 **How to verify it worked**: Leave a session idle for an hour and compare /usage before and after with and without the settings.
 
@@ -52,3 +52,4 @@ export CLAUDE_CODE_GOAL_CHECKIN_MINUTES=0
 - [Prompt caching in Claude Code](https://code.claude.com/docs/en/prompt-caching), tier A, accessed 2026-12-27
 - [Claude Code settings](https://code.claude.com/docs/en/settings), tier A, accessed 2026-12-27
 - [Interactive mode](https://code.claude.com/docs/en/interactive-mode), tier A, accessed 2026-12-27
+- [Claude Code cross-session messaging](https://code.claude.com/docs/en/cross-session-messaging), tier A, accessed 2026-12-27

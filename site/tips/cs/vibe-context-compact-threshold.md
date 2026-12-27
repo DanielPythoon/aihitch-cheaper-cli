@@ -17,7 +17,7 @@ title_cs: "auto_compact_threshold nastav u modelu"
 
 **Stručně**: Práh u modelu má přednost před globálním. Vestavěný Mistral Large 4 má vlastní (400 000), takže samotný globální klíč ho nezmění.
 
-**Proč to funguje**: auto_compact_threshold na nejvyšší úrovni je záložní hodnota pro modely bez vlastní. 0 se odmítá: kompakci nelze vypnout.
+**Proč to funguje**: auto_compact_threshold na nejvyšší úrovni je záložní hodnota pro modely bez vlastní; položky z katalogu si mohou nést svou. 0 se odmítá: kompakci nelze vypnout.
 
 **Postup**
 
@@ -42,3 +42,4 @@ auto_compact_threshold = 150000
 
 - [Mistral Vibe 3.2.9 built-in reference (SKILL.md)](https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/plugins/builtins/vibe/skills/vibe/SKILL.md), úroveň A, ověřeno 2026-12-27
 - [Mistral Vibe source: vibe_schema.py (3.2.9)](https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/core/config/vibe_schema.py), úroveň A, ověřeno 2026-12-27
+- [Mistral Vibe source: model_catalog.py (3.2.9)](https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/core/config/layers/model_catalog.py), úroveň A, ověřeno 2026-12-27

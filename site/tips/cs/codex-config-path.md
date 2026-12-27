@@ -24,7 +24,7 @@ title_cs: "Upravuj konfiguraci Codexu, ne Claude"
 1. Osobní výchozí hodnoty dej do uživatelské konfigurace.
 2. Pravidla repozitáře, která se commitují, dej do projektové konfigurace.
 3. Nespoléhej na -c: od 0.175 je zastaralý a omezený na starší klíče.
-4. Účinek ověřuj přes codex debug prompt-input nebo --strict-config.
+4. Účinek ověřuj přes codex debug prompt-input; --strict-config funguje u codex, exec a review, ne u debug.
 
 ```text
 $EDITOR ~/.codex/config.toml

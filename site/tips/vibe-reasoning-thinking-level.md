@@ -17,7 +17,7 @@ title_cs: "Úroveň uvažování nastavuj podle úlohy"
 
 **In Czech**: /thinking nebo /effort v session a --thinking u nového běhu sníží uvažování u mechanické práce.
 
-**Why it works**: The level is a model setting; --thinking applies to one new session and is not saved. A custom agent that sets thinking in its file overrides the picker.
+**Why it works**: The level is a model setting; /thinking <level> in a session is saved, while --thinking applies to one new session and is not saved. A custom agent that sets thinking in its file overrides the picker.
 
 **Do this**
 

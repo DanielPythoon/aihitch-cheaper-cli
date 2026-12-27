@@ -13,27 +13,30 @@ title_cs: "Nezaměňuj rychlost za úsporu u service_tier a fast_mode"
 ---
 # Separate speed from savings on service_tier and fast_mode
 
-**What it fixes**: Enabling fast_mode or service_tier = "fast" globally makes everyday vibe-coding burn plan capacity faster.
+**What it fixes**: Leaving the fast tier selected, with service_tier = "fast" or /fast, makes everyday work burn plan capacity faster.
 
-**In Czech**: Rychlé tiery vyměňují vyšší cenu či čerpání kreditů za latenci; běžný tier drží jednotkovou cenu níž.
+**In Czech**: Fast mode bere za rychlost víc kreditů či limitu tarifu; Standard je výchozí a levnější volba, když na čase nezáleží.
 
-**Why it works**: service_tier and [features] fast_mode alter backend routing priority and billing/credit burn rate.
+**Why it works**: service_tier or the /fast command selects the speed tier, and the CLI saves the choice. [features] fast_mode only enables the Fast controls (on by default) and does not select a tier. The higher rates apply to ChatGPT sign-in; on ChatGPT Business, Fast uses the Standard rate through 31 December 2026.
 
 **Do this**
 
-1. Keep fast_mode off in default profiles.
-2. Use a dedicated fast-tier profile only for time-critical interactive debugging.
-3. Leave batch and background jobs on the standard tier, where latency is secondary.
+1. Keep the default Standard tier for everyday work.
+2. Use /fast only for time-critical interactive debugging, then repeat it to return to Standard.
+3. Check that no config or profile sets service_tier = "fast" for batch and background jobs.
 
 ```text
-# ~/.codex/config.toml
+# in a session: select Fast, repeat to return to Standard
+/fast
+
+# or remove the Fast controls, ~/.codex/config.toml
 [features]
 fast_mode = false
 ```
 
 **What it costs you**: The standard tier answers more slowly than fast mode.
 
-**How to verify it worked**: Compare /status credit burn before and after disabling fast_mode on comparable tasks.
+**How to verify it worked**: Compare /status credit use of comparable tasks on Standard and Fast.
 
 **Savings evidence**: unquantified; Mechanism verified; magnitude depends on task and repository.
 
@@ -41,5 +44,6 @@ fast_mode = false
 
 **Sources**
 
+- [Codex speed modes](https://learn.chatgpt.com/docs/agent-configuration/speed), tier A, accessed 2026-12-27
 - [Codex pricing](https://learn.chatgpt.com/docs/pricing), tier A, accessed 2026-12-27
 - [Codex configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference), tier A, accessed 2026-12-27

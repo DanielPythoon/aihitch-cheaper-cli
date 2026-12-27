@@ -15,9 +15,9 @@ title_cs: "Výběr modelů omez přes allowed_models"
 
 **What it fixes**: In a shared setup someone picks an expensive model for routine work.
 
-**In Czech**: allowed_models porovnává názvy modelů, ne aliasy, a je to způsob, jak skrýt modely z katalogu.
+**In Czech**: allowed_models porovnává názvy modelů a aliasy z katalogu, ne tvoje lokální aliasy, a je to způsob, jak skrýt modely z katalogu.
 
-**Why it works**: Glob and re: patterns are matched in full against canonical names; a pattern matching nothing only warns.
+**Why it works**: Glob and re: patterns are matched in full against canonical names and catalog aliases; a pattern matching nothing only warns.
 
 **Do this**
 

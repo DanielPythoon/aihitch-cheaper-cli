@@ -31,7 +31,7 @@ An enterprise may pay contracted rates, cloud-provider markups, shared quotas, o
 1. **Write down reality.** Record CLI version, model, effort, billing mode, and repository commit. Use [`cc-measure-usage`](tips/cc-measure-usage.md), [`codex-measure-status`](tips/codex-measure-status.md), and [`codex-measure-exec-json`](tips/codex-measure-exec-json.md).
 2. **Expose growth.** Run Claude `/context`; add a no-token local status line with [`cc-measure-statusline`](tips/cc-measure-statusline.md). In Codex, inspect `/status`.
 3. **Trim the tool surface.** Disconnect MCP servers the task cannot use, but leave Claude Tool Search enabled. The distinction matters: our benchmark found a cheaper empty MCP surface and a much more expensive `ENABLE_TOOL_SEARCH=false` run.
-4. **Choose the posture before the first large turn.** Ordinary implementation starts on Sonnet or an appropriate Codex mid-tier model; deterministic lookup gets low effort. Do not flip model and effort repeatedly in a warm session.
+4. **Choose the posture before the first large turn.** Light, well-scoped work starts on Sonnet or an appropriate Codex mid-tier model, complex multi-step work on a stronger one; deterministic lookup gets low effort. Do not flip model and effort repeatedly in a warm session.
 5. **Audit always-on instructions.** Keep commands, boundaries, and non-obvious conventions. Move procedures to skills or path-scoped files. “No instructions” is not the goal; high signal per always-on byte is.
 
 If you only do those five things, you will catch the largest avoidable classes without redesigning your workflow.
@@ -47,7 +47,7 @@ If you only do those five things, you will catch the largest avoidable classes w
 1. [`cc-routing-explore-haiku`](tips/cc-routing-explore-haiku.md) — Since 2.1.198, built-in Explore inherits the session model. A project agent named Explore can pin routine read-only search to Haiku. Our small Sonnet-parent benchmark lowered median API-equivalent cost 11.3%; the answer remained correct. Haiku can still miss abstraction-heavy code, and a Haiku parent has little to save.
 2. [`cc-routing-subagent-env`](tips/cc-routing-subagent-env.md) — `CLAUDE_CODE_SUBAGENT_MODEL=haiku` provides a process-wide ceiling for eligible workers. It has high precedence, so unset it before complex delegated reasoning.
 3. [`cc-routing-subagent-effort`](tips/cc-routing-subagent-effort.md) — Current agent frontmatter supports `effort: low`. Pair it with a read-only locator rather than lowering every worker indiscriminately.
-4. [`cc-routing-sonnet-default`](tips/cc-routing-sonnet-default.md) — Start bounded implementation on Sonnet and escalate on evidence: ambiguity, failed diagnosis, or architectural coupling. An automatic Opus-first rule is expensive; an automatic cheap-first rule can be equally bad after retries.
+4. [`cc-routing-sonnet-default`](tips/cc-routing-sonnet-default.md) — Use Sonnet for light, well-scoped tasks. The official cost guide suggests Opus for most coding and complex multi-step work, and an automatic cheap-first rule can cost more after retries.
 5. [`cc-reasoning-low-simple`](tips/cc-reasoning-low-simple.md) — Thinking tokens are output. Launch deterministic tasks with `--effort low`, but choose the setting before a cache-sensitive phase: on most models changing effort invalidates the next cache hit, while with an API key or subscription it does not on Fable 5.1 and later, Opus 5.5, Sonnet 5.5, and Haiku 5.5.
 
 ### Context and cache economics
@@ -61,7 +61,7 @@ If you only do those five things, you will catch the largest avoidable classes w
 12. [`cc-context-doctor`](tips/cc-context-doctor.md) — `/doctor` can surface unused context contributors and bloated instruction material. Review its suggestions; do not apply them blindly.
 13. [`cc-cache-stable-prefix`](tips/cc-cache-stable-prefix.md) — Model, fast mode, tool definitions, and system instructions shape the cache key; effort does too on most models, but not on the newest ones (see the tip). Stable productive phases are valuable.
 14. [`cc-cache-serial-warmup`](tips/cc-cache-serial-warmup.md) — Concurrent cold API requests cannot reuse a write that has not begun returning. Warm shared context once, then launch a bounded independent batch.
-15. [`cc-cache-new-session-after-upgrade`](tips/cc-cache-new-session-after-upgrade.md) — An upgrade can change the system prefix. A concise handoff into a new session may beat resuming a long pre-upgrade thread cold.
+15. [`cc-cache-new-session-after-upgrade`](tips/cc-cache-new-session-after-upgrade.md) — A resumed session keeps its system prompt by default; the first new conversation after an upgrade builds its cache from the top.
 16. [`cc-cache-respect-ttl`](tips/cc-cache-respect-ttl.md) — Current Claude Code uses a one-hour cache for a subscription main session, five minutes for API-style sessions, and five minutes for subagents. Batch related API work, but never rush human review merely to preserve a hit.
 
 ### Instructions, tools, and reading
@@ -69,8 +69,8 @@ If you only do those five things, you will catch the largest avoidable classes w
 17. [`cc-instructions-lean-claude-md`](tips/cc-instructions-lean-claude-md.md) — Official guidance targets fewer than 200 lines. Keep facts that prevent rediscovery; delete duplicated prose. Controlled research suggests good repository instructions can reduce runtime, so “delete CLAUDE.md” is not this tip.
 18. [`cc-instructions-skills`](tips/cc-instructions-skills.md) — Move a long procedure into an on-demand skill. The body loads when used and then remains in that session, so concise skills still matter.
 19. [`cc-instructions-path-rules`](tips/cc-instructions-path-rules.md) — Scope frontend, database, and release rules to relevant paths rather than charging every task for every domain.
-20. [`cc-tools-tool-search`](tips/cc-tools-tool-search.md) — Keep Tool Search enabled. In three trivial Haiku runs, disabling it produced a 6.3-times higher median than default behavior because definitions loaded up front and cache conditions worsened.
-21. [`cc-tools-trim-mcp`](tips/cc-tools-trim-mcp.md) — Remove irrelevant servers. A strict empty MCP configuration lowered the median 72% in the same one-turn fixture, with a wide baseline range. The valid claim is “irrelevant tools have a cost,” not “everyone saves 72%.”
+20. [`cc-tools-tool-search`](tips/cc-tools-tool-search.md) — Keep Tool Search enabled. In three trivial Haiku runs, disabling it raised median context traffic from about 20k to 46k tokens because definitions loaded up front.
+21. [`cc-tools-trim-mcp`](tips/cc-tools-trim-mcp.md) — Remove irrelevant servers. In the same one-turn fixture, a strict empty MCP configuration moved median context traffic only from 20,248 to 19,277 tokens; the larger dollar gap came from cache state and is not a saving.
 22. [`cc-tools-code-intelligence`](tips/cc-tools-code-intelligence.md) — A language-aware definition/reference jump can replace repeated grep-read-guess loops. It is weak on generated and highly dynamic code.
 23. [`cc-tools-filter-output`](tips/cc-tools-filter-output.md) — Preserve exit status, errors, warnings, and a small tail; store the full log outside the prompt. Blind truncation can remove the cause.
 24. [`cc-reading-targeted`](tips/cc-reading-targeted.md) — Search first and open the justified file set. Our targeted variant cut median cost 37.1% and median turns in half, with every answer correct. Reported context traffic rose through cache reads, so this is not marketed as a raw-token saving.
@@ -110,8 +110,8 @@ The complete protocol and raw ranges are in [`research/measurements.md`](researc
 
 | Experiment | Baseline | Variant | Honest result |
 |---|---:|---:|---|
-| MCP surface | $0.0110 median | $0.0031 empty MCP | 72.0% lower on a tool-free one-turn task; wide baseline range. |
-| Tool Search | $0.0110 default | $0.0691 disabled | Failed: disabled was 6.3x the default median. |
+| MCP surface | 20,248 tokens | 19,277 tokens empty MCP | Small difference in context traffic; the dollar medians mixed cold and warm cache. |
+| Tool Search | 20,248 tokens default | 45,875 tokens disabled | Failed: disabling it more than doubled context traffic. |
 | Concise contract | $0.0268 | $0.0176 | Mixed: lower dollar median, but more median output and turns. |
 | Targeted read | $0.0286 | $0.0180 | 37.1% lower cost, half the turns, all correct; more reported cache traffic. |
 | Haiku finder | $0.0906 inherited Sonnet | $0.0803 pinned Haiku | 11.3% lower, all correct on an easy fixture. |
@@ -121,7 +121,7 @@ Every comparison has three runs per variant. Five Claude tips have preserved ans
 
 ### Tips that didn't hold up
 
-- `ENABLE_TOOL_SEARCH=false` did not reduce startup cost; it produced a 6.3-times higher median in M1.
+- `ENABLE_TOOL_SEARCH=false` did not make startup cheaper; in M1 it more than doubled median context traffic.
 - A visible answer under 40 words did not reliably shrink the agent loop; M2 used more median output and turns.
 - Targeted reading did not mean fewer reported raw tokens; M3 was cheaper because the traffic mix and loop changed.
 - No primary source or benchmark supported one universal Codex auto-compaction threshold.
@@ -154,7 +154,7 @@ Codex is not configured through Claude files. User defaults live in `~/.codex/co
 
 ### Configuration and routing
 
-48. [`codex-config-path`](tips/codex-config-path.md) — Put Codex keys in Codex TOML and use `-c key=value` for one controlled override.
+48. [`codex-config-path`](tips/codex-config-path.md) — Put Codex keys in Codex TOML and do not rely on `-c key=value`, which is deprecated since 0.175.
 49. [`codex-reasoning-effort`](tips/codex-reasoning-effort.md) — Our nine-run telemetry put low median output 29.2% below max. The loop failed to preserve those answers; only a separate low sample is quality-auditable. Re-run with a correctness rubric before adopting the saving.
 50. [`codex-plan-effort`](tips/codex-plan-effort.md) — `plan_mode_reasoning_effort` is a real separate key. A stronger plan does not require every execution turn to use the same effort.
 51. [`codex-profiles-v2`](tips/codex-profiles-v2.md) — Build `fast`, `default`, and `deep` profile files. Treat old inline profile examples as outdated.
@@ -178,11 +178,11 @@ Codex is not configured through Claude files. User defaults live in `~/.codex/co
 
 ### Added 29 November 2026 (Codex CLI 0.166.0 to 0.172.0)
 
-63. [`codex-cache-fast-service-tier`](tips/codex-cache-fast-service-tier.md) — Fast mode trades higher credit or token cost for latency; the standard tier keeps unit cost lower when wall time is not critical.
+63. [`codex-cache-fast-service-tier`](tips/codex-cache-fast-service-tier.md) — Fast mode spends more credits or plan usage in exchange for speed; Standard is the default and the cheaper choice when wall time is not critical.
 64. [`codex-workflow-oss-local`](tips/codex-workflow-oss-local.md) — Route offline formatting, boilerplate, or sensitive local refactoring to Ollama or LM Studio at zero API or plan-credit cost.
 65. [`codex-tools-lazy-mcp`](tips/codex-tools-lazy-mcp.md) — Since Codex 0.172.0, optional stdio MCP servers with a cached tool list start on first use instead of every session launch.
 66. [`codex-tools-output-token-limit`](tips/codex-tools-output-token-limit.md) — Merged into this card.
-67. [`codex-workflow-ephemeral-clean`](tips/codex-workflow-ephemeral-clean.md) — Run one-off codex exec automation without saving rollout history or inheriting bloated personal config and rules.
+67. [`codex-workflow-ephemeral-clean`](tips/codex-workflow-ephemeral-clean.md) — Run one-off codex exec automation without saving rollout history or loading your personal config.toml.
 68. [`codex-workflow-worktree-exec-resume`](tips/codex-workflow-worktree-exec-resume.md) — Keep interactive threads clean by running parallel work in --worktree, scripted diff reviews via codex review, and resuming headless steps with preserved sandbox.
 
 ## Antigravity CLI
@@ -190,14 +190,14 @@ Codex is not configured through Claude files. User defaults live in `~/.codex/co
 Antigravity CLI (`agy`) is Google's terminal coding agent. It has its own models, rules, MCP configuration, subagents and usage reporting, so Claude and Codex settings do not carry over. The cards below were checked against `agy` 1.5.18 and the official Antigravity documentation on 29 November 2026.
 
 69. [`agy-context-inspect-and-compact`](tips/agy-context-inspect-and-compact.md) — /context shows the auto-compaction threshold; check it and run /compact at phase boundaries.
-70. [`agy-context-rewind-and-fork`](tips/agy-context-rewind-and-fork.md) — Stop runaway loops early with Esc, roll back failed branches with /rewind, or isolate risky experiments with /fork.
+70. [`agy-context-rewind-and-fork`](tips/agy-context-rewind-and-fork.md) — Stop runaway loops early with Esc and roll back failed branches with /rewind, which also reverts file changes; /fork copies only the conversation, not your files.
 71. [`agy-delegation-subagents-and-workflows`](tips/agy-delegation-subagents-and-workflows.md) — Pin read-only subagents to the flash tier with compact outputs, and start /swarm only for truly parallel work.
-72. [`agy-instructions-rules-budget`](tips/agy-instructions-rules-budget.md) — Always-on rules share a 20,000-token defaultRulesBudget (24,000 bytes per file); move runbooks into progressive-disclosure .agents/skills/.
-73. [`agy-workflow-headless-and-usage`](tips/agy-workflow-headless-and-usage.md) — Monitor 5-hour rolling quotas or AI credits via /usage and /credits, and cap non-interactive agy -p jobs with --print-timeout and --json-schema.
-74. [`agy-routing-models-by-tier`](tips/agy-routing-models-by-tier.md) — Run agy models to inspect plan tiers and use /model <model> <prompt> for one-off queries without switching your session default.
+72. [`agy-instructions-rules-budget`](tips/agy-instructions-rules-budget.md) — Always-on rules share a 20,000-token rules budget (24,000 bytes per file); move runbooks into progressive-disclosure .agents/skills/.
+73. [`agy-workflow-headless-and-usage`](tips/agy-workflow-headless-and-usage.md) — Monitor 5-hour and weekly quotas (weekly only on Free and Plus) or AI credits via /usage and /credits, and bound agy -p jobs with --print-timeout and --json-schema.
+74. [`agy-routing-models-by-tier`](tips/agy-routing-models-by-tier.md) — Run agy models to list the models your account can use and use /model <model> <prompt> for one-off queries without switching your session default.
 75. [`agy-reading-at-mentions-and-plan`](tips/agy-reading-at-mentions-and-plan.md) — Point agy directly to target files with @path and resolve ambiguity in --mode plan or /grill-me before spending turns on edits.
-76. [`agy-reasoning-effort-budget`](tips/agy-reasoning-effort-budget.md) — Use --effort low|medium|high|xhigh|max at launch or /effort in session so mechanical edits do not burn deep thinking budgets.
-77. [`agy-tools-trim-mcp-and-hooks`](tips/agy-tools-trim-mcp-and-hooks.md) — Disable unused servers with agy mcp disable and run deterministic lint/output filters via .agents/hooks.json instead of agent turns.
+76. [`agy-reasoning-effort-budget`](tips/agy-reasoning-effort-budget.md) — Use --effort at launch for one-off work so mechanical edits do not burn deep thinking budgets; /effort in a session saves the level as your default.
+77. [`agy-tools-trim-mcp-and-hooks`](tips/agy-tools-trim-mcp-and-hooks.md) — Disable unused servers with agy mcp disable (a global setting) and run deterministic lint/output filters via .agents/hooks.json instead of agent turns.
 
 ## Cross-tool practices
 
@@ -250,7 +250,7 @@ git log -S'<text>' --oneline
 91. [`codex-reasoning-goal-token-budget`](tips/codex-reasoning-goal-token-budget.md) — [goals] max_goal_token_budget sets the maximum and the default token budget for new goals, and subagent tokens count toward it.
 92. [`codex-tools-web-search-disabled`](tips/codex-tools-web-search-disabled.md) — web_search = "disabled" in config.toml wins over the feature flags; profiles let you keep it on only where needed.
 93. [`codex-reasoning-rollout-budget`](tips/codex-reasoning-rollout-budget.md) — features.rollout_budget can cap weighted token use per run with reminders, but in 0.166.0 it is under development and off. `REPORTED`
-94. [`codex-measure-debug-models`](tips/codex-measure-debug-models.md) — codex debug models prints the model catalog as JSON with no API call: context window, truncation policy, verbosity, reasoning summary.
+94. [`codex-measure-debug-models`](tips/codex-measure-debug-models.md) — codex debug models --bundled prints the catalog shipped with your build as JSON, without a network refresh: context window, truncation policy, verbosity, reasoning summary.
 
 ### Antigravity CLI 1.5.20
 
@@ -267,7 +267,7 @@ git log -S'<text>' --oneline
 102. [`cross-git-diff-stat-first`](tips/cross-git-diff-stat-first.md) — A stat summary is a few lines; the agent then opens the diff of the relevant files instead of the whole change.
 103. [`cross-git-hooks-deterministic-gate`](tips/cross-git-hooks-deterministic-gate.md) — A pre-commit or pre-push hook runs lint, types, and tests with short output, for every CLI and for humans, before the agent spends turns.
 104. [`cross-git-range-diff-rereview`](tips/cross-git-range-diff-rereview.md) — After a rebase or fixes, git range-diff shows how each commit changed between two versions of a branch, so the agent does not review everything again. `REPORTED`
-105. [`cross-git-sparse-checkout-scope`](tips/cross-git-sparse-checkout-scope.md) — A worktree with git sparse-checkout contains only the folders the task needs, so searches and listings stay small. `REPORTED`
+105. [`cross-git-sparse-checkout-scope`](tips/cross-git-sparse-checkout-scope.md) — A sparse worktree checks out the selected folders plus files in the root and parent folders, so searches and listings stay small. `REPORTED`
 
 ## The maintenance problem
 

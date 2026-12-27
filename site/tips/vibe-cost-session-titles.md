@@ -15,13 +15,13 @@ title_cs: "Vypni generované názvy session, pokud je nepotřebuješ"
 
 **What it fixes**: Background calls add requests that do no work on the task.
 
-**In Czech**: Interaktivní session udělá až dvě volání kvůli názvu. generate_titles = false je zruší.
+**In Czech**: Interaktivní session udělá až dvě volání kvůli názvu. [session_logging] generate_titles = false je zruší.
 
 **Why it works**: Titles run on utility_models.title; unset, Vibe uses a small fast Mistral model where the deployment serves one and the session model otherwise. Headless runs and subagents get no title.
 
 **Do this**
 
-1. Set generate_titles = false, or point utility_models.title at a small model.
+1. Set [session_logging] generate_titles = false, or point utility_models.title at a small model.
 2. Expect the session list to show message previews instead.
 
 ```text

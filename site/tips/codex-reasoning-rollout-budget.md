@@ -29,6 +29,7 @@ title_cs: "Sleduj experimentální rollout budget"
 codex features list | grep rollout_budget
 # when available:
 # [features.rollout_budget]
+# enabled = true
 # limit_tokens = 300000
 # reminder_at_remaining_tokens = [50000]
 ```

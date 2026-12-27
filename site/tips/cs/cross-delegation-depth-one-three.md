@@ -15,9 +15,9 @@ title_cs: "Jedna úroveň a nejvýš tři paralelní subagenti"
 
 **Co to řeší**: Každý subagent má vlastní kontext, takže rozvětvení násobí útratu.
 
-**Stručně**: Všechna tři CLI umí delegaci omezit. Výchozí hodnoty jsou mnohem výš, než běžná práce potřebuje.
+**Stručně**: Všechna tři CLI umí delegaci omezit, jejich výchozí hodnoty se ale hodně liší.
 
-**Proč to funguje**: Claude Code má proměnné pro souběh (výchozí 64) a hloubku (výchozí 3), Codex tabulku [agents], Vibe max_subagents (výchozí 32).
+**Proč to funguje**: Claude Code má proměnné pro souběh (výchozí 64) a hloubku (výchozí 3), Vibe max_subagents (výchozí 32). Codex má tabulku [agents]: V2 má už ve výchozím stavu 3 souběžné subagenty, V1 jich má 6 a hloubka je 1, kterou V2 ignoruje.
 
 **Postup**
 
@@ -48,4 +48,5 @@ max_concurrent_subagents = 3
 
 - [Claude Code environment variables](https://code.claude.com/docs/en/env-vars), úroveň A, ověřeno 2026-12-27
 - [Codex config schema (rust-v0.180.0)](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/config.schema.json), úroveň A, ověřeno 2026-12-27
+- [Codex source: core config resolution (rust-v0.166.0)](https://github.com/openai/codex/blob/rust-v0.166.0/codex-rs/core/src/config/mod.rs), úroveň A, ověřeno 2026-12-27
 - [Mistral Vibe source: vibe_schema.py (3.2.9)](https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/core/config/vibe_schema.py), úroveň A, ověřeno 2026-12-27

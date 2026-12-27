@@ -9,22 +9,21 @@ effort: 5 min
 savings: unquantified
 risk: low
 origin: new
-title_cs: "Po upgradu začni novou session"
+title_cs: "Věz, co upgrade udělá s cache"
 ---
-# Start fresh after an upgrade
+# Know what an upgrade does to the cache
 
 **What it fixes**: A convenient resume can cost more than a concise written re-brief.
 
-**In Czech**: Obnovení dlouhé konverzace z doby před upgradem může vynutit cold reprocess kvůli změně system promptu.
+**In Czech**: Obnovená konverzace si ve výchozím stavu nechává svůj systémový prompt; první nová konverzace po upgradu staví cache od začátku.
 
-**Why it works**: Claude Code upgrades can alter the system prefix, so the previous cache key no longer matches.
+**Why it works**: A new version typically changes the system prompt or tool definitions, so the first new conversation after an upgrade builds its cache from the top. A resumed conversation keeps the prompt it started with until it is compacted. Auto-update applies on the next launch, never mid-session.
 
 **Do this**
 
-1. Save a short handoff before updating.
-2. Launch a new session after the update.
-3. Resume the old one only when reconstructing its state would cost more.
-4. Set DISABLE_AUTOUPDATER=1 if you want upgrades to land between tasks, not in the middle of a long session, and update manually with claude update.
+1. Resume the old session when you need its state; the upgrade alone does not change its system prompt.
+2. After a break longer than the cache lifetime, expect a cold first turn and compare resuming with a short handoff.
+3. Set DISABLE_AUTOUPDATER=1 if you want to choose when upgrades apply, and update manually with claude update.
 
 ```text
 claude --version

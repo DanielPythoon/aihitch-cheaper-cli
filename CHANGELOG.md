@@ -2,6 +2,7 @@
 
 ## 2026-12-27, v2.0.0
 
+- All 155 cards were fact-checked a second time, independently. 39 did not hold up and were fixed, among them a git hook and a test filter that hid failures, a command that could not run and settings whose side effects were not stated. Three more cards are now `REPORTED` (143 `VERIFIED`, 12 `REPORTED`), and two savings figures not supported by the raw data were replaced by token counts. Checked against documentation and source, without model runs.
 - Repository: refreshed screenshots and social preview image, quick start in both READMEs, Mistral Vibe in contributing notes and issue templates, `CITATION.cff`.
 
 - New library intro: a larger two-line headline and an interactive context window illustration (whole repo against targeted search): made-up files with bars and one fill meter. It shows no numbers and is labelled as an illustration.

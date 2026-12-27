@@ -26,13 +26,14 @@ title_cs: "Přísný režim ověří, že úsporná nastavení opravdu platí"
 3. vibe config schema vypíše všechna platná nastavení.
 
 ```text
-VIBE_STRICT_CONFIG=1 vibe -p 'noop' --trust
+# interactive start: an invalid config is refused before any prompt
+VIBE_STRICT_CONFIG=1 vibe
 vibe config schema > vibe.schema.json
 ```
 
 **Co tě to stojí**: Jediný starý klíč zastaví celou úlohu.
 
-**Jak ověřit, že to funguje**: Přidej překlep, například max_subagnets, a potvrď, že běh je odmítnut s návrhem opravy.
+**Jak ověřit, že to funguje**: Přidej překlep, například max_subagnets, a potvrď, že start session je odmítnut s návrhem opravy.
 
 **Doklad úspory**: nevyčíslená; Odmítnutí reprodukováno lokálně na 3.2.9 bez jakéhokoli volání modelu.
 

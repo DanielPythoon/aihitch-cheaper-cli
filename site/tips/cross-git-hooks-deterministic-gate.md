@@ -22,17 +22,18 @@ title_cs: "Ať git hook chytí to, co by agent hledal draze"
 **Do this**
 
 1. Put the hook in a versioned folder such as .githooks.
-2. Enable it with git config core.hooksPath .githooks.
+2. Make it executable with chmod +x and enable it with git config core.hooksPath .githooks.
 3. Print only failures and the exit code.
 4. Tell the agent never to bypass hooks with --no-verify.
 
 ```text
 #!/bin/sh
 # .githooks/pre-commit
-set -e
-npm run -s lint 2>&1 | tail -20
-npm run -s typecheck 2>&1 | tail -20
+out=$(npm run -s lint 2>&1) || { printf '%s\n' "$out" | tail -20; exit 1; }
+out=$(npm run -s typecheck 2>&1) || { printf '%s\n' "$out" | tail -20; exit 1; }
 
+# run once in the repository, not part of the hook
+chmod +x .githooks/pre-commit
 git config core.hooksPath .githooks
 ```
 

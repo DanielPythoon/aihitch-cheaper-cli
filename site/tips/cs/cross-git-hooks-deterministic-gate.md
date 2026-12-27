@@ -22,17 +22,18 @@ title_cs: "Ať git hook chytí to, co by agent hledal draze"
 **Postup**
 
 1. Dej hook do verzované složky, například .githooks.
-2. Zapni ho přes git config core.hooksPath .githooks.
+2. Nastav mu spustitelnost přes chmod +x a zapni ho přes git config core.hooksPath .githooks.
 3. Vypisuj jen selhání a návratový kód.
 4. Řekni agentovi, aby hooky nikdy neobcházel přes --no-verify.
 
 ```text
 #!/bin/sh
 # .githooks/pre-commit
-set -e
-npm run -s lint 2>&1 | tail -20
-npm run -s typecheck 2>&1 | tail -20
+out=$(npm run -s lint 2>&1) || { printf '%s\n' "$out" | tail -20; exit 1; }
+out=$(npm run -s typecheck 2>&1) || { printf '%s\n' "$out" | tail -20; exit 1; }
 
+# run once in the repository, not part of the hook
+chmod +x .githooks/pre-commit
 git config core.hooksPath .githooks
 ```
 

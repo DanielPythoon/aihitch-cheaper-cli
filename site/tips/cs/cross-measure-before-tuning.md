@@ -17,7 +17,7 @@ title_cs: "Nejdřív měř, pak ladi"
 
 **Stručně**: Použij /context v Claude Code a Vibe, codex debug prompt-input v Codexu a porovnávej hotové úkoly, ne jednotlivé tahy.
 
-**Proč to funguje**: Každý nástroj ukazuje, co plní prompt; exporty z běhů přidávají tokeny a cenu.
+**Proč to funguje**: Každý nástroj ukazuje, co plní prompt; exporty z běhů přidávají počty tokenů, ale codex exec --json cenu neuvádí.
 
 **Postup**
 

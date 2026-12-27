@@ -22,8 +22,8 @@ title_cs: "Vedlejší úkoly odděl pomocí --bg a --worktree"
 **Do this**
 
 1. Keep the main interactive thread focused on one objective.
-2. Spawn parallel independent tasks with -w <branch> --bg.
-3. Clean up finished sessions with claude rm <id> and check claude purge for stale projects.
+2. Spawn parallel independent tasks with -w <name> --bg.
+3. Clean up finished sessions with claude rm <id>. claude purge deletes a project's transcripts and history, so use it only for that and preview with --dry-run first.
 
 ```text
 claude -w fix-tests --bg 'Fix failing API tests and report summary'
@@ -39,6 +39,6 @@ claude -w fix-tests --bg 'Fix failing API tests and report summary'
 
 **Sources**
 
-- [Run Claude Code programmatically](https://code.claude.com/docs/en/headless), tier A, accessed 2026-12-27
-- [Manage costs effectively](https://code.claude.com/docs/en/costs), tier A, accessed 2026-12-27
-- [Prompt caching in Claude Code](https://code.claude.com/docs/en/prompt-caching), tier A, accessed 2026-12-27
+- [Claude Code agent view](https://code.claude.com/docs/en/agent-view), tier A, accessed 2026-12-27
+- [Claude Code worktrees](https://code.claude.com/docs/en/worktrees), tier A, accessed 2026-12-27
+- [Claude Code CLI reference](https://code.claude.com/docs/en/cli-reference), tier A, accessed 2026-12-27

@@ -33,7 +33,7 @@ enabled_tools = ["bash", "read_file"]
 instructions = "Search with rg first, then read only the matching ranges. Never edit."
 ```
 
-**Co tě to stojí**: Shell je širší oprávnění než čtení souborů.
+**Co tě to stojí**: Shell je širší oprávnění než čtení souborů. "Never edit" v instrukcích je jen prosba, ne vynucené omezení.
 
 **Jak ověřit, že to funguje**: Zeptej se na symbol a v zobrazení subagenta zkontroluj, že volá rg, místo aby četl soubor po souboru.
 

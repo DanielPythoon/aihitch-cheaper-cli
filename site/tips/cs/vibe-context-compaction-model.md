@@ -34,7 +34,7 @@ alias = "compaction"
 
 **Co tě to stojí**: Slabé shrnutí způsobí opakované čtení a dvojí práci.
 
-**Jak ověřit, že to funguje**: Spusť /compact a zkontroluj model a cenu v exportu běhu nebo v lozích.
+**Jak ověřit, že to funguje**: Spusť /compact a zkontroluj, že žádné varování neříká, že se místo toho použil aktivní model.
 
 **Doklad úspory**: nevyčíslená; Mechanismus ověřen; velikost úspory závisí na úloze a repozitáři.
 

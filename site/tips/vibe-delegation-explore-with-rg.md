@@ -33,7 +33,7 @@ enabled_tools = ["bash", "read_file"]
 instructions = "Search with rg first, then read only the matching ranges. Never edit."
 ```
 
-**What it costs you**: A shell is a wider permission than file reading.
+**What it costs you**: A shell is a wider permission than file reading.; "Never edit" in the instructions is a request, not an enforced restriction.
 
 **How to verify it worked**: Ask for a symbol and check in the subagent view that it calls rg instead of reading file after file.
 

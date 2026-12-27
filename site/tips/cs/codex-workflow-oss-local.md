@@ -40,4 +40,5 @@ codex --oss --local-provider ollama -s workspace-write 'Add JSDoc to exported he
 **Zdroje**
 
 - [Codex CLI documentation](https://learn.chatgpt.com/docs/codex/cli), úroveň A, ověřeno 2026-12-27
+- [Codex advanced configuration](https://learn.chatgpt.com/docs/config-file/config-advanced), úroveň A, ověřeno 2026-12-27
 - [Codex pricing](https://learn.chatgpt.com/docs/pricing), úroveň A, ověřeno 2026-12-27

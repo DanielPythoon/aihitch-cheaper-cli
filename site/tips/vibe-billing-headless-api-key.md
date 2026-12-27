@@ -23,7 +23,7 @@ title_cs: "Ověř, kdo platí běhy vibe -p"
 
 1. Run /whoami to see the signed-in user and plan.
 2. Check whether MISTRAL_API_KEY is exported in the shell that runs scripts.
-3. Unset it where plan usage is intended.
+3. Unset it where plan usage is intended; a key stored in $VIBE_HOME/.env or the OS keyring counts too.
 
 ```text
 /whoami

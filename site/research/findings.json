@@ -101,14 +101,14 @@
     "anti_pattern": null,
     "measurement_id": null,
     "applies_to": {
-      "tool_versions": ">=2.1.196; FORCE needs 2.1.257+",
+      "tool_versions": ">=2.1.251; FORCE needs 2.1.257+",
       "billing_modes": [
         "api",
         "subscription",
         "enterprise"
       ],
       "verified_on": "2026-12-27",
-      "tool_versions_cs": ">=2.1.196; FORCE vyžaduje 2.1.257+"
+      "tool_versions_cs": ">=2.1.251; FORCE vyžaduje 2.1.257+"
     },
     "savings": {
       "type": "unquantified",
@@ -233,15 +233,15 @@
     "id": "cc-routing-sonnet-default",
     "tool": "claude-code",
     "category": "model-routing",
-    "title_en": "Start ordinary implementation on Sonnet",
-    "title_cs": "Běžnou implementaci začínej na Sonnetu",
-    "one_liner_en": "Reserve Opus for work where its extra capability changes the probability of a correct result.",
-    "one_liner_cs": "Opus si nech na práci, kde jeho schopnosti skutečně zvýší šanci na správný výsledek.",
+    "title_en": "Use Sonnet for light, well-scoped tasks",
+    "title_cs": "Na lehké, jasně ohraničené úlohy používej Sonnet",
+    "one_liner_en": "The official cost guide suggests Opus for most coding and complex multi-step work, and Sonnet for lighter, well-scoped tasks.",
+    "one_liner_cs": "Oficiální průvodce náklady doporučuje Opus na většinu programování a složitou vícekrokovou práci a Sonnet na lehčí, jasně ohraničené úlohy.",
     "problem": "Using the strongest model by habit spends more on routine edits, tests, and repository navigation.",
     "mechanism": "Model choice changes both token price and often the amount of reasoning performed. On the API, Sonnet 5.6 lists at 2 USD input and 10 USD output per million tokens, Opus 5.6 at 4 and 20 (checked 2026-12-27).",
     "how_to": [
-      "Begin bounded implementation on Sonnet.",
-      "Escalate after evidence of ambiguity, failed diagnosis, or architecture risk.",
+      "Switch to Sonnet for light, well-scoped tasks.",
+      "Keep or return to Opus for complex multi-step work, ambiguity, failed diagnosis, or architecture risk.",
       "Record escalation reasons in benchmarks."
     ],
     "copy_paste": "claude --model sonnet",
@@ -274,7 +274,7 @@
     ],
     "risk": "low",
     "effort_minutes": 5,
-    "evidence_tier": "VERIFIED",
+    "evidence_tier": "REPORTED",
     "sources": [
       {
         "url": "https://code.claude.com/docs/en/costs",
@@ -302,8 +302,8 @@
     "problem_cs": "Když ze zvyku používáš nejsilnější model, platíš víc za rutinní úpravy, testy a procházení repozitáře.",
     "mechanism_cs": "Volba modelu mění cenu tokenu a často i množství provedeného uvažování. V API má Sonnet 5.6 ceníkovou cenu 2 USD za milion vstupních a 10 USD za milion výstupních tokenů, Opus 5.6 4 a 20 USD (ověřeno 2026-12-27).",
     "how_to_cs": [
-      "Ohraničenou implementaci začni na Sonnetu.",
-      "Na silnější model přejdi, až když máš doklad o nejednoznačnosti, neúspěšné diagnostice nebo architektonickém riziku.",
+      "Na lehké, jasně ohraničené úlohy přepni na Sonnet.",
+      "U složité vícekrokové práce, nejednoznačnosti, neúspěšné diagnostiky nebo architektonického rizika zůstaň na Opusu nebo se na něj vrať.",
       "Důvody přechodu zaznamenávej v benchmarcích."
     ],
     "verify_cs": "Pusť stejnou přijatou úlohu na obou modelech a porovnej cenu za správně dokončený výsledek, ne za jeden tah.",
@@ -1341,14 +1341,14 @@
     "problem": "Disabling Tool Search appears simpler but can inject a large tool catalog into every request.",
     "mechanism": "Tool Search starts with names and server instructions, loading full definitions only when needed.",
     "how_to": [
-      "Keep ENABLE_TOOL_SEARCH at its default/auto behavior.",
+      "Keep ENABLE_TOOL_SEARCH at its default behavior.",
       "Use alwaysLoad only for a tiny, frequently used set.",
       "Inspect /context after connecting MCP servers."
     ],
     "copy_paste": "unset ENABLE_TOOL_SEARCH",
     "verify": "Run a one-turn fixed task with default behavior and ENABLE_TOOL_SEARCH=false; compare context and cost over three runs.",
     "origin": "seed",
-    "anti_pattern": "ENABLE_TOOL_SEARCH=false loaded definitions up front and failed the intended cost hypothesis.",
+    "anti_pattern": "ENABLE_TOOL_SEARCH=false loaded every definition up front; median context traffic more than doubled in the recorded runs.",
     "measurement_id": "M1",
     "applies_to": {
       "tool_versions": "Claude Code 2.1.238",
@@ -1362,12 +1362,12 @@
     },
     "savings": {
       "type": "benchmarked",
-      "metric": "median API-equivalent cost avoided",
-      "before": "$0.0691 with Tool Search disabled",
-      "after": "$0.0110 with default behavior",
-      "conditions": "Three one-turn Haiku runs per variant on Claude Code 2.1.237; disabling Tool Search was 6.3x the default median and had high cache variance.",
+      "metric": "median context traffic (tokens)",
+      "before": "45,875 with Tool Search disabled",
+      "after": "20,248 with default behavior",
+      "conditions": "Three one-turn Haiku runs per variant on Claude Code 2.1.237. Token traffic only: the dollar medians mixed cold and warm cache and are not a savings figure.",
       "quality_gate": "complete",
-      "conditions_cs": "Tři jednotahové běhy Haiku na variantu na Claude Code 2.1.237; s vypnutým Tool Search byl medián 6,3x vyšší než výchozí a cache měla velký rozptyl.",
+      "conditions_cs": "Tři jednotahové běhy Haiku na variantu na Claude Code 2.1.237. Jde jen o přenos tokenů: dolarové mediány míchaly studenou a teplou cache a nejsou údajem o úspoře.",
       "quality_gate_cs": "úplná"
     },
     "tradeoffs": [
@@ -1375,7 +1375,7 @@
     ],
     "risk": "low",
     "effort_minutes": 5,
-    "evidence_tier": "VERIFIED",
+    "evidence_tier": "REPORTED",
     "sources": [
       {
         "url": "https://code.claude.com/docs/en/mcp",
@@ -1391,7 +1391,7 @@
     "problem_cs": "Vypnutí Tool Search vypadá jednodušeji, ale může do každého požadavku vložit velký katalog nástrojů.",
     "mechanism_cs": "Tool Search začíná se jmény a pokyny serverů a úplné definice načítá, až když jsou potřeba.",
     "how_to_cs": [
-      "Nech ENABLE_TOOL_SEARCH na výchozím chování (auto).",
+      "Nech ENABLE_TOOL_SEARCH na výchozím chování.",
       "alwaysLoad použij jen pro malou a často používanou sadu.",
       "Po připojení MCP serverů zkontroluj /context."
     ],
@@ -1399,7 +1399,7 @@
     "tradeoffs_cs": [
       "Dynamicky objevený nástroj může přidat jeden vyhledávací krok."
     ],
-    "anti_pattern_cs": "ENABLE_TOOL_SEARCH=false načetlo definice předem a očekávaná hypotéza o úspoře se nepotvrdila."
+    "anti_pattern_cs": "ENABLE_TOOL_SEARCH=false načetlo všechny definice předem; medián přenosu kontextu se v zaznamenaných bězích víc než zdvojnásobil."
   },
   {
     "id": "cc-tools-trim-mcp",
@@ -1433,12 +1433,12 @@
     },
     "savings": {
       "type": "benchmarked",
-      "metric": "median API-equivalent session cost",
-      "before": "$0.0110",
-      "after": "$0.0031",
-      "conditions": "Three one-turn Haiku runs, default local MCP setup versus strict empty config; 71.8% lower median, but cache state produced a wide baseline range.",
+      "metric": "median context traffic (tokens)",
+      "before": "20,248",
+      "after": "19,277",
+      "conditions": "Three one-turn Haiku runs, default local MCP setup versus strict empty config. The dollar difference was mostly cache state (about 3% between warm runs), so only token traffic is reported.",
       "quality_gate": "complete",
-      "conditions_cs": "Tři jednotahové běhy Haiku, výchozí lokální nastavení MCP proti striktní prázdné konfiguraci; medián nižší o 71,8 %, ale stav cache způsobil u výchozí varianty široké rozpětí.",
+      "conditions_cs": "Tři jednotahové běhy Haiku, výchozí lokální nastavení MCP proti striktní prázdné konfiguraci. Rozdíl v dolarech dělal hlavně stav cache (mezi teplými běhy asi 3 %), proto se uvádí jen přenos tokenů.",
       "quality_gate_cs": "úplná"
     },
     "tradeoffs": [
@@ -1446,7 +1446,7 @@
     ],
     "risk": "low",
     "effort_minutes": 5,
-    "evidence_tier": "VERIFIED",
+    "evidence_tier": "REPORTED",
     "sources": [
       {
         "url": "https://code.claude.com/docs/en/mcp",
@@ -1564,7 +1564,7 @@
       "Write full logs to a file outside the prompt.",
       "Tell Claude where the full log is available if needed."
     ],
-    "copy_paste": "your-test-command 2>&1 | rg -n 'error|warning|failed|panic'",
+    "copy_paste": "your-test-command > full-output.log 2>&1\nrc=$?\ngrep -niE 'error|warning|fail|panic' full-output.log | head -n 50\ntail -n 20 full-output.log\necho \"exit=$rc\"\n(exit $rc)",
     "verify": "Confirm the filtered command preserves the failure and the full log remains recoverable.",
     "origin": "seed",
     "anti_pattern": "Blindly truncating output without preserving errors can reduce tokens and correctness together.",
@@ -2242,17 +2242,16 @@
     "id": "cc-cache-new-session-after-upgrade",
     "tool": "claude-code",
     "category": "cache-economics",
-    "title_en": "Start fresh after an upgrade",
-    "title_cs": "Po upgradu začni novou session",
-    "one_liner_en": "Resuming a long pre-upgrade conversation can force a cold reprocess because the system prompt changed.",
-    "one_liner_cs": "Obnovení dlouhé konverzace z doby před upgradem může vynutit cold reprocess kvůli změně system promptu.",
+    "title_en": "Know what an upgrade does to the cache",
+    "title_cs": "Věz, co upgrade udělá s cache",
+    "one_liner_en": "A resumed conversation keeps its system prompt by default; the first new conversation after an upgrade builds its cache from the top.",
+    "one_liner_cs": "Obnovená konverzace si ve výchozím stavu nechává svůj systémový prompt; první nová konverzace po upgradu staví cache od začátku.",
     "problem": "A convenient resume can cost more than a concise written re-brief.",
-    "mechanism": "Claude Code upgrades can alter the system prefix, so the previous cache key no longer matches.",
+    "mechanism": "A new version typically changes the system prompt or tool definitions, so the first new conversation after an upgrade builds its cache from the top. A resumed conversation keeps the prompt it started with until it is compacted. Auto-update applies on the next launch, never mid-session.",
     "how_to": [
-      "Save a short handoff before updating.",
-      "Launch a new session after the update.",
-      "Resume the old one only when reconstructing its state would cost more.",
-      "Set DISABLE_AUTOUPDATER=1 if you want upgrades to land between tasks, not in the middle of a long session, and update manually with claude update."
+      "Resume the old session when you need its state; the upgrade alone does not change its system prompt.",
+      "After a break longer than the cache lifetime, expect a cold first turn and compare resuming with a short handoff.",
+      "Set DISABLE_AUTOUPDATER=1 if you want to choose when upgrades apply, and update manually with claude update."
     ],
     "copy_paste": "claude --version\nclaude\n# control when upgrades apply:\nexport DISABLE_AUTOUPDATER=1\nclaude update",
     "verify": "Compare the first-turn cache read on an old resumed session with a new handoff session.",
@@ -2299,12 +2298,11 @@
     "situations": [],
     "aliases": [],
     "problem_cs": "Pohodlné navázání na starou session může stát víc než stručné písemné uvedení do situace.",
-    "mechanism_cs": "Aktualizace Claude Code mohou změnit systémový prefix, takže předchozí klíč cache už neodpovídá.",
+    "mechanism_cs": "Nová verze obvykle mění systémový prompt nebo definice nástrojů, takže první nová konverzace po upgradu staví cache od začátku. Obnovená konverzace si nechává prompt, se kterým začala, dokud se nezkompaktuje. Automatická aktualizace se projeví až při dalším spuštění, nikdy uprostřed session.",
     "how_to_cs": [
-      "Před aktualizací ulož krátkou předávku.",
-      "Po aktualizaci spusť novou session.",
-      "Na starou navazuj, jen když by obnovení jejího stavu stálo víc.",
-      "Když chceš, aby aktualizace přicházely mezi úlohami a ne uprostřed dlouhé session, nastav DISABLE_AUTOUPDATER=1 a aktualizuj ručně příkazem claude update."
+      "Když potřebuješ stav staré session, obnov ji; samotný upgrade její systémový prompt nemění.",
+      "Po pauze delší než životnost cache počítej se studeným prvním tahem a porovnej obnovení s krátkou předávkou.",
+      "Když si chceš sám určit, kdy se upgrady projeví, nastav DISABLE_AUTOUPDATER=1 a aktualizuj ručně příkazem claude update."
     ],
     "verify_cs": "Porovnej čtení z cache v prvním tahu u obnovené staré session a u nové session s předávkou.",
     "tradeoffs_cs": [
@@ -2402,7 +2400,7 @@
       "Use user config for personal defaults.",
       "Use project config for checked-in repository policy.",
       "Do not rely on -c: since 0.175 it is deprecated and limited to older keys.",
-      "Use codex debug prompt-input or --strict-config to check the effect."
+      "Use codex debug prompt-input to check the effect; --strict-config works with codex, exec and review, not with debug."
     ],
     "copy_paste": "$EDITOR ~/.codex/config.toml",
     "verify": "Run codex debug prompt-input before and after a change to project_doc_max_bytes.",
@@ -2465,7 +2463,7 @@
       "Osobní výchozí hodnoty dej do uživatelské konfigurace.",
       "Pravidla repozitáře, která se commitují, dej do projektové konfigurace.",
       "Nespoléhej na -c: od 0.175 je zastaralý a omezený na starší klíče.",
-      "Účinek ověřuj přes codex debug prompt-input nebo --strict-config."
+      "Účinek ověřuj přes codex debug prompt-input; --strict-config funguje u codex, exec a review, ne u debug."
     ],
     "verify_cs": "Spusť codex debug prompt-input před změnou project_doc_max_bytes a po ní.",
     "tradeoffs_cs": [
@@ -2800,7 +2798,7 @@
     "one_liner_en": "Ask Codex for files, signatures, imports, and references before it opens entire implementations.",
     "one_liner_cs": "Nech Codex nejdřív najít soubory, signatury, importy a reference, teprve potom celé implementace.",
     "problem": "Broad reads enlarge cached and uncached input even when most files are irrelevant.",
-    "mechanism": "A staged search narrows the evidence set before full contents enter the loop.",
+    "mechanism": "The idea is that a staged search narrows the evidence set before full contents enter the loop. This is an untested heuristic.",
     "how_to": [
       "Map likely symbols.",
       "Open only the defining and calling files.",
@@ -2826,9 +2824,9 @@
       "metric": "cost per correct result",
       "before": null,
       "after": null,
-      "conditions": "Mechanism verified; magnitude depends on task and repository.",
+      "conditions": "Untested heuristic. The cited page only documents the JSON usage events needed to measure it.",
       "quality_gate": "not_applicable",
-      "conditions_cs": "Mechanismus ověřen; velikost úspory závisí na úloze a repozitáři.",
+      "conditions_cs": "Neověřená heuristika. Citovaná stránka jen popisuje události JSON se spotřebou, které jsou potřeba k jejímu změření.",
       "quality_gate_cs": "neuplatňuje se"
     },
     "tradeoffs": [
@@ -2844,12 +2842,6 @@
         "title": "Codex non-interactive mode",
         "accessed": "2026-08-21",
         "tier": "A"
-      },
-      {
-        "url": "https://arxiv.org/abs/2607.12161",
-        "title": "Token Reduction Is Not Cost Reduction",
-        "accessed": "2026-08-21",
-        "tier": "B"
       }
     ],
     "contradictions": [],
@@ -2859,7 +2851,7 @@
     ],
     "aliases": [],
     "problem_cs": "Široké čtení zvětšuje vstup z cache i mimo ni, i když je většina souborů nepodstatná.",
-    "mechanism_cs": "Postupné hledání zúží množinu dokladů dřív, než se do smyčky dostane celý obsah.",
+    "mechanism_cs": "Myšlenka je, že postupné hledání zúží množinu dokladů dřív, než se do smyčky dostane celý obsah. Je to neověřená heuristika.",
     "how_to_cs": [
       "Zmapuj pravděpodobné symboly.",
       "Otevři jen soubory s definicí a s voláním.",
@@ -2886,7 +2878,7 @@
       "Keep only those required by this workflow/profile.",
       "Benchmark with identical prompts and tool availability documented."
     ],
-    "copy_paste": "codex --profile fast",
+    "copy_paste": "# ~/.codex/fast.config.toml\n# SERVER_NAME: a server already defined in config.toml\n[mcp_servers.SERVER_NAME]\nenabled = false\n\n# launch\ncodex --profile fast",
     "verify": "Inspect the enabled tools at session start and ensure required workflows still work.",
     "origin": "seed",
     "anti_pattern": null,
@@ -3275,7 +3267,7 @@
     "how_to": [
       "Set the smallest ceiling that covers the independently scoped work.",
       "Raise only after measuring aggregate usage and latency.",
-      "Give every role a stop condition; the snippet is an operational example, not an optimum."
+      "Give every role a stop condition; 3 is already the V2 default, so go lower to restrict V2 further."
     ],
     "copy_paste": "[agents]\nmax_concurrent_threads_per_session = 3",
     "verify": "Run one bounded delegation and count simultaneous workers plus aggregate turn usage.",
@@ -3331,7 +3323,7 @@
     "how_to_cs": [
       "Nastav nejmenší strop, který pokryje samostatně vymezenou práci.",
       "Zvyšuj ho až po změření souhrnné spotřeby a odezvy.",
-      "Každé roli dej podmínku ukončení; úryvek je provozní příklad, ne optimum."
+      "Každé roli dej podmínku ukončení; 3 je už výchozí hodnota ve V2, takže pro další omezení jdi níž."
     ],
     "verify_cs": "Spusť jedno ohraničené delegování a spočítej současně běžící workery i souhrnnou spotřebu tahů.",
     "tradeoffs_cs": [
@@ -3659,8 +3651,8 @@
     "category": "measurement",
     "title_en": "Use ccusage as an estimator, not an invoice",
     "title_cs": "Používej ccusage jako odhad, ne fakturu",
-    "one_liner_en": "The third-party tool can aggregate Claude and Codex logs, cache fields, sessions, and blocks.",
-    "one_liner_cs": "Third-party nástroj umí agregovat Claude i Codex logy, cache fields, session a blocks.",
+    "one_liner_en": "The third-party tool can aggregate Claude and Codex logs, cache fields, and sessions; its 5-hour blocks report covers Claude Code only.",
+    "one_liner_cs": "Third-party nástroj umí agregovat Claude i Codex logy, cache fields a session; přehled 5hodinových bloků má jen pro Claude Code.",
     "problem": "Built-in views are good for one session but awkward for trend and team audits.",
     "mechanism": "ccusage parses local usage records and applies pricing tables; this is useful telemetry but not authoritative billing.",
     "how_to": [
@@ -3668,7 +3660,7 @@
       "Compare its model pricing table with current vendor pricing.",
       "Label every dollar figure estimated."
     ],
-    "copy_paste": "npx ccusage@latest claude daily\nnpx ccusage@latest codex daily",
+    "copy_paste": "# replace VERSION with the release you reviewed\nnpx ccusage@VERSION claude daily\nnpx ccusage@VERSION codex daily",
     "verify": "Reconcile a sample run with native JSON usage and current official pricing.",
     "origin": "new",
     "anti_pattern": null,
@@ -3916,7 +3908,7 @@
     "copy_paste": "Before enabling a reducer, benchmark three accepted runs and report cache creation, cache reads, total output, retries, and correctness.",
     "verify": "Reproduce on your repository; do not generalize the paper's percentages beyond its 103 tasks and seven repositories.",
     "origin": "new",
-    "anti_pattern": "Naive truncation achieved fewer raw tokens but higher paired billed cost in the cited study.",
+    "anti_pattern": "Counting removed tokens as savings: in the cited study the largest compression setup cut tool-output tokens by 38.4% and was billed 6.8% more.",
     "measurement_id": null,
     "applies_to": {
       "tool_versions": "Study published 2026-07; rechecked 2026-12-27",
@@ -3967,7 +3959,7 @@
     "tradeoffs_cs": [
       "Výběrové filtrování zůstává užitečné, když zachová příčinné doklady i strukturu cache."
     ],
-    "anti_pattern_cs": "Naivní ořezávání dosáhlo v citované studii méně surových tokenů, ale vyšší párové účtované ceny."
+    "anti_pattern_cs": "Počítat odstraněné tokeny jako úsporu: v citované studii největší kompresní nastavení ubralo 38,4 % tokenů z výstupu nástrojů a účtovalo se o 6,8 % víc."
   },
   {
     "id": "cross-parallel-small-batches",
@@ -3978,7 +3970,7 @@
     "one_liner_en": "Fan-out reduces wall time but gives every worker its own context and opportunities to duplicate search.",
     "one_liner_cs": "Fan-out zkrátí wall time, ale každý worker dostane vlastní context a může duplikovat hledání.",
     "problem": "Large agent families optimize speed while hiding aggregate usage.",
-    "mechanism": "Both CLIs use isolated subagent contexts; cache warm-up and concurrency limits make the cost non-linear.",
+    "mechanism": "Claude Code subagents start with their own context (forks excepted). Codex MultiAgentV2 subagents inherit the parent history by default; fork_turns=none starts them fresh. Cache warm-up and concurrency limits make the cost non-linear.",
     "how_to": [
       "Split by independent evidence domain, not arbitrary file count.",
       "Warm shared prefixes where applicable.",
@@ -4039,6 +4031,12 @@
         "title": "Codex configuration reference",
         "accessed": "2026-12-27",
         "tier": "A"
+      },
+      {
+        "url": "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/tools/handlers/multi_agents_spec.rs",
+        "title": "Codex source: multi-agent tool spec (rust-v0.180.0)",
+        "accessed": "2026-12-27",
+        "tier": "A"
       }
     ],
     "contradictions": [],
@@ -4046,7 +4044,7 @@
     "situations": [],
     "aliases": [],
     "problem_cs": "Velké rodiny agentů optimalizují rychlost a přitom skrývají souhrnnou spotřebu.",
-    "mechanism_cs": "Obě CLI používají oddělené kontexty subagentů; zahřívání cache a limity souběhu způsobují, že cena neroste lineárně.",
+    "mechanism_cs": "Subagenti v Claude Code začínají s vlastním kontextem (kromě forků). Subagenti MultiAgentV2 v Codexu ve výchozím stavu dědí historii rodiče; s fork_turns=none začínají načisto. Zahřívání cache a limity souběhu způsobují, že cena neroste lineárně.",
     "how_to_cs": [
       "Děl práci podle nezávislých oblastí dokazování, ne podle libovolného počtu souborů.",
       "Kde to jde, zahřej sdílené prefixy.",
@@ -4099,7 +4097,8 @@
     },
     "tradeoffs": [
       "Cannot read OAuth or macOS keychain credentials.",
-      "Skips project CLAUDE.md and user hooks unless explicitly supplied."
+      "Skips project CLAUDE.md unless you supply it.",
+      "Hooks never run in bare mode, even when passed with --settings or a plugin, so do not use --bare where a hook is a safety control."
     ],
     "risk": "low",
     "effort_minutes": 5,
@@ -4132,7 +4131,8 @@
     "verify_cs": "Spusť claude -p --bare --output-format json a potvrď, že na startu chybí kontext navíc i hooky.",
     "tradeoffs_cs": [
       "Neumí číst přihlašovací údaje z OAuth ani z klíčenky macOS.",
-      "Vynechá projektový CLAUDE.md a uživatelské hooky, pokud je nedodáš výslovně."
+      "Vynechá projektový CLAUDE.md, pokud ho nedodáš.",
+      "Hooky v bare režimu nikdy neběží, ani když je předáš přes --settings nebo plugin, takže --bare nepoužívej tam, kde hook slouží jako bezpečnostní pojistka."
     ]
   },
   {
@@ -4183,14 +4183,14 @@
     "evidence_tier": "VERIFIED",
     "sources": [
       {
-        "url": "https://code.claude.com/docs/en/prompt-caching",
-        "title": "Prompt caching in Claude Code",
+        "url": "https://code.claude.com/docs/en/cli-reference",
+        "title": "Claude Code CLI reference",
         "accessed": "2026-12-27",
         "tier": "A"
       },
       {
-        "url": "https://code.claude.com/docs/en/headless",
-        "title": "Run Claude Code programmatically",
+        "url": "https://code.claude.com/docs/en/prompt-caching",
+        "title": "Prompt caching in Claude Code",
         "accessed": "2026-12-27",
         "tier": "A"
       }
@@ -4259,14 +4259,14 @@
     "evidence_tier": "VERIFIED",
     "sources": [
       {
-        "url": "https://code.claude.com/docs/en/prompt-caching",
-        "title": "Prompt caching in Claude Code",
+        "url": "https://code.claude.com/docs/en/cli-reference",
+        "title": "Claude Code CLI reference",
         "accessed": "2026-12-27",
         "tier": "A"
       },
       {
-        "url": "https://code.claude.com/docs/en/headless",
-        "title": "Run Claude Code programmatically",
+        "url": "https://code.claude.com/docs/en/prompt-caching",
+        "title": "Prompt caching in Claude Code",
         "accessed": "2026-12-27",
         "tier": "A"
       }
@@ -4389,13 +4389,13 @@
     "one_liner_en": "--tools and --disallowedTools remove unused built-in tool schemas and stop unwanted side paths in -p runs.",
     "one_liner_cs": "--tools a --disallowedTools odeberou nepotřebná schémata vestavěných nástrojů a brání zbytečným odbočkám.",
     "problem": "Even with empty MCP, full built-in tool sets expose Edit, Bash, or WebFetch when a task only needs Read and Grep.",
-    "mechanism": "Passing --tools \"Read,Grep,Glob\" or \"\" narrows the active tool catalog and enforces read-only execution.",
+    "mechanism": "Passing --tools \"Read,Grep,Glob\" or \"\" limits which built-in tools are available. It does not restrict MCP tools.",
     "how_to": [
       "Pass --tools \"Read,Grep,Glob\" for pure code search or audit jobs.",
       "Use --tools \"\" for pure text transforms.",
-      "Combine with --strict-mcp-config when no external tools are needed."
+      "When no MCP tools are needed, add --disallowedTools \"mcp__*\" and --strict-mcp-config, and keep the prompt right after -p, because list flags such as --mcp-config take the words that follow them."
     ],
-    "copy_paste": "claude -p --tools \"Read,Grep,Glob\" --strict-mcp-config --mcp-config '{\"mcpServers\":{}}' 'Locate auth entry point'",
+    "copy_paste": "claude -p 'Locate auth entry point' --tools \"Read,Grep,Glob\" --disallowedTools \"mcp__*\" --strict-mcp-config --mcp-config '{\"mcpServers\":{}}'",
     "verify": "Inspect init event tools list in --output-format stream-json to confirm only requested tools load.",
     "origin": "new",
     "anti_pattern": null,
@@ -4428,14 +4428,8 @@
     "evidence_tier": "VERIFIED",
     "sources": [
       {
-        "url": "https://code.claude.com/docs/en/headless",
-        "title": "Run Claude Code programmatically",
-        "accessed": "2026-12-27",
-        "tier": "A"
-      },
-      {
-        "url": "https://code.claude.com/docs/en/costs",
-        "title": "Manage costs effectively",
+        "url": "https://code.claude.com/docs/en/cli-reference",
+        "title": "Claude Code CLI reference",
         "accessed": "2026-12-27",
         "tier": "A"
       }
@@ -4445,11 +4439,11 @@
     "situations": [],
     "aliases": [],
     "problem_cs": "I s prázdným MCP nabízí úplná sada vestavěných nástrojů Edit, Bash nebo WebFetch, když úloha potřebuje jen Read a Grep.",
-    "mechanism_cs": "Předání --tools \"Read,Grep,Glob\" nebo \"\" zúží aktivní katalog nástrojů a vynutí provoz jen pro čtení.",
+    "mechanism_cs": "Předání --tools \"Read,Grep,Glob\" nebo \"\" omezí, které vestavěné nástroje jsou k dispozici. Nástroje MCP neomezuje.",
     "how_to_cs": [
       "Pro čisté hledání v kódu nebo audit předej --tools \"Read,Grep,Glob\".",
       "Pro čisté transformace textu použij --tools \"\".",
-      "Když nejsou potřeba externí nástroje, přidej --strict-mcp-config."
+      "Když nejsou potřeba nástroje MCP, přidej --disallowedTools \"mcp__*\" a --strict-mcp-config a prompt nech hned za -p, protože seznamové přepínače jako --mcp-config seberou i slova za sebou."
     ],
     "verify_cs": "V --output-format stream-json zkontroluj seznam nástrojů v události init a potvrď, že se načetly jen požadované.",
     "tradeoffs_cs": [
@@ -4544,7 +4538,7 @@
     "one_liner_en": "Keep a lower baseline effort and invoke deep thinking only on the single hard turn where architecture or bugs demand it.",
     "one_liner_cs": "Drž nižší základní effort a hluboké uvažování vyvolej jen v jednom náročném kroku.",
     "problem": "Raising global session effort wastes reasoning output on every routine turn of the session.",
-    "mechanism": "Typing ultrathink runs only that turn at xhigh effort (unless the session is already at xhigh or max) and leaves the session effort unchanged.",
+    "mechanism": "The word ultrathink asks for deeper reasoning on that turn without changing the session effort. Typed in the prompt on Opus 5.5+, Sonnet 5.5+, Haiku 5.5 or Fable 5.1+ (terminal 2.1.311+), it also raises that turn to xhigh unless the level is already higher or a cap blocks it; elsewhere it only adds an instruction.",
     "how_to": [
       "Start routine sessions on low or medium effort.",
       "Include ultrathink only in the specific architectural or root-cause prompt.",
@@ -4606,7 +4600,7 @@
     "situations": [],
     "aliases": [],
     "problem_cs": "Zvýšení effortu pro celou session plýtvá výstupem na uvažování v každém rutinním tahu.",
-    "mechanism_cs": "Napsání ultrathink spustí jen daný tah s effortem xhigh (pokud už session není na xhigh nebo max) a effort session nemění.",
+    "mechanism_cs": "Slovo ultrathink si v daném tahu vyžádá hlubší uvažování a effort session nemění. Napsané v promptu na Opus 5.5+, Sonnet 5.5+, Haiku 5.5 nebo Fable 5.1+ (terminál 2.1.311+) navíc zvedne daný tah na xhigh, pokud už úroveň není vyšší nebo to neblokuje strop; jinde jen přidá instrukci.",
     "how_to_cs": [
       "Rutinní sessions začínej na effortu low nebo medium.",
       "ultrathink napiš jen do konkrétního promptu o architektuře nebo hledání příčiny.",
@@ -4629,8 +4623,8 @@
     "mechanism": "claude -w <name> --bg creates an isolated git worktree and background session managed via claude attach, logs, stop, and rm.",
     "how_to": [
       "Keep the main interactive thread focused on one objective.",
-      "Spawn parallel independent tasks with -w <branch> --bg.",
-      "Clean up finished sessions with claude rm <id> and check claude purge for stale projects."
+      "Spawn parallel independent tasks with -w <name> --bg.",
+      "Clean up finished sessions with claude rm <id>. claude purge deletes a project's transcripts and history, so use it only for that and preview with --dry-run first."
     ],
     "copy_paste": "claude -w fix-tests --bg 'Fix failing API tests and report summary'",
     "verify": "Monitor with claude agents and claude logs <id> without touching the active interactive context.",
@@ -4666,20 +4660,20 @@
     "evidence_tier": "VERIFIED",
     "sources": [
       {
-        "url": "https://code.claude.com/docs/en/headless",
-        "title": "Run Claude Code programmatically",
+        "url": "https://code.claude.com/docs/en/agent-view",
+        "title": "Claude Code agent view",
         "accessed": "2026-12-27",
         "tier": "A"
       },
       {
-        "url": "https://code.claude.com/docs/en/costs",
-        "title": "Manage costs effectively",
+        "url": "https://code.claude.com/docs/en/worktrees",
+        "title": "Claude Code worktrees",
         "accessed": "2026-12-27",
         "tier": "A"
       },
       {
-        "url": "https://code.claude.com/docs/en/prompt-caching",
-        "title": "Prompt caching in Claude Code",
+        "url": "https://code.claude.com/docs/en/cli-reference",
+        "title": "Claude Code CLI reference",
         "accessed": "2026-12-27",
         "tier": "A"
       }
@@ -4692,8 +4686,8 @@
     "mechanism_cs": "claude -w <name> --bg vytvoří izolovaný git worktree a session na pozadí, kterou spravuješ přes claude attach, logs, stop a rm.",
     "how_to_cs": [
       "Hlavní interaktivní vlákno drž u jednoho cíle.",
-      "Paralelní nezávislé úlohy spouštěj přes -w <branch> --bg.",
-      "Dokončené sessions ukliď příkazem claude rm <id> a zastaralé projekty zkontroluj přes claude purge."
+      "Paralelní nezávislé úlohy spouštěj přes -w <name> --bg.",
+      "Dokončené sessions ukliď příkazem claude rm <id>. claude purge maže přepisy a historii projektu, takže ho použij jen k tomu a nejdřív si výsledek zobraz přes --dry-run."
     ],
     "verify_cs": "Sleduj je přes claude agents a claude logs <id>, aniž bys sahal na kontext aktivní interaktivní session.",
     "tradeoffs_cs": [
@@ -4840,6 +4834,12 @@
         "tier": "A"
       },
       {
+        "url": "https://learn.chatgpt.com/docs/config-file/config-advanced",
+        "title": "Codex advanced configuration",
+        "accessed": "2026-12-27",
+        "tier": "A"
+      },
+      {
         "url": "https://learn.chatgpt.com/docs/pricing",
         "title": "Codex pricing",
         "accessed": "2026-12-27",
@@ -4869,17 +4869,17 @@
     "category": "workflow",
     "title_en": "Use --ephemeral and --ignore-user-config for clean scripts",
     "title_cs": "Pro čisté skripty použij --ephemeral a --ignore-user-config",
-    "one_liner_en": "Run one-off codex exec automation without saving rollout history or inheriting bloated personal config and rules.",
-    "one_liner_cs": "Jednorázové skripty přes codex exec spouštěj bez ukládání historie a bez balastu z osobní konfigurace.",
-    "problem": "Global ~/.codex/config.toml MCP servers and rules quietly inflate headless jobs that should be deterministic and lean.",
-    "mechanism": "--ephemeral skips disk session persistence; --ignore-user-config and --ignore-rules keep personal config and rules out, so the run follows its command line flags.",
+    "one_liner_en": "Run one-off codex exec automation without saving rollout history or loading your personal config.toml.",
+    "one_liner_cs": "Jednorázové skripty přes codex exec spouštěj bez ukládání historie a bez načítání osobního config.toml.",
+    "problem": "MCP servers from the global ~/.codex/config.toml quietly inflate headless jobs that should be lean and predictable.",
+    "mechanism": "--ephemeral skips disk session persistence. --ignore-user-config skips only $CODEX_HOME/config.toml, and --ignore-rules skips user and project execpolicy .rules files. Project .codex/config.toml, system or cloud config and AGENTS.md still apply.",
     "how_to": [
       "Add --ephemeral to CI and one-shot shell pipelines.",
       "Add --ignore-user-config when personal MCP servers are not needed.",
       "Pass explicit -m, -s read-only and, on 0.180+, --effort."
     ],
-    "copy_paste": "codex exec --ephemeral --ignore-user-config -s read-only --effort low --json 'Check package scripts'",
-    "verify": "Verify no new session rollout file is written and only explicit flags apply.",
+    "copy_paste": "codex exec --ephemeral --ignore-user-config -m gpt-6-luna -s read-only --effort low --json 'Check package scripts'",
+    "verify": "Verify no new session rollout file is written, and remember that project config and AGENTS.md still apply.",
     "origin": "new",
     "anti_pattern": null,
     "measurement_id": null,
@@ -4918,6 +4918,12 @@
         "tier": "A"
       },
       {
+        "url": "https://learn.chatgpt.com/docs/config-file/config-basic",
+        "title": "Codex basic configuration",
+        "accessed": "2026-12-27",
+        "tier": "A"
+      },
+      {
         "url": "https://learn.chatgpt.com/docs/config-file/config-reference",
         "title": "Codex configuration reference",
         "accessed": "2026-12-27",
@@ -4936,14 +4942,14 @@
       "ci"
     ],
     "aliases": [],
-    "problem_cs": "MCP servery a pravidla z globálního ~/.codex/config.toml potichu nafukují headless úlohy, které mají být deterministické a štíhlé.",
-    "mechanism_cs": "--ephemeral vynechá ukládání session na disk; --ignore-user-config a --ignore-rules nepustí osobní konfiguraci a pravidla dovnitř, takže se běh řídí přepínači na příkazové řádce.",
+    "problem_cs": "MCP servery z globálního ~/.codex/config.toml potichu nafukují headless úlohy, které mají být štíhlé a předvídatelné.",
+    "mechanism_cs": "--ephemeral vynechá ukládání session na disk. --ignore-user-config přeskočí jen $CODEX_HOME/config.toml a --ignore-rules uživatelské i projektové soubory .rules pro execpolicy. Projektový .codex/config.toml, systémová nebo cloudová konfigurace a AGENTS.md platí dál.",
     "how_to_cs": [
       "Do CI a jednorázových shellových pipeline přidej --ephemeral.",
       "Když nepotřebuješ osobní MCP servery, přidej --ignore-user-config.",
       "Předávej výslovně -m, -s read-only a od 0.180+ i --effort."
     ],
-    "verify_cs": "Ověř, že se nezapsal žádný nový rollout soubor session a že platí jen výslovné přepínače.",
+    "verify_cs": "Ověř, že se nezapsal žádný nový rollout soubor session, a počítej s tím, že projektová konfigurace a AGENTS.md platí dál.",
     "tradeoffs_cs": [
       "Běh s --ephemeral později nelze obnovit.",
       "Přihlášení se pořád čte z CODEX_HOME."
@@ -4962,7 +4968,7 @@
     "how_to": [
       "Launch parallel tasks with codex --worktree.",
       "Run codex review on dirty trees instead of pasting git diff into chat.",
-      "Use --output-schema and -o result.json for machine-checkable automation."
+      "Use codex exec with --output-schema and -o result.json for machine-checkable automation."
     ],
     "copy_paste": "codex review --uncommitted\ncodex exec --output-schema schema.json -o result.json 'Audit diff'",
     "verify": "Confirm result.json matches schema and main session context remained untouched.",
@@ -5003,6 +5009,12 @@
         "tier": "A"
       },
       {
+        "url": "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/utils/cli/src/shared_options.rs",
+        "title": "Codex source: shared CLI options (rust-v0.180.0)",
+        "accessed": "2026-12-27",
+        "tier": "A"
+      },
+      {
         "url": "https://learn.chatgpt.com/docs/code-review",
         "title": "Codex code review",
         "accessed": "2026-12-27",
@@ -5030,7 +5042,7 @@
     "how_to_cs": [
       "Paralelní úlohy spouštěj přes codex --worktree.",
       "U rozpracovaných změn spouštěj codex review, místo abys vkládal git diff do chatu.",
-      "Pro strojově kontrolovatelnou automatizaci použij --output-schema a -o result.json."
+      "Pro strojově kontrolovatelnou automatizaci použij codex exec s --output-schema a -o result.json."
     ],
     "verify_cs": "Potvrď, že result.json odpovídá schématu a kontext hlavní session zůstal nedotčený.",
     "tradeoffs_cs": [
@@ -5043,17 +5055,17 @@
     "category": "cache-economics",
     "title_en": "Separate speed from savings on service_tier and fast_mode",
     "title_cs": "Nezaměňuj rychlost za úsporu u service_tier a fast_mode",
-    "one_liner_en": "Fast mode trades higher credit or token cost for latency; the standard tier keeps unit cost lower when wall time is not critical.",
-    "one_liner_cs": "Rychlé tiery vyměňují vyšší cenu či čerpání kreditů za latenci; běžný tier drží jednotkovou cenu níž.",
-    "problem": "Enabling fast_mode or service_tier = \"fast\" globally makes everyday vibe-coding burn plan capacity faster.",
-    "mechanism": "service_tier and [features] fast_mode alter backend routing priority and billing/credit burn rate.",
+    "one_liner_en": "Fast mode spends more credits or plan usage in exchange for speed; Standard is the default and the cheaper choice when wall time is not critical.",
+    "one_liner_cs": "Fast mode bere za rychlost víc kreditů či limitu tarifu; Standard je výchozí a levnější volba, když na čase nezáleží.",
+    "problem": "Leaving the fast tier selected, with service_tier = \"fast\" or /fast, makes everyday work burn plan capacity faster.",
+    "mechanism": "service_tier or the /fast command selects the speed tier, and the CLI saves the choice. [features] fast_mode only enables the Fast controls (on by default) and does not select a tier. The higher rates apply to ChatGPT sign-in; on ChatGPT Business, Fast uses the Standard rate through 31 December 2026.",
     "how_to": [
-      "Keep fast_mode off in default profiles.",
-      "Use a dedicated fast-tier profile only for time-critical interactive debugging.",
-      "Leave batch and background jobs on the standard tier, where latency is secondary."
+      "Keep the default Standard tier for everyday work.",
+      "Use /fast only for time-critical interactive debugging, then repeat it to return to Standard.",
+      "Check that no config or profile sets service_tier = \"fast\" for batch and background jobs."
     ],
-    "copy_paste": "# ~/.codex/config.toml\n[features]\nfast_mode = false",
-    "verify": "Compare /status credit burn before and after disabling fast_mode on comparable tasks.",
+    "copy_paste": "# in a session: select Fast, repeat to return to Standard\n/fast\n\n# or remove the Fast controls, ~/.codex/config.toml\n[features]\nfast_mode = false",
+    "verify": "Compare /status credit use of comparable tasks on Standard and Fast.",
     "origin": "new",
     "anti_pattern": null,
     "measurement_id": null,
@@ -5085,6 +5097,12 @@
     "evidence_tier": "VERIFIED",
     "sources": [
       {
+        "url": "https://learn.chatgpt.com/docs/agent-configuration/speed",
+        "title": "Codex speed modes",
+        "accessed": "2026-12-27",
+        "tier": "A"
+      },
+      {
         "url": "https://learn.chatgpt.com/docs/pricing",
         "title": "Codex pricing",
         "accessed": "2026-12-27",
@@ -5101,14 +5119,14 @@
     "impact": "medium",
     "situations": [],
     "aliases": [],
-    "problem_cs": "Globálně zapnuté fast_mode nebo service_tier = \"fast\" způsobí, že běžné vibe coding pálí kapacitu tarifu rychleji.",
-    "mechanism_cs": "service_tier a [features] fast_mode mění prioritu směrování na backendu i rychlost, jakou ubývá účtovaná částka nebo kredity.",
+    "problem_cs": "Když necháš vybranou rychlou úroveň (service_tier = \"fast\" nebo /fast), běžná práce pálí kapacitu tarifu rychleji.",
+    "mechanism_cs": "Úroveň rychlosti vybírá service_tier nebo příkaz /fast a CLI si volbu uloží. [features] fast_mode jen zapíná ovládání Fast (ve výchozím stavu zapnuté) a žádnou úroveň nevybírá. Vyšší sazby platí při přihlášení přes ChatGPT; v ChatGPT Business se Fast do 31. prosince 2026 účtuje standardní sazbou.",
     "how_to_cs": [
-      "Ve výchozích profilech nech fast_mode vypnutý.",
-      "Vyhrazený profil s rychlou úrovní používej jen pro časově kritické interaktivní ladění.",
-      "Dávkové úlohy a úlohy na pozadí nech na standardní úrovni, kde je odezva druhořadá."
+      "Pro běžnou práci nech výchozí úroveň Standard.",
+      "/fast používej jen pro časově kritické interaktivní ladění a potom ho zadej znovu, čímž se vrátíš na Standard.",
+      "Zkontroluj, že žádná konfigurace ani profil nenastavuje service_tier = \"fast\" pro dávkové úlohy a úlohy na pozadí."
     ],
-    "verify_cs": "Na srovnatelných úlohách porovnej v /status úbytek kreditů před vypnutím fast_mode a po něm.",
+    "verify_cs": "Na srovnatelných úlohách porovnej v /status spotřebu kreditů na úrovni Standard a Fast.",
     "tradeoffs_cs": [
       "Standardní úroveň odpovídá pomaleji než fast mode."
     ]
@@ -5119,17 +5137,17 @@
     "category": "model-routing",
     "title_en": "Route by model tier and use one-shot /model prompts",
     "title_cs": "Směruj úkoly podle modelového tieru a jednorázového /model",
-    "one_liner_en": "Run agy models to inspect plan tiers and use /model <model> <prompt> for one-off queries without switching your session default.",
+    "one_liner_en": "Run agy models to list the models your account can use and use /model <model> <prompt> for one-off queries without switching your session default.",
     "one_liner_cs": "Přes agy models zkontroluj dostupné modely a pro jednorázový dotaz použij /model <model> <prompt> bez přepnutí výchozího modelu.",
-    "problem": "Running every lookup, commit message, or file summary on a heavy Pro/frontier model burns 5-hour or weekly quota unnecessarily.",
+    "problem": "Running every lookup, commit message, or file summary on a heavy frontier model burns 5-hour or weekly quota unnecessarily.",
     "mechanism": "Antigravity CLI supports --model at launch and /model <model> <prompt> inside a session for single-turn routing.",
     "how_to": [
       "Inspect allowed models with agy models.",
-      "Start routine sessions on a Flash/lighter tier and escalate only for complex diagnosis.",
+      "Start routine sessions on a lighter model, such as Gemini Helium or Gemini Hydrogen, and escalate only for complex diagnosis.",
       "Use /model <stronger-model> <prompt> for a single hard architectural question without changing the whole session."
     ],
-    "copy_paste": "agy models\n# Inside session:\n/model <flash-model-from-agy-models> \"Summarize changed files in src/\"",
-    "verify": "Run /usage before and after routine Flash work versus Pro work to compare quota drain.",
+    "copy_paste": "agy models\n# Inside session:\n/model <lighter-model-from-agy-models> \"Summarize changed files in src/\"",
+    "verify": "Run /usage before and after routine work on a lighter and a stronger model to compare quota drain.",
     "origin": "new",
     "anti_pattern": null,
     "measurement_id": null,
@@ -5184,14 +5202,14 @@
     "impact": "medium",
     "situations": [],
     "aliases": [],
-    "problem_cs": "Když pouštíš každé vyhledávání, commit message nebo shrnutí souboru na těžkém modelu Pro nebo špičkovém modelu, zbytečně spaluješ pětihodinovou nebo týdenní kvótu.",
+    "problem_cs": "Když pouštíš každé vyhledávání, commit message nebo shrnutí souboru na těžkém špičkovém modelu, zbytečně spaluješ pětihodinovou nebo týdenní kvótu.",
     "mechanism_cs": "Antigravity CLI podporuje --model při spuštění a /model <model> <prompt> uvnitř session pro směrování jediného tahu.",
     "how_to_cs": [
       "Povolené modely si zobraz přes agy models.",
-      "Rutinní sessions začínej na Flash nebo lehčí úrovni a výš přecházej jen na složitou diagnostiku.",
+      "Rutinní sessions začínej na lehčím modelu, například Gemini Helium nebo Gemini Hydrogen, a výš přecházej jen na složitou diagnostiku.",
       "Na jednu těžkou otázku k architektuře použij /model <stronger-model> <prompt>, aniž bys měnil celou session."
     ],
-    "verify_cs": "Spusť /usage před rutinní prací na Flash a po ní a totéž u Pro a porovnej úbytek kvóty.",
+    "verify_cs": "Spusť /usage před rutinní prací na lehčím modelu a po ní, totéž u silnějšího, a porovnej úbytek kvóty.",
     "tradeoffs_cs": [
       "Lehčí modely mohou přehlédnout nenápadné chyby napříč soubory.",
       "Identifikátory modelů závisí na tarifu tvého účtu Google nebo na providerovi BYOK."
@@ -5203,14 +5221,14 @@
     "category": "reasoning-budget",
     "title_en": "Scale --effort to task complexity in agy",
     "title_cs": "Nastav --effort v agy podle složitosti úkolu",
-    "one_liner_en": "Use --effort low|medium|high|xhigh|max at launch or /effort in session so mechanical edits do not burn deep thinking budgets.",
-    "one_liner_cs": "Použij --effort low|medium|high|xhigh|max při startu nebo /effort v session, aby mechanické úpravy nepálily hluboký thinking budget.",
+    "one_liner_en": "Use --effort at launch for one-off work so mechanical edits do not burn deep thinking budgets; /effort in a session saves the level as your default.",
+    "one_liner_cs": "Pro jednorázovou práci použij --effort při startu, aby mechanické úpravy nepálily hluboký thinking budget. /effort v session uloží úroveň jako výchozí.",
     "problem": "High or max reasoning on simple formatting, renames, or file lookups wastes thinking tokens and slows down vibe-coding.",
-    "mechanism": "--effort bounds the model's internal reasoning allocation per turn.",
+    "mechanism": "--effort sets the reasoning level for the current invocation only. /effort <level> also saves the level as the default for future sessions. The levels depend on the model (only some offer xhigh or max), and neither applies to Orchestrator.",
     "how_to": [
       "Launch deterministic edits with agy --effort low.",
-      "Reserve high, xhigh, or max for multi-file debugging and architecture.",
-      "Check /effort inside interactive sessions before a long planning pass."
+      "Reserve high, or xhigh and max where the model offers them, for multi-file debugging and architecture.",
+      "After using /effort, set the level back: the choice is saved."
     ],
     "copy_paste": "agy --effort low -i \"Format and add types to utils.ts\"",
     "verify": "Compare response latency and /usage quota drain between --effort low and --effort high on the same lookup.",
@@ -5255,6 +5273,12 @@
         "title": "Antigravity docs: Choose a model",
         "accessed": "2026-12-27",
         "tier": "A"
+      },
+      {
+        "url": "https://antigravity.google/docs/cli/commands/effort",
+        "title": "Antigravity docs: Effort command",
+        "accessed": "2026-12-27",
+        "tier": "A"
       }
     ],
     "contradictions": [],
@@ -5262,11 +5286,11 @@
     "situations": [],
     "aliases": [],
     "problem_cs": "Uvažování na úrovni high nebo max u jednoduchého formátování, přejmenování nebo vyhledání souboru plýtvá tokeny na přemýšlení a zpomaluje vibe coding.",
-    "mechanism_cs": "--effort omezuje, kolik vnitřního uvažování si model na tah přidělí.",
+    "mechanism_cs": "--effort nastaví úroveň uvažování jen pro aktuální spuštění. /effort <level> ji navíc uloží jako výchozí pro další sessions. Nabídka úrovní závisí na modelu (xhigh a max mají jen některé) a ani jedna volba se netýká režimu Orchestrator.",
     "how_to_cs": [
       "Deterministické úpravy spouštěj přes agy --effort low.",
-      "high, xhigh a max si nech na ladění napříč soubory a architekturu.",
-      "V interaktivní session zkontroluj /effort před dlouhým plánováním."
+      "high, případně xhigh a max tam, kde je model nabízí, si nech na ladění napříč soubory a architekturu.",
+      "Po použití /effort vrať úroveň zpátky: volba se ukládá."
     ],
     "verify_cs": "Na stejném vyhledávání porovnej odezvu a úbytek kvóty v /usage mezi --effort low a --effort high.",
     "tradeoffs_cs": [
@@ -5282,13 +5306,13 @@
     "one_liner_en": "/context shows the auto-compaction threshold; inspecting it and compacting at phase boundaries cuts bloat early.",
     "one_liner_cs": "/context ukazuje práh automatického kompaktování; včasná kontrola a /compact na konci fáze brání nafouknutí okna.",
     "problem": "Waiting for late background compaction drags megabytes of stale tool output through dozens of expensive turns.",
-    "mechanism": "/context shows message, rule, and MCP token shares; /compact [message] summarizes the conversation into a checkpoint and then continues with the message as the next request; the message is not a preservation filter.",
+    "mechanism": "/context shows message, rule, and MCP token shares; /compact [message] summarizes the conversation into a checkpoint and then answers the message with the compacted context; the message also guides what the summary emphasizes.",
     "how_to": [
       "Run /context whenever a session feels sluggish or after large file reads.",
-      "At a phase boundary write down modified paths, failing tests and next steps, then run /compact, optionally followed by the next request.",
+      "At a phase boundary write down modified paths, failing tests and next steps, then run /compact, optionally followed by what to keep and the next request.",
       "Lower the threshold with AGY_CLI_AUTO_COMPACT_OVERRIDE (e.g. 60%) if sessions routinely grow too large."
     ],
-    "copy_paste": "/context\n/compact Now fix the first failing test",
+    "copy_paste": "/context\n/compact Keep the failing test names. Now fix the first failing test",
     "verify": "Re-run /context right after /compact and confirm active token count dropped while constraints stayed intact.",
     "origin": "new",
     "anti_pattern": null,
@@ -5327,6 +5351,18 @@
         "tier": "A"
       },
       {
+        "url": "https://antigravity.google/docs/commands/compact",
+        "title": "Antigravity docs: Compact command",
+        "accessed": "2026-12-27",
+        "tier": "A"
+      },
+      {
+        "url": "https://github.com/google-antigravity/antigravity-cli/blob/main/CHANGELOG.md",
+        "title": "antigravity-cli CHANGELOG",
+        "accessed": "2026-12-27",
+        "tier": "A"
+      },
+      {
         "url": "https://antigravity.google/docs/cli/conversations",
         "title": "Antigravity docs: Managing conversations",
         "accessed": "2026-12-27",
@@ -5344,10 +5380,10 @@
     "situations": [],
     "aliases": [],
     "problem_cs": "Když čekáš na pozdní kompakci na pozadí, táhneš megabajty zastaralého výstupu nástrojů desítkami drahých tahů.",
-    "mechanism_cs": "/context ukazuje podíly tokenů za zprávy, pravidla a MCP; /compact [message] shrne konverzaci do kontrolního bodu a potom pokračuje se zprávou jako s dalším požadavkem; zpráva není filtr toho, co se zachová.",
+    "mechanism_cs": "/context ukazuje podíly tokenů za zprávy, pravidla a MCP; /compact [message] shrne konverzaci do kontrolního bodu a potom na zprávu odpoví už se zkompaktovaným kontextem; zpráva zároveň určuje, co má souhrn zdůraznit.",
     "how_to_cs": [
       "Spusť /context, kdykoli session působí zpomaleně nebo po přečtení velkých souborů.",
-      "Na hranici fází si zapiš upravené cesty, padající testy a další kroky a pak spusť /compact, případně rovnou s dalším požadavkem.",
+      "Na hranici fází si zapiš upravené cesty, padající testy a další kroky a pak spusť /compact, případně s tím, co zachovat, a s dalším požadavkem.",
       "Když sessions pravidelně narůstají příliš, sniž práh přes AGY_CLI_AUTO_COMPACT_OVERRIDE (např. 60%)."
     ],
     "verify_cs": "Hned po /compact spusť znovu /context a potvrď, že počet aktivních tokenů klesl a omezení zůstala zachovaná.",
@@ -5361,16 +5397,16 @@
     "category": "context-hygiene",
     "title_en": "Cut failed detours with Esc, /rewind, and /fork",
     "title_cs": "Slepé uličky utni přes Esc, /rewind a /fork",
-    "one_liner_en": "Stop runaway loops early with Esc, roll back failed branches with /rewind, or isolate risky experiments with /fork.",
-    "one_liner_cs": "Zastav zacyklení včas přes Esc, slepou větev vrať přes /rewind a riskantní experiment odděl pomocí /fork.",
+    "one_liner_en": "Stop runaway loops early with Esc and roll back failed branches with /rewind, which also reverts file changes; /fork copies only the conversation, not your files.",
+    "one_liner_cs": "Zastav zacyklení včas přes Esc a slepou větev vrať přes /rewind, který vrátí i změny v souborech. /fork kopíruje jen konverzaci, ne soubory.",
     "problem": "Letting an agent keep debugging down a wrong path or summarizing failed attempts wastes both quota and future context accuracy.",
-    "mechanism": "/rewind restores an earlier turn state; /fork clones the thread so experimental attempts never pollute the main line.",
+    "mechanism": "/rewind rolls the conversation back and, in the CLI, also undoes file changes made after that point. Esc twice on an empty prompt can rewind the conversation and leave the files. /fork clones the conversation thread, not your Git checkout.",
     "how_to": [
       "Press Esc immediately when agy starts scanning irrelevant directories.",
-      "Use /rewind instead of /compact after a failed approach.",
-      "Use /fork before trying a speculative refactor."
+      "After a failed approach use /rewind instead of /compact; first commit or copy any edits you want to keep.",
+      "Before a speculative refactor create a Git branch or worktree; /fork alone does not isolate files."
     ],
-    "copy_paste": "/rewind\n# Or branch an alternative:\n/fork",
+    "copy_paste": "# commit or copy the edits you want to keep first\n/rewind\n# Or branch the conversation (the files stay shared):\n/fork",
     "verify": "Inspect /context after /rewind to confirm abandoned tool traces are gone.",
     "origin": "new",
     "anti_pattern": null,
@@ -5396,9 +5432,10 @@
       "quality_gate_cs": "neuplatňuje se"
     },
     "tradeoffs": [
+      "/rewind reverts file edits made after the chosen message.",
       "Any useful finding from a rewound branch must be saved to a note before rewinding."
     ],
-    "risk": "low",
+    "risk": "medium",
     "effort_minutes": 5,
     "evidence_tier": "VERIFIED",
     "sources": [
@@ -5426,14 +5463,15 @@
     "situations": [],
     "aliases": [],
     "problem_cs": "Nechat agenta dál ladit špatnou cestou nebo shrnovat neúspěšné pokusy plýtvá kvótou i přesností budoucího kontextu.",
-    "mechanism_cs": "/rewind obnoví stav dřívějšího tahu; /fork naklonuje vlákno, takže pokusy nanečisto nikdy nezanesou hlavní linii.",
+    "mechanism_cs": "/rewind vrátí konverzaci zpět a v CLI zruší i změny souborů provedené po tom bodě. Dvojí Esc v prázdném promptu umí vrátit jen konverzaci a soubory nechat. /fork naklonuje vlákno konverzace, ne tvůj checkout v Gitu.",
     "how_to_cs": [
       "Stiskni Esc hned, jak agy začne prohledávat nepodstatné adresáře.",
-      "Po neúspěšném přístupu použij /rewind místo /compact.",
-      "Než zkusíš spekulativní refaktoring, použij /fork."
+      "Po neúspěšném přístupu použij /rewind místo /compact; úpravy, které chceš zachovat, nejdřív commitni nebo zkopíruj.",
+      "Než zkusíš spekulativní refaktoring, založ větev nebo worktree v Gitu; samotný /fork soubory neoddělí."
     ],
     "verify_cs": "Po /rewind zkontroluj /context a potvrď, že stopy po opuštěných voláních nástrojů zmizely.",
     "tradeoffs_cs": [
+      "/rewind vrátí úpravy souborů provedené po vybrané zprávě.",
       "Každé užitečné zjištění z vrácené větve musíš před rewind uložit do poznámky."
     ]
   },
@@ -5443,7 +5481,7 @@
     "category": "instruction-layer",
     "title_en": "Respect the 24,000-byte rule cap and move procedures to skills",
     "title_cs": "Hlídej limit 24 000 bajtů na pravidla a postupy přesuň do skills",
-    "one_liner_en": "Always-on rules share a 20,000-token defaultRulesBudget (24,000 bytes per file); move runbooks into progressive-disclosure .agents/skills/.",
+    "one_liner_en": "Always-on rules share a 20,000-token rules budget (24,000 bytes per file); move runbooks into progressive-disclosure .agents/skills/.",
     "one_liner_cs": "Trvalá pravidla sdílejí rozpočet 20 000 tokenů (24 000 bajtů na soubor); postupy přesuň do .agents/skills/, které se načítají až při použití.",
     "problem": "Giant AGENTS.md or GEMINI.md files get truncated or demoted to path pointers while still eating startup budget.",
     "mechanism": "Skills in .agents/skills/<name>/SKILL.md (and shared ~/.agents/skills/ since 1.5.16) inject only name and description until activated.",
@@ -5525,17 +5563,17 @@
     "category": "tool-layer",
     "title_en": "Disable unused MCP servers and offload checks to hooks.json",
     "title_cs": "Vypni nevyužité MCP servery a kontroly přesuň do hooks.json",
-    "one_liner_en": "Disable unused servers with agy mcp disable and run deterministic lint/output filters via .agents/hooks.json instead of agent turns.",
-    "one_liner_cs": "Odpoj nepotřebné MCP servery přes agy mcp disable a deterministické kontroly přesuň do .agents/hooks.json místo dalších kol agenta.",
-    "problem": "Every active MCP schema eats customization budget, and asking the LLM to run repetitive lint checks burns agent turns.",
-    "mechanism": "agy mcp disable silences unused servers; PostToolUse and PreToolUse handlers in .agents/hooks.json run shell scripts deterministically.",
+    "one_liner_en": "Disable unused servers with agy mcp disable (a global setting) and run deterministic lint/output filters via .agents/hooks.json instead of agent turns.",
+    "one_liner_cs": "Nepotřebné MCP servery vypni přes agy mcp disable (platí globálně) a deterministické kontroly přesuň do .agents/hooks.json místo dalších kol agenta.",
+    "problem": "Unused MCP servers add their tools to every session, and asking the LLM to run repetitive lint checks burns agent turns.",
+    "mechanism": "agy mcp disable turns a server off in the global ~/.gemini/config/mcp_config.json, so in every project. MCP tools load lazily by default: the prompt lists their names, not full schemas, unless a tool is eager. PostToolUse and PreToolUse handlers in .agents/hooks.json run shell scripts deterministically, and a failing hook is ignored.",
     "how_to": [
-      "List configured servers with agy mcp list and disable servers unused in this repo.",
-      "Put fast linters, formatters, or command guards in .agents/hooks.json.",
+      "List configured servers with agy mcp list and disable those you do not need; it applies to all projects, so re-enable with agy mcp enable. Keep repo-only servers in .agents/mcp_config.json.",
+      "Put fast linters, formatters, or command guards in .agents/hooks.json. A guard must exit 0 and print a deny decision; a crash or timeout does not block.",
       "Keep hook timeouts short (e.g., 10s) so tool loops stay responsive."
     ],
-    "copy_paste": "agy mcp list\nagy mcp disable <unused-server>",
-    "verify": "Check /context to confirm removed MCP tool schemas disappeared and verify hooks run in PostToolUse.",
+    "copy_paste": "agy mcp list\nagy mcp disable <unused-server>\n# disable is global; turn it back on with:\nagy mcp enable <unused-server>",
+    "verify": "Check /mcp to confirm the server is disabled and verify hooks run in PostToolUse.",
     "origin": "new",
     "anti_pattern": null,
     "measurement_id": null,
@@ -5562,7 +5600,7 @@
     "tradeoffs": [
       "Hooks execute local shell scripts automatically; review .agents/hooks.json in cloned repos first."
     ],
-    "risk": "low",
+    "risk": "medium",
     "effort_minutes": 5,
     "evidence_tier": "VERIFIED",
     "sources": [
@@ -5589,14 +5627,14 @@
     "impact": "medium",
     "situations": [],
     "aliases": [],
-    "problem_cs": "Každé aktivní schéma MCP ukrajuje z rozpočtu na úpravy a žádat LLM o opakované kontroly lintem spaluje tahy agenta.",
-    "mechanism_cs": "agy mcp disable utiší nepoužívané servery; obsluhy PostToolUse a PreToolUse v .agents/hooks.json spouštějí shellové skripty deterministicky.",
+    "problem_cs": "Nepoužívané MCP servery přidávají své nástroje do každé session a žádat LLM o opakované kontroly lintem spaluje tahy agenta.",
+    "mechanism_cs": "agy mcp disable vypne server v globálním ~/.gemini/config/mcp_config.json, tedy ve všech projektech. Nástroje MCP se ve výchozím stavu načítají líně: v promptu jsou jen jejich názvy, ne celá schémata, pokud nástroj není eager. Obsluhy PostToolUse a PreToolUse v .agents/hooks.json spouštějí shellové skripty deterministicky a selhaný hook se ignoruje.",
     "how_to_cs": [
-      "Vypiš nakonfigurované servery přes agy mcp list a vypni ty, které v tomto repozitáři nepoužíváš.",
-      "Rychlé lintery, formátovače nebo ochranu příkazů dej do .agents/hooks.json.",
+      "Vypiš nakonfigurované servery přes agy mcp list a vypni ty, které nepotřebuješ; platí to pro všechny projekty, takže je znovu zapneš přes agy mcp enable. Servery jen pro jeden repozitář drž v .agents/mcp_config.json.",
+      "Rychlé lintery, formátovače nebo ochranu příkazů dej do .agents/hooks.json. Ochrana musí skončit s kódem 0 a vypsat rozhodnutí deny; pád ani timeout nic nezablokuje.",
       "Timeouty hooků drž krátké (např. 10s), aby smyčky s nástroji zůstaly svižné."
     ],
-    "verify_cs": "V /context potvrď, že schémata odstraněných MCP nástrojů zmizela, a ověř, že hooky běží v PostToolUse.",
+    "verify_cs": "Ve /mcp potvrď, že je server vypnutý, a ověř, že hooky běží v PostToolUse.",
     "tradeoffs_cs": [
       "Hooky spouštějí lokální shellové skripty automaticky; v naklonovaných repozitářích nejdřív zkontroluj .agents/hooks.json."
     ]
@@ -5612,7 +5650,7 @@
     "problem": "Default inherit subagents and unbounded /swarm teams burn 5-hour quotas fast on multi-file sweeps.",
     "mechanism": "Subagents (.agents/agents/*.md) take a model tier: inherit, flash or pro; Antigravity notes a swarm can use far more quota than a single agent.",
     "how_to": [
-      "Use model: flash in the agent definition for read-only codebase sweeps and fan-outs.",
+      "Use model: flash in the agent definition for read-only codebase sweeps and fan-outs; list the allowed tools under tools if read-only must be enforced.",
       "Require compact structured outputs (schema or max bullets) instead of transcripts.",
       "Reserve /swarm for truly parallel edits in share or branch workspaces."
     ],
@@ -5643,7 +5681,8 @@
     },
     "tradeoffs": [
       "A flash tier can miss subtle semantics on unfamiliar codebases.",
-      "A swarm multiplies quota use even when each worker is cheap."
+      "A swarm multiplies quota use even when each worker is cheap.",
+      "Swarm workers run on the conversation model unless you ask otherwise, not on the subagent pin."
     ],
     "risk": "low",
     "effort_minutes": 5,
@@ -5675,14 +5714,15 @@
     "problem_cs": "Výchozí subagenti s inherit a neomezené týmy /swarm při průchodu mnoha soubory rychle spálí pětihodinové kvóty.",
     "mechanism_cs": "Subagenti (.agents/agents/*.md) mají úroveň modelu: inherit, flash nebo pro; Antigravity upozorňuje, že swarm může spotřebovat mnohem víc kvóty než jeden agent.",
     "how_to_cs": [
-      "Pro prohledávání kódu jen pro čtení a rozvětvené úlohy dej v definici agenta model: flash.",
+      "Pro prohledávání kódu jen pro čtení a rozvětvené úlohy dej v definici agenta model: flash; má-li být jen čtení vynucené, vyjmenuj povolené nástroje v tools.",
       "Vyžaduj kompaktní strukturované výstupy (schéma nebo maximální počet odrážek) místo přepisů průběhu.",
       "/swarm si nech na skutečně paralelní úpravy v pracovních prostorech share nebo branch."
     ],
     "verify_cs": "Porovnej /usage před a po prohledávání se subagenty na Flash a u běhu, kde dědí model nadřazené session.",
     "tradeoffs_cs": [
       "Úroveň flash může na neznámém kódu přehlédnout jemné významové souvislosti.",
-      "Swarm násobí spotřebu kvóty, i když je každý worker levný."
+      "Swarm násobí spotřebu kvóty, i když je každý worker levný.",
+      "Workery swarmu běží na modelu konverzace, pokud neřekneš jinak, ne na modelu připnutém u subagentů."
     ]
   },
   {
@@ -5691,16 +5731,16 @@
     "category": "measurement",
     "title_en": "Track /usage, /credits, and bound scripts with agy -p --print-timeout",
     "title_cs": "Sleduj /usage, /credits a skripty omez přes agy -p --print-timeout",
-    "one_liner_en": "Monitor 5-hour rolling quotas or AI credits via /usage and /credits, and cap non-interactive agy -p jobs with --print-timeout and --json-schema.",
+    "one_liner_en": "Monitor 5-hour and weekly quotas (weekly only on Free and Plus) or AI credits via /usage and /credits, and bound agy -p jobs with --print-timeout and --json-schema.",
     "one_liner_cs": "Kvóty a kredity hlídej přes /usage a /credits a skriptované běhy agy -p ohranič pomocí --print-timeout a --json-schema.",
     "problem": "Unbounded headless runs or unnoticed quota exhaustion interrupt work mid-task without structured output.",
     "mechanism": "agy -p supports --output-format json|stream-json, --json-schema, and --print-timeout; /usage and /credits report live remaining limits.",
     "how_to": [
       "Check /usage and /credits before launching heavy multi-agent sessions.",
-      "Use agy -p with --output-format json and --print-timeout for CI/scripts.",
+      "For CI/scripts put the prompt right after -p (it takes the next argument as the prompt), then --output-format json and --print-timeout.",
       "Separate personal Google Sign-In quotas from GEMINI_API_KEY / GCP billing in tests."
     ],
-    "copy_paste": "agy -p --output-format json --print-timeout 5m 'List modified files and test risk'",
+    "copy_paste": "agy -p 'List modified files and test risk' --output-format json --print-timeout 5m",
     "verify": "Verify JSON output validates against schema and exits cleanly within the timeout.",
     "origin": "new",
     "anti_pattern": null,
@@ -5745,6 +5785,18 @@
         "tier": "A"
       },
       {
+        "url": "https://github.com/google-antigravity/antigravity-cli/blob/main/CHANGELOG.md",
+        "title": "antigravity-cli CHANGELOG",
+        "accessed": "2026-12-27",
+        "tier": "A"
+      },
+      {
+        "url": "https://antigravity.google/docs/plans",
+        "title": "Antigravity docs: Plans",
+        "accessed": "2026-12-27",
+        "tier": "A"
+      },
+      {
         "url": "https://antigravity.google/pricing",
         "title": "Antigravity pricing",
         "accessed": "2026-12-27",
@@ -5759,7 +5811,7 @@
     "mechanism_cs": "agy -p podporuje --output-format json|stream-json, --json-schema a --print-timeout; /usage a /credits hlásí aktuální zbývající limity.",
     "how_to_cs": [
       "Před spuštěním těžkých sessions s více agenty zkontroluj /usage a /credits.",
-      "V CI a skriptech používej agy -p s --output-format json a --print-timeout.",
+      "V CI a skriptech dej prompt hned za -p (další argument bere jako prompt) a teprve potom --output-format json a --print-timeout.",
       "V testech odděluj kvóty osobního přihlášení přes Google od účtování GEMINI_API_KEY / GCP."
     ],
     "verify_cs": "Ověř, že JSON výstup odpovídá schématu a běh čistě skončí v rámci timeoutu.",
@@ -5776,14 +5828,14 @@
     "one_liner_en": "Point agy directly to target files with @path and resolve ambiguity in --mode plan or /grill-me before spending turns on edits.",
     "one_liner_cs": "Nasměruj agy rovnou na cílové soubory přes @cesta a nejasnosti vyřeš v --mode plan nebo /grill-me dřív, než začne přepisovat kód.",
     "problem": "Vague vibe-coding prompts force the agent to grep blindly across dozens of files and redo edits after misunderstandings.",
-    "mechanism": "@ mentions inject exact files/folders up front; --mode plan and /grill-me lock requirements before write tools run.",
+    "mechanism": "@ mentions give the agent the exact path, not the file contents, which it reads when needed. Plan mode presents a plan for your approval before writing code; /grill-me interviews you first and then continues with the task.",
     "how_to": [
-      "Type @ to attach exact target files or folders in your first prompt.",
+      "Type @ and pick the exact target files or folders from the list in your first prompt (a path you type yourself is plain text).",
       "Start ambiguous tasks with agy --mode plan or run /grill-me.",
       "Switch out of plan mode only after the plan matches intent."
     ],
     "copy_paste": "agy --mode plan -i \"@src/auth.ts Explain the session check and propose the smallest fix\"",
-    "verify": "Confirm the agent reads only the mentioned files before presenting a plan.",
+    "verify": "Confirm the plan names the intended files and no file is edited before you approve it.",
     "origin": "new",
     "anti_pattern": null,
     "measurement_id": null,
@@ -5815,6 +5867,24 @@
     "evidence_tier": "VERIFIED",
     "sources": [
       {
+        "url": "https://antigravity.google/docs/at-mentions",
+        "title": "Antigravity docs: At mentions",
+        "accessed": "2026-12-27",
+        "tier": "A"
+      },
+      {
+        "url": "https://antigravity.google/docs/cli/modes",
+        "title": "Antigravity docs: Choose an execution mode",
+        "accessed": "2026-12-27",
+        "tier": "A"
+      },
+      {
+        "url": "https://antigravity.google/docs/commands/grill-me",
+        "title": "Antigravity docs: Grill-me command",
+        "accessed": "2026-12-27",
+        "tier": "A"
+      },
+      {
         "url": "https://antigravity.google/docs/cli/best-practices",
         "title": "Antigravity docs: CLI best practices",
         "accessed": "2026-12-27",
@@ -5825,12 +5895,6 @@
         "title": "Antigravity docs: CLI commands",
         "accessed": "2026-12-27",
         "tier": "A"
-      },
-      {
-        "url": "https://antigravity.google/docs/cli/modes",
-        "title": "Antigravity docs: Choose an execution mode",
-        "accessed": "2026-12-27",
-        "tier": "A"
       }
     ],
     "contradictions": [],
@@ -5838,13 +5902,13 @@
     "situations": [],
     "aliases": [],
     "problem_cs": "Vágní prompty při vibe codingu nutí agenta naslepo grepovat desítky souborů a po nedorozumění předělávat úpravy.",
-    "mechanism_cs": "Zmínky přes @ vloží přesné soubory a složky hned na začátku; --mode plan a /grill-me zafixují požadavky dřív, než se spustí zapisovací nástroje.",
+    "mechanism_cs": "Zmínky přes @ předají agentovi přesnou cestu, ne obsah souboru; ten si přečte, až ho potřebuje. Plan mode předloží plán ke schválení dřív, než začne psát kód; /grill-me tě nejdřív vyzpovídá a potom v úloze pokračuje.",
     "how_to_cs": [
-      "V prvním promptu napiš @ a přilož přesné cílové soubory nebo složky.",
+      "V prvním promptu napiš @ a vyber přesné cílové soubory nebo složky ze seznamu (ručně napsaná cesta je jen text).",
       "Nejasné úlohy začínej přes agy --mode plan nebo spusť /grill-me.",
       "Z plan mode přepni, až když plán odpovídá záměru."
     ],
-    "verify_cs": "Potvrď, že agent před předložením plánu čte jen zmíněné soubory.",
+    "verify_cs": "Potvrď, že plán jmenuje zamýšlené soubory a před tvým schválením se žádný soubor neupraví.",
     "tradeoffs_cs": [
       "Plánovací tahy navíc znamenají u zřejmých jednořádkových oprav malou cenu předem."
     ]
@@ -5979,7 +6043,7 @@
     },
     "tradeoffs": [
       "Without idle compaction a long session resumes at full size.",
-      "Held cross-session messages wait until you read them.",
+      "Held cross-session messages are not delivered until crossSessionInbound becomes accept.",
       "Without check-ins a stalled goal waits for you."
     ],
     "risk": "low",
@@ -6009,6 +6073,12 @@
         "title": "Interactive mode",
         "accessed": "2026-12-27",
         "tier": "A"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/cross-session-messaging",
+        "title": "Claude Code cross-session messaging",
+        "accessed": "2026-12-27",
+        "tier": "A"
       }
     ],
     "contradictions": [],
@@ -6027,7 +6097,7 @@
     "verify_cs": "Nech session hodinu nečinnou a porovnej /usage před a po, s nastavením i bez něj.",
     "tradeoffs_cs": [
       "Bez kompakce při nečinnosti se dlouhá session obnoví v plné velikosti.",
-      "Zadržené zprávy z jiných sessions čekají, dokud si je nepřečteš.",
+      "Zadržené zprávy z jiných sessions se nedoručí, dokud nebude crossSessionInbound nastaveno na accept.",
       "Bez hlášení čeká zaseknutý cíl na tebe."
     ]
   },
@@ -6667,16 +6737,17 @@
     "id": "cc-tools-web-search-cap",
     "tool": "claude-code",
     "category": "tool-layer",
-    "title_en": "Set a smaller web search budget per session",
-    "title_cs": "Nastav menší rozpočet webového hledání na session",
+    "title_en": "Set a smaller web search limit",
+    "title_cs": "Nastav menší limit webového hledání",
     "one_liner_en": "CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION lowers the default cap of 200 searches, shared by the main conversation and its subagents.",
     "one_liner_cs": "CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION sníží výchozí strop 200 hledání, který sdílí hlavní konverzace i subagenti.",
     "problem": "A research fan-out can run dozens of searches whose results all land in context, far more than the answer needs.",
-    "mechanism": "Every WebSearch result is input tokens. At the cap, further searches do nothing and Claude is told to continue with what it has, say so in its answer, and ask you to raise the limit if it needs more. The variable accepts any positive whole number.",
+    "mechanism": "Every WebSearch result is input tokens. At the cap, further searches do nothing and Claude is told to continue with what it has, say so in its answer, and ask you to raise the limit if it needs more. It is not a fixed session budget: since v2.1.290 an interactive terminal session refills it at about 100 calls per hour, and with -p it applies per turn. The variable accepts any positive whole number.",
     "how_to": [
       "Pick a cap that fits your usual research, for example 20.",
       "Set it in the shell or in settings env.",
-      "Raise it for a single deep-research session instead of keeping 200 everywhere."
+      "Raise it for a single deep-research session instead of keeping 200 everywhere.",
+      "For no refill in an interactive session, set CLAUDE_CODE_WEB_SEARCH_REFILLS_PER_HOUR=0 (v2.1.290+)."
     ],
     "copy_paste": "export CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION=20\n// or ~/.claude/settings.json\n{ \"env\": { \"CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION\": \"20\" } }",
     "verify": "Ask for broad research with a cap of 3; Claude should stop searching and state that it hit the limit.",
@@ -6728,11 +6799,12 @@
     "situations": [],
     "aliases": [],
     "problem_cs": "Rozvětvená rešerše může spustit desítky vyhledávání, jejichž výsledky všechny skončí v kontextu, mnohem víc, než odpověď potřebuje.",
-    "mechanism_cs": "Každý výsledek WebSearch jsou vstupní tokeny. Po dosažení stropu další vyhledávání nic neudělají a Claude dostane pokyn pokračovat s tím, co má, uvést to v odpovědi a požádat tě o zvýšení limitu, pokud potřebuje víc. Proměnná přijímá libovolné kladné celé číslo.",
+    "mechanism_cs": "Každý výsledek WebSearch jsou vstupní tokeny. Po dosažení stropu další vyhledávání nic neudělají a Claude dostane pokyn pokračovat s tím, co má, uvést to v odpovědi a požádat tě o zvýšení limitu, pokud potřebuje víc. Není to pevný rozpočet na session: od v2.1.290 se v interaktivním terminálu doplňuje asi o 100 volání za hodinu a s -p platí pro každý tah zvlášť. Proměnná přijímá libovolné kladné celé číslo.",
     "how_to_cs": [
       "Zvol strop, který odpovídá tvé běžné rešerši, například 20.",
       "Nastav ho v shellu nebo v env v nastavení.",
-      "Raději ho zvyš pro jednu session s hlubokou rešerší, než abys všude držel 200."
+      "Raději ho zvyš pro jednu session s hlubokou rešerší, než abys všude držel 200.",
+      "Když v interaktivní session nechceš doplňování, nastav CLAUDE_CODE_WEB_SEARCH_REFILLS_PER_HOUR=0 (v2.1.290+)."
     ],
     "verify_cs": "Požádej o širokou rešerši se stropem 3; Claude by měl přestat vyhledávat a uvést, že narazil na limit.",
     "tradeoffs_cs": [
@@ -6826,9 +6898,9 @@
     "one_liner_en": "A top-level config key overrides the per-model truncation policy for tool outputs; the shipped catalog uses 10,000 tokens.",
     "one_liner_cs": "Klíč v config.toml přepíše výchozí ořezávání výstupů nástrojů daného modelu. Dodávaný katalog používá 10 000 tokenů.",
     "problem": "Large shell, grep, or test outputs enter the context manager at up to the model's default budget and are re-sent on every later turn.",
-    "mechanism": "tool_output_token_limit is the token budget applied when tool and function outputs are stored in the context manager. When set, it replaces the model's truncation_policy. codex debug models shows the shipped default (tokens, limit 10000 for current models).",
+    "mechanism": "tool_output_token_limit is the token budget applied when tool and function outputs are stored in the context manager. When set, it replaces the model's truncation_policy. codex debug models --bundled shows the shipped default (tokens, limit 10000 for current models).",
     "how_to": [
-      "Check the current default with codex debug models.",
+      "Check the current default with codex debug models --bundled.",
       "Redirect long command output to a log file and read only the failing lines.",
       "Set a lower value globally or in a profile, for example 4000.",
       "Keep a higher profile for log-heavy debugging."
@@ -6887,9 +6959,9 @@
       "codex-tools-output-limit-and-web"
     ],
     "problem_cs": "Velké výstupy shellu, grepu nebo testů jdou do správce kontextu až do výše výchozího limitu modelu a znovu se posílají v každém dalším tahu.",
-    "mechanism_cs": "tool_output_token_limit je tokenový rozpočet, který se uplatní, když se výstupy nástrojů a funkcí ukládají do správce kontextu. Pokud je nastavený, nahrazuje truncation_policy modelu. Dodávanou výchozí hodnotu ukáže codex debug models (tokens, limit 10000 u současných modelů).",
+    "mechanism_cs": "tool_output_token_limit je tokenový rozpočet, který se uplatní, když se výstupy nástrojů a funkcí ukládají do správce kontextu. Pokud je nastavený, nahrazuje truncation_policy modelu. Dodávanou výchozí hodnotu ukáže codex debug models --bundled (tokens, limit 10000 u současných modelů).",
     "how_to_cs": [
-      "Aktuální výchozí hodnotu zkontroluj přes codex debug models.",
+      "Aktuální výchozí hodnotu zkontroluj přes codex debug models --bundled.",
       "Dlouhý výstup příkazů přesměruj do logu a čti jen řádky s chybami.",
       "Globálně nebo v profilu nastav nižší hodnotu, například 4000.",
       "Pro ladění s velkými logy si nech profil s vyšší hodnotou."
@@ -7079,7 +7151,7 @@
       "Check codex features list after each upgrade.",
       "When it becomes stable, set the limit from measured usage."
     ],
-    "copy_paste": "codex features list | grep rollout_budget\n# when available:\n# [features.rollout_budget]\n# limit_tokens = 300000\n# reminder_at_remaining_tokens = [50000]",
+    "copy_paste": "codex features list | grep rollout_budget\n# when available:\n# [features.rollout_budget]\n# enabled = true\n# limit_tokens = 300000\n# reminder_at_remaining_tokens = [50000]",
     "verify": "After an upgrade, confirm the feature is stable before enabling it, then check that reminders fire before the stop.",
     "origin": "new",
     "anti_pattern": null,
@@ -7144,19 +7216,19 @@
     "id": "codex-measure-debug-models",
     "tool": "codex-cli",
     "category": "measurement",
-    "title_en": "Read model defaults offline with codex debug models",
-    "title_cs": "Výchozí hodnoty modelů čti offline přes codex debug models",
-    "one_liner_en": "codex debug models prints the model catalog as JSON with no API call: context window, truncation policy, verbosity, reasoning summary.",
-    "one_liner_cs": "codex debug models vypíše katalog modelů jako JSON bez volání API: kontextové okno, ořezávání, verbosity a reasoning summary.",
+    "title_en": "Read shipped model defaults with codex debug models --bundled",
+    "title_cs": "Výchozí hodnoty modelů čti přes codex debug models --bundled",
+    "one_liner_en": "codex debug models --bundled prints the catalog shipped with your build as JSON, without a network refresh: context window, truncation policy, verbosity, reasoning summary.",
+    "one_liner_cs": "codex debug models --bundled vypíše katalog modelů z tvého buildu jako JSON bez obnovení po síti: kontextové okno, ořezávání, verbosity a reasoning summary.",
     "problem": "People tune settings that are already the default, or miss a default that quietly costs more.",
-    "mechanism": "The catalog is the ModelInfo the local build ships. It shows, for example, that current models truncate tool output at 10,000 tokens and default to low verbosity, so setting those values again changes nothing.",
+    "mechanism": "With --bundled the catalog is the ModelInfo the local build ships; without it the command may refresh the catalog online. It shows, for example, that current models truncate tool output at 10,000 tokens and default to low verbosity, so setting those values again changes nothing.",
     "how_to": [
       "Run it after every upgrade.",
       "Compare the defaults with your config.toml and delete overrides that only repeat them.",
       "Keep the JSON next to your measurements."
     ],
-    "copy_paste": "codex debug models > codex-models.json\njq '.models[] | {slug, context_window, truncation_policy, default_verbosity}' codex-models.json",
-    "verify": "The command exits 0 without network spend; compare a field with a real session's codex exec --json output.",
+    "copy_paste": "codex debug models --bundled > codex-models.json\njq '.models[] | {slug, context_window, truncation_policy, default_verbosity}' codex-models.json",
+    "verify": "The command exits 0; compare it with plain codex debug models to see whether the online catalog differs.",
     "origin": "new",
     "anti_pattern": null,
     "measurement_id": null,
@@ -7194,6 +7266,12 @@
         "tier": "A"
       },
       {
+        "url": "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/cli/src/main.rs",
+        "title": "Codex source: debug models (rust-v0.180.0)",
+        "accessed": "2026-12-27",
+        "tier": "A"
+      },
+      {
         "url": "https://github.com/openai/codex/blob/rust-v0.166.0/codex-rs/models-manager/src/model_info.rs",
         "title": "Codex source: model_info.rs (rust-v0.166.0)",
         "accessed": "2026-12-27",
@@ -7205,13 +7283,13 @@
     "situations": [],
     "aliases": [],
     "problem_cs": "Lidé ladí nastavení, která už jsou výchozí, nebo přehlédnou výchozí hodnotu, která potichu stojí víc.",
-    "mechanism_cs": "Katalog je ModelInfo, které obsahuje lokální build. Ukazuje například, že současné modely ořezávají výstup nástrojů na 10 000 tokenů a mají výchozí nízkou verbositu, takže nastavit tyto hodnoty znovu nic nezmění.",
+    "mechanism_cs": "S --bundled je katalog ModelInfo, které obsahuje lokální build; bez něj může příkaz katalog obnovit po síti. Ukazuje například, že současné modely ořezávají výstup nástrojů na 10 000 tokenů a mají výchozí nízkou verbositu, takže nastavit tyto hodnoty znovu nic nezmění.",
     "how_to_cs": [
       "Spusť ho po každé aktualizaci.",
       "Porovnej výchozí hodnoty se svým config.toml a smaž přepsání, která je jen opakují.",
       "JSON ulož k měřením."
     ],
-    "verify_cs": "Příkaz skončí s kódem 0 bez útraty za síťové volání; porovnej některé pole s výstupem codex exec --json ze skutečné session.",
+    "verify_cs": "Příkaz skončí s kódem 0; porovnej ho s obyčejným codex debug models a zjisti, jestli se online katalog liší.",
     "tradeoffs_cs": [
       "Lokální katalog se může lišit od toho, co uplatní server; potvrď to skutečným během."
     ]
@@ -7258,7 +7336,7 @@
     },
     "tradeoffs": [
       "Without a planning pass, complex multi-file work can need more fixes.",
-      "Availability of models and Effort levels depends on your plan."
+      "Orchestrator is not available on Free and Plus; models and Effort levels depend on your plan."
     ],
     "risk": "low",
     "effort_minutes": 5,
@@ -7291,7 +7369,7 @@
     "verify_cs": "Spusť stejnou malou úlohu v obou režimech a porovnej /usage, diff a výsledek testů.",
     "tradeoffs_cs": [
       "Bez plánovacího průchodu může složitá práce napříč soubory potřebovat víc oprav.",
-      "Dostupnost modelů a úrovní Effort závisí na tvém tarifu."
+      "Orchestrator není na tarifech Free a Plus; modely a úrovně Effort závisí na tvém tarifu."
     ]
   },
   {
@@ -7302,15 +7380,15 @@
     "title_cs": "Zastav nekonečné tahy hookem PreInvocation",
     "one_liner_en": "A PreInvocation hook runs before every model call and can return terminationBehavior terminate, so a cap or policy block costs no model tokens.",
     "one_liner_cs": "Hook PreInvocation běží před každým voláním modelu a může vrátit terminationBehavior terminate. Strop nebo blokace pak nestojí žádné tokeny modelu.",
-    "problem": "agy has no turn cap for interactive or headless runs, and a looping agent keeps calling the model.",
-    "mechanism": "PreInvocation receives invocationNum (0-indexed model invocation) and can output terminationBehavior \"terminate\", paired with an errorMessage step to show why. In -p mode the turn is marked errored with a non-zero exit code. Hooks live in .agents/hooks.json (workspace) or ~/.gemini/config/hooks.json (global). Injected messages stay in history, so inject only when content changes.",
+    "problem": "agy documents no user-set turn cap for interactive or headless runs, and a looping agent keeps calling the model.",
+    "mechanism": "PreInvocation receives invocationNum (0-indexed model invocation) and can output terminationBehavior \"terminate\", paired with an errorMessage step to show why. In -p mode the turn is marked errored with a non-zero exit code. Hooks live in .agents/hooks.json (workspace) or ~/.gemini/config/hooks.json (global). Injected messages stay in history, so inject only when content changes. A hook that fails (non-zero exit, timeout, invalid JSON) is ignored and the agent continues.",
     "how_to": [
       "Save the script below and make it executable.",
       "Register it under PreInvocation in .agents/hooks.json.",
       "Pick the limit from measured invocations for your tasks.",
       "Check /hooks to confirm it is loaded."
     ],
-    "copy_paste": "// .agents/hooks.json\n{ \"invocation-cap\": { \"PreInvocation\": [ { \"type\": \"command\", \"command\": \"./.agents/hooks/invocation-cap.sh\" } ] } }\n\n#!/bin/sh\n# .agents/hooks/invocation-cap.sh\nn=$(jq -r '.invocationNum')\nif [ \"$n\" -ge 40 ]; then\n  echo '{\"injectSteps\":[{\"errorMessage\":{\"userMessage\":\"Invocation cap reached\"}}],\"terminationBehavior\":\"terminate\"}'\nelse\n  echo '{}'\nfi",
+    "copy_paste": "# file 1: .agents/hooks.json (do not copy this line)\n{ \"invocation-cap\": { \"PreInvocation\": [ { \"type\": \"command\", \"command\": \"./.agents/hooks/invocation-cap.sh\" } ] } }\n\n#!/bin/sh\n# .agents/hooks/invocation-cap.sh\nn=$(jq -r '.invocationNum')\nif [ \"$n\" -ge 40 ]; then\n  echo '{\"injectSteps\":[{\"errorMessage\":{\"userMessage\":\"Invocation cap reached\"}}],\"terminationBehavior\":\"terminate\"}'\nelse\n  echo '{}'\nfi",
     "verify": "Set the cap to 2, run a multi-step task, and confirm the run stops with the message and, in -p mode, a non-zero exit code.",
     "origin": "new",
     "anti_pattern": null,
@@ -7337,10 +7415,10 @@
     },
     "tradeoffs": [
       "Whether invocationNum counts per turn or per conversation is not stated; check it with the test above before relying on a number.",
-      "A buggy hook blocks legitimate work.",
+      "A broken hook fails open: without jq, on a wrong path or a timeout the cap silently does not apply.",
       "Requires jq."
     ],
-    "risk": "low",
+    "risk": "medium",
     "effort_minutes": 5,
     "evidence_tier": "VERIFIED",
     "sources": [
@@ -7361,8 +7439,8 @@
     "impact": "medium",
     "situations": [],
     "aliases": [],
-    "problem_cs": "agy nemá pro interaktivní ani headless běhy strop tahů a zacyklený agent dál volá model.",
-    "mechanism_cs": "PreInvocation dostává invocationNum (pořadí volání modelu od nuly) a může vrátit terminationBehavior \"terminate\" spolu s krokem errorMessage, který ukáže důvod. V režimu -p se tah označí jako chybný s nenulovým návratovým kódem. Hooky jsou v .agents/hooks.json (pracovní prostor) nebo ~/.gemini/config/hooks.json (globálně). Vložené zprávy zůstávají v historii, proto vkládej jen tehdy, když se obsah mění.",
+    "problem_cs": "agy nedokumentuje pro interaktivní ani headless běhy uživatelský strop tahů a zacyklený agent dál volá model.",
+    "mechanism_cs": "PreInvocation dostává invocationNum (pořadí volání modelu od nuly) a může vrátit terminationBehavior \"terminate\" spolu s krokem errorMessage, který ukáže důvod. V režimu -p se tah označí jako chybný s nenulovým návratovým kódem. Hooky jsou v .agents/hooks.json (pracovní prostor) nebo ~/.gemini/config/hooks.json (globálně). Vložené zprávy zůstávají v historii, proto vkládej jen tehdy, když se obsah mění. Hook, který selže (nenulový kód, timeout, neplatný JSON), se ignoruje a agent pokračuje.",
     "how_to_cs": [
       "Ulož skript níže a nastav mu práva ke spuštění.",
       "Zaregistruj ho pod PreInvocation v .agents/hooks.json.",
@@ -7372,7 +7450,7 @@
     "verify_cs": "Nastav strop 2, spusť vícekrokovou úlohu a potvrď, že běh skončí s danou zprávou a v režimu -p s nenulovým návratovým kódem.",
     "tradeoffs_cs": [
       "Není uvedeno, jestli invocationNum počítá po tazích, nebo po konverzaci; než se na číslo spolehneš, ověř to testem výše.",
-      "Chybný hook zablokuje oprávněnou práci.",
+      "Rozbitý hook propouští: bez jq, se špatnou cestou nebo po timeoutu strop potichu neplatí.",
       "Vyžaduje jq."
     ]
   },
@@ -7461,14 +7539,14 @@
     "one_liner_en": "agy --settings takes a JSON object or file of settings.json keys for this session only and never saves it.",
     "one_liner_cs": "agy --settings přijme JSON nebo soubor s klíči settings.json jen pro tuto session a nikdy ho neuloží.",
     "problem": "Scripts that edit the shared settings.json to use a cheaper model also change every interactive session.",
-    "mechanism": "--settings applies settings.json keys for one session without writing them. The orchestrator choice from /model is one of the keys it accepts, so a headless job can use a cheaper setup while your interactive default stays unchanged.",
+    "mechanism": "--settings applies settings.json keys for one session without writing them. The orchestrator choice from /model is one of the keys it accepts, so a headless job that runs on Orchestrator can use a cheaper setup while your interactive default stays unchanged.",
     "how_to": [
       "Copy the relevant keys from your settings.json into a job file.",
       "Pass the file with --settings in the script.",
       "Keep the shared settings.json for interactive work."
     ],
     "copy_paste": "agy --settings ./agy-job-settings.json -p \"Summarize today's failing tests\" --output-format json",
-    "verify": "Run the job and check that the status line or JSON output shows the expected model, then confirm settings.json is unchanged.",
+    "verify": "Run the same settings file in an interactive session, check that the status line shows the expected model, then confirm settings.json is unchanged.",
     "origin": "new",
     "anti_pattern": null,
     "measurement_id": null,
@@ -7517,13 +7595,13 @@
     "situations": [],
     "aliases": [],
     "problem_cs": "Skripty, které kvůli levnějšímu modelu upravují sdílený settings.json, změní i každou interaktivní session.",
-    "mechanism_cs": "--settings použije klíče settings.json pro jednu session, aniž by je zapsal. Volba orchestrátoru z /model patří mezi klíče, které přijímá, takže headless úloha může použít levnější nastavení, zatímco tvoje interaktivní výchozí zůstane beze změny.",
+    "mechanism_cs": "--settings použije klíče settings.json pro jednu session, aniž by je zapsal. Volba orchestrátoru z /model patří mezi klíče, které přijímá, takže headless úloha běžící v režimu Orchestrator může použít levnější nastavení, zatímco tvoje interaktivní výchozí zůstane beze změny.",
     "how_to_cs": [
       "Zkopíruj příslušné klíče ze svého settings.json do souboru úlohy.",
       "Ve skriptu soubor předej přes --settings.",
       "Sdílený settings.json nech pro interaktivní práci."
     ],
-    "verify_cs": "Spusť úlohu, zkontroluj, že stavový řádek nebo JSON výstup ukazuje očekávaný model, a pak potvrď, že se settings.json nezměnil.",
+    "verify_cs": "Stejný soubor s nastavením spusť v interaktivní session, zkontroluj, že stavový řádek ukazuje očekávaný model, a potvrď, že se settings.json nezměnil.",
     "tradeoffs_cs": [
       "Názvy klíčů musí odpovídat schématu settings.json; zkopíruj je z vlastního souboru, nehádej je."
     ]
@@ -7532,19 +7610,19 @@
     "id": "agy-cache-compact-keeps-prefix",
     "tool": "agy-cli",
     "category": "cache-economics",
-    "title_en": "Prefer /compact over a fresh paste of context",
-    "title_cs": "Místo nového vkládání kontextu použij /compact",
+    "title_en": "Know what /compact reuses from the cache",
+    "title_cs": "Co /compact bere z cache",
     "one_liner_en": "Compaction keeps tool declarations on summarization requests, so the model API can reuse the cached prompt prefix.",
     "one_liner_cs": "Kompaktování zachová deklarace nástrojů, takže API modelu může znovu použít cacheovaný začátek promptu.",
-    "problem": "Users restart and paste context back in, paying for an uncached prefix, when compaction would keep it.",
-    "mechanism": "Since 1.4.4, /compact and automatic compaction retain tool declarations on summarization requests so the model API reuses its cached prompt prefix. A fresh session with pasted context starts that prefix from zero.",
+    "problem": "A compaction summary is itself a model request over the history, so it matters whether it can reuse the cache.",
+    "mechanism": "Since 1.4.4, /compact and automatic compaction retain tool declarations on summarization requests so the model API reuses its cached prompt prefix. The changelog says nothing about later turns or how this compares with a new session.",
     "how_to": [
       "Compact at phase boundaries; keep the facts you must not lose in a note or handoff file.",
-      "Start a new session only when the task really changes.",
+      "Start a new session when the task really changes.",
       "Check /context before and after."
     ],
     "copy_paste": "/compact Continue with the next failing test",
-    "verify": "Compare /context before and after compaction and check that the next turn responds without a long cold start.",
+    "verify": "Compare /context before and after compaction and confirm the facts you need survived.",
     "origin": "new",
     "anti_pattern": null,
     "measurement_id": null,
@@ -7582,8 +7660,8 @@
         "tier": "A"
       },
       {
-        "url": "https://antigravity.google/docs/cli/conversations",
-        "title": "Antigravity docs: Managing conversations",
+        "url": "https://antigravity.google/docs/commands/compact",
+        "title": "Antigravity docs: Compact command",
         "accessed": "2026-12-27",
         "tier": "A"
       }
@@ -7592,14 +7670,14 @@
     "impact": "medium",
     "situations": [],
     "aliases": [],
-    "problem_cs": "Uživatelé restartují a vkládají kontext zpátky a platí za prefix mimo cache, i když by ho kompakce zachovala.",
-    "mechanism_cs": "Od 1.4.4 si /compact i automatická kompakce nechávají v požadavcích na shrnutí deklarace nástrojů, takže API modelu znovu použije svůj prefix promptu v cache. Nová session s vloženým kontextem začíná tento prefix od nuly.",
+    "problem_cs": "Souhrn při kompakci je sám požadavek na model nad historií, takže záleží na tom, jestli umí použít cache.",
+    "mechanism_cs": "Od 1.4.4 si /compact i automatická kompakce nechávají v požadavcích na shrnutí deklarace nástrojů, takže API modelu znovu použije svůj prefix promptu v cache. O dalších tazích ani o srovnání s novou session changelog nic neříká.",
     "how_to_cs": [
       "Kompaktuj na hranicích fází; údaje, které nesmíš ztratit, si drž v poznámce nebo v souboru s předávkou.",
-      "Novou session spouštěj, jen když se úloha opravdu mění.",
+      "Novou session spusť, když se úloha opravdu mění.",
       "Zkontroluj /context před a po."
     ],
-    "verify_cs": "Porovnej /context před kompakcí a po ní a zkontroluj, že další tah odpoví bez dlouhého studeného startu.",
+    "verify_cs": "Porovnej /context před kompakcí a po ní a potvrď, že potřebné údaje zůstaly.",
     "tradeoffs_cs": [
       "Shrnutí je ztrátové; podrobnosti, které nejsou zapsané jinde, mohou zmizet."
     ]
@@ -7613,7 +7691,7 @@
     "one_liner_en": "With --output-format json, finished_reason is print_timeout when --print-timeout cut the answer short.",
     "one_liner_cs": "S --output-format json má finished_reason hodnotu print_timeout, když odpověď useknul --print-timeout.",
     "problem": "Scripts treat a partial answer as complete, then pay again to fix the damage downstream.",
-    "mechanism": "Since 1.4.11 json and stream-json results include finished_reason when a turn ended early: print_timeout, interrupted, or error. The field is omitted on a normal finish.",
+    "mechanism": "Since 1.4.11 json and stream-json results include finished_reason when a turn ended early: print_timeout, interrupted, or error. The field is omitted on a normal finish. Since 1.5.0 a print timeout also exits with code 3.",
     "how_to": [
       "Add --output-format json to scripted runs.",
       "Fail or retry the job when finished_reason is present.",
@@ -7669,7 +7747,7 @@
     "situations": [],
     "aliases": [],
     "problem_cs": "Skripty berou částečnou odpověď jako úplnou a pak platí znovu za opravu škod dál v řetězci.",
-    "mechanism_cs": "Od 1.4.11 obsahují výsledky json a stream-json pole finished_reason, když tah skončil předčasně: print_timeout, interrupted nebo error. Při normálním dokončení se pole vynechává.",
+    "mechanism_cs": "Od 1.4.11 obsahují výsledky json a stream-json pole finished_reason, když tah skončil předčasně: print_timeout, interrupted nebo error. Při normálním dokončení se pole vynechává. Od 1.5.0 navíc timeout tisku skončí s kódem 3.",
     "how_to_cs": [
       "Skriptovaným běhům přidej --output-format json.",
       "Když je přítomné finished_reason, úlohu označ za neúspěšnou nebo ji zopakuj.",
@@ -7695,7 +7773,7 @@
       "Limit to a path when you can.",
       "Open only the matching commit with git show."
     ],
-    "copy_paste": "git log -S'featureFlag' --oneline -- src/\ngit log -G'timeout\\s*=' --oneline -- config/\ngit show <commit> -- <file>",
+    "copy_paste": "git log -S'featureFlag' --oneline -- src/\ngit log -G'timeout[[:space:]]*=' --oneline -- config/\ngit show <commit> -- <file>",
     "verify": "Ask when a known string was introduced and check the agent reaches the right commit with one log call.",
     "origin": "new",
     "anti_pattern": null,
@@ -7832,11 +7910,11 @@
     "mechanism": "Git runs hooks from core.hooksPath at commit and push time. A hook that prints only failing checks gives the agent a short, deterministic signal it can act on, and it works the same in Claude Code, Codex, and agy.",
     "how_to": [
       "Put the hook in a versioned folder such as .githooks.",
-      "Enable it with git config core.hooksPath .githooks.",
+      "Make it executable with chmod +x and enable it with git config core.hooksPath .githooks.",
       "Print only failures and the exit code.",
       "Tell the agent never to bypass hooks with --no-verify."
     ],
-    "copy_paste": "#!/bin/sh\n# .githooks/pre-commit\nset -e\nnpm run -s lint 2>&1 | tail -20\nnpm run -s typecheck 2>&1 | tail -20\n\ngit config core.hooksPath .githooks",
+    "copy_paste": "#!/bin/sh\n# .githooks/pre-commit\nout=$(npm run -s lint 2>&1) || { printf '%s\\n' \"$out\" | tail -20; exit 1; }\nout=$(npm run -s typecheck 2>&1) || { printf '%s\\n' \"$out\" | tail -20; exit 1; }\n\n# run once in the repository, not part of the hook\nchmod +x .githooks/pre-commit\ngit config core.hooksPath .githooks",
     "verify": "Commit a file with a lint error and check that the hook blocks it with a short message the agent can fix.",
     "origin": "new",
     "anti_pattern": null,
@@ -7884,7 +7962,7 @@
     "mechanism_cs": "Git spouští hooky z core.hooksPath při commitu a pushi. Hook, který vypisuje jen neúspěšné kontroly, dává agentovi krátký deterministický signál, se kterým může pracovat, a funguje stejně v Claude Code, Codexu i agy.",
     "how_to_cs": [
       "Dej hook do verzované složky, například .githooks.",
-      "Zapni ho přes git config core.hooksPath .githooks.",
+      "Nastav mu spustitelnost přes chmod +x a zapni ho přes git config core.hooksPath .githooks.",
       "Vypisuj jen selhání a návratový kód.",
       "Řekni agentovi, aby hooky nikdy neobcházel přes --no-verify."
     ],
@@ -7970,10 +8048,10 @@
     "category": "reading-strategy",
     "title_en": "Give the agent only part of a monorepo with sparse checkout",
     "title_cs": "Dej agentovi jen část monorepa přes sparse checkout",
-    "one_liner_en": "A worktree with git sparse-checkout contains only the folders the task needs, so searches and listings stay small.",
-    "one_liner_cs": "Worktree se git sparse-checkout obsahuje jen složky, které úkol potřebuje. Vyhledávání a výpisy zůstanou malé.",
+    "one_liner_en": "A sparse worktree checks out the selected folders plus files in the root and parent folders, so searches and listings stay small.",
+    "one_liner_cs": "Sparse worktree obsahuje vybrané složky a k nim soubory z kořene a nadřazených složek. Vyhledávání a výpisy zůstanou malé.",
     "problem": "In a large monorepo, every grep, glob, and listing returns hits from unrelated packages.",
-    "mechanism": "git sparse-checkout set <dirs> limits the working tree to those directories (cone mode). Agents search what is on disk, so they see only that part, while history and other branches stay intact.",
+    "mechanism": "git sparse-checkout set <dirs> limits the working tree to those directories (cone mode) and also keeps files in the root and in parent folders. Agents search what is on disk, so they see only that part, while history and other branches stay intact. Git marks the command as experimental.",
     "how_to": [
       "Create a separate worktree for the task.",
       "Run git sparse-checkout set with the package and its shared code.",
@@ -8023,7 +8101,7 @@
     "situations": [],
     "aliases": [],
     "problem_cs": "Ve velkém monorepu vrací každý grep, glob a výpis i zásahy z nesouvisejících balíčků.",
-    "mechanism_cs": "git sparse-checkout set <dirs> omezí pracovní strom na tyto adresáře (cone mode). Agenti hledají v tom, co je na disku, takže vidí jen tuto část, zatímco historie a ostatní větve zůstávají netknuté.",
+    "mechanism_cs": "git sparse-checkout set <dirs> omezí pracovní strom na tyto adresáře (cone mode) a ponechá i soubory v kořeni a v nadřazených složkách. Agenti hledají v tom, co je na disku, takže vidí jen tuto část, zatímco historie a ostatní větve zůstávají netknuté. Git tento příkaz označuje jako experimentální.",
     "how_to_cs": [
       "Vytvoř pro úlohu samostatný worktree.",
       "Spusť git sparse-checkout set s balíčkem a jeho sdíleným kódem.",
@@ -8043,7 +8121,7 @@
     "one_liner_en": "A model priced at 0 counts as free, and models that come only from the Mistral model catalog carry no prices.",
     "one_liner_cs": "Model s cenou 0 se počítá jako zdarma a modely jen z katalogu Mistralu ceny nemají. Limit ceny je pak bez účinku.",
     "problem": "A CI job sets --max-price, the model has no price, and the run is never stopped by cost.",
-    "mechanism": "The limit adds up cost from the input_price, output_price and cached_input_price of each [[models]] entry. Prices default to 0, which the run treats as a free model. The built-in Mistral Large 4 entry ships with prices; catalog models do not.",
+    "mechanism": "The limit adds up cost from the input_price, output_price and cached_input_price of each [[models]] entry. Prices default to 0, which the run treats as a free model. Catalog models carry no prices, and while the catalog lists models it replaces the built-in entries, so even Mistral Large 4 usually needs prices added.",
     "how_to": [
       "Add a partial [[models]] entry with the alias and its current prices from the Mistral price list.",
       "Do this for every model the run can use, subagent and compaction models included.",
@@ -8098,6 +8176,12 @@
         "title": "Mistral Vibe source: _runtime.py (3.2.9)",
         "accessed": "2026-12-27",
         "tier": "A"
+      },
+      {
+        "url": "https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/core/config/layers/model_catalog.py",
+        "title": "Mistral Vibe source: model_catalog.py (3.2.9)",
+        "accessed": "2026-12-27",
+        "tier": "A"
       }
     ],
     "contradictions": [],
@@ -8108,7 +8192,7 @@
     ],
     "aliases": [],
     "problem_cs": "CI úloha nastaví --max-price, model nemá cenu a běh se kvůli nákladům nikdy nezastaví.",
-    "mechanism_cs": "Limit sčítá náklady z input_price, output_price a cached_input_price každé položky [[models]]. Ceny mají výchozí hodnotu 0, kterou běh bere jako model zdarma. Vestavěná položka Mistral Large 4 ceny má; modely z katalogu ne.",
+    "mechanism_cs": "Limit sčítá náklady z input_price, output_price a cached_input_price každé položky [[models]]. Ceny mají výchozí hodnotu 0, kterou běh bere jako model zdarma. Modely z katalogu ceny nemají, a dokud katalog nějaké modely uvádí, nahrazuje vestavěné položky, takže ceny je obvykle potřeba doplnit i u Mistral Large 4.",
     "how_to_cs": [
       "Přidej částečnou položku [[models]] s aliasem a jeho aktuálními cenami z ceníku Mistralu.",
       "Udělej to pro každý model, který běh může použít, včetně modelů pro subagenty a kompakci.",
@@ -8355,7 +8439,7 @@
     "one_liner_en": "/thinking or /effort in a session and --thinking on a new run lower reasoning for mechanical work.",
     "one_liner_cs": "/thinking nebo /effort v session a --thinking u nového běhu sníží uvažování u mechanické práce.",
     "problem": "Reasoning tokens are output tokens, so a high level on routine edits pays for thought nobody needs.",
-    "mechanism": "The level is a model setting; --thinking applies to one new session and is not saved. A custom agent that sets thinking in its file overrides the picker.",
+    "mechanism": "The level is a model setting; /thinking <level> in a session is saved, while --thinking applies to one new session and is not saved. A custom agent that sets thinking in its file overrides the picker.",
     "how_to": [
       "Use low for lookups, renames and formatting.",
       "Raise it for diagnosis and design.",
@@ -8413,7 +8497,7 @@
     "situations": [],
     "aliases": [],
     "problem_cs": "Tokeny na uvažování jsou výstupní tokeny, takže vysoká úroveň u rutinních úprav platí za přemýšlení, které nikdo nepotřebuje.",
-    "mechanism_cs": "Úroveň je nastavení modelu; --thinking platí pro jednu novou session a neukládá se. Vlastní agent, který má thinking ve svém souboru, přebije výběr v nabídce.",
+    "mechanism_cs": "Úroveň je nastavení modelu; /thinking <level> v session se ukládá, kdežto --thinking platí pro jednu novou session a neukládá se. Vlastní agent, který má thinking ve svém souboru, přebije výběr v nabídce.",
     "how_to_cs": [
       "Na vyhledávání, přejmenování a formátování použij low.",
       "Na diagnostiku a návrh ho zvyš.",
@@ -8688,7 +8772,8 @@
       "quality_gate_cs": "neuplatňuje se"
     },
     "tradeoffs": [
-      "A shell is a wider permission than file reading."
+      "A shell is a wider permission than file reading.",
+      "\"Never edit\" in the instructions is a request, not an enforced restriction."
     ],
     "risk": "medium",
     "effort_minutes": 10,
@@ -8723,7 +8808,8 @@
     ],
     "verify_cs": "Zeptej se na symbol a v zobrazení subagenta zkontroluj, že volá rg, místo aby četl soubor po souboru.",
     "tradeoffs_cs": [
-      "Shell je širší oprávnění než čtení souborů."
+      "Shell je širší oprávnění než čtení souborů.",
+      "\"Never edit\" v instrukcích je jen prosba, ne vynucené omezení."
     ]
   },
   {
@@ -8806,7 +8892,7 @@
     "one_liner_en": "A per-model threshold wins over the global key; the built-in Mistral Large 4 has its own (400,000), so a global value alone does not move it.",
     "one_liner_cs": "Práh u modelu má přednost před globálním. Vestavěný Mistral Large 4 má vlastní (400 000), takže samotný globální klíč ho nezmění.",
     "problem": "History grows to hundreds of thousands of tokens and every turn re-reads it.",
-    "mechanism": "The top-level auto_compact_threshold is a fallback for models without their own. 0 is rejected: compaction cannot be turned off.",
+    "mechanism": "The top-level auto_compact_threshold is a fallback for models without their own; catalog entries can bring their own. 0 is rejected: compaction cannot be turned off.",
     "how_to": [
       "Add the threshold to the [[models]] entry you actually use.",
       "Start around 150,000 and watch whether compaction loses needed detail."
@@ -8854,6 +8940,12 @@
         "title": "Mistral Vibe source: vibe_schema.py (3.2.9)",
         "accessed": "2026-12-27",
         "tier": "A"
+      },
+      {
+        "url": "https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/core/config/layers/model_catalog.py",
+        "title": "Mistral Vibe source: model_catalog.py (3.2.9)",
+        "accessed": "2026-12-27",
+        "tier": "A"
       }
     ],
     "contradictions": [],
@@ -8864,7 +8956,7 @@
     ],
     "aliases": [],
     "problem_cs": "Historie naroste na stovky tisíc tokenů a každý tah ji čte znovu.",
-    "mechanism_cs": "auto_compact_threshold na nejvyšší úrovni je záložní hodnota pro modely bez vlastní. 0 se odmítá: kompakci nelze vypnout.",
+    "mechanism_cs": "auto_compact_threshold na nejvyšší úrovni je záložní hodnota pro modely bez vlastní; položky z katalogu si mohou nést svou. 0 se odmítá: kompakci nelze vypnout.",
     "how_to_cs": [
       "Práh přidej do položky [[models]], kterou skutečně používáš.",
       "Začni kolem 150 000 a sleduj, jestli kompakce neztrácí potřebné detaily."
@@ -8890,7 +8982,7 @@
       "Check that the first turn after compaction does not reread everything."
     ],
     "copy_paste": "[compaction_model]\nname = \"<smaller-model-id>\"\nprovider = \"mistral\"\nalias = \"compaction\"",
-    "verify": "Run /compact and check the model and cost in the run export or logs.",
+    "verify": "Run /compact and check that no warning says the active model is used instead.",
     "origin": "new",
     "anti_pattern": null,
     "measurement_id": null,
@@ -8942,7 +9034,7 @@
       "Doplň mu ceny, aby ho limity započítaly.",
       "Zkontroluj, že první tah po kompakci nečte všechno znovu."
     ],
-    "verify_cs": "Spusť /compact a zkontroluj model a cenu v exportu běhu nebo v lozích.",
+    "verify_cs": "Spusť /compact a zkontroluj, že žádné varování neříká, že se místo toho použil aktivní model.",
     "tradeoffs_cs": [
       "Slabé shrnutí způsobí opakované čtení a dvojí práci."
     ]
@@ -9101,12 +9193,12 @@
     "category": "cache-economics",
     "title_en": "Turn off generated session titles if you do not need them",
     "title_cs": "Vypni generované názvy session, pokud je nepotřebuješ",
-    "one_liner_en": "Interactive sessions make up to two title calls; generate_titles = false removes them.",
-    "one_liner_cs": "Interaktivní session udělá až dvě volání kvůli názvu. generate_titles = false je zruší.",
+    "one_liner_en": "Interactive sessions make up to two title calls; [session_logging] generate_titles = false removes them.",
+    "one_liner_cs": "Interaktivní session udělá až dvě volání kvůli názvu. [session_logging] generate_titles = false je zruší.",
     "problem": "Background calls add requests that do no work on the task.",
     "mechanism": "Titles run on utility_models.title; unset, Vibe uses a small fast Mistral model where the deployment serves one and the session model otherwise. Headless runs and subagents get no title.",
     "how_to": [
-      "Set generate_titles = false, or point utility_models.title at a small model.",
+      "Set [session_logging] generate_titles = false, or point utility_models.title at a small model.",
       "Expect the session list to show message previews instead."
     ],
     "copy_paste": "[session_logging]\ngenerate_titles = false",
@@ -9157,7 +9249,7 @@
     "problem_cs": "Volání na pozadí přidávají požadavky, které na úloze nic neudělají.",
     "mechanism_cs": "Názvy běží na utility_models.title; když není nastavený, Vibe použije malý rychlý model Mistralu tam, kde ho nasazení poskytuje, a jinak model session. Headless běhy a subagenti název nedostávají.",
     "how_to_cs": [
-      "Nastav generate_titles = false, nebo utility_models.title nasměruj na malý model.",
+      "Nastav [session_logging] generate_titles = false, nebo utility_models.title nasměruj na malý model.",
       "Počítej s tím, že seznam sessions místo toho ukáže náhledy zpráv."
     ],
     "verify_cs": "Spusť session a potvrď, že seznam ukazuje náhled zprávy.",
@@ -9327,8 +9419,8 @@
       "Fix every reported key.",
       "vibe config schema prints all valid settings."
     ],
-    "copy_paste": "VIBE_STRICT_CONFIG=1 vibe -p 'noop' --trust\nvibe config schema > vibe.schema.json",
-    "verify": "Add a misspelt key such as max_subagnets and confirm the run is refused with a suggestion.",
+    "copy_paste": "# interactive start: an invalid config is refused before any prompt\nVIBE_STRICT_CONFIG=1 vibe\nvibe config schema > vibe.schema.json",
+    "verify": "Add a misspelt key such as max_subagnets and confirm the session start is refused with a suggestion.",
     "origin": "new",
     "anti_pattern": "Copying [tools.grep] exclude patterns and assuming the search is now narrower.",
     "measurement_id": null,
@@ -9378,7 +9470,7 @@
       "Oprav každý nahlášený klíč.",
       "vibe config schema vypíše všechna platná nastavení."
     ],
-    "verify_cs": "Přidej překlep, například max_subagnets, a potvrď, že běh je odmítnut s návrhem opravy.",
+    "verify_cs": "Přidej překlep, například max_subagnets, a potvrď, že start session je odmítnut s návrhem opravy.",
     "tradeoffs_cs": [
       "Jediný starý klíč zastaví celou úlohu."
     ],
@@ -9742,12 +9834,12 @@
     "category": "context-hygiene",
     "title_en": "Skip project context for one-off questions",
     "title_cs": "U jednorázových dotazů vynech kontext projektu",
-    "one_liner_en": "include_project_context = false leaves git information and working directory details out of the system prompt.",
-    "one_liner_cs": "include_project_context = false vynechá ze systémového promptu informace o gitu a pracovní složce.",
+    "one_liner_en": "include_project_context = false leaves project context and your AGENTS.md files out of the system prompt.",
+    "one_liner_cs": "include_project_context = false vynechá ze systémového promptu kontext projektu i tvoje soubory AGENTS.md.",
     "problem": "A general question carries repository details it does not use.",
-    "mechanism": "The key controls whether project context is composed into the system prompt.",
+    "mechanism": "The key controls whether project context and both the user and project AGENTS.md files are composed into the system prompt.",
     "how_to": [
-      "Use it through an environment variable for one-off runs.",
+      "Use it through an environment variable only for one-off questions that need none of your rules.",
       "Keep it on for coding work."
     ],
     "copy_paste": "VIBE_INCLUDE_PROJECT_CONTEXT=false vibe -p 'explain this error message: ...'",
@@ -9776,15 +9868,22 @@
       "quality_gate_cs": "neuplatňuje se"
     },
     "tradeoffs": [
-      "The model no longer knows which repository it is in."
+      "The model no longer knows which repository it is in.",
+      "Your AGENTS.md rules, including safety rules, do not apply to that run."
     ],
-    "risk": "low",
+    "risk": "medium",
     "effort_minutes": 1,
     "evidence_tier": "VERIFIED",
     "sources": [
       {
         "url": "https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/plugins/builtins/vibe/skills/vibe/SKILL.md",
         "title": "Mistral Vibe 3.2.9 built-in reference (SKILL.md)",
+        "accessed": "2026-12-27",
+        "tier": "A"
+      },
+      {
+        "url": "https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/docs/programmatic-mode.md",
+        "title": "Mistral Vibe programmatic mode",
         "accessed": "2026-12-27",
         "tier": "A"
       }
@@ -9795,14 +9894,15 @@
     "situations": [],
     "aliases": [],
     "problem_cs": "Obecná otázka s sebou nese podrobnosti o repozitáři, které nevyužije.",
-    "mechanism_cs": "Klíč určuje, jestli se do systémového promptu skládá kontext projektu.",
+    "mechanism_cs": "Klíč určuje, jestli se do systémového promptu skládá kontext projektu a uživatelský i projektový AGENTS.md.",
     "how_to_cs": [
-      "Pro jednorázové běhy ho použij přes proměnnou prostředí.",
+      "Přes proměnnou prostředí ho použij jen u jednorázových dotazů, které tvoje pravidla nepotřebují.",
       "Pro práci s kódem ho nech zapnutý."
     ],
     "verify_cs": "Porovnej vstupní tokeny v export.json u dvou stejných běhů.",
     "tradeoffs_cs": [
-      "Model už neví, ve kterém repozitáři je."
+      "Model už neví, ve kterém repozitáři je.",
+      "Tvoje pravidla z AGENTS.md, i bezpečnostní, pro takový běh neplatí."
     ]
   },
   {
@@ -9889,7 +9989,7 @@
     "how_to": [
       "Run /whoami to see the signed-in user and plan.",
       "Check whether MISTRAL_API_KEY is exported in the shell that runs scripts.",
-      "Unset it where plan usage is intended."
+      "Unset it where plan usage is intended; a key stored in $VIBE_HOME/.env or the OS keyring counts too."
     ],
     "copy_paste": "/whoami\n# in the shell:\ntest -n \"$MISTRAL_API_KEY\" && echo 'API key is exported'",
     "verify": "Compare the usage page of the API account before and after a small vibe -p run.",
@@ -9946,7 +10046,7 @@
     "how_to_cs": [
       "Spusť /whoami a zkontroluj přihlášeného uživatele a tarif.",
       "Zkontroluj, jestli je v shellu, který spouští skripty, exportovaný MISTRAL_API_KEY.",
-      "Tam, kde má jít spotřeba z tarifu, ho zruš."
+      "Tam, kde má jít spotřeba z tarifu, ho zruš; počítá se i klíč uložený v $VIBE_HOME/.env nebo v klíčence systému."
     ],
     "verify_cs": "Porovnej stránku spotřeby API účtu před malým během vibe -p a po něm.",
     "tradeoffs_cs": [
@@ -9964,7 +10064,7 @@
     "problem": "The agent retries variants of a denied command until the turn limit.",
     "mechanism": "The default policy auto-approves edits and asks for other tools; in headless mode asking means denial.",
     "how_to": [
-      "Add test and build commands to the shell allowlist.",
+      "Add test and build commands to the shell allowlist in config.toml; an allowlist in a custom agent file is ignored.",
       "Prefer this over --auto-approve.",
       "Read denied calls in the session journal."
     ],
@@ -10005,6 +10105,12 @@
         "title": "Mistral Vibe programmatic mode",
         "accessed": "2026-12-27",
         "tier": "A"
+      },
+      {
+        "url": "https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/core/agents/models.py",
+        "title": "Mistral Vibe source: built-in agents (3.2.9)",
+        "accessed": "2026-12-27",
+        "tier": "A"
       }
     ],
     "contradictions": [],
@@ -10017,7 +10123,7 @@
     "problem_cs": "Agent zkouší varianty zamítnutého příkazu, dokud nevyčerpá limit tahů.",
     "mechanism_cs": "Výchozí pravidla automaticky schvalují úpravy a u ostatních nástrojů se ptají; v headless režimu dotaz znamená zamítnutí.",
     "how_to_cs": [
-      "Testovací a build příkazy přidej na seznam povolených příkazů shellu.",
+      "Testovací a build příkazy přidej na seznam povolených příkazů shellu v config.toml; seznam v souboru vlastního agenta se ignoruje.",
       "Dej tomu přednost před --auto-approve.",
       "Zamítnutá volání si přečti v deníku session."
     ],
@@ -10107,10 +10213,10 @@
     "category": "model-routing",
     "title_en": "Restrict selectable models with allowed_models",
     "title_cs": "Výběr modelů omez přes allowed_models",
-    "one_liner_en": "allowed_models matches model names, not aliases, and is the way to hide catalog models.",
-    "one_liner_cs": "allowed_models porovnává názvy modelů, ne aliasy, a je to způsob, jak skrýt modely z katalogu.",
+    "one_liner_en": "allowed_models matches model names and catalog aliases, not your local aliases, and is the way to hide catalog models.",
+    "one_liner_cs": "allowed_models porovnává názvy modelů a aliasy z katalogu, ne tvoje lokální aliasy, a je to způsob, jak skrýt modely z katalogu.",
     "problem": "In a shared setup someone picks an expensive model for routine work.",
-    "mechanism": "Glob and re: patterns are matched in full against canonical names; a pattern matching nothing only warns.",
+    "mechanism": "Glob and re: patterns are matched in full against canonical names and catalog aliases; a pattern matching nothing only warns.",
     "how_to": [
       "List the models the team may use.",
       "Watch the warning about patterns that match nothing.",
@@ -10162,7 +10268,7 @@
     "situations": [],
     "aliases": [],
     "problem_cs": "Ve sdíleném prostředí si někdo na rutinní práci vybere drahý model.",
-    "mechanism_cs": "Vzory glob a re: se porovnávají s celými kanonickými názvy; vzor, který ničemu neodpovídá, jen vypíše varování.",
+    "mechanism_cs": "Vzory glob a re: se porovnávají s celými kanonickými názvy a aliasy z katalogu; vzor, který ničemu neodpovídá, jen vypíše varování.",
     "how_to_cs": [
       "Vyjmenuj modely, které tým smí používat.",
       "Sleduj varování o vzorech, které ničemu neodpovídají.",
@@ -10932,14 +11038,14 @@
     "anti_pattern": null,
     "measurement_id": null,
     "applies_to": {
-      "tool_versions": "Claude Code 2.1.238",
+      "tool_versions": "Claude Code 2.1.246+",
       "billing_modes": [
         "api",
         "subscription",
         "enterprise"
       ],
       "verified_on": "2026-12-27",
-      "tool_versions_cs": "Claude Code 2.1.238"
+      "tool_versions_cs": "Claude Code 2.1.246+"
     },
     "savings": {
       "type": "unquantified",
@@ -11291,7 +11397,7 @@
       "Set a mid-tier model.",
       "Keep the strong model for security-relevant changes."
     ],
-    "copy_paste": "# ~/.codex/config.toml\nreview_model = \"gpt-6-luna\"",
+    "copy_paste": "# ~/.codex/config.toml\nreview_model = \"gpt-6.1-terra\"",
     "verify": "Run /review and check the model and usage of the run.",
     "origin": "new",
     "anti_pattern": null,
@@ -11332,6 +11438,12 @@
       {
         "url": "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/tasks/review.rs",
         "title": "Codex source: review.rs (rust-v0.180.0)",
+        "accessed": "2026-12-27",
+        "tier": "A"
+      },
+      {
+        "url": "https://learn.chatgpt.com/docs/pricing",
+        "title": "Codex pricing",
         "accessed": "2026-12-27",
         "tier": "A"
       }
@@ -11435,7 +11547,7 @@
     "mechanism": "The agents table controls spawned threads. An enabled features.multi_agent_v2 setting takes precedence over enabled, and max_depth is ignored by V2.",
     "how_to": [
       "Turn agents off for narrow tasks.",
-      "Otherwise set a cap of 3.",
+      "Otherwise cap it at 3 or lower; 3 is already the V2 default.",
       "Check codex debug prompt-input to see that the tools are gone."
     ],
     "copy_paste": "[agents]\nenabled = false\n# or:\n# max_concurrent_threads_per_session = 3",
@@ -11494,7 +11606,7 @@
     "mechanism_cs": "Spouštěná vlákna řídí tabulka agents. Zapnuté nastavení features.multi_agent_v2 má přednost před enabled a V2 ignoruje max_depth.",
     "how_to_cs": [
       "Pro úzké úlohy agenty vypni.",
-      "Jinak nastav strop 3.",
+      "Jinak nastav strop 3 nebo nižší; 3 je už výchozí hodnota ve V2.",
       "V codex debug prompt-input zkontroluj, že nástroje zmizely."
     ],
     "verify_cs": "Porovnej codex debug prompt-input s klíčem a bez něj.",
@@ -11509,17 +11621,18 @@
     "id": "codex-output-verbosity",
     "tool": "codex-cli",
     "category": "output-control",
-    "title_en": "Lower model_verbosity for terse work",
-    "title_cs": "Pro stručnou práci sniž model_verbosity",
-    "one_liner_en": "model_verbosity = low asks GPT-5 and newer models for shorter text answers.",
-    "one_liner_cs": "model_verbosity = low říká novějším modelům, ať odpovídají kratším textem.",
+    "title_en": "Check model_verbosity before you set it",
+    "title_cs": "Než nastavíš model_verbosity, zkontroluj výchozí hodnotu",
+    "one_liner_en": "model_verbosity sets the length of text answers, but almost all models in the 0.180.0 catalog already default to low.",
+    "one_liner_cs": "model_verbosity řídí délku textových odpovědí, ale skoro všechny modely v katalogu 0.180.0 už mají výchozí low.",
     "problem": "Long explanations after every change are output tokens you pay for and then re-read as input.",
     "mechanism": "The key maps to the text.verbosity request parameter; values are low, medium and high.",
     "how_to": [
-      "Set it in a profile for routine work.",
-      "Keep medium when you need the reasoning explained."
+      "Check default_verbosity of your model with codex debug models --bundled.",
+      "If it is already low, setting low changes nothing.",
+      "Set medium or high only when you need more explanation."
     ],
-    "copy_paste": "# ~/.codex/quiet.config.toml\nmodel_verbosity = \"low\"\n\ncodex --profile quiet",
+    "copy_paste": "codex debug models --bundled | jq '.models[] | {slug, default_verbosity}'\n\n# only if your model defaults higher: ~/.codex/quiet.config.toml\nmodel_verbosity = \"low\"\n\ncodex --profile quiet",
     "verify": "Compare output tokens of one fixed task with codex exec --json.",
     "origin": "new",
     "anti_pattern": null,
@@ -11556,6 +11669,12 @@
         "title": "Codex config schema (rust-v0.180.0)",
         "accessed": "2026-12-27",
         "tier": "A"
+      },
+      {
+        "url": "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/models-manager/models.json",
+        "title": "Codex shipped model catalog (rust-v0.180.0)",
+        "accessed": "2026-12-27",
+        "tier": "A"
       }
     ],
     "contradictions": [],
@@ -11566,8 +11685,9 @@
     "problem_cs": "Dlouhé vysvětlování po každé změně jsou výstupní tokeny, které zaplatíš a pak je znovu čteš jako vstup.",
     "mechanism_cs": "Klíč se převádí na parametr požadavku text.verbosity; hodnoty jsou low, medium a high.",
     "how_to_cs": [
-      "Pro rutinní práci ho nastav v profilu.",
-      "Když potřebuješ vysvětlit úvahu, ponech medium."
+      "Přes codex debug models --bundled zkontroluj default_verbosity svého modelu.",
+      "Pokud už je low, nastavení low nic nezmění.",
+      "Medium nebo high nastav, jen když potřebuješ podrobnější vysvětlení."
     ],
     "verify_cs": "Přes codex exec --json porovnej výstupní tokeny jedné pevně dané úlohy.",
     "tradeoffs_cs": [
@@ -11730,10 +11850,10 @@
     "category": "delegation",
     "title_en": "One level, at most three parallel subagents",
     "title_cs": "Jedna úroveň a nejvýš tři paralelní subagenti",
-    "one_liner_en": "All three CLIs let you bound delegation; the defaults are far above what everyday work needs.",
-    "one_liner_cs": "Všechna tři CLI umí delegaci omezit. Výchozí hodnoty jsou mnohem výš, než běžná práce potřebuje.",
+    "one_liner_en": "All three CLIs let you bound delegation, but their defaults differ widely.",
+    "one_liner_cs": "Všechna tři CLI umí delegaci omezit, jejich výchozí hodnoty se ale hodně liší.",
     "problem": "Each subagent has its own context, so fan-out multiplies spend.",
-    "mechanism": "Claude Code has concurrency (default 64) and depth (default 3) variables, Codex the [agents] table, Vibe max_subagents (default 32).",
+    "mechanism": "Claude Code has concurrency (default 64) and depth (default 3) variables, Vibe max_subagents (default 32). Codex has the [agents] table: V2 already defaults to 3 subagents at once, V1 to 6, and depth to 1, which V2 ignores.",
     "how_to": [
       "Apply the limit in every tool you use.",
       "Delegate only independent questions."
@@ -11783,6 +11903,12 @@
         "tier": "A"
       },
       {
+        "url": "https://github.com/openai/codex/blob/rust-v0.166.0/codex-rs/core/src/config/mod.rs",
+        "title": "Codex source: core config resolution (rust-v0.166.0)",
+        "accessed": "2026-12-27",
+        "tier": "A"
+      },
+      {
         "url": "https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/core/config/vibe_schema.py",
         "title": "Mistral Vibe source: vibe_schema.py (3.2.9)",
         "accessed": "2026-12-27",
@@ -11795,7 +11921,7 @@
     "situations": [],
     "aliases": [],
     "problem_cs": "Každý subagent má vlastní kontext, takže rozvětvení násobí útratu.",
-    "mechanism_cs": "Claude Code má proměnné pro souběh (výchozí 64) a hloubku (výchozí 3), Codex tabulku [agents], Vibe max_subagents (výchozí 32).",
+    "mechanism_cs": "Claude Code má proměnné pro souběh (výchozí 64) a hloubku (výchozí 3), Vibe max_subagents (výchozí 32). Codex má tabulku [agents]: V2 má už ve výchozím stavu 3 souběžné subagenty, V1 jich má 6 a hloubka je 1, kterou V2 ignoruje.",
     "how_to_cs": [
       "Limit nastav v každém nástroji, který používáš.",
       "Deleguj jen nezávislé otázky."
@@ -11817,7 +11943,7 @@
     "mechanism": "claude -p always uses ANTHROPIC_API_KEY when present, codex exec gives CODEX_API_KEY precedence over saved logins, and vibe -p honors MISTRAL_API_KEY after a browser sign-in.",
     "how_to": [
       "Check the three variables in the shell that runs scripts.",
-      "Use /status in Claude Code, codex login status, and /whoami in Vibe.",
+      "Use /status in Claude Code, codex login status (saved login only; it ignores CODEX_API_KEY), and /whoami in Vibe.",
       "Unset keys where plan usage is intended."
     ],
     "copy_paste": "env | grep -o -E '^(ANTHROPIC|CODEX|OPENAI|MISTRAL)_API_KEY'\ncodex login status",
@@ -11863,6 +11989,12 @@
         "tier": "A"
       },
       {
+        "url": "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/cli/src/login.rs",
+        "title": "Codex source: login status (rust-v0.180.0)",
+        "accessed": "2026-12-27",
+        "tier": "A"
+      },
+      {
         "url": "https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/plugins/builtins/vibe/skills/vibe/SKILL.md",
         "title": "Mistral Vibe 3.2.9 built-in reference (SKILL.md)",
         "accessed": "2026-12-27",
@@ -11880,7 +12012,7 @@
     "mechanism_cs": "claude -p použije ANTHROPIC_API_KEY vždy, když je k dispozici, codex exec dává CODEX_API_KEY přednost před uloženým přihlášením a vibe -p respektuje MISTRAL_API_KEY i po přihlášení v prohlížeči.",
     "how_to_cs": [
       "Zkontroluj tyto tři proměnné v shellu, který spouští skripty.",
-      "Použij /status v Claude Code, codex login status a /whoami ve Vibe.",
+      "Použij /status v Claude Code, codex login status (jen uložené přihlášení, CODEX_API_KEY nevidí) a /whoami ve Vibe.",
       "Tam, kde má jít spotřeba z tarifu, klíče zruš."
     ],
     "verify_cs": "Příkaz vypíše jen názvy proměnných, nikdy samotné klíče."
@@ -11894,7 +12026,7 @@
     "one_liner_en": "Use /context in Claude Code and Vibe, codex debug prompt-input in Codex, and compare accepted tasks, not single turns.",
     "one_liner_cs": "Použij /context v Claude Code a Vibe, codex debug prompt-input v Codexu a porovnávej hotové úkoly, ne jednotlivé tahy.",
     "problem": "Settings are changed on a hunch and nobody knows whether cost went down or quality did.",
-    "mechanism": "Each tool exposes what fills the prompt; run exports add tokens and cost.",
+    "mechanism": "Each tool exposes what fills the prompt; run exports add token counts, but codex exec --json reports no cost.",
     "how_to": [
       "Record a baseline.",
       "Change one thing.",
@@ -11955,7 +12087,7 @@
     "situations": [],
     "aliases": [],
     "problem_cs": "Nastavení se mění od oka a nikdo neví, jestli klesla cena, nebo kvalita.",
-    "mechanism_cs": "Každý nástroj ukazuje, co plní prompt; exporty z běhů přidávají tokeny a cenu.",
+    "mechanism_cs": "Každý nástroj ukazuje, co plní prompt; exporty z běhů přidávají počty tokenů, ale codex exec --json cenu neuvádí.",
     "how_to_cs": [
       "Zaznamenej výchozí stav.",
       "Změň jednu věc.",

@@ -17,16 +17,16 @@ title_cs: "Omez vestavěné nástroje v úzkých úlohách"
 
 **In Czech**: --tools a --disallowedTools odeberou nepotřebná schémata vestavěných nástrojů a brání zbytečným odbočkám.
 
-**Why it works**: Passing --tools "Read,Grep,Glob" or "" narrows the active tool catalog and enforces read-only execution.
+**Why it works**: Passing --tools "Read,Grep,Glob" or "" limits which built-in tools are available. It does not restrict MCP tools.
 
 **Do this**
 
 1. Pass --tools "Read,Grep,Glob" for pure code search or audit jobs.
 2. Use --tools "" for pure text transforms.
-3. Combine with --strict-mcp-config when no external tools are needed.
+3. When no MCP tools are needed, add --disallowedTools "mcp__*" and --strict-mcp-config, and keep the prompt right after -p, because list flags such as --mcp-config take the words that follow them.
 
 ```text
-claude -p --tools "Read,Grep,Glob" --strict-mcp-config --mcp-config '{"mcpServers":{}}' 'Locate auth entry point'
+claude -p 'Locate auth entry point' --tools "Read,Grep,Glob" --disallowedTools "mcp__*" --strict-mcp-config --mcp-config '{"mcpServers":{}}'
 ```
 
 **What it costs you**: Omitting Bash or Edit prevents the model from running tests or applying fixes in that run.
@@ -39,5 +39,4 @@ claude -p --tools "Read,Grep,Glob" --strict-mcp-config --mcp-config '{"mcpServer
 
 **Sources**
 
-- [Run Claude Code programmatically](https://code.claude.com/docs/en/headless), tier A, accessed 2026-12-27
-- [Manage costs effectively](https://code.claude.com/docs/en/costs), tier A, accessed 2026-12-27
+- [Claude Code CLI reference](https://code.claude.com/docs/en/cli-reference), tier A, accessed 2026-12-27

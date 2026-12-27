@@ -30,7 +30,7 @@ Jeden návyk pro každé CLI na začátek:
 
 - **155 tipů** ve filtrovatelné knihovně: 63 pro Claude Code, 33 pro Codex CLI, 29 pro Mistral Vibe, 15 pro Antigravity CLI a 15 společných, včetně postupů s gitem, které fungují s každým CLI.
 - [Začni tady](site/START_HERE_CS.md): prvních pět kroků, srovnávací tabulka, recepty a hotové soubory s pravidly.
-- Každý tip uvádí, co řeší, proč funguje, jak ho použít a ověřit, co vás stojí, jaké má riziko, na jakých verzích a tarifech byl ověřený a odkud informace pochází. 146 tipů má stav `VERIFIED`, 9 `REPORTED`.
+- Každý tip uvádí, co řeší, proč funguje, jak ho použít a ověřit, co vás stojí, jaké má riziko, na jakých verzích a tarifech byl ověřený a odkud informace pochází. 143 tipů má stav `VERIFIED`, 12 `REPORTED`.
 - Delší průvodce [česky](site/FIELD_GUIDE_CS.md) a [anglicky](site/FIELD_GUIDE_EN.md) pro Claude Code, Codex CLI a Antigravity CLI (Mistral Vibe najdete v Začni tady a v knihovně), [knihovna promptů](site/PROMPT_LIBRARY.md) a [přehled sledovaných changelogů](site/CHANGELOG_WATCH.md).
 - Malé, zopakovatelné [měření](site/research/measurements.md) se surovými daty, měřicím skriptem a generátorem testovacího projektu. Úsporu uvádíme jen tam, kde byla změřená. Jinde popisujeme mechanismus, ne číslo.
 

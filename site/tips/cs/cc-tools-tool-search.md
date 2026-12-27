@@ -2,7 +2,7 @@
 id: cc-tools-tool-search
 tool: claude-code
 category: tool-layer
-evidence: VERIFIED
+evidence: REPORTED
 applies_from: "Claude Code 2.1.238"
 verified: 2026-12-27
 effort: 5 min
@@ -21,7 +21,7 @@ title_cs: "Tool Search nech zapnutý"
 
 **Postup**
 
-1. Nech ENABLE_TOOL_SEARCH na výchozím chování (auto).
+1. Nech ENABLE_TOOL_SEARCH na výchozím chování.
 2. alwaysLoad použij jen pro malou a často používanou sadu.
 3. Po připojení MCP serverů zkontroluj /context.
 
@@ -33,11 +33,11 @@ unset ENABLE_TOOL_SEARCH
 
 **Jak ověřit, že to funguje**: Spusť jednotahovou pevně danou úlohu s výchozím chováním a s ENABLE_TOOL_SEARCH=false; porovnej kontext a cenu ve třech bězích.
 
-**Doklad úspory**: změřená benchmarkem; Tři jednotahové běhy Haiku na variantu na Claude Code 2.1.237; s vypnutým Tool Search byl medián 6,3x vyšší než výchozí a cache měla velký rozptyl.
+**Doklad úspory**: změřená benchmarkem; Tři jednotahové běhy Haiku na variantu na Claude Code 2.1.237. Jde jen o přenos tokenů: dolarové mediány míchaly studenou a teplou cache a nejsou údajem o úspoře.
 
 **Kontrola kvality**: úplná
 
-**Zachycený antivzor**: ENABLE_TOOL_SEARCH=false načetlo definice předem a očekávaná hypotéza o úspoře se nepotvrdila.
+**Zachycený antivzor**: ENABLE_TOOL_SEARCH=false načetlo všechny definice předem; medián přenosu kontextu se v zaznamenaných bězích víc než zdvojnásobil.
 
 **Zdroje**
 

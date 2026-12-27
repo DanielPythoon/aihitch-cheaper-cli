@@ -7,7 +7,7 @@ Five steps per CLI, the same control in all three, four recipes and rule files t
 ### Claude Code
 
 1. `/clear` between unrelated tasks. ([`cc-context-clear-unrelated`](tips/cc-context-clear-unrelated.md))
-2. Sonnet by default, Opus for design and hard diagnosis. ([`cc-routing-sonnet-default`](tips/cc-routing-sonnet-default.md))
+2. Sonnet for light, well-scoped tasks, Opus for complex multi-step work. ([`cc-routing-sonnet-default`](tips/cc-routing-sonnet-default.md))
 3. Effort per task. ([`cc-reasoning-low-simple`](tips/cc-reasoning-low-simple.md))
 4. Turn off nested subagents. ([`cc-delegation-spawn-depth`](tips/cc-delegation-spawn-depth.md))
 5. Collapse rarely used skills. ([`cc-instructions-skill-overrides`](tips/cc-instructions-skill-overrides.md))
@@ -90,7 +90,7 @@ The common core is identical in all three. The Vibe config was checked in strict
 - Before saying done: run the project checks and report what was not verified.
 
 ## Claude Code
-- Default to Sonnet; use Opus for design and hard diagnosis only.
+- Use Sonnet for light, well-scoped tasks; use Opus for complex multi-step work, design and hard diagnosis.
 - After a finished phase use /compact with what must survive.
 ```
 

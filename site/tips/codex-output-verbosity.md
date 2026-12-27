@@ -9,23 +9,26 @@ effort: 1 min
 savings: unquantified
 risk: low
 origin: new
-title_cs: "Pro stručnou práci sniž model_verbosity"
+title_cs: "Než nastavíš model_verbosity, zkontroluj výchozí hodnotu"
 ---
-# Lower model_verbosity for terse work
+# Check model_verbosity before you set it
 
 **What it fixes**: Long explanations after every change are output tokens you pay for and then re-read as input.
 
-**In Czech**: model_verbosity = low říká novějším modelům, ať odpovídají kratším textem.
+**In Czech**: model_verbosity řídí délku textových odpovědí, ale skoro všechny modely v katalogu 0.180.0 už mají výchozí low.
 
 **Why it works**: The key maps to the text.verbosity request parameter; values are low, medium and high.
 
 **Do this**
 
-1. Set it in a profile for routine work.
-2. Keep medium when you need the reasoning explained.
+1. Check default_verbosity of your model with codex debug models --bundled.
+2. If it is already low, setting low changes nothing.
+3. Set medium or high only when you need more explanation.
 
 ```text
-# ~/.codex/quiet.config.toml
+codex debug models --bundled | jq '.models[] | {slug, default_verbosity}'
+
+# only if your model defaults higher: ~/.codex/quiet.config.toml
 model_verbosity = "low"
 
 codex --profile quiet
@@ -42,3 +45,4 @@ codex --profile quiet
 **Sources**
 
 - [Codex config schema (rust-v0.180.0)](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/config.schema.json), tier A, accessed 2026-12-27
+- [Codex shipped model catalog (rust-v0.180.0)](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/models-manager/models.json), tier A, accessed 2026-12-27

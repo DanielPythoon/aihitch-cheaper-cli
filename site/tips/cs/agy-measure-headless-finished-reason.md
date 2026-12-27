@@ -17,7 +17,7 @@ title_cs: "Useknutou headless odpověď poznáš podle finished_reason"
 
 **Stručně**: S --output-format json má finished_reason hodnotu print_timeout, když odpověď useknul --print-timeout.
 
-**Proč to funguje**: Od 1.4.11 obsahují výsledky json a stream-json pole finished_reason, když tah skončil předčasně: print_timeout, interrupted nebo error. Při normálním dokončení se pole vynechává.
+**Proč to funguje**: Od 1.4.11 obsahují výsledky json a stream-json pole finished_reason, když tah skončil předčasně: print_timeout, interrupted nebo error. Při normálním dokončení se pole vynechává. Od 1.5.0 navíc timeout tisku skončí s kódem 3.
 
 **Postup**
 

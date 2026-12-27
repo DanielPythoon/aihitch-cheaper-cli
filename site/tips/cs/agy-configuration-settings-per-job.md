@@ -17,7 +17,7 @@ title_cs: "Levné nastavení pro jednu úlohu přes --settings"
 
 **Stručně**: agy --settings přijme JSON nebo soubor s klíči settings.json jen pro tuto session a nikdy ho neuloží.
 
-**Proč to funguje**: --settings použije klíče settings.json pro jednu session, aniž by je zapsal. Volba orchestrátoru z /model patří mezi klíče, které přijímá, takže headless úloha může použít levnější nastavení, zatímco tvoje interaktivní výchozí zůstane beze změny.
+**Proč to funguje**: --settings použije klíče settings.json pro jednu session, aniž by je zapsal. Volba orchestrátoru z /model patří mezi klíče, které přijímá, takže headless úloha běžící v režimu Orchestrator může použít levnější nastavení, zatímco tvoje interaktivní výchozí zůstane beze změny.
 
 **Postup**
 
@@ -31,7 +31,7 @@ agy --settings ./agy-job-settings.json -p "Summarize today's failing tests" --ou
 
 **Co tě to stojí**: Názvy klíčů musí odpovídat schématu settings.json; zkopíruj je z vlastního souboru, nehádej je.
 
-**Jak ověřit, že to funguje**: Spusť úlohu, zkontroluj, že stavový řádek nebo JSON výstup ukazuje očekávaný model, a pak potvrď, že se settings.json nezměnil.
+**Jak ověřit, že to funguje**: Stejný soubor s nastavením spusť v interaktivní session, zkontroluj, že stavový řádek ukazuje očekávaný model, a potvrď, že se settings.json nezměnil.
 
 **Doklad úspory**: nevyčíslená; Mechanismus ověřen; velikost úspory závisí na úloze a repozitáři.
 

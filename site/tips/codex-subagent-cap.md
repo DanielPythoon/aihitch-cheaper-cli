@@ -23,7 +23,7 @@ title_cs: "Nastav strop concurrency"
 
 1. Set the smallest ceiling that covers the independently scoped work.
 2. Raise only after measuring aggregate usage and latency.
-3. Give every role a stop condition; the snippet is an operational example, not an optimum.
+3. Give every role a stop condition; 3 is already the V2 default, so go lower to restrict V2 further.
 
 ```text
 [agents]

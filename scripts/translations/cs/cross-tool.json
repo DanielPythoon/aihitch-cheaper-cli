@@ -34,11 +34,11 @@
  "how_to": ["Zachovej stabilní prefixy a rozhodující doklady.", "Měř účtované zápisy a čtení z cache i opakování.", "Zmenšovače, které neprojdou kritérii správnosti, odmítni."],
  "verify": "Zopakuj to na svém repozitáři; procenta z článku nezobecňuj nad rámec jeho 103 úloh a sedmi repozitářů.",
  "tradeoffs": ["Výběrové filtrování zůstává užitečné, když zachová příčinné doklady i strukturu cache."],
- "anti_pattern": "Naivní ořezávání dosáhlo v citované studii méně surových tokenů, ale vyšší párové účtované ceny."
+ "anti_pattern": "Počítat odstraněné tokeny jako úsporu: v citované studii největší kompresní nastavení ubralo 38,4 % tokenů z výstupu nástrojů a účtovalo se o 6,8 % víc."
 },
 "cross-parallel-small-batches": {
  "problem": "Velké rodiny agentů optimalizují rychlost a přitom skrývají souhrnnou spotřebu.",
- "mechanism": "Obě CLI používají oddělené kontexty subagentů; zahřívání cache a limity souběhu způsobují, že cena neroste lineárně.",
+ "mechanism": "Subagenti v Claude Code začínají s vlastním kontextem (kromě forků). Subagenti MultiAgentV2 v Codexu ve výchozím stavu dědí historii rodiče; s fork_turns=none začínají načisto. Zahřívání cache a limity souběhu způsobují, že cena neroste lineárně.",
  "how_to": ["Děl práci podle nezávislých oblastí dokazování, ne podle libovolného počtu souborů.", "Kde to jde, zahřej sdílené prefixy.", "Omez souběh a sečti spotřebu všech workerů."],
  "verify": "Porovnej souhrnnou cenu nebo kredity, skutečný čas, duplicitně čtené soubory a kvalitu přijatého výsledku s postupným provedením.",
  "tradeoffs": ["Malé dávky mohou být pomalejší než maximální rozvětvení."],
@@ -61,7 +61,7 @@
 "cross-git-hooks-deterministic-gate": {
  "problem": "Agenti nacházejí problémy s formátováním, typy a tajnými údaji pozdě, až po kontrole kódu čtením.",
  "mechanism": "Git spouští hooky z core.hooksPath při commitu a pushi. Hook, který vypisuje jen neúspěšné kontroly, dává agentovi krátký deterministický signál, se kterým může pracovat, a funguje stejně v Claude Code, Codexu i agy.",
- "how_to": ["Dej hook do verzované složky, například .githooks.", "Zapni ho přes git config core.hooksPath .githooks.", "Vypisuj jen selhání a návratový kód.", "Řekni agentovi, aby hooky nikdy neobcházel přes --no-verify."],
+ "how_to": ["Dej hook do verzované složky, například .githooks.", "Nastav mu spustitelnost přes chmod +x a zapni ho přes git config core.hooksPath .githooks.", "Vypisuj jen selhání a návratový kód.", "Řekni agentovi, aby hooky nikdy neobcházel přes --no-verify."],
  "verify": "Commitni soubor s chybou lintu a zkontroluj, že ho hook zablokuje s krátkou zprávou, podle které to agent dokáže opravit.",
  "tradeoffs": ["Pomalé hooky zpomalují každý commit; těžkou sadu testů nech v CI.", "Agenti mohou zkusit --no-verify; zakaž to v pokynech."]
 },
@@ -74,7 +74,7 @@
 },
 "cross-git-sparse-checkout-scope": {
  "problem": "Ve velkém monorepu vrací každý grep, glob a výpis i zásahy z nesouvisejících balíčků.",
- "mechanism": "git sparse-checkout set <dirs> omezí pracovní strom na tyto adresáře (cone mode). Agenti hledají v tom, co je na disku, takže vidí jen tuto část, zatímco historie a ostatní větve zůstávají netknuté.",
+ "mechanism": "git sparse-checkout set <dirs> omezí pracovní strom na tyto adresáře (cone mode) a ponechá i soubory v kořeni a v nadřazených složkách. Agenti hledají v tom, co je na disku, takže vidí jen tuto část, zatímco historie a ostatní větve zůstávají netknuté. Git tento příkaz označuje jako experimentální.",
  "how_to": ["Vytvoř pro úlohu samostatný worktree.", "Spusť git sparse-checkout set s balíčkem a jeho sdíleným kódem.", "Buildy a úplné testy spouštěj v plném checkoutu nebo v CI."],
  "verify": "Porovnej počet zásahů grep pro běžné slovo v plném checkoutu a ve sparse worktree.",
  "tradeoffs": ["Agent nevidí závislosti mimo vybrané složky a může přehlédnout volající."]
@@ -87,7 +87,7 @@
 },
 "cross-delegation-depth-one-three": {
  "problem": "Každý subagent má vlastní kontext, takže rozvětvení násobí útratu.",
- "mechanism": "Claude Code má proměnné pro souběh (výchozí 64) a hloubku (výchozí 3), Codex tabulku [agents], Vibe max_subagents (výchozí 32).",
+ "mechanism": "Claude Code má proměnné pro souběh (výchozí 64) a hloubku (výchozí 3), Vibe max_subagents (výchozí 32). Codex má tabulku [agents]: V2 má už ve výchozím stavu 3 souběžné subagenty, V1 jich má 6 a hloubka je 1, kterou V2 ignoruje.",
  "how_to": ["Limit nastav v každém nástroji, který používáš.", "Deleguj jen nezávislé otázky."],
  "verify": "Požádej každý nástroj o široké rozvětvení a spočítej běžící agenty.",
  "tradeoffs": ["Široké úlohy trvají déle."]
@@ -95,12 +95,12 @@
 "cross-billing-check-auth": {
  "problem": "Skripty účtují přes API, zatímco si myslíš, že je pokrývá předplatné.",
  "mechanism": "claude -p použije ANTHROPIC_API_KEY vždy, když je k dispozici, codex exec dává CODEX_API_KEY přednost před uloženým přihlášením a vibe -p respektuje MISTRAL_API_KEY i po přihlášení v prohlížeči.",
- "how_to": ["Zkontroluj tyto tři proměnné v shellu, který spouští skripty.", "Použij /status v Claude Code, codex login status a /whoami ve Vibe.", "Tam, kde má jít spotřeba z tarifu, klíče zruš."],
+ "how_to": ["Zkontroluj tyto tři proměnné v shellu, který spouští skripty.", "Použij /status v Claude Code, codex login status (jen uložené přihlášení, CODEX_API_KEY nevidí) a /whoami ve Vibe.", "Tam, kde má jít spotřeba z tarifu, klíče zruš."],
  "verify": "Příkaz vypíše jen názvy proměnných, nikdy samotné klíče."
 },
 "cross-measure-before-tuning": {
  "problem": "Nastavení se mění od oka a nikdo neví, jestli klesla cena, nebo kvalita.",
- "mechanism": "Každý nástroj ukazuje, co plní prompt; exporty z běhů přidávají tokeny a cenu.",
+ "mechanism": "Každý nástroj ukazuje, co plní prompt; exporty z běhů přidávají počty tokenů, ale codex exec --json cenu neuvádí.",
  "how_to": ["Zaznamenej výchozí stav.", "Změň jednu věc.", "Spusť každou variantu aspoň třikrát a kontroluj výsledek, nejen číslo."],
  "verify": "Čísla si ulož vedle změny konfigurace, která je vytvořila."
 }

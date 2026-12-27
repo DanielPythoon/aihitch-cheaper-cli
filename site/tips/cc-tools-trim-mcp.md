@@ -2,7 +2,7 @@
 id: cc-tools-trim-mcp
 tool: claude-code
 category: tool-layer
-evidence: VERIFIED
+evidence: REPORTED
 applies_from: "Claude Code 2.1.238"
 verified: 2026-12-27
 effort: 5 min
@@ -33,7 +33,7 @@ claude -p 'YOUR FIXED TASK' --strict-mcp-config --mcp-config '{"mcpServers":{}}'
 
 **How to verify it worked**: Compare /context and three fixed JSON runs; then restore any server required for correctness.
 
-**Savings evidence**: benchmarked; Three one-turn Haiku runs, default local MCP setup versus strict empty config; 71.8% lower median, but cache state produced a wide baseline range.
+**Savings evidence**: benchmarked; Three one-turn Haiku runs, default local MCP setup versus strict empty config. The dollar difference was mostly cache state (about 3% between warm runs), so only token traffic is reported.
 
 **Quality gate**: complete
 

@@ -17,17 +17,17 @@ title_cs: "Kontroluj /context a spouštěj /compact včas před automatikou"
 
 **In Czech**: /context ukazuje práh automatického kompaktování; včasná kontrola a /compact na konci fáze brání nafouknutí okna.
 
-**Why it works**: /context shows message, rule, and MCP token shares; /compact [message] summarizes the conversation into a checkpoint and then continues with the message as the next request; the message is not a preservation filter.
+**Why it works**: /context shows message, rule, and MCP token shares; /compact [message] summarizes the conversation into a checkpoint and then answers the message with the compacted context; the message also guides what the summary emphasizes.
 
 **Do this**
 
 1. Run /context whenever a session feels sluggish or after large file reads.
-2. At a phase boundary write down modified paths, failing tests and next steps, then run /compact, optionally followed by the next request.
+2. At a phase boundary write down modified paths, failing tests and next steps, then run /compact, optionally followed by what to keep and the next request.
 3. Lower the threshold with AGY_CLI_AUTO_COMPACT_OVERRIDE (e.g. 60%) if sessions routinely grow too large.
 
 ```text
 /context
-/compact Now fix the first failing test
+/compact Keep the failing test names. Now fix the first failing test
 ```
 
 **What it costs you**: Over-aggressive compacting can drop nuanced context and force re-reads.
@@ -41,5 +41,7 @@ title_cs: "Kontroluj /context a spouštěj /compact včas před automatikou"
 **Sources**
 
 - [Antigravity docs: CLI commands](https://antigravity.google/docs/cli/reference), tier A, accessed 2026-12-27
+- [Antigravity docs: Compact command](https://antigravity.google/docs/commands/compact), tier A, accessed 2026-12-27
+- [antigravity-cli CHANGELOG](https://github.com/google-antigravity/antigravity-cli/blob/main/CHANGELOG.md), tier A, accessed 2026-12-27
 - [Antigravity docs: Managing conversations](https://antigravity.google/docs/cli/conversations), tier A, accessed 2026-12-27
 - [Antigravity docs: CLI best practices](https://antigravity.google/docs/cli/best-practices), tier A, accessed 2026-12-27

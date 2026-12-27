@@ -61,8 +61,8 @@ ENABLE_TOOL_SEARCH=false claude -p "Reply with exactly: OK" \
 
 Result:
 
-- Removing the local MCP set lowered the median from $0.0110 to $0.0031, a 72.0% reduction for this deliberately tool-free task. The baseline range was wide, so this is evidence for removing irrelevant tools, not a reusable 72% promise.
-- Disabling Tool Search raised the median to $0.0691, 6.3 times the default median. Its median cache write was 33,953 tokens and median cache read was zero. This directly rejected the hypothesis that loading tools eagerly would simplify and cheapen startup.
+- Removing the local MCP set moved median context traffic from 20,248 to 19,277 tokens. The cost medians differ more ($0.0110 and $0.0031), but mostly because the baseline median run wrote cache while the variant median run read it; the warm baseline run cost $0.0032 against $0.0031. The cost medians are therefore not a savings figure.
+- Disabling Tool Search raised median context traffic from 20,248 to 45,875 tokens. Its median cost run was a cold one (median cache write 33,953 tokens, median cache read zero), so the cost medians are not compared as a ratio. This rejected the hypothesis that loading tools eagerly would simplify and cheapen startup.
 - Correctness was trivial but identical: every run returned exactly `OK`.
 
 Published conclusions: [`cc-tools-trim-mcp`](../tips/cc-tools-trim-mcp.md) and [`cc-tools-tool-search`](../tips/cc-tools-tool-search.md).

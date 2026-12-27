@@ -17,7 +17,7 @@ title_cs: "Paralelizuj jen nezávislou práci v malých batchích"
 
 **In Czech**: Fan-out zkrátí wall time, ale každý worker dostane vlastní context a může duplikovat hledání.
 
-**Why it works**: Both CLIs use isolated subagent contexts; cache warm-up and concurrency limits make the cost non-linear.
+**Why it works**: Claude Code subagents start with their own context (forks excepted). Codex MultiAgentV2 subagents inherit the parent history by default; fork_turns=none starts them fresh. Cache warm-up and concurrency limits make the cost non-linear.
 
 **Do this**
 
@@ -45,3 +45,4 @@ Use the smallest worker set that covers mutually exclusive scopes, with explicit
 - [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching), tier A, accessed 2026-12-27
 - [Codex subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents), tier A, accessed 2026-12-27
 - [Codex configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference), tier A, accessed 2026-12-27
+- [Codex source: multi-agent tool spec (rust-v0.180.0)](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/tools/handlers/multi_agents_spec.rs), tier A, accessed 2026-12-27

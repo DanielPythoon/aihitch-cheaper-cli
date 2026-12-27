@@ -38,7 +38,7 @@ title_cs: "Vypni spotřebu na pozadí, o kterou nestojíš"
 export CLAUDE_CODE_GOAL_CHECKIN_MINUTES=0
 ```
 
-**Co tě to stojí**: Bez kompakce při nečinnosti se dlouhá session obnoví v plné velikosti. Zadržené zprávy z jiných sessions čekají, dokud si je nepřečteš. Bez hlášení čeká zaseknutý cíl na tebe.
+**Co tě to stojí**: Bez kompakce při nečinnosti se dlouhá session obnoví v plné velikosti. Zadržené zprávy z jiných sessions se nedoručí, dokud nebude crossSessionInbound nastaveno na accept. Bez hlášení čeká zaseknutý cíl na tebe.
 
 **Jak ověřit, že to funguje**: Nech session hodinu nečinnou a porovnej /usage před a po, s nastavením i bez něj.
 
@@ -52,3 +52,4 @@ export CLAUDE_CODE_GOAL_CHECKIN_MINUTES=0
 - [Prompt caching in Claude Code](https://code.claude.com/docs/en/prompt-caching), úroveň A, ověřeno 2026-12-27
 - [Claude Code settings](https://code.claude.com/docs/en/settings), úroveň A, ověřeno 2026-12-27
 - [Interactive mode](https://code.claude.com/docs/en/interactive-mode), úroveň A, ověřeno 2026-12-27
+- [Claude Code cross-session messaging](https://code.claude.com/docs/en/cross-session-messaging), úroveň A, ověřeno 2026-12-27

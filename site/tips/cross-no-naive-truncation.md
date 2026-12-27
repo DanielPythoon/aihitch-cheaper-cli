@@ -37,7 +37,7 @@ Before enabling a reducer, benchmark three accepted runs and report cache creati
 
 **Quality gate**: not_applicable
 
-**Anti-pattern caught**: Naive truncation achieved fewer raw tokens but higher paired billed cost in the cited study.
+**Anti-pattern caught**: Counting removed tokens as savings: in the cited study the largest compression setup cut tool-output tokens by 38.4% and was billed 6.8% more.
 
 **Sources**
 

@@ -2,7 +2,7 @@
 "codex-config-path": {
  "problem": "Články o více nástrojích často dávají klíče Codexu do ~/.claude/settings.json, kde nic nedělají.",
  "mechanism": "Codex má vlastní hierarchii TOML a vlastní pravidla přednosti.",
- "how_to": ["Osobní výchozí hodnoty dej do uživatelské konfigurace.", "Pravidla repozitáře, která se commitují, dej do projektové konfigurace.", "Nespoléhej na -c: od 0.175 je zastaralý a omezený na starší klíče.", "Účinek ověřuj přes codex debug prompt-input nebo --strict-config."],
+ "how_to": ["Osobní výchozí hodnoty dej do uživatelské konfigurace.", "Pravidla repozitáře, která se commitují, dej do projektové konfigurace.", "Nespoléhej na -c: od 0.175 je zastaralý a omezený na starší klíče.", "Účinek ověřuj přes codex debug prompt-input; --strict-config funguje u codex, exec a review, ne u debug."],
  "verify": "Spusť codex debug prompt-input před změnou project_doc_max_bytes a po ní.",
  "tradeoffs": ["Uživatelská konfigurace je globální, zatímco projektová se respektuje jen podle zdokumentovaných pravidel důvěry."],
  "anti_pattern": "Úpravou ~/.claude/settings.json nelze Codex CLI nakonfigurovat."
@@ -41,7 +41,7 @@
 },
 "codex-reading-skeleton": {
  "problem": "Široké čtení zvětšuje vstup z cache i mimo ni, i když je většina souborů nepodstatná.",
- "mechanism": "Postupné hledání zúží množinu dokladů dřív, než se do smyčky dostane celý obsah.",
+ "mechanism": "Myšlenka je, že postupné hledání zúží množinu dokladů dřív, než se do smyčky dostane celý obsah. Je to neověřená heuristika.",
  "how_to": ["Zmapuj pravděpodobné symboly.", "Otevři jen soubory s definicí a s voláním.", "Rozšiřuj, když testy nebo dynamické chování ukážou chybějící kontext."],
  "verify": "Porovnej správné dokončení, vstup, vstup z cache a počet volání nástrojů s promptem, který čte naširoko.",
  "tradeoffs": ["Samotný postupný prompt může přidat tahy.", "Dynamický kód může mapy symbolů porazit."]
@@ -85,7 +85,7 @@
 "codex-subagent-cap": {
  "problem": "Široce zadané delegování může spustit víc workerů, než rozpočet unese.",
  "mechanism": "agents.max_concurrent_threads_per_session omezuje, kolik vláken subagentů běží současně, bez počítání hlavního vlákna; max_threads je jeho starší alias.",
- "how_to": ["Nastav nejmenší strop, který pokryje samostatně vymezenou práci.", "Zvyšuj ho až po změření souhrnné spotřeby a odezvy.", "Každé roli dej podmínku ukončení; úryvek je provozní příklad, ne optimum."],
+ "how_to": ["Nastav nejmenší strop, který pokryje samostatně vymezenou práci.", "Zvyšuj ho až po změření souhrnné spotřeby a odezvy.", "Každé roli dej podmínku ukončení; 3 je už výchozí hodnota ve V2, takže pro další omezení jdi níž."],
  "verify": "Spusť jedno ohraničené delegování a spočítej současně běžící workery i souhrnnou spotřebu tahů.",
  "tradeoffs": ["Nižší souběh prodlužuje skutečný čas."]
 },
@@ -126,30 +126,30 @@
  "tradeoffs": ["Lokální modely mají na složitých repozitářích menší kontext nebo méně přesné volání nástrojů.", "Vyžaduje lokální RAM/VRAM a baterii nebo výpočetní výkon."]
 },
 "codex-workflow-ephemeral-clean": {
- "problem": "MCP servery a pravidla z globálního ~/.codex/config.toml potichu nafukují headless úlohy, které mají být deterministické a štíhlé.",
- "mechanism": "--ephemeral vynechá ukládání session na disk; --ignore-user-config a --ignore-rules nepustí osobní konfiguraci a pravidla dovnitř, takže se běh řídí přepínači na příkazové řádce.",
+ "problem": "MCP servery z globálního ~/.codex/config.toml potichu nafukují headless úlohy, které mají být štíhlé a předvídatelné.",
+ "mechanism": "--ephemeral vynechá ukládání session na disk. --ignore-user-config přeskočí jen $CODEX_HOME/config.toml a --ignore-rules uživatelské i projektové soubory .rules pro execpolicy. Projektový .codex/config.toml, systémová nebo cloudová konfigurace a AGENTS.md platí dál.",
  "how_to": ["Do CI a jednorázových shellových pipeline přidej --ephemeral.", "Když nepotřebuješ osobní MCP servery, přidej --ignore-user-config.", "Předávej výslovně -m, -s read-only a od 0.180+ i --effort."],
- "verify": "Ověř, že se nezapsal žádný nový rollout soubor session a že platí jen výslovné přepínače.",
+ "verify": "Ověř, že se nezapsal žádný nový rollout soubor session, a počítej s tím, že projektová konfigurace a AGENTS.md platí dál.",
  "tradeoffs": ["Běh s --ephemeral později nelze obnovit.", "Přihlášení se pořád čte z CODEX_HOME."]
 },
 "codex-workflow-worktree-exec-resume": {
  "problem": "Míchání implementace, kontroly diffu a nesouvisejících oprav v jednom vlákně nafukuje historii a vyvolává předčasnou kompakci.",
  "mechanism": "--worktree oddělí stav gitu; codex review spouští neinteraktivní kontroly; codex exec resume (0.172.0+) obnoví sandbox i pracovní adresář.",
- "how_to": ["Paralelní úlohy spouštěj přes codex --worktree.", "U rozpracovaných změn spouštěj codex review, místo abys vkládal git diff do chatu.", "Pro strojově kontrolovatelnou automatizaci použij --output-schema a -o result.json."],
+ "how_to": ["Paralelní úlohy spouštěj přes codex --worktree.", "U rozpracovaných změn spouštěj codex review, místo abys vkládal git diff do chatu.", "Pro strojově kontrolovatelnou automatizaci použij codex exec s --output-schema a -o result.json."],
  "verify": "Potvrď, že result.json odpovídá schématu a kontext hlavní session zůstal nedotčený.",
  "tradeoffs": ["Každá session s --worktree si zahřívá vlastní kontext."]
 },
 "codex-cache-fast-service-tier": {
- "problem": "Globálně zapnuté fast_mode nebo service_tier = \"fast\" způsobí, že běžné vibe coding pálí kapacitu tarifu rychleji.",
- "mechanism": "service_tier a [features] fast_mode mění prioritu směrování na backendu i rychlost, jakou ubývá účtovaná částka nebo kredity.",
- "how_to": ["Ve výchozích profilech nech fast_mode vypnutý.", "Vyhrazený profil s rychlou úrovní používej jen pro časově kritické interaktivní ladění.", "Dávkové úlohy a úlohy na pozadí nech na standardní úrovni, kde je odezva druhořadá."],
- "verify": "Na srovnatelných úlohách porovnej v /status úbytek kreditů před vypnutím fast_mode a po něm.",
+ "problem": "Když necháš vybranou rychlou úroveň (service_tier = \"fast\" nebo /fast), běžná práce pálí kapacitu tarifu rychleji.",
+ "mechanism": "Úroveň rychlosti vybírá service_tier nebo příkaz /fast a CLI si volbu uloží. [features] fast_mode jen zapíná ovládání Fast (ve výchozím stavu zapnuté) a žádnou úroveň nevybírá. Vyšší sazby platí při přihlášení přes ChatGPT; v ChatGPT Business se Fast do 31. prosince 2026 účtuje standardní sazbou.",
+ "how_to": ["Pro běžnou práci nech výchozí úroveň Standard.", "/fast používej jen pro časově kritické interaktivní ladění a potom ho zadej znovu, čímž se vrátíš na Standard.", "Zkontroluj, že žádná konfigurace ani profil nenastavuje service_tier = \"fast\" pro dávkové úlohy a úlohy na pozadí."],
+ "verify": "Na srovnatelných úlohách porovnej v /status spotřebu kreditů na úrovni Standard a Fast.",
  "tradeoffs": ["Standardní úroveň odpovídá pomaleji než fast mode."]
 },
 "codex-tools-output-token-limit": {
  "problem": "Velké výstupy shellu, grepu nebo testů jdou do správce kontextu až do výše výchozího limitu modelu a znovu se posílají v každém dalším tahu.",
- "mechanism": "tool_output_token_limit je tokenový rozpočet, který se uplatní, když se výstupy nástrojů a funkcí ukládají do správce kontextu. Pokud je nastavený, nahrazuje truncation_policy modelu. Dodávanou výchozí hodnotu ukáže codex debug models (tokens, limit 10000 u současných modelů).",
- "how_to": ["Aktuální výchozí hodnotu zkontroluj přes codex debug models.", "Dlouhý výstup příkazů přesměruj do logu a čti jen řádky s chybami.", "Globálně nebo v profilu nastav nižší hodnotu, například 4000.", "Pro ladění s velkými logy si nech profil s vyšší hodnotou."],
+ "mechanism": "tool_output_token_limit je tokenový rozpočet, který se uplatní, když se výstupy nástrojů a funkcí ukládají do správce kontextu. Pokud je nastavený, nahrazuje truncation_policy modelu. Dodávanou výchozí hodnotu ukáže codex debug models --bundled (tokens, limit 10000 u současných modelů).",
+ "how_to": ["Aktuální výchozí hodnotu zkontroluj přes codex debug models --bundled.", "Dlouhý výstup příkazů přesměruj do logu a čti jen řádky s chybami.", "Globálně nebo v profilu nastav nižší hodnotu, například 4000.", "Pro ladění s velkými logy si nech profil s vyšší hodnotou."],
  "verify": "Spusť úlohu s velkým výstupem příkazu s oběma hodnotami a porovnej vstupní tokeny v událostech spotřeby z codex exec --json i to, jestli úloha pořád uspěje.",
  "tradeoffs": ["Ořezaný výstup může skrýt řádek, který model potřeboval; může pak spustit užší příkaz."]
 },
@@ -177,9 +177,9 @@
 },
 "codex-measure-debug-models": {
  "problem": "Lidé ladí nastavení, která už jsou výchozí, nebo přehlédnou výchozí hodnotu, která potichu stojí víc.",
- "mechanism": "Katalog je ModelInfo, které obsahuje lokální build. Ukazuje například, že současné modely ořezávají výstup nástrojů na 10 000 tokenů a mají výchozí nízkou verbositu, takže nastavit tyto hodnoty znovu nic nezmění.",
+ "mechanism": "S --bundled je katalog ModelInfo, které obsahuje lokální build; bez něj může příkaz katalog obnovit po síti. Ukazuje například, že současné modely ořezávají výstup nástrojů na 10 000 tokenů a mají výchozí nízkou verbositu, takže nastavit tyto hodnoty znovu nic nezmění.",
  "how_to": ["Spusť ho po každé aktualizaci.", "Porovnej výchozí hodnoty se svým config.toml a smaž přepsání, která je jen opakují.", "JSON ulož k měřením."],
- "verify": "Příkaz skončí s kódem 0 bez útraty za síťové volání; porovnej některé pole s výstupem codex exec --json ze skutečné session.",
+ "verify": "Příkaz skončí s kódem 0; porovnej ho s obyčejným codex debug models a zjisti, jestli se online katalog liší.",
  "tradeoffs": ["Lokální katalog se může lišit od toho, co uplatní server; potvrď to skutečným během."]
 },
 "codex-measure-prompt-input": {

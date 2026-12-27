@@ -23,7 +23,7 @@
 "cc-routing-sonnet-default": {
  "problem": "Když ze zvyku používáš nejsilnější model, platíš víc za rutinní úpravy, testy a procházení repozitáře.",
  "mechanism": "Volba modelu mění cenu tokenu a často i množství provedeného uvažování. V API má Sonnet 5.6 ceníkovou cenu 2 USD za milion vstupních a 10 USD za milion výstupních tokenů, Opus 5.6 4 a 20 USD (ověřeno 2026-12-27).",
- "how_to": ["Ohraničenou implementaci začni na Sonnetu.", "Na silnější model přejdi, až když máš doklad o nejednoznačnosti, neúspěšné diagnostice nebo architektonickém riziku.", "Důvody přechodu zaznamenávej v benchmarcích."],
+ "how_to": ["Na lehké, jasně ohraničené úlohy přepni na Sonnet.", "U složité vícekrokové práce, nejednoznačnosti, neúspěšné diagnostiky nebo architektonického rizika zůstaň na Opusu nebo se na něj vrať.","Důvody přechodu zaznamenávej v benchmarcích."],
  "verify": "Pusť stejnou přijatou úlohu na obou modelech a porovnej cenu za správně dokončený výsledek, ne za jeden tah.",
  "tradeoffs": ["Neúspěšný levný pokus a následné opakování na Opusu může stát víc než začít rovnou na Opusu."]
 },
@@ -123,10 +123,10 @@
 "cc-tools-tool-search": {
  "problem": "Vypnutí Tool Search vypadá jednodušeji, ale může do každého požadavku vložit velký katalog nástrojů.",
  "mechanism": "Tool Search začíná se jmény a pokyny serverů a úplné definice načítá, až když jsou potřeba.",
- "how_to": ["Nech ENABLE_TOOL_SEARCH na výchozím chování (auto).", "alwaysLoad použij jen pro malou a často používanou sadu.", "Po připojení MCP serverů zkontroluj /context."],
+ "how_to": ["Nech ENABLE_TOOL_SEARCH na výchozím chování.","alwaysLoad použij jen pro malou a často používanou sadu.", "Po připojení MCP serverů zkontroluj /context."],
  "verify": "Spusť jednotahovou pevně danou úlohu s výchozím chováním a s ENABLE_TOOL_SEARCH=false; porovnej kontext a cenu ve třech bězích.",
  "tradeoffs": ["Dynamicky objevený nástroj může přidat jeden vyhledávací krok."],
- "anti_pattern": "ENABLE_TOOL_SEARCH=false načetlo definice předem a očekávaná hypotéza o úspoře se nepotvrdila."
+ "anti_pattern": "ENABLE_TOOL_SEARCH=false načetlo všechny definice předem; medián přenosu kontextu se v zaznamenaných bězích víc než zdvojnásobil."
 },
 "cc-tools-trim-mcp": {
  "problem": "Globální katalog nástrojů zdražuje i práci jen s repozitářem a zvyšuje nejednoznačnost při výběru nástroje.",

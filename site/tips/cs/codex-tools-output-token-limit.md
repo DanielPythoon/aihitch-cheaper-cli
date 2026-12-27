@@ -17,11 +17,11 @@ title_cs: "Nastav tool_output_token_limit a omez každý výstup nástroje"
 
 **Stručně**: Klíč v config.toml přepíše výchozí ořezávání výstupů nástrojů daného modelu. Dodávaný katalog používá 10 000 tokenů.
 
-**Proč to funguje**: tool_output_token_limit je tokenový rozpočet, který se uplatní, když se výstupy nástrojů a funkcí ukládají do správce kontextu. Pokud je nastavený, nahrazuje truncation_policy modelu. Dodávanou výchozí hodnotu ukáže codex debug models (tokens, limit 10000 u současných modelů).
+**Proč to funguje**: tool_output_token_limit je tokenový rozpočet, který se uplatní, když se výstupy nástrojů a funkcí ukládají do správce kontextu. Pokud je nastavený, nahrazuje truncation_policy modelu. Dodávanou výchozí hodnotu ukáže codex debug models --bundled (tokens, limit 10000 u současných modelů).
 
 **Postup**
 
-1. Aktuální výchozí hodnotu zkontroluj přes codex debug models.
+1. Aktuální výchozí hodnotu zkontroluj přes codex debug models --bundled.
 2. Dlouhý výstup příkazů přesměruj do logu a čti jen řádky s chybami.
 3. Globálně nebo v profilu nastav nižší hodnotu, například 4000.
 4. Pro ladění s velkými logy si nech profil s vyšší hodnotou.
