@@ -9,14 +9,29 @@ Praktický průvodce, jak v AI CLI pro programování utratit méně tokenů a n
 
 **Živě:** https://aihitch.cz/tools/cheaper-cli/ · **English:** [README.md](README.md)
 
-![Knihovna Levnější CLI sessions: filtrovatelné karty tipů](docs/screenshot.jpg)
+![Knihovna Levnější CLI sessions: filtrovatelné karty tipů](docs/screenshot-cs.jpg)
+
+## Začněte za tři minuty
+
+1. Otevřete [knihovnu](https://aihitch.cz/tools/cheaper-cli/?view=library&lang=cs) a vyberte své CLI.
+2. Seřaďte tipy podle dopadu a vezměte jeden, který odpovídá tomu, co dnes děláte.
+3. Použijte ho, spusťte kontrolu uvedenou na kartě a nechte si ho jen tehdy, když výsledek zůstane stejně dobrý.
+
+Jeden návyk pro každé CLI na začátek:
+
+| CLI | Návyk | Karta |
+|---|---|---|
+| Claude Code | `/clear` mezi nesouvisejícími úkoly | [cc-context-clear-unrelated](site/tips/cs/cc-context-clear-unrelated.md) |
+| Codex CLI | Nízký effort na rutinní práci | [codex-reasoning-effort](site/tips/cs/codex-reasoning-effort.md) |
+| Mistral Vibe | Doplňte ceny modelů, jinak `--max-price` nic nehlídá | [vibe-budget-price-limit-needs-prices](site/tips/cs/vibe-budget-price-limit-needs-prices.md) |
+| Antigravity CLI a další | Všechny karty, filtr podle nástroje | [knihovna](https://aihitch.cz/tools/cheaper-cli/?view=library&lang=cs) |
 
 ## Co v repozitáři najdete
 
 - **155 tipů** ve filtrovatelné knihovně: 63 pro Claude Code, 33 pro Codex CLI, 29 pro Mistral Vibe, 15 pro Antigravity CLI a 15 společných, včetně postupů s gitem, které fungují s každým CLI.
 - [Začni tady](site/START_HERE_CS.md): prvních pět kroků, srovnávací tabulka, recepty a hotové soubory s pravidly.
-- Každý tip uvádí, co řeší, proč funguje, jak ho použít a ověřit, co vás stojí, jaké má riziko, na jakých verzích a tarifech byl ověřený a odkud informace pochází. 95 tipů má stav `VERIFIED`, 10 `REPORTED`.
-- Delší průvodce [česky](site/FIELD_GUIDE_CS.md) a [anglicky](site/FIELD_GUIDE_EN.md) pro všechny tři nástroje, [knihovna promptů](site/PROMPT_LIBRARY.md) a [přehled sledovaných changelogů](site/CHANGELOG_WATCH.md).
+- Každý tip uvádí, co řeší, proč funguje, jak ho použít a ověřit, co vás stojí, jaké má riziko, na jakých verzích a tarifech byl ověřený a odkud informace pochází. 146 tipů má stav `VERIFIED`, 9 `REPORTED`.
+- Delší průvodce [česky](site/FIELD_GUIDE_CS.md) a [anglicky](site/FIELD_GUIDE_EN.md) pro Claude Code, Codex CLI a Antigravity CLI (Mistral Vibe najdete v Začni tady a v knihovně), [knihovna promptů](site/PROMPT_LIBRARY.md) a [přehled sledovaných changelogů](site/CHANGELOG_WATCH.md).
 - Malé, zopakovatelné [měření](site/research/measurements.md) se surovými daty, měřicím skriptem a generátorem testovacího projektu. Úsporu uvádíme jen tam, kde byla změřená. Jinde popisujeme mechanismus, ne číslo.
 
 Je pro lidi, kteří tato CLI používají denně, s předplatným i přes API, a chtějí vědět, které návyky opravdu mění účet.
@@ -66,7 +81,7 @@ Nové tipy a opravy jsou vítané. Každý tip potřebuje primární zdroj a lok
 
 - Kód (`site/assets/app.js`, `src/`, `scripts/`, soubory `.py` a `.sh` v `site/research/`, konfigurace): [MIT](LICENSE).
 - Obsah (průvodci, tipy, knihovna promptů, výzkumné poznámky, data z měření): [CC BY 4.0](LICENSE-CONTENT). Můžete ho volně použít, uveďte „Cheaper CLI Sessions by AI HITCH“ s odkazem na https://aihitch.cz/tools/cheaper-cli/.
-- Obrázky v `site/assets/images/`, screenshot v `docs/` a název AI HITCH: všechna práva vyhrazena. Jsou tu jen proto, aby web fungoval lokálně, jinde je nepoužívejte.
+- Obrázky v `site/assets/images/`, obrázky v `docs/` a název AI HITCH: všechna práva vyhrazena. Jsou tu jen proto, aby web fungoval lokálně, jinde je nepoužívejte.
 
 Tlačítko se soundtrackem jen odkazuje na skladbu na YouTube, repozitář žádnou nahrávku neobsahuje.
 

@@ -12,7 +12,7 @@ body:
     id: tool
     attributes:
       label: Tool / Nástroj
-      options: [Claude Code, Codex CLI, Antigravity CLI, Cross-tool]
+      options: [Claude Code, Codex CLI, Mistral Vibe, Antigravity CLI, Cross-tool]
     validations:
       required: true
   - type: textarea

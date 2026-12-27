@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you reuse this guide, please credit it as below."
+title: "Cheaper CLI Sessions"
+type: dataset
+authors:
+  - name: "AI HITCH"
+url: "https://aihitch.cz/tools/cheaper-cli/"
+repository-code: "https://github.com/DanielPythoon/aihitch-cheaper-cli"
+license: CC-BY-4.0
+version: 2.0.0
+date-released: 2026-12-27

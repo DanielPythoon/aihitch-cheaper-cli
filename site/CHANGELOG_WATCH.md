@@ -75,6 +75,20 @@ Verify these claims explicitly:
 6. Does `codex exec --json` still emit the four usage categories used by the harness?
 7. Did current model tier names, supported effort levels, credit rates, API prices, or plan inclusion change?
 
+### Mistral Vibe
+
+The cards were checked against one pinned commit of the official repository. Compare the current version of these files:
+
+- [Changelog](https://github.com/mistralai/mistral-vibe/blob/main/CHANGELOG.md)
+- [Programmatic mode](https://github.com/mistralai/mistral-vibe/blob/main/docs/programmatic-mode.md)
+- [Configuration schema](https://github.com/mistralai/mistral-vibe/blob/main/vibe/core/config/vibe_schema.py)
+
+Verify these claims explicitly:
+
+1. Does `--max-price` still need model prices to limit anything?
+2. Is the default subagent limit unchanged?
+3. Are the thinking levels and `/context`, `/compact`, `/clear` unchanged?
+
 ## Issue filters: use as leads, not truth
 
 - [Claude Code cache/cost/compact issues](https://github.com/anthropics/claude-code/issues?q=is%3Aissue%20is%3Aopen%20cache%20OR%20cost%20OR%20token%20OR%20compact)

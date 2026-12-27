@@ -20,7 +20,7 @@ body:
     id: version
     attributes:
       label: CLI version / Verze CLI
-      placeholder: claude --version, codex --version, agy --version
+      placeholder: claude --version, codex --version, vibe --version, agy --version
     validations:
       required: true
   - type: input

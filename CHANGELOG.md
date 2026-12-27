@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased (2.0.0)
+## 2026-12-27, v2.0.0
+
+- Repository: refreshed screenshots and social preview image, quick start in both READMEs, Mistral Vibe in contributing notes and issue templates, `CITATION.cff`.
 
 - New library intro: a larger two-line headline and an interactive context window illustration (whole repo against targeted search): made-up files with bars and one fill meter. It shows no numbers and is labelled as an illustration.
 - Motion: sections rise once on scroll, rows glide when filters change, buttons confirm copying. Transform and opacity only, content is never hidden while waiting, and `prefers-reduced-motion` turns all of it off.
