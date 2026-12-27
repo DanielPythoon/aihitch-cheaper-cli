@@ -1,0 +1,198 @@
+{
+"codex-config-path": {
+ "problem": "Články o více nástrojích často dávají klíče Codexu do ~/.claude/settings.json, kde nic nedělají.",
+ "mechanism": "Codex má vlastní hierarchii TOML a vlastní pravidla přednosti.",
+ "how_to": ["Osobní výchozí hodnoty dej do uživatelské konfigurace.", "Pravidla repozitáře, která se commitují, dej do projektové konfigurace.", "Nespoléhej na -c: od 0.175 je zastaralý a omezený na starší klíče.", "Účinek ověřuj přes codex debug prompt-input nebo --strict-config."],
+ "verify": "Spusť codex debug prompt-input před změnou project_doc_max_bytes a po ní.",
+ "tradeoffs": ["Uživatelská konfigurace je globální, zatímco projektová se respektuje jen podle zdokumentovaných pravidel důvěry."],
+ "anti_pattern": "Úpravou ~/.claude/settings.json nelze Codex CLI nakonfigurovat."
+},
+"codex-reasoning-effort": {
+ "problem": "Maximální effort na rutinní práci zvyšuje výstup uvažování, aniž by zaručil lepší odpověď.",
+ "mechanism": "model_reasoning_effort řídí rozpočet modelu na uvažování. Nastav ho v config.toml nebo v profilu; od 0.180 přijímají --effort i codex exec a codex review. Forma s -c je od 0.175 zastaralá, ale pro tento klíč se pořád přijímá.",
+ "how_to": ["Sestav kritéria správnosti.", "Na stejné úloze změř low a svou běžnou úroveň.", "Přejdi výš, jen když low kritériím nevyhoví."],
+ "verify": "Zkontroluj turn.completed usage.reasoning_output_tokens a ověř odpověď.",
+ "tradeoffs": ["Těžké úlohy s architekturou nebo laděním mohou potřebovat vyšší effort."]
+},
+"codex-plan-effort": {
+ "problem": "Jedno globální vysoké nastavení přeplácí mechanické provádění poté, co jsou těžká rozhodnutí vyřešená.",
+ "mechanism": "Rozpočty uvažování pro plánování a pro běžnou práci jsou samostatné zdokumentované klíče konfigurace.",
+ "how_to": ["Nejdřív nastav effort pro běžné provádění.", "Effort pro plan mode nastav o stupeň výš jen u složité práce.", "Obě fáze měř dohromady."],
+ "verify": "Otevři plan mode a běžnou úlohu; potvrď zvolený effort v každé z nich i v záznamu spotřeby.",
+ "tradeoffs": ["Slabý plán může způsobit drahé předělávky."]
+},
+"codex-profiles-v2": {
+ "problem": "Staré příklady s [profiles.fast] potichu popisují model konfigurace, který byl odstraněn.",
+ "mechanism": "Od Codexu 0.134.0 jsou profily samostatné soubory, ne tabulky uvnitř config.toml.",
+ "how_to": ["V ~/.codex vytvoř fast.config.toml, default.config.toml a deep.config.toml.", "Do každého dej jen zamýšlená přepsání.", "Spouštěj s --profile fast/default/deep."],
+ "verify": "Spusť codex --profile fast a potvrď, že nehlásí neznámou zastaralou tabulku.",
+ "tradeoffs": ["Důvěryhodný projektový .codex/config.toml přebíjí hodnoty profilu a nesmí nastavovat klíče providera ani přihlašovacích údajů."],
+ "contradictions": ["Původní zadání předpokládalo, že profily jsou tabulky v config.toml; současná primární dokumentace tuto syntaxi výslovně nahrazuje."],
+ "anti_pattern": "Zastaralá tabulka [profiles.name] a klíč profile na nejvyšší úrovni v současném Codexu už nefungují."
+},
+"codex-compaction-key": {
+ "problem": "Úryvky zkopírované z blogů se mohou ignorovat jako neznámé klíče, nebo spustit kompakci ve špatně zvolené chvíli.",
+ "mechanism": "Codex nabízí limit a jeho rozsah total/body_after_prefix a model_post_turn_compact_threshold_percent pro kompakci po závěrečné odpovědi (viz codex-context-post-turn-compact).",
+ "how_to": ["Ponech výchozí hodnotu, dokud telemetrie neukáže problém.", "Když ladíš, zaznamenej okno modelu a četnost kompakcí.", "Měň jednu proměnnou a ověřuj správnost v dlouhých sessions."],
+ "verify": "Použij přísnou validaci konfigurace a pak sleduj skutečné kompakce a opakované čtení po nich.",
+ "tradeoffs": ["Příliš nízká hodnota kompaktuje opakovaně; příliš vysoká riskuje náhlý limit okna."],
+ "contradictions": ["Původní zadání uvádělo auto_compact_limit; současná primární dokumentace používá model_auto_compact_token_limit."],
+ "anti_pattern": "Vydávat 150k až 200k za univerzální optimum nemá oporu v primárních zdrojích."
+},
+"codex-reading-skeleton": {
+ "problem": "Široké čtení zvětšuje vstup z cache i mimo ni, i když je většina souborů nepodstatná.",
+ "mechanism": "Postupné hledání zúží množinu dokladů dřív, než se do smyčky dostane celý obsah.",
+ "how_to": ["Zmapuj pravděpodobné symboly.", "Otevři jen soubory s definicí a s voláním.", "Rozšiřuj, když testy nebo dynamické chování ukážou chybějící kontext."],
+ "verify": "Porovnej správné dokončení, vstup, vstup z cache a počet volání nástrojů s promptem, který čte naširoko.",
+ "tradeoffs": ["Samotný postupný prompt může přidat tahy.", "Dynamický kód může mapy symbolů porazit."]
+},
+"codex-tools-trim-mcp": {
+ "problem": "Globální integrace zdražují práci s lokálním kódem a mohou svádět ke zbytečným externím voláním.",
+ "mechanism": "Ceníkové pokyny Codexu výslovně doporučují méně MCP serverů, aby limity vydržely déle.",
+ "how_to": ["Sepiš nakonfigurované servery.", "Ponech jen ty, které daný postup nebo profil potřebuje.", "Měř se stejnými prompty a zdokumentovanou dostupností nástrojů."],
+ "verify": "Na začátku session zkontroluj zapnuté nástroje a ujisti se, že potřebné postupy dál fungují.",
+ "tradeoffs": ["Odstranění serveru může práci přesunout do ručních kroků."]
+},
+"codex-measure-status": {
+ "problem": "Ceny API a limity zahrnuté v tarifu jsou dva různé ekonomické systémy.",
+ "mechanism": "Codex ukazuje zbývající limity v /status; při použití API klíče se naopak účtuje podle ceny tokenů.",
+ "how_to": ["Zaznamenej, jestli session používá kredity ChatGPT, nebo API klíč.", "Zachyť /status před blokem benchmarků a po něm.", "Nepřepočítávej tokeny z předplatného na smyšlenou fakturovanou cenu."],
+ "verify": "Potvrď, že zobrazené okno limitu a způsob účtování odpovídají skutečně používanému účtu.",
+ "tradeoffs": ["Zobrazení stavu ukazuje kapacitu, ne to, který prompt nebo nástroj spotřebu způsobil."]
+},
+"codex-measure-exec-json": {
+ "problem": "Závěrečná textová odpověď neprozradí, jestli levněji vypadající varianta nepřečetla mnohem víc kontextu.",
+ "mechanism": "Události JSONL obsahují spotřebu při dokončení tahu a dají se shrnout bez vytahování dat z terminálového rozhraní.",
+ "how_to": ["Použij pevný prompt a sandbox jen pro čtení.", "Ulož všechny události, nejen poslední zprávu.", "Než porovnáš spotřebu, ověř kvalitu odpovědi."],
+ "verify": "Najdi turn.completed a ověř, že existují input_tokens, cached_input_tokens, output_tokens a reasoning_output_tokens.",
+ "tradeoffs": ["Skriptované běhy spotřebovávají kapacitu tarifu nebo API a mohou přijít o interaktivní opravy."]
+},
+"codex-instructions-lean-agents": {
+ "problem": "Smazání všech pokynů ušetří vstup, ale může způsobit opakované prozkoumávání a špatné příkazy.",
+ "mechanism": "Codex skládá soubory AGENTS.md od kořene k pracovnímu adresáři; studie ukazují jak přínosy pečlivě vybraných souborů pro efektivitu, tak rozšířené nešvary v konfiguraci.",
+ "how_to": ["Ponech přesné příkazy pro build a testy, hranice a neočividné konvence.", "Odstraň generované soupisy a obecné rady.", "Úzká pravidla umísti blíž k jejich podstromu."],
+ "verify": "Na reprezentativních úlohách porovnej dobu běhu a výstup u přijatých výsledků před úpravou a po ní.",
+ "tradeoffs": ["Přehnané ořezání nutí agenta znovu objevovat fakta o repozitáři."],
+ "contradictions": ["Jedna studie uvádí s AGENTS.md kratší dobu běhu a menší výstup; jiná nachází časté nešvary spojené s nafouklým kontextem. Obě podporují stručné, pečlivě vybrané pokyny, ne jejich smazání."]
+},
+"codex-subagent-defaults": {
+ "problem": "Rutinní delegované prohledávání může zdědit špičkový nadřazený model a vysoký rozpočet uvažování.",
+ "mechanism": "Tabulka [agents] nabízí výslovné nastavení výchozího modelu a effortu pro spouštěné role.",
+ "how_to": ["Pro deterministické role jen pro čtení zvol menší současný model.", "Nastav nízké nebo střední uvažování.", "Náročné specializované role přepiš jednotlivě."],
+ "verify": "Spusť roli jen pro čtení a zkontroluj její model a spotřebu; otestuj ji na obtížných případech pojmenování v repozitáři.",
+ "tradeoffs": ["Slabá výchozí volba může snížit úplnost delegovaného hledání a zvýšit počet opakování."]
+},
+"codex-subagent-cap": {
+ "problem": "Široce zadané delegování může spustit víc workerů, než rozpočet unese.",
+ "mechanism": "agents.max_concurrent_threads_per_session omezuje, kolik vláken subagentů běží současně, bez počítání hlavního vlákna; max_threads je jeho starší alias.",
+ "how_to": ["Nastav nejmenší strop, který pokryje samostatně vymezenou práci.", "Zvyšuj ho až po změření souhrnné spotřeby a odezvy.", "Každé roli dej podmínku ukončení; úryvek je provozní příklad, ne optimum."],
+ "verify": "Spusť jedno ohraničené delegování a spočítej současně běžící workery i souhrnnou spotřebu tahů.",
+ "tradeoffs": ["Nižší souběh prodlužuje skutečný čas."]
+},
+"codex-model-routing": {
+ "problem": "Jeden výchozí model přehlíží velký rozdíl v ceně a kapacitě mezi rutinními a těžkými úlohami.",
+ "mechanism": "Ceník Codexu přiřazuje úrovním modelů různé sazby; v rodině GPT-6 je malý Luna, Sol, Terra a Astra jsou větší.",
+ "how_to": ["Vytvoř soubory profilů fast, default a deep.", "Vyhledávání a formátování směruj na nejmenší ověřený model.", "Na silnější model přecházej po neúspěšných akceptačních testech, ne od oka."],
+ "verify": "Napříč úrovněmi změř cenu nebo kredity předplatného na jednu přijatou úlohu.",
+ "tradeoffs": ["Dostupnost a názvy modelů se mění; zkontroluj je jednou měsíčně.", "Neúspěšný levný pokus může úsporu smazat."]
+},
+"codex-instructions-byte-cap": {
+ "problem": "Hluboký strom překrývajících se souborů AGENTS.md může potichu vytlačit nebo přebít užitečné pokyny z kořene.",
+ "mechanism": "Pokyny se spojují od kořene k aktuálnímu adresáři, bližší soubory mají přednost a zdokumentovaný výchozí strop je 32 KiB.",
+ "how_to": ["Změř součet bajtů na běžných pracovních cestách.", "Doménová pravidla přesuň blíž k jejich adresářům.", "project_doc_max_bytes měň až po odstranění duplicit."],
+ "verify": "Spusť Codex ze dvou podadresářů a potvrď, že platné pokyny i celkový počet bajtů odpovídají očekávání.",
+ "tradeoffs": ["Zvýšení stropu zvětší trvale načtený kontext."]
+},
+"codex-context-stop-runaway": {
+ "problem": "Dlouhý autonomní běh může většinu provozu spotřebovat na znovuskládání kontextu, aniž by se úloha pohnula.",
+ "mechanism": "Současné hlášení na GitHubu dokumentuje jeden běh dlouhý 5,9 hodiny se 74 kompakcemi a rozsáhlým opakovaným čtením z cache; jde o nahlášený způsob selhání, ne o obecnou četnost.",
+ "how_to": ["Nastav pozorovatelnou podmínku zastavení pro opakované kompakce nebo stejná hledání.", "Hotovou práci a zbývající kroky zapiš do předávky.", "Spusť čistou session a ověř stav repozitáře."],
+ "verify": "V JSONL nebo telemetrii session hledej opakované příkazy, kompakce a to, že nepřibývá žádný přijatý výsledek.",
+ "tradeoffs": ["Restart přijde o zahřátý kontext a vyžaduje pečlivou předávku."],
+ "anti_pattern": "Nahlášený běh dosáhl 74 kompakcí; vytrvalost nebyla produktivní postup."
+},
+"codex-tools-lazy-mcp": {
+ "problem": "Startování těžkých lokálních MCP serverů v každé krátké session plýtvá časem při spuštění, pamětí a režií objevování nástrojů.",
+ "mechanism": "Líná inicializace nechá volitelné servery spát, dokud prompt skutečně nevyvolá některý z jejich nástrojů.",
+ "how_to": ["Aktualizuj na Codex 0.172.0 nebo novější.", "Nekritické stdio servery označ jako volitelné, ne povinné.", "Zcela nepoužívané servery z obecných profilů stejně odstraň."],
+ "verify": "Spusť prompt, který nepotřebuje žádné MCP nástroje, a ověř, že volitelné stdio servery nenastartovaly.",
+ "tradeoffs": ["První skutečné volání nástroje zaplatí studený start daného serveru.", "Seznamy nástrojů v cache pořád ukazují jejich názvy v kontextu, dokud je neořežeš."]
+},
+"codex-workflow-oss-local": {
+ "problem": "Placené kredity ChatGPT nebo rozpočet API utracené za opakované mechanické úpravy pak chybí na těžkou architekturu.",
+ "mechanism": "codex --oss --local-provider ollama (nebo lmstudio) přepne backend na lokální server s modelem s otevřenými vahami.",
+ "how_to": ["Měj v Ollama nebo LM Studiu spuštěný silný lokální model na programování.", "--oss používej na ohraničený refaktoring, opravy lintu nebo práci offline.", "Když se vícesouborové uvažování zasekne, vrať se ke špičkovým cloudovým modelům."],
+ "verify": "Ověř, že /status během lokálního běhu neukazuje spotřebované žádné kredity cloudového tarifu.",
+ "tradeoffs": ["Lokální modely mají na složitých repozitářích menší kontext nebo méně přesné volání nástrojů.", "Vyžaduje lokální RAM/VRAM a baterii nebo výpočetní výkon."]
+},
+"codex-workflow-ephemeral-clean": {
+ "problem": "MCP servery a pravidla z globálního ~/.codex/config.toml potichu nafukují headless úlohy, které mají být deterministické a štíhlé.",
+ "mechanism": "--ephemeral vynechá ukládání session na disk; --ignore-user-config a --ignore-rules nepustí osobní konfiguraci a pravidla dovnitř, takže se běh řídí přepínači na příkazové řádce.",
+ "how_to": ["Do CI a jednorázových shellových pipeline přidej --ephemeral.", "Když nepotřebuješ osobní MCP servery, přidej --ignore-user-config.", "Předávej výslovně -m, -s read-only a od 0.180+ i --effort."],
+ "verify": "Ověř, že se nezapsal žádný nový rollout soubor session a že platí jen výslovné přepínače.",
+ "tradeoffs": ["Běh s --ephemeral později nelze obnovit.", "Přihlášení se pořád čte z CODEX_HOME."]
+},
+"codex-workflow-worktree-exec-resume": {
+ "problem": "Míchání implementace, kontroly diffu a nesouvisejících oprav v jednom vlákně nafukuje historii a vyvolává předčasnou kompakci.",
+ "mechanism": "--worktree oddělí stav gitu; codex review spouští neinteraktivní kontroly; codex exec resume (0.172.0+) obnoví sandbox i pracovní adresář.",
+ "how_to": ["Paralelní úlohy spouštěj přes codex --worktree.", "U rozpracovaných změn spouštěj codex review, místo abys vkládal git diff do chatu.", "Pro strojově kontrolovatelnou automatizaci použij --output-schema a -o result.json."],
+ "verify": "Potvrď, že result.json odpovídá schématu a kontext hlavní session zůstal nedotčený.",
+ "tradeoffs": ["Každá session s --worktree si zahřívá vlastní kontext."]
+},
+"codex-cache-fast-service-tier": {
+ "problem": "Globálně zapnuté fast_mode nebo service_tier = \"fast\" způsobí, že běžné vibe coding pálí kapacitu tarifu rychleji.",
+ "mechanism": "service_tier a [features] fast_mode mění prioritu směrování na backendu i rychlost, jakou ubývá účtovaná částka nebo kredity.",
+ "how_to": ["Ve výchozích profilech nech fast_mode vypnutý.", "Vyhrazený profil s rychlou úrovní používej jen pro časově kritické interaktivní ladění.", "Dávkové úlohy a úlohy na pozadí nech na standardní úrovni, kde je odezva druhořadá."],
+ "verify": "Na srovnatelných úlohách porovnej v /status úbytek kreditů před vypnutím fast_mode a po něm.",
+ "tradeoffs": ["Standardní úroveň odpovídá pomaleji než fast mode."]
+},
+"codex-tools-output-token-limit": {
+ "problem": "Velké výstupy shellu, grepu nebo testů jdou do správce kontextu až do výše výchozího limitu modelu a znovu se posílají v každém dalším tahu.",
+ "mechanism": "tool_output_token_limit je tokenový rozpočet, který se uplatní, když se výstupy nástrojů a funkcí ukládají do správce kontextu. Pokud je nastavený, nahrazuje truncation_policy modelu. Dodávanou výchozí hodnotu ukáže codex debug models (tokens, limit 10000 u současných modelů).",
+ "how_to": ["Aktuální výchozí hodnotu zkontroluj přes codex debug models.", "Dlouhý výstup příkazů přesměruj do logu a čti jen řádky s chybami.", "Globálně nebo v profilu nastav nižší hodnotu, například 4000.", "Pro ladění s velkými logy si nech profil s vyšší hodnotou."],
+ "verify": "Spusť úlohu s velkým výstupem příkazu s oběma hodnotami a porovnej vstupní tokeny v událostech spotřeby z codex exec --json i to, jestli úloha pořád uspěje.",
+ "tradeoffs": ["Ořezaný výstup může skrýt řádek, který model potřeboval; může pak spustit užší příkaz."]
+},
+"codex-reasoning-goal-token-budget": {
+ "problem": "Dlouho běžící cíle dál pracují, delegují a znovu čtou kontext bez přirozeného konce.",
+ "mechanism": "Cíle jsou ve verzi 0.166.0 stabilní funkce. GoalsToml.max_goal_token_budget se ověřuje proti token_budget každého cíle; účtování cíle přičítá tokeny za každý tah včetně spotřeby potomků (subagentů). Cíl, který rozpočet vyčerpá, se zastaví ve stavu omezeném rozpočtem.",
+ "how_to": ["Změř, kolik tokenů tvůj typický cíl spotřebuje.", "max_goal_token_budget nastav o něco výš.", "Rozpočet konkrétního cíle zvyš, jen když usoudíš, že to za to stojí."],
+ "verify": "Spusť cíl se záměrně malým rozpočtem a potvrď, že se zastaví jako omezený rozpočtem, místo aby pokračoval.",
+ "tradeoffs": ["Cíl, který narazí na rozpočet, nechá práci nedokončenou; číslo vyber podle měření, ne odhadem."]
+},
+"codex-tools-web-search-disabled": {
+ "problem": "Výsledky vyhledávání jsou vstupní tokeny; u refaktoringu a lokálních oprav odpověď změní jen zřídka.",
+ "mechanism": "Codex určuje režim webového vyhledávání nejdřív z výslovného klíče web_search (disabled, cached, indexed nebo live) a potom ze zastaralých funkcí web_search_cached a web_search_request. --search zapne pro běh živé vyhledávání.",
+ "how_to": ["V souboru profilu, například ~/.codex/local.config.toml, nastav web_search = \"disabled\".", "Nech si profil pro rešerši s vyhledáváním cached nebo live.", "Pro jednorázový běh, který potřebuje čerstvou dokumentaci, použij --search."],
+ "verify": "S lokálním profilem polož otázku, která by běžně vyvolala vyhledávání, a potvrď, že se neobjeví žádné volání nástroje pro web search.",
+ "tradeoffs": ["Bez vyhledávání Codex nemůže zkontrolovat aktuální dokumentaci a může se spolehnout na zastaralé znalosti."],
+ "anti_pattern": "Tabulka [profiles.local] v config.toml už nefunguje: současný Codex ji odmítne a chce local.config.toml."
+},
+"codex-reasoning-rollout-budget": {
+ "problem": "Pro interaktivní sessions Codexu dnes neexistuje jednoduchý strop tokenů na běh.",
+ "mechanism": "Zdrojový kód definuje limit_tokens, reminder_at_remaining_tokens, enforce_limit (výchozí true) a váhy tokenů; spotřeba jsou výstupní tokeny plus vstup mimo cache, vážené. codex features list ukazuje rollout_budget jako funkci ve vývoji s hodnotou false.",
+ "how_to": ["V produkci se na něj zatím nespoléhej.", "Po každé aktualizaci zkontroluj codex features list.", "Až bude stabilní, nastav limit podle naměřené spotřeby."],
+ "verify": "Po aktualizaci nejdřív potvrď, že je funkce stabilní, než ji zapneš, a pak zkontroluj, že se před zastavením spouštějí připomínky.",
+ "tradeoffs": ["Experimentální: klíče i chování se mohou bez upozornění změnit nebo zmizet."]
+},
+"codex-measure-debug-models": {
+ "problem": "Lidé ladí nastavení, která už jsou výchozí, nebo přehlédnou výchozí hodnotu, která potichu stojí víc.",
+ "mechanism": "Katalog je ModelInfo, které obsahuje lokální build. Ukazuje například, že současné modely ořezávají výstup nástrojů na 10 000 tokenů a mají výchozí nízkou verbositu, takže nastavit tyto hodnoty znovu nic nezmění.",
+ "how_to": ["Spusť ho po každé aktualizaci.", "Porovnej výchozí hodnoty se svým config.toml a smaž přepsání, která je jen opakují.", "JSON ulož k měřením."],
+ "verify": "Příkaz skončí s kódem 0 bez útraty za síťové volání; porovnej některé pole s výstupem codex exec --json ze skutečné session.",
+ "tradeoffs": ["Lokální katalog se může lišit od toho, co uplatní server; potvrď to skutečným během."]
+},
+"codex-measure-prompt-input": {
+ "problem": "Ladíš pokyny a skills, aniž víš, co přidávají do každého požadavku.",
+ "mechanism": "Příkaz vykreslí seznam vstupů lokálně. Jeho velikost se mění s AGENTS.md, skills a nastavením agentů.",
+ "how_to": ["Před změnou si ulož velikost výstupu.", "Změň jednu věc a porovnej.", "V seznamu jsou definice nástrojů i pokyny."],
+ "verify": "Dočasně přesuň AGENTS.md jinam a potvrď, že číslo klesne."
+},
+"codex-context-post-turn-compact": {
+ "problem": "Automatická kompakce může přijít uprostřed úlohy a vynutit opakované čtení.",
+ "mechanism": "Klíč přijímá 0 až 100 procent použitelného okna; 0 nebo nenastavená hodnota kompakci na konci tahu vypíná. Stávající limity automatické kompakce dál platí.",
+ "how_to": ["Nastav ho v config.toml.", "Začni kolem 70 a sleduj, jestli další tah nečte soubory znovu."],
+ "verify": "Zaplň session nad práh a potvrď, že kompakce proběhne po odpovědi.",
+ "tradeoffs": ["Kompakce stojí tokeny a zahazuje detaily, i když jsi byl skoro hotový."]
+}
+}

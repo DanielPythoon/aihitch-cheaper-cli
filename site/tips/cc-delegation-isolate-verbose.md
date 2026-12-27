@@ -4,7 +4,7 @@ tool: claude-code
 category: delegation
 evidence: VERIFIED
 applies_from: "Claude Code 2.1.238"
-verified: 2026-08-21
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -39,5 +39,5 @@ Search read-only. Return at most 10 evidence bullets with path:line citations, u
 
 **Sources**
 
-- [Create custom subagents](https://code.claude.com/docs/en/sub-agents), tier A, accessed 2026-08-21
-- [Manage costs effectively](https://code.claude.com/docs/en/costs), tier A, accessed 2026-08-21
+- [Create custom subagents](https://code.claude.com/docs/en/sub-agents), tier A, accessed 2026-12-27
+- [Manage costs effectively](https://code.claude.com/docs/en/costs), tier A, accessed 2026-12-27

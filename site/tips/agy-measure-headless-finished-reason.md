@@ -4,7 +4,7 @@ tool: agy-cli
 category: measurement
 evidence: VERIFIED
 applies_from: "Antigravity CLI 1.5.20 (needs 1.4.11+)"
-verified: 2026-11-30
+verified: 2026-12-27
 effort: 3 min
 savings: unquantified
 risk: low
@@ -40,5 +40,5 @@ jq -e 'has("finished_reason") | not' out.json || echo "partial answer"
 
 **Sources**
 
-- [antigravity-cli CHANGELOG](https://github.com/google-antigravity/antigravity-cli/blob/main/CHANGELOG.md), tier A, accessed 2026-11-30
-- [Antigravity docs: Headless mode](https://antigravity.google/docs/cli/headless), tier A, accessed 2026-11-30
+- [antigravity-cli CHANGELOG](https://github.com/google-antigravity/antigravity-cli/blob/main/CHANGELOG.md), tier A, accessed 2026-12-27
+- [Antigravity docs: Headless mode](https://antigravity.google/docs/cli/headless), tier A, accessed 2026-12-27

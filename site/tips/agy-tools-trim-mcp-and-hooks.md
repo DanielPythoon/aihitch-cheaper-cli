@@ -4,7 +4,7 @@ tool: agy-cli
 category: tool-layer
 evidence: VERIFIED
 applies_from: "Antigravity CLI 1.5.18"
-verified: 2026-11-29
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -40,6 +40,6 @@ agy mcp disable <unused-server>
 
 **Sources**
 
-- [Antigravity docs: MCP](https://antigravity.google/docs/mcp), tier A, accessed 2026-11-29
-- [Antigravity docs: Hooks](https://antigravity.google/docs/hooks), tier A, accessed 2026-11-29
-- [Antigravity docs: CLI commands](https://antigravity.google/docs/cli/reference), tier A, accessed 2026-11-29
+- [Antigravity docs: MCP](https://antigravity.google/docs/mcp), tier A, accessed 2026-12-27
+- [Antigravity docs: Hooks](https://antigravity.google/docs/hooks), tier A, accessed 2026-12-27
+- [Antigravity docs: CLI commands](https://antigravity.google/docs/cli/reference), tier A, accessed 2026-12-27

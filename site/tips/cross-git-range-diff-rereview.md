@@ -4,7 +4,7 @@ tool: cross-tool
 category: reading-strategy
 evidence: REPORTED
 applies_from: "git 2.19+ (checked on 2.54.0)"
-verified: 2026-11-30
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -41,4 +41,4 @@ git range-diff main..<old-tip> main..<new-tip>
 
 **Sources**
 
-- [git-range-diff documentation](https://git-scm.com/docs/git-range-diff), tier A, accessed 2026-11-30
+- [git-range-diff documentation](https://git-scm.com/docs/git-range-diff), tier A, accessed 2026-12-27

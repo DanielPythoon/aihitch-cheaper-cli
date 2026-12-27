@@ -4,7 +4,7 @@ tool: claude-code
 category: workflow
 evidence: VERIFIED
 applies_from: "Claude Code 2.1.332 (flag documented; not listed in claude --help)"
-verified: 2026-11-30
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -41,5 +41,5 @@ export CLAUDE_CODE_MAX_TURNS=12
 
 **Sources**
 
-- [Claude Code CLI reference](https://code.claude.com/docs/en/cli-reference), tier A, accessed 2026-11-30
-- [Claude Code environment variables](https://code.claude.com/docs/en/env-vars), tier A, accessed 2026-11-30
+- [Claude Code CLI reference](https://code.claude.com/docs/en/cli-reference), tier A, accessed 2026-12-27
+- [Claude Code environment variables](https://code.claude.com/docs/en/env-vars), tier A, accessed 2026-12-27

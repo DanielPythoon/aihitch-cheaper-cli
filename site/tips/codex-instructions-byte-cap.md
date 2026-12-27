@@ -4,7 +4,7 @@ tool: codex-cli
 category: instruction-layer
 evidence: VERIFIED
 applies_from: "Codex CLI 0.149.0"
-verified: 2026-08-21
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -39,5 +39,5 @@ find .. -name AGENTS.md -print -exec wc -c {} \;
 
 **Sources**
 
-- [Codex AGENTS.md guidance](https://learn.chatgpt.com/docs/agent-configuration/agents-md), tier A, accessed 2026-08-21
-- [Codex configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference), tier A, accessed 2026-08-21
+- [Codex AGENTS.md guidance](https://learn.chatgpt.com/docs/agent-configuration/agents-md), tier A, accessed 2026-12-27
+- [Codex configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference), tier A, accessed 2026-12-27

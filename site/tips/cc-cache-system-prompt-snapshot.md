@@ -4,7 +4,7 @@ tool: claude-code
 category: cache-economics
 evidence: VERIFIED
 applies_from: "Claude Code 2.1.332"
-verified: 2026-11-29
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -39,5 +39,5 @@ claude --system-prompt-snapshot on
 
 **Sources**
 
-- [Prompt caching in Claude Code](https://code.claude.com/docs/en/prompt-caching), tier A, accessed 2026-11-29
-- [Run Claude Code programmatically](https://code.claude.com/docs/en/headless), tier A, accessed 2026-11-29
+- [Prompt caching in Claude Code](https://code.claude.com/docs/en/prompt-caching), tier A, accessed 2026-12-27
+- [Run Claude Code programmatically](https://code.claude.com/docs/en/headless), tier A, accessed 2026-12-27

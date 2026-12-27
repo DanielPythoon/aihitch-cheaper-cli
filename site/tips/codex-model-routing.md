@@ -3,8 +3,8 @@ id: codex-model-routing
 tool: codex-cli
 category: model-routing
 evidence: VERIFIED
-applies_from: "Codex CLI 0.149.0"
-verified: 2026-08-21
+applies_from: "Codex CLI 0.180.0"
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -17,7 +17,7 @@ title_cs: "Směruj úlohy podle výkonnostního tieru"
 
 **In Czech**: Pro ohraničenou práci použij menší aktuální Codex model; frontier model nech tam, kde by chyba znamenala drahé předělávání.
 
-**Why it works**: Current Codex pricing assigns different token/credit rates to Luna, Terra, and Sol tiers.
+**Why it works**: Codex pricing assigns different rates to the model tiers; in the GPT-6 family Luna is the small one, Sol, Terra and Astra are larger.
 
 **Do this**
 
@@ -27,7 +27,7 @@ title_cs: "Směruj úlohy podle výkonnostního tieru"
 
 ```text
 # ~/.codex/fast.config.toml
-model = "gpt-5.6-luna"
+model = "gpt-6-luna"
 model_reasoning_effort = "low"
 ```
 
@@ -41,5 +41,6 @@ model_reasoning_effort = "low"
 
 **Sources**
 
-- [Codex pricing](https://learn.chatgpt.com/docs/pricing), tier A, accessed 2026-08-21
-- [Codex advanced configuration](https://learn.chatgpt.com/docs/config-file/config-advanced), tier A, accessed 2026-08-21
+- [Codex pricing](https://learn.chatgpt.com/docs/pricing), tier A, accessed 2026-12-27
+- [Codex advanced configuration](https://learn.chatgpt.com/docs/config-file/config-advanced), tier A, accessed 2026-12-27
+- [Codex shipped model catalog (rust-v0.180.0)](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/models-manager/models.json), tier A, accessed 2026-12-27

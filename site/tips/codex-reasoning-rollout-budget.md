@@ -4,7 +4,7 @@ tool: codex-cli
 category: reasoning-budget
 evidence: REPORTED
 applies_from: "Codex CLI 0.166.0 (under development)"
-verified: 2026-11-30
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: medium
@@ -43,5 +43,5 @@ codex features list | grep rollout_budget
 
 **Sources**
 
-- [Codex source: rollout_budget.rs (rust-v0.166.0)](https://github.com/openai/codex/blob/rust-v0.166.0/codex-rs/core/src/rollout_budget.rs), tier A, accessed 2026-11-30
-- [Codex source: core config resolution (rust-v0.166.0)](https://github.com/openai/codex/blob/rust-v0.166.0/codex-rs/core/src/config/mod.rs), tier A, accessed 2026-11-30
+- [Codex source: rollout_budget.rs (rust-v0.166.0)](https://github.com/openai/codex/blob/rust-v0.166.0/codex-rs/core/src/rollout_budget.rs), tier A, accessed 2026-12-27
+- [Codex source: core config resolution (rust-v0.166.0)](https://github.com/openai/codex/blob/rust-v0.166.0/codex-rs/core/src/config/mod.rs), tier A, accessed 2026-12-27

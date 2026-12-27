@@ -4,7 +4,7 @@ tool: codex-cli
 category: measurement
 evidence: VERIFIED
 applies_from: "Codex CLI 0.149.0"
-verified: 2026-08-21
+verified: 2026-12-27
 effort: 2 min
 savings: unquantified
 risk: low
@@ -39,4 +39,4 @@ title_cs: "Kontroluj /status dřív, než tě překvapí limity"
 
 **Sources**
 
-- [Codex pricing](https://learn.chatgpt.com/docs/pricing), tier A, accessed 2026-08-21
+- [Codex pricing](https://learn.chatgpt.com/docs/pricing), tier A, accessed 2026-12-27

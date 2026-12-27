@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Levnější CLI sessions: ověřené tipy pro Claude Code, Codex a Antigravity CLI | AI HITCH</title>
-  <meta name="description" content="Ověřené a změřené postupy, jak zlevnit práci s Claude Code, Codex a Antigravity CLI: routing modelů, cache, kontext a delegace. Česky i anglicky.">
-  <meta name="theme-color" content="#111214">
+  <title>Levnější CLI sessions: tipy pro Claude Code, Codex a Vibe | AI HITCH</title>
+  <meta name="description" content="Ověřené postupy, jak zlevnit práci s Claude Code, Codex, Mistral Vibe a Antigravity CLI: routing modelů, cache, kontext a delegace. Česky i anglicky.">
+  <meta name="theme-color" content="#101013">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://aihitch.cz/tools/cheaper-cli/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI HITCH">
   <meta property="og:url" content="https://aihitch.cz/tools/cheaper-cli/">
   <meta property="og:title" content="Levnější CLI sessions | AI HITCH">
-  <meta property="og:description" content="Ověřené tipy, jak zlevnit Claude Code, Codex a Antigravity CLI bez ztráty kvality.">
+  <meta property="og:description" content="Ověřené tipy, jak zlevnit Claude Code, Codex, Mistral Vibe a Antigravity CLI bez ztráty kvality.">
   <meta property="og:image" content="https://aihitch.cz/tools/cheaper-cli/assets/images/cheaper-cli-og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -21,11 +21,10 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Levnější CLI sessions | AI HITCH">
-  <meta name="twitter:description" content="Ověřené tipy, jak zlevnit Claude Code, Codex a Antigravity CLI bez ztráty kvality.">
+  <meta name="twitter:description" content="Ověřené tipy, jak zlevnit Claude Code, Codex, Mistral Vibe a Antigravity CLI bez ztráty kvality.">
   <meta name="twitter:image" content="https://aihitch.cz/tools/cheaper-cli/assets/images/cheaper-cli-og.jpg">
-  <link rel="preload" as="image" type="image/webp" href="assets/images/aihitch-human-system-hero-v1-1536.webp" media="(min-width: 48rem)">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"CollectionPage","name":"Levnější CLI sessions","alternateName":"Cheaper CLI Sessions","url":"https://aihitch.cz/tools/cheaper-cli/","inLanguage":["cs","en"],"description":"Ověřené a změřené postupy, jak zlevnit práci s Claude Code, Codex a Antigravity CLI.","about":[{"@type":"SoftwareApplication","name":"Claude Code"},{"@type":"SoftwareApplication","name":"Codex CLI"},{"@type":"SoftwareApplication","name":"Antigravity CLI"}],"isPartOf":{"@type":"WebSite","name":"AI HITCH","url":"https://aihitch.cz/"},"author":{"@type":"Person","name":"Daniel Stržínek","url":"https://aihitch.cz/"},"dateModified":"2026-11-29"}
+  {"@context":"https://schema.org","@type":"CollectionPage","name":"Levnější CLI sessions","alternateName":"Cheaper CLI Sessions","url":"https://aihitch.cz/tools/cheaper-cli/","inLanguage":["cs","en"],"description":"Ověřené postupy, jak zlevnit práci s Claude Code, Codex, Mistral Vibe a Antigravity CLI.","about":[{"@type":"SoftwareApplication","name":"Claude Code"},{"@type":"SoftwareApplication","name":"Codex CLI"},{"@type":"SoftwareApplication","name":"Antigravity CLI"}],"isPartOf":{"@type":"WebSite","name":"AI HITCH","url":"https://aihitch.cz/"},"author":{"@type":"Person","name":"Daniel Stržínek","url":"https://aihitch.cz/"},"dateModified":"2026-11-29"}
   </script>
   <script>
     (() => {
@@ -39,7 +38,7 @@
       } catch { /* Keep the safe dark default. */ }
     })();
   </script>
-  <link rel="stylesheet" href="assets/app.css?v=20261205-mobile">
+  <link rel="stylesheet" href="assets/app.css?v=20261227-v7">
 </head>
 <body>
   <a class="skip-link" href="#main-content" data-i18n="skip">Přeskočit na obsah</a>
@@ -113,10 +112,16 @@
         <a href="?view=library&amp;lang=cs" data-route-view="library">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></svg>
           <span data-i18n="allTips">Všechny tipy</span>
-          <span class="nav-count" id="nav-tip-count">53</span>
+          <span class="nav-count" id="nav-tip-count"></span>
         </a>
 
         <p class="nav-label" data-i18n="guides">Průvodci</p>
+        <a href="?doc=START_HERE_CS.md&amp;lang=cs" data-doc="START_HERE_CS.md">
+          <span>Začni tady</span><span class="nav-meta">CS</span>
+        </a>
+        <a href="?doc=START_HERE_EN.md&amp;lang=en" data-doc="START_HERE_EN.md">
+          <span>Start here</span><span class="nav-meta">EN</span>
+        </a>
         <a href="?doc=FIELD_GUIDE_CS.md&amp;lang=cs" data-doc="FIELD_GUIDE_CS.md">
           <span>Levnější CLI sessions</span><span class="nav-meta">CS</span>
         </a>
@@ -140,11 +145,11 @@
       </nav>
 
       <div class="navigation-summary" id="navigation-summary" aria-label="Souhrn knihovny" data-i18n-aria="librarySummary">
-        <span><strong id="summary-total">53</strong> <span data-i18n="tipsLower">tipů</span></span>
+        <span><strong id="summary-total"></strong> <span data-i18n="tipsLower">tipů</span></span>
         <span aria-hidden="true">·</span>
-        <span><strong id="summary-verified">48</strong> verified</span>
+        <span><strong id="summary-verified"></strong> <span data-i18n="statVerified">ověřených</span></span>
         <span aria-hidden="true">·</span>
-        <span><strong id="summary-new">21</strong> new</span>
+        <span><strong id="summary-new"></strong> <span data-i18n="statNew">nových ve 2.0</span></span>
       </div>
 
     </aside>
@@ -153,10 +158,12 @@
       <section class="library-page" id="library-view" aria-labelledby="library-title">
         <header class="library-intro">
           <div class="human-system-hero">
-            <div class="hero-copy">
+            <div class="hero-head">
               <p class="eyebrow">HUMAN <span aria-hidden="true">→</span> SYSTEM</p>
-              <h1 id="library-title" data-i18n="heroStatement">Méně bloudění. Více ověřené práce.</h1>
-              <p class="library-lead" data-i18n="libraryLead">Ověřené postupy pro Claude Code, Codex a Antigravity CLI, které dávají cenu, kapacitu a kvalitu do stejné rovnice.</p>
+              <h1 id="library-title"><span class="hero-line hero-line-quiet" data-i18n="heroLineA">Méně bloudění.</span> <span class="hero-line" data-i18n="heroLineB">Více ověřené práce.</span></h1>
+            </div>
+            <div class="hero-copy">
+              <p class="library-lead" data-i18n="libraryLead">Ověřené postupy pro Claude Code, Codex, Mistral Vibe a Antigravity CLI, které dávají cenu, kapacitu a kvalitu do stejné rovnice.</p>
               <div class="hero-ctas">
                 <a class="hero-bridge" href="#tips-heading"><span aria-hidden="true"></span><span data-i18n="exploreTips">Prozkoumat tipy</span></a>
                 <a class="hero-repo" href="https://github.com/DanielPythoon/aihitch-cheaper-cli" target="_blank" rel="noopener">
@@ -167,22 +174,104 @@
                   <span><strong data-i18n="t3Cta">T3 Code</strong><small data-i18n="t3Note">Agenti z telefonu</small></span>
                 </a>
               </div>
+              <div class="hero-ledger" role="group" aria-label="Souhrn evidence" data-i18n-aria="librarySummary">
+                <span><strong id="hero-total"></strong><small data-i18n="tipsLower">tipů</small></span>
+                <span><strong id="hero-verified"></strong><small data-i18n="statVerified">ověřených</small></span>
+                <span><strong id="hero-new"></strong><small data-i18n="statNew">nových ve 2.0</small></span>
+              </div>
             </div>
-            <aside class="hero-system-note" aria-label="Metoda AI HITCH" data-i18n-aria="methodology">
-              <p class="eyebrow">SYSTEM / OUTPUT</p>
-              <ol>
-                <li><span>01</span><strong data-i18n="heroIntent">záměr</strong></li>
-                <li><span>02</span><strong data-i18n="heroMechanism">mechanismus</strong></li>
-                <li><span>03</span><strong data-i18n="heroOutcome">ověřený výsledek</strong></li>
-              </ol>
-            </aside>
-            <div class="hero-ledger" aria-label="Souhrn evidence" data-i18n-aria="librarySummary">
-              <span><strong id="hero-total">53</strong><small data-i18n="tipsLower">tipů</small></span>
-              <span><strong id="hero-verified">48</strong><small>verified</small></span>
-              <span><strong id="hero-new">21</strong><small>new</small></span>
+            <section class="context-demo" id="context-demo" data-mode="focused" aria-labelledby="context-title">
+              <div class="context-bar">
+                <h2 id="context-title" data-i18n="contextTitle">Kontextové okno</h2>
+                <span data-i18n="contextNote">Ilustrace, ne měření</span>
+              </div>
+              <div class="context-log">
+                <p data-log="wide" aria-hidden="true"><code data-i18n="contextWidePrompt">projdi celé repo a oprav přihlášení</code><span data-i18n="contextWideText">Okno plní i soubory, které s úkolem nesouvisí.</span></p>
+                <p data-log="focused"><code>rg -n "login" auth/</code><span data-i18n="contextFocusedText">Do okna jde jen to, co úkol potřebuje.</span></p>
+              </div>
+              <div class="context-meter">
+                <p><span data-i18n="contextFill">Zaplnění okna</span><strong class="context-state"><span data-when="wide" data-i18n="contextFull">skoro plné</span><span data-when="focused" data-i18n="contextRoom">zbývá místo</span></strong></p>
+                <span class="context-track" aria-hidden="true"><i class="is-noise"></i><i class="is-useful"></i></span>
+              </div>
+              <ul class="context-files">
+                <li class="is-noise"><code>README.md</code><span class="context-track" aria-hidden="true"><i></i></span><span class="context-state"><span data-when="wide" data-i18n="contextNoise">navíc</span><span data-when="focused" data-i18n="contextSkipped">vynecháno</span></span></li>
+                <li class="is-useful"><code>auth/login.ts</code><span class="context-track" aria-hidden="true"><i></i></span><span class="context-state"><span data-i18n="contextUseful">k úkolu</span></span></li>
+                <li class="is-noise"><code>package-lock.json</code><span class="context-track" aria-hidden="true"><i></i></span><span class="context-state"><span data-when="wide" data-i18n="contextNoise">navíc</span><span data-when="focused" data-i18n="contextSkipped">vynecháno</span></span></li>
+                <li class="is-useful"><code>auth/session.ts</code><span class="context-track" aria-hidden="true"><i></i></span><span class="context-state"><span data-i18n="contextUseful">k úkolu</span></span></li>
+                <li class="is-noise"><code>dist/bundle.js</code><span class="context-track" aria-hidden="true"><i></i></span><span class="context-state"><span data-when="wide" data-i18n="contextNoise">navíc</span><span data-when="focused" data-i18n="contextSkipped">vynecháno</span></span></li>
+                <li class="is-noise"><code>CHANGELOG.md</code><span class="context-track" aria-hidden="true"><i></i></span><span class="context-state"><span data-when="wide" data-i18n="contextNoise">navíc</span><span data-when="focused" data-i18n="contextSkipped">vynecháno</span></span></li>
+              </ul>
+              <div class="context-foot">
+                <div class="context-modes" role="group" aria-labelledby="context-title">
+                  <button type="button" data-context-mode="wide" aria-pressed="false" data-i18n="contextWide">Celé repo</button>
+                  <button type="button" data-context-mode="focused" aria-pressed="true" data-i18n="contextFocused">Cílené hledání</button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </header>
+
+        <section class="start-here" id="start-here" aria-labelledby="start-title">
+          <p class="eyebrow" data-i18n="startEyebrow">Pět kroků na nástroj</p>
+          <h2 id="start-title" data-i18n="startTitle">Začni tady</h2>
+          <p data-i18n="startLead">Kroky s největší pákou. Úspory jsme u nich neměřili, pořadí je náš odhad dopadu.</p>
+          <div class="start-grid" id="start-grid"></div>
+          <a class="start-more" id="start-more" href="?doc=START_HERE_CS.md&amp;lang=cs" data-doc="START_HERE_CS.md" data-i18n="startMore">Recepty a pravidla ke zkopírování</a>
+        </section>
+
+        <section class="tip-library" aria-labelledby="tips-heading">
+          <div class="section-heading-row">
+            <div>
+              <p class="eyebrow" data-i18n="tipLibrary">Knihovna tipů</p>
+              <h2 id="tips-heading"><span id="library-count-heading"></span> <span data-i18n="practicalTips">praktických tipů</span></h2>
             </div>
+            <p class="result-summary" id="result-summary" role="status" aria-live="polite" aria-atomic="true">Načítání…</p>
           </div>
 
+          <form class="filter-panel" id="tip-filters" role="search">
+            <label class="search-field" for="tip-query">
+              <span data-i18n="searchTips">Hledat v tipech</span>
+              <span class="input-shell">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+                <input id="tip-query" name="q" type="search" autocomplete="off"
+                  placeholder="Slova z názvu, problému nebo příkazu…" data-i18n-placeholder="searchPlaceholder">
+              </span>
+            </label>
+
+            <div class="tool-filter">
+              <span class="filter-label" id="tool-label" data-i18n="tool">Nástroj</span>
+              <div class="tool-toggles" id="tool-toggles" role="group" aria-labelledby="tool-label">
+                <button type="button" class="tool-toggle" data-tool="" aria-pressed="true"><span data-i18n="toolAll">Vše</span><small></small></button>
+                <button type="button" class="tool-toggle" data-tool="claude-code" aria-pressed="false"><span>Claude Code</span><small></small></button>
+                <button type="button" class="tool-toggle" data-tool="codex-cli" aria-pressed="false"><span>Codex</span><small></small></button>
+                <button type="button" class="tool-toggle" data-tool="mistral-vibe" aria-pressed="false"><span>Vibe</span><small></small></button>
+                <button type="button" class="tool-toggle" data-tool="cross-tool" aria-pressed="false"><span data-i18n="toolCross">Společné</span><small></small></button>
+                <button type="button" class="tool-toggle" id="tool-more" aria-expanded="false" aria-controls="tool-extra"><span data-i18n="toolMore">Další</span></button>
+                <span class="tool-extra" id="tool-extra" hidden>
+                  <button type="button" class="tool-toggle" data-tool="agy-cli" aria-pressed="false"><span>Antigravity CLI</span><small></small></button>
+                </span>
+              </div>
+            </div>
+
+            <details class="more-filters" id="more-filters">
+              <summary data-i18n="moreFilters">Filtry a řazení</summary>
+              <div class="filter-grid">
+                <label for="impact-filter"><span data-i18n="impact">Dopad</span><select id="impact-filter" name="impact"></select></label>
+                <label for="situation-filter"><span data-i18n="situation">Situace</span><select id="situation-filter" name="situation"></select></label>
+                <label for="category-filter"><span data-i18n="category">Kategorie</span><select id="category-filter" name="category"></select></label>
+                <label for="evidence-filter"><span data-i18n="evidence">Evidence</span><select id="evidence-filter" name="evidence"></select></label>
+                <label for="sort-order"><span data-i18n="sort">Řazení</span><select id="sort-order" name="sort"></select></label>
+              </div>
+            </details>
+            <button class="clear-filters control" id="clear-filters" type="button" data-i18n="clearFilters">Vymazat filtry</button>
+          </form>
+
+          <ul class="tip-results" id="tip-results" aria-busy="true">
+            <li class="result-loading"><span class="loading-line"></span><span class="loading-line short"></span></li>
+          </ul>
+        </section>
+
+        <div class="library-after">
           <div class="guide-actions" aria-label="Hlavní průvodci" data-i18n-aria="mainGuides">
             <a class="guide-link" href="?doc=FIELD_GUIDE_CS.md&amp;lang=cs" data-doc="FIELD_GUIDE_CS.md">
               <span class="guide-language">Česky</span>
@@ -225,43 +314,7 @@
               <span class="sr-only" data-i18n="opensNewTab">Otevře se v novém panelu</span>
             </a>
           </aside>
-        </header>
-
-        <section class="tip-library" aria-labelledby="tips-heading">
-          <div class="section-heading-row">
-            <div>
-              <p class="eyebrow" data-i18n="tipLibrary">Knihovna tipů</p>
-              <h2 id="tips-heading"><span id="library-count-heading">53</span> <span data-i18n="practicalTips">praktických tipů</span></h2>
-            </div>
-            <p class="result-summary" id="result-summary" role="status" aria-live="polite" aria-atomic="true">Načítání…</p>
-          </div>
-
-          <form class="filter-panel" id="tip-filters" role="search">
-            <label class="search-field" for="tip-query">
-              <span data-i18n="searchTips">Hledat v tipech</span>
-              <span class="input-shell">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
-                <input id="tip-query" name="q" type="search" autocomplete="off"
-                  placeholder="Název, ID nebo příkaz…" data-i18n-placeholder="searchPlaceholder">
-              </span>
-            </label>
-
-            <label for="tool-filter"><span data-i18n="tool">Nástroj</span>
-              <select id="tool-filter" name="tool"><option value="" data-i18n="allTools">Všechny nástroje</option></select>
-            </label>
-            <label for="category-filter"><span data-i18n="category">Kategorie</span>
-              <select id="category-filter" name="category"><option value="" data-i18n="allCategories">Všechny kategorie</option></select>
-            </label>
-            <label for="evidence-filter"><span data-i18n="evidence">Evidence</span>
-              <select id="evidence-filter" name="evidence"><option value="" data-i18n="allEvidence">Všechny úrovně</option></select>
-            </label>
-            <button class="clear-filters control" id="clear-filters" type="button" data-i18n="clearFilters">Vymazat filtry</button>
-          </form>
-
-          <ul class="tip-results" id="tip-results" aria-busy="true">
-            <li class="result-loading"><span class="loading-line"></span><span class="loading-line short"></span></li>
-          </ul>
-        </section>
+        </div>
       </section>
 
       <section class="reader-page" id="reader-view" hidden aria-label="Čtečka dokumentu" data-i18n-aria="documentReader">
@@ -320,6 +373,8 @@
       <p class="noscript-title">Cheaper CLI Sessions</p>
       <p>This library requires JavaScript for search and rendered navigation. The source documents remain directly available:</p>
       <ul>
+        <li><a href="START_HERE_CS.md">Začni tady</a></li>
+        <li><a href="START_HERE_EN.md">Start here</a></li>
         <li><a href="FIELD_GUIDE_CS.md">Český field guide</a></li>
         <li><a href="FIELD_GUIDE_EN.md">English field guide</a></li>
         <li><a href="research/measurements.md">Measurements</a></li>
@@ -329,6 +384,6 @@
     </main>
   </noscript>
 
-  <script type="module" src="assets/app.js?v=20261205-mobile"></script>
+  <script type="module" src="assets/app.js?v=20261227-v7"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@ tool: claude-code
 category: reading-strategy
 evidence: VERIFIED
 applies_from: "Claude Code 2.1.238"
-verified: 2026-08-21
+verified: 2026-12-27
 effort: 5 min
 savings: benchmarked
 risk: low
@@ -22,14 +22,15 @@ title_cs: "Nejdřív hledej, potom otevři jen relevantní soubory"
 **Do this**
 
 1. Search for domain terms, symbols, and error strings.
-2. Open the smallest matching files.
-3. Expand only when the answer remains ambiguous.
+2. Read structure first: paths, signatures, imports and callers, then only the bodies you can justify.
+3. Open the smallest matching files.
+4. Expand only when the answer remains ambiguous.
 
 ```text
 Use Grep to locate the relevant symbol, open only matching files, and do not read unrelated files.
 ```
 
-**What it costs you**: Poor search terms can miss unconventional naming.
+**What it costs you**: Poor search terms can miss unconventional naming.; Dynamic dispatch and metaprogramming can hide dependencies.
 
 **How to verify it worked**: Check that the answer cites the correct file and constants, then compare total cost and calls over three runs.
 
@@ -39,4 +40,4 @@ Use Grep to locate the relevant symbol, open only matching files, and do not rea
 
 **Sources**
 
-- [Manage costs effectively](https://code.claude.com/docs/en/costs), tier A, accessed 2026-08-21
+- [Manage costs effectively](https://code.claude.com/docs/en/costs), tier A, accessed 2026-12-27

@@ -4,7 +4,7 @@ tool: cross-tool
 category: measurement
 evidence: VERIFIED
 applies_from: "Claude Code 2.1.238 and Codex CLI 0.149.0"
-verified: 2026-08-21
+verified: 2026-12-27
 effort: 30 min
 savings: unquantified
 risk: low
@@ -39,6 +39,6 @@ Report: accepted runs / total runs; median and min-max input, cached input, outp
 
 **Sources**
 
-- [Token Reduction Is Not Cost Reduction](https://arxiv.org/abs/2607.12161), tier B, accessed 2026-08-21
-- [Manage costs effectively](https://code.claude.com/docs/en/costs), tier A, accessed 2026-08-21
-- [Codex non-interactive mode](https://learn.chatgpt.com/docs/non-interactive-mode), tier A, accessed 2026-08-21
+- [Token Reduction Is Not Cost Reduction](https://arxiv.org/abs/2607.12161), tier B, accessed 2026-12-27
+- [Manage costs effectively](https://code.claude.com/docs/en/costs), tier A, accessed 2026-12-27
+- [Codex non-interactive mode](https://learn.chatgpt.com/docs/non-interactive-mode), tier A, accessed 2026-12-27

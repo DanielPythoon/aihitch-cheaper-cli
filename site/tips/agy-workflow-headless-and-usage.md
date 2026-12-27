@@ -4,7 +4,7 @@ tool: agy-cli
 category: measurement
 evidence: VERIFIED
 applies_from: "Antigravity CLI 1.5.18"
-verified: 2026-11-29
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -29,7 +29,7 @@ title_cs: "Sleduj /usage, /credits a skripty omez přes agy -p --print-timeout"
 agy -p --output-format json --print-timeout 5m 'List modified files and test risk'
 ```
 
-**What it costs you**: Hitting --print-timeout aborts the turn without saving a completed artifact.
+**What it costs you**: Hitting --print-timeout cuts the answer short; JSON output then reports finished_reason print_timeout.
 
 **How to verify it worked**: Verify JSON output validates against schema and exits cleanly within the timeout.
 
@@ -39,6 +39,6 @@ agy -p --output-format json --print-timeout 5m 'List modified files and test ris
 
 **Sources**
 
-- [Antigravity docs: Headless mode](https://antigravity.google/docs/cli/headless), tier A, accessed 2026-11-29
-- [Antigravity docs: CLI commands](https://antigravity.google/docs/cli/reference), tier A, accessed 2026-11-29
-- [Antigravity pricing](https://antigravity.google/pricing), tier A, accessed 2026-11-29
+- [Antigravity docs: Headless mode](https://antigravity.google/docs/cli/headless), tier A, accessed 2026-12-27
+- [Antigravity docs: CLI commands](https://antigravity.google/docs/cli/reference), tier A, accessed 2026-12-27
+- [Antigravity pricing](https://antigravity.google/pricing), tier A, accessed 2026-12-27

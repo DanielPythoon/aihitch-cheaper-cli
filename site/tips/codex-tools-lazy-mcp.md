@@ -4,7 +4,7 @@ tool: codex-cli
 category: tool-layer
 evidence: VERIFIED
 applies_from: ">=0.172.0"
-verified: 2026-11-29
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -40,6 +40,6 @@ codex mcp list
 
 **Sources**
 
-- [Codex CLI releases](https://github.com/openai/codex/releases), tier A, accessed 2026-11-29
-- [Codex pricing](https://learn.chatgpt.com/docs/pricing), tier A, accessed 2026-11-29
-- [Codex configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference), tier A, accessed 2026-11-29
+- [Codex CLI releases](https://github.com/openai/codex/releases), tier A, accessed 2026-12-27
+- [Codex pricing](https://learn.chatgpt.com/docs/pricing), tier A, accessed 2026-12-27
+- [Codex configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference), tier A, accessed 2026-12-27

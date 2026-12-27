@@ -1,0 +1,107 @@
+{
+"agy-routing-models-by-tier": {
+ "problem": "Když pouštíš každé vyhledávání, commit message nebo shrnutí souboru na těžkém modelu Pro nebo špičkovém modelu, zbytečně spaluješ pětihodinovou nebo týdenní kvótu.",
+ "mechanism": "Antigravity CLI podporuje --model při spuštění a /model <model> <prompt> uvnitř session pro směrování jediného tahu.",
+ "how_to": ["Povolené modely si zobraz přes agy models.", "Rutinní sessions začínej na Flash nebo lehčí úrovni a výš přecházej jen na složitou diagnostiku.", "Na jednu těžkou otázku k architektuře použij /model <stronger-model> <prompt>, aniž bys měnil celou session."],
+ "verify": "Spusť /usage před rutinní prací na Flash a po ní a totéž u Pro a porovnej úbytek kvóty.",
+ "tradeoffs": ["Lehčí modely mohou přehlédnout nenápadné chyby napříč soubory.", "Identifikátory modelů závisí na tarifu tvého účtu Google nebo na providerovi BYOK."]
+},
+"agy-reasoning-effort-budget": {
+ "problem": "Uvažování na úrovni high nebo max u jednoduchého formátování, přejmenování nebo vyhledání souboru plýtvá tokeny na přemýšlení a zpomaluje vibe coding.",
+ "mechanism": "--effort omezuje, kolik vnitřního uvažování si model na tah přidělí.",
+ "how_to": ["Deterministické úpravy spouštěj přes agy --effort low.", "high, xhigh a max si nech na ladění napříč soubory a architekturu.", "V interaktivní session zkontroluj /effort před dlouhým plánováním."],
+ "verify": "Na stejném vyhledávání porovnej odezvu a úbytek kvóty v /usage mezi --effort low a --effort high.",
+ "tradeoffs": ["Příliš nízký effort u záludných chyb může způsobit opakované tahy navíc."]
+},
+"agy-context-inspect-and-compact": {
+ "problem": "Když čekáš na pozdní kompakci na pozadí, táhneš megabajty zastaralého výstupu nástrojů desítkami drahých tahů.",
+ "mechanism": "/context ukazuje podíly tokenů za zprávy, pravidla a MCP; /compact [message] shrne konverzaci do kontrolního bodu a potom pokračuje se zprávou jako s dalším požadavkem; zpráva není filtr toho, co se zachová.",
+ "how_to": ["Spusť /context, kdykoli session působí zpomaleně nebo po přečtení velkých souborů.", "Na hranici fází si zapiš upravené cesty, padající testy a další kroky a pak spusť /compact, případně rovnou s dalším požadavkem.", "Když sessions pravidelně narůstají příliš, sniž práh přes AGY_CLI_AUTO_COMPACT_OVERRIDE (např. 60%)."],
+ "verify": "Hned po /compact spusť znovu /context a potvrď, že počet aktivních tokenů klesl a omezení zůstala zachovaná.",
+ "tradeoffs": ["Příliš agresivní kompakce může zahodit jemný kontext a vynutit opakované čtení."]
+},
+"agy-context-rewind-and-fork": {
+ "problem": "Nechat agenta dál ladit špatnou cestou nebo shrnovat neúspěšné pokusy plýtvá kvótou i přesností budoucího kontextu.",
+ "mechanism": "/rewind obnoví stav dřívějšího tahu; /fork naklonuje vlákno, takže pokusy nanečisto nikdy nezanesou hlavní linii.",
+ "how_to": ["Stiskni Esc hned, jak agy začne prohledávat nepodstatné adresáře.", "Po neúspěšném přístupu použij /rewind místo /compact.", "Než zkusíš spekulativní refaktoring, použij /fork."],
+ "verify": "Po /rewind zkontroluj /context a potvrď, že stopy po opuštěných voláních nástrojů zmizely.",
+ "tradeoffs": ["Každé užitečné zjištění z vrácené větve musíš před rewind uložit do poznámky."]
+},
+"agy-instructions-rules-budget": {
+ "problem": "Obří soubory AGENTS.md nebo GEMINI.md se ořežou nebo se z nich stanou jen odkazy na cestu, a přitom pořád ukrajují startovní rozpočet.",
+ "mechanism": "Skills v .agents/skills/<name>/SKILL.md (a od 1.5.16 i sdílené v ~/.agents/skills/) vkládají jen jméno a popis, dokud se neaktivují.",
+ "how_to": ["AGENTS.md / GEMINI.md drž faktické a s velkou rezervou pod 24 000 bajty.", "Vícekrokové postupy přesuň do .agents/skills/<name>/SKILL.md s references/.", "Skills společné pro více agentů ulož jednou do ~/.agents/skills/, místo abys je duplikoval mezi nástroji."],
+ "verify": "Otevři /context a ověř, že se celé runbooky nenačtou, dokud se nespustí odpovídající skill.",
+ "tradeoffs": ["Nejasný popis skillu zabrání automatické aktivaci, pokud ho nevyvoláš přes /<skill-name>."]
+},
+"agy-tools-trim-mcp-and-hooks": {
+ "problem": "Každé aktivní schéma MCP ukrajuje z rozpočtu na úpravy a žádat LLM o opakované kontroly lintem spaluje tahy agenta.",
+ "mechanism": "agy mcp disable utiší nepoužívané servery; obsluhy PostToolUse a PreToolUse v .agents/hooks.json spouštějí shellové skripty deterministicky.",
+ "how_to": ["Vypiš nakonfigurované servery přes agy mcp list a vypni ty, které v tomto repozitáři nepoužíváš.", "Rychlé lintery, formátovače nebo ochranu příkazů dej do .agents/hooks.json.", "Timeouty hooků drž krátké (např. 10s), aby smyčky s nástroji zůstaly svižné."],
+ "verify": "V /context potvrď, že schémata odstraněných MCP nástrojů zmizela, a ověř, že hooky běží v PostToolUse.",
+ "tradeoffs": ["Hooky spouštějí lokální shellové skripty automaticky; v naklonovaných repozitářích nejdřív zkontroluj .agents/hooks.json."]
+},
+"agy-delegation-subagents-and-workflows": {
+ "problem": "Výchozí subagenti s inherit a neomezené týmy /swarm při průchodu mnoha soubory rychle spálí pětihodinové kvóty.",
+ "mechanism": "Subagenti (.agents/agents/*.md) mají úroveň modelu: inherit, flash nebo pro; Antigravity upozorňuje, že swarm může spotřebovat mnohem víc kvóty než jeden agent.",
+ "how_to": ["Pro prohledávání kódu jen pro čtení a rozvětvené úlohy dej v definici agenta model: flash.", "Vyžaduj kompaktní strukturované výstupy (schéma nebo maximální počet odrážek) místo přepisů průběhu.", "/swarm si nech na skutečně paralelní úpravy v pracovních prostorech share nebo branch."],
+ "verify": "Porovnej /usage před a po prohledávání se subagenty na Flash a u běhu, kde dědí model nadřazené session.",
+ "tradeoffs": ["Úroveň flash může na neznámém kódu přehlédnout jemné významové souvislosti.", "Swarm násobí spotřebu kvóty, i když je každý worker levný."]
+},
+"agy-workflow-headless-and-usage": {
+ "problem": "Neomezené headless běhy nebo nepozorované vyčerpání kvóty přeruší práci uprostřed úlohy bez strukturovaného výstupu.",
+ "mechanism": "agy -p podporuje --output-format json|stream-json, --json-schema a --print-timeout; /usage a /credits hlásí aktuální zbývající limity.",
+ "how_to": ["Před spuštěním těžkých sessions s více agenty zkontroluj /usage a /credits.", "V CI a skriptech používej agy -p s --output-format json a --print-timeout.", "V testech odděluj kvóty osobního přihlášení přes Google od účtování GEMINI_API_KEY / GCP."],
+ "verify": "Ověř, že JSON výstup odpovídá schématu a běh čistě skončí v rámci timeoutu.",
+ "tradeoffs": ["Dosažení --print-timeout odpověď uřízne; JSON výstup pak hlásí finished_reason print_timeout."]
+},
+"agy-reading-at-mentions-and-plan": {
+ "problem": "Vágní prompty při vibe codingu nutí agenta naslepo grepovat desítky souborů a po nedorozumění předělávat úpravy.",
+ "mechanism": "Zmínky přes @ vloží přesné soubory a složky hned na začátku; --mode plan a /grill-me zafixují požadavky dřív, než se spustí zapisovací nástroje.",
+ "how_to": ["V prvním promptu napiš @ a přilož přesné cílové soubory nebo složky.", "Nejasné úlohy začínej přes agy --mode plan nebo spusť /grill-me.", "Z plan mode přepni, až když plán odpovídá záměru."],
+ "verify": "Potvrď, že agent před předložením plánu čte jen zmíněné soubory.",
+ "tradeoffs": ["Plánovací tahy navíc znamenají u zřejmých jednořádkových oprav malou cenu předem."]
+},
+"agy-routing-orchestrator-same-pair": {
+ "problem": "Malé úlohy platí za samostatný plánovací průchod a za vysoký výchozí effort přemýšlení u obou rolí.",
+ "mechanism": "Od 1.5.17 platí, že když pro obě role Orchestrator zvolíš stejný model a stejný Effort přemýšlení, běží úloha s jedním agentem přímo na tom modelu; rozdílné úrovně Effort zachovají dvoufázové naplánuj a proveď. Od 1.5.15 je výchozí Effort obou rolí high, pokud je k dispozici. Volba se ukládá pod orchestrator v settings.json.",
+ "how_to": ["Otevři /model a vyber řádek Orchestrator.", "Planner i Executor nastav na stejný model a stejný Effort, například medium.", "U velkých změn napříč soubory se vrať k dvoufázovému režimu."],
+ "verify": "Spusť stejnou malou úlohu v obou režimech a porovnej /usage, diff a výsledek testů.",
+ "tradeoffs": ["Bez plánovacího průchodu může složitá práce napříč soubory potřebovat víc oprav.", "Dostupnost modelů a úrovní Effort závisí na tvém tarifu."]
+},
+"agy-tools-preinvocation-turn-cap": {
+ "problem": "agy nemá pro interaktivní ani headless běhy strop tahů a zacyklený agent dál volá model.",
+ "mechanism": "PreInvocation dostává invocationNum (pořadí volání modelu od nuly) a může vrátit terminationBehavior \"terminate\" spolu s krokem errorMessage, který ukáže důvod. V režimu -p se tah označí jako chybný s nenulovým návratovým kódem. Hooky jsou v .agents/hooks.json (pracovní prostor) nebo ~/.gemini/config/hooks.json (globálně). Vložené zprávy zůstávají v historii, proto vkládej jen tehdy, když se obsah mění.",
+ "how_to": ["Ulož skript níže a nastav mu práva ke spuštění.", "Zaregistruj ho pod PreInvocation v .agents/hooks.json.", "Limit zvol podle změřeného počtu volání u svých úloh.", "Ve /hooks zkontroluj, že je načtený."],
+ "verify": "Nastav strop 2, spusť vícekrokovou úlohu a potvrď, že běh skončí s danou zprávou a v režimu -p s nenulovým návratovým kódem.",
+ "tradeoffs": ["Není uvedeno, jestli invocationNum počítá po tazích, nebo po konverzaci; než se na číslo spolehneš, ověř to testem výše.", "Chybný hook zablokuje oprávněnou práci.", "Vyžaduje jq."]
+},
+"agy-workflow-conversation-fail-fast": {
+ "problem": "Úloha v cronu, která si myslí, že navazuje na konverzaci, může začít od nuly a postavit celý kontext znovu.",
+ "mechanism": "Headless běhy (-p a --input-format stream-json) s neznámým ID v --conversation teď okamžitě skončí chybou conversation \"<id>\" not found ještě před vytvořením session. Starší verze založily novou konverzaci s návratovým kódem 0.",
+ "how_to": ["Aktualizuj na 1.5.20 nebo novější.", "Při nenulovém návratovém kódu úlohu ukonči jako neúspěšnou, místo abys ji naslepo opakoval.", "ID konverzace ukládej k úloze."],
+ "verify": "Spusť příkaz s vymyšleným ID a potvrď nenulový návratový kód a zprávu not found.",
+ "tradeoffs": ["Na ceně žádné; skripty musí zvládnout novou cestu selhání."]
+},
+"agy-configuration-settings-per-job": {
+ "problem": "Skripty, které kvůli levnějšímu modelu upravují sdílený settings.json, změní i každou interaktivní session.",
+ "mechanism": "--settings použije klíče settings.json pro jednu session, aniž by je zapsal. Volba orchestrátoru z /model patří mezi klíče, které přijímá, takže headless úloha může použít levnější nastavení, zatímco tvoje interaktivní výchozí zůstane beze změny.",
+ "how_to": ["Zkopíruj příslušné klíče ze svého settings.json do souboru úlohy.", "Ve skriptu soubor předej přes --settings.", "Sdílený settings.json nech pro interaktivní práci."],
+ "verify": "Spusť úlohu, zkontroluj, že stavový řádek nebo JSON výstup ukazuje očekávaný model, a pak potvrď, že se settings.json nezměnil.",
+ "tradeoffs": ["Názvy klíčů musí odpovídat schématu settings.json; zkopíruj je z vlastního souboru, nehádej je."]
+},
+"agy-cache-compact-keeps-prefix": {
+ "problem": "Uživatelé restartují a vkládají kontext zpátky a platí za prefix mimo cache, i když by ho kompakce zachovala.",
+ "mechanism": "Od 1.4.4 si /compact i automatická kompakce nechávají v požadavcích na shrnutí deklarace nástrojů, takže API modelu znovu použije svůj prefix promptu v cache. Nová session s vloženým kontextem začíná tento prefix od nuly.",
+ "how_to": ["Kompaktuj na hranicích fází; údaje, které nesmíš ztratit, si drž v poznámce nebo v souboru s předávkou.", "Novou session spouštěj, jen když se úloha opravdu mění.", "Zkontroluj /context před a po."],
+ "verify": "Porovnej /context před kompakcí a po ní a zkontroluj, že další tah odpoví bez dlouhého studeného startu.",
+ "tradeoffs": ["Shrnutí je ztrátové; podrobnosti, které nejsou zapsané jinde, mohou zmizet."]
+},
+"agy-measure-headless-finished-reason": {
+ "problem": "Skripty berou částečnou odpověď jako úplnou a pak platí znovu za opravu škod dál v řetězci.",
+ "mechanism": "Od 1.4.11 obsahují výsledky json a stream-json pole finished_reason, když tah skončil předčasně: print_timeout, interrupted nebo error. Při normálním dokončení se pole vynechává.",
+ "how_to": ["Skriptovaným běhům přidej --output-format json.", "Když je přítomné finished_reason, úlohu označ za neúspěšnou nebo ji zopakuj.", "Ponech --print-timeout jako strop pro úlohy, které se utrhnou."],
+ "verify": "Spusť dlouhý prompt s velmi krátkým timeoutem a potvrď, že finished_reason je print_timeout.",
+ "tradeoffs": ["Příliš krátký timeout zahodí částečný běh; nastav ho podle změřených dob."]
+}
+}

@@ -4,7 +4,7 @@ tool: codex-cli
 category: workflow
 evidence: VERIFIED
 applies_from: ">=0.134.0; verified on 0.149.0"
-verified: 2026-08-21
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -34,7 +34,7 @@ plan_mode_reasoning_effort = "low"
 codex --profile fast
 ```
 
-**What it costs you**: Project config cannot override profile-level provider choices.
+**What it costs you**: A trusted project .codex/config.toml overrides profile values, and it may not set provider or credential keys.
 
 **How to verify it worked**: Run codex --profile fast and confirm it does not report an unknown legacy table.
 
@@ -50,4 +50,4 @@ codex --profile fast
 
 **Sources**
 
-- [Codex advanced configuration](https://learn.chatgpt.com/docs/config-file/config-advanced), tier A, accessed 2026-08-21
+- [Codex advanced configuration](https://learn.chatgpt.com/docs/config-file/config-advanced), tier A, accessed 2026-12-27

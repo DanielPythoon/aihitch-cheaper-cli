@@ -3,8 +3,8 @@ id: codex-workflow-ephemeral-clean
 tool: codex-cli
 category: workflow
 evidence: VERIFIED
-applies_from: "Codex CLI 0.166.0+"
-verified: 2026-11-29
+applies_from: "Codex CLI 0.180.0+ for --effort"
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -17,16 +17,16 @@ title_cs: "Pro čisté skripty použij --ephemeral a --ignore-user-config"
 
 **In Czech**: Jednorázové skripty přes codex exec spouštěj bez ukládání historie a bez balastu z osobní konfigurace.
 
-**Why it works**: --ephemeral skips disk session persistence; --ignore-user-config and --ignore-rules isolate the run to explicit -c flags.
+**Why it works**: --ephemeral skips disk session persistence; --ignore-user-config and --ignore-rules keep personal config and rules out, so the run follows its command line flags.
 
 **Do this**
 
 1. Add --ephemeral to CI and one-shot shell pipelines.
 2. Add --ignore-user-config when personal MCP servers are not needed.
-3. Pass explicit -m, -s read-only, and -c overrides.
+3. Pass explicit -m, -s read-only and, on 0.180+, --effort.
 
 ```text
-codex exec --ephemeral --ignore-user-config -s read-only -c model_reasoning_effort="low" --json 'Check package scripts'
+codex exec --ephemeral --ignore-user-config -s read-only --effort low --json 'Check package scripts'
 ```
 
 **What it costs you**: Cannot resume an --ephemeral run later.; Auth still reads from CODEX_HOME.
@@ -39,5 +39,6 @@ codex exec --ephemeral --ignore-user-config -s read-only -c model_reasoning_effo
 
 **Sources**
 
-- [Codex non-interactive mode](https://learn.chatgpt.com/docs/non-interactive-mode), tier A, accessed 2026-11-29
-- [Codex configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference), tier A, accessed 2026-11-29
+- [Codex non-interactive mode](https://learn.chatgpt.com/docs/non-interactive-mode), tier A, accessed 2026-12-27
+- [Codex configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference), tier A, accessed 2026-12-27
+- [Codex CLI 0.180.0 release notes](https://github.com/openai/codex/releases/tag/rust-v0.180.0), tier A, accessed 2026-12-27

@@ -4,7 +4,7 @@ tool: agy-cli
 category: cache-economics
 evidence: REPORTED
 applies_from: "Antigravity CLI 1.5.20 (needs 1.4.4+)"
-verified: 2026-11-30
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -21,15 +21,15 @@ title_cs: "Místo nového vkládání kontextu použij /compact"
 
 **Do this**
 
-1. Compact at phase boundaries with a focus instruction.
+1. Compact at phase boundaries; keep the facts you must not lose in a note or handoff file.
 2. Start a new session only when the task really changes.
 3. Check /context before and after.
 
 ```text
-/compact Keep the failing test names, the files changed, and the next step
+/compact Continue with the next failing test
 ```
 
-**What it costs you**: The summary is lossy; details not named in the focus instruction can disappear.
+**What it costs you**: The summary is lossy; details that are not written down elsewhere can disappear.
 
 **How to verify it worked**: Compare /context before and after compaction and check that the next turn responds without a long cold start.
 
@@ -39,5 +39,5 @@ title_cs: "Místo nového vkládání kontextu použij /compact"
 
 **Sources**
 
-- [antigravity-cli CHANGELOG](https://github.com/google-antigravity/antigravity-cli/blob/main/CHANGELOG.md), tier A, accessed 2026-11-30
-- [Antigravity docs: Managing conversations](https://antigravity.google/docs/cli/conversations), tier A, accessed 2026-11-30
+- [antigravity-cli CHANGELOG](https://github.com/google-antigravity/antigravity-cli/blob/main/CHANGELOG.md), tier A, accessed 2026-12-27
+- [Antigravity docs: Managing conversations](https://antigravity.google/docs/cli/conversations), tier A, accessed 2026-12-27

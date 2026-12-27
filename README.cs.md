@@ -5,7 +5,7 @@
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Content: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey.svg)](LICENSE-CONTENT)
 
-Praktický průvodce, jak v AI CLI pro programování utratit méně tokenů a neztratit kvalitu: **Claude Code**, **OpenAI Codex CLI** a **Antigravity CLI**.
+Praktický průvodce, jak v AI CLI pro programování utratit méně tokenů a neztratit kvalitu: **Claude Code**, **OpenAI Codex CLI**, **Mistral Vibe** a **Antigravity CLI**.
 
 **Živě:** https://aihitch.cz/tools/cheaper-cli/ · **English:** [README.md](README.md)
 
@@ -13,7 +13,8 @@ Praktický průvodce, jak v AI CLI pro programování utratit méně tokenů a n
 
 ## Co v repozitáři najdete
 
-- **105 tipů** ve filtrovatelné knihovně: 53 pro Claude Code, 26 pro Codex CLI, 15 pro Antigravity CLI a 11 společných, včetně postupů s gitem, které fungují s každým CLI.
+- **155 tipů** ve filtrovatelné knihovně: 63 pro Claude Code, 33 pro Codex CLI, 29 pro Mistral Vibe, 15 pro Antigravity CLI a 15 společných, včetně postupů s gitem, které fungují s každým CLI.
+- [Začni tady](site/START_HERE_CS.md): prvních pět kroků, srovnávací tabulka, recepty a hotové soubory s pravidly.
 - Každý tip uvádí, co řeší, proč funguje, jak ho použít a ověřit, co vás stojí, jaké má riziko, na jakých verzích a tarifech byl ověřený a odkud informace pochází. 95 tipů má stav `VERIFIED`, 10 `REPORTED`.
 - Delší průvodce [česky](site/FIELD_GUIDE_CS.md) a [anglicky](site/FIELD_GUIDE_EN.md) pro všechny tři nástroje, [knihovna promptů](site/PROMPT_LIBRARY.md) a [přehled sledovaných changelogů](site/CHANGELOG_WATCH.md).
 - Malé, zopakovatelné [měření](site/research/measurements.md) se surovými daty, měřicím skriptem a generátorem testovacího projektu. Úsporu uvádíme jen tam, kde byla změřená. Jinde popisujeme mechanismus, ne číslo.
@@ -71,4 +72,4 @@ Tlačítko se soundtrackem jen odkazuje na skladbu na YouTube, repozitář žád
 
 ## Nezávislost
 
-Jde o nezávislý projekt AI HITCH bez vazby na společnosti Anthropic, OpenAI nebo Google, které ho nepodporují ani nesponzorují. Claude, Claude Code, Codex, Gemini a Antigravity jsou ochranné známky svých vlastníků.
+Jde o nezávislý projekt AI HITCH bez vazby na společnosti Anthropic, OpenAI, Mistral AI nebo Google, které ho nepodporují ani nesponzorují. Claude, Claude Code, Codex, Mistral Vibe, Gemini a Antigravity jsou ochranné známky svých vlastníků.

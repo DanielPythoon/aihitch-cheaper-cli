@@ -1,5 +1,7 @@
 # Levnější CLI session: měřený field guide pro Claude Code, Codex a Antigravity CLI
 
+> Nové: [Začni tady](START_HERE_CS.md) s Mistral Vibe, srovnávací tabulkou, recepty a hotovými pravidly. Knihovna má 155 karet, doplnění z 27. prosince 2026.
+
 Poprvé ověřeno 21. srpna 2026 na Claude Code 2.1.238 a Codex CLI 0.149.0. Doplněno 29. listopadu 2026 o karty ověřené na Claude Code 2.1.332, Codex CLI 0.166.0 až 0.172.0 a Antigravity CLI 1.5.18. Znovu doplněno 30. listopadu 2026 o 22 karet z hlubokých zákoutí, ověřených na Claude Code 2.1.332, Codex CLI 0.166.0 (zdrojový kód), Antigravity CLI 1.5.20 a gitu 2.54.0. Každá karta uvádí vlastní datum ověření a verze. Každý tip má stejné ID jako anglická verze, evidence tier, datum, verzí omezenou platnost, trade-off a kontrolní krok v adresáři [`tips/`](tips/).
 
 ## Kde se cena skutečně bere
@@ -70,7 +72,7 @@ Enterprise může mít smluvní sazby, cloud-provider markup, sdílené quota ne
 22. [`cc-tools-code-intelligence`](tips/cc-tools-code-intelligence.md): Definition/reference přes language server umí nahradit grep-read-guess loop. U generovaného a dynamického kódu měj fallback.
 23. [`cc-tools-filter-output`](tips/cc-tools-filter-output.md): Do contextu dej exit status, errors, warnings a malý tail. Plný log ulož do souboru a zachovej možnost ho dohledat.
 24. [`cc-reading-targeted`](tips/cc-reading-targeted.md): Nejdřív search, potom odůvodněný file set. Náš medián ceny klesl o 37,1 % a turns na polovinu; všechny odpovědi byly správné. Context traffic přesto kvůli cache read vzrostl.
-25. [`cc-reading-skeleton`](tips/cc-reading-skeleton.md): Nejprve cesty, signatury, importy a callers, potom potřebná těla. Tip zůstává `REPORTED`, protože staged read může přidat turns nebo minout dynamic dependency.
+25. [`cc-reading-targeted`](tips/cc-reading-targeted.md): Sloučeno do této karty.
 
 ### Output, automatizace a delegace
 
@@ -158,7 +160,7 @@ Codex nečte Claude konfiguraci. User defaults patří do `~/.codex/config.toml`
 51. [`codex-profiles-v2`](tips/codex-profiles-v2.md): Vytvoř `fast`, `default` a `deep` jako tři `.config.toml` soubory. Inline tabulky ze starých článků už neplatí.
 52. [`codex-model-routing`](tips/codex-model-routing.md): Dnešní Luna/Terra/Sol tiery mají rozdílnou ekonomiku. Deterministickou práci dej nejmenšímu ověřenému tieru a ceny i názvy kontroluj měsíčně.
 53. [`codex-subagent-defaults`](tips/codex-subagent-defaults.md): `[agents]` umí levnější default model a reasoning effort oddělený od parenta.
-54. [`codex-subagent-cap`](tips/codex-subagent-cap.md): `max_threads` zabrání tomu, aby příliš široká delegace nekontrolovaně rozmnožila workery.
+54. [`codex-subagent-cap`](tips/codex-subagent-cap.md): `max_concurrent_threads_per_session` zabrání tomu, aby příliš široká delegace nekontrolovaně rozmnožila workery.
 
 ### Context, MCP a instrukce
 
@@ -176,10 +178,10 @@ Codex nečte Claude konfiguraci. User defaults patří do `~/.codex/config.toml`
 
 ### Doplněno 29. listopadu 2026 (Codex CLI 0.166.0 až 0.172.0)
 
-63. [`codex-cache-fast-service-tier`](tips/codex-cache-fast-service-tier.md): Rychlé tiery vyměňují vyšší cenu či čerpání kreditů za latenci; běžný nebo flex tier drží jednotkovou cenu níž.
+63. [`codex-cache-fast-service-tier`](tips/codex-cache-fast-service-tier.md): Rychlé tiery vyměňují vyšší cenu či čerpání kreditů za latenci; běžný tier drží jednotkovou cenu níž.
 64. [`codex-workflow-oss-local`](tips/codex-workflow-oss-local.md): Offline formátování, šablony nebo citlivý refaktoring pusť přes Ollama či LM Studio s nulovou spotřebou API a kreditů.
 65. [`codex-tools-lazy-mcp`](tips/codex-tools-lazy-mcp.md): Od verze Codex 0.172.0 se volitelné stdio MCP servery s uloženým seznamem nástrojů spouštějí až při prvním použití.
-66. [`codex-tools-output-limit-and-web`](tips/codex-tools-output-limit-and-web.md): Zastropuj přerostlé výstupy nástrojů dřív, než zahltí okno, a používej cached vyhledávání místo živého webu.
+66. [`codex-tools-output-token-limit`](tips/codex-tools-output-token-limit.md): Sloučeno do této karty.
 67. [`codex-workflow-ephemeral-clean`](tips/codex-workflow-ephemeral-clean.md): Jednorázové skripty přes codex exec spouštěj bez ukládání historie a bez balastu z osobní konfigurace.
 68. [`codex-workflow-worktree-exec-resume`](tips/codex-workflow-worktree-exec-resume.md): Hlavní vlákno nezahltíš, když paralelní práci dáš do --worktree, revize přes codex review a navázání přes codex exec resume.
 
@@ -187,9 +189,9 @@ Codex nečte Claude konfiguraci. User defaults patří do `~/.codex/config.toml`
 
 Antigravity CLI (`agy`) je terminálový coding agent od Googlu. Má vlastní modely, pravidla, konfiguraci MCP, subagenty i přehled spotřeby, nastavení z Claude Code ani Codexu se proto nepřenáší. Karty níže jsou ověřené 29. listopadu 2026 na `agy` 1.5.18 a v oficiální dokumentaci Antigravity.
 
-69. [`agy-context-inspect-and-compact`](tips/agy-context-inspect-and-compact.md): /context ukazuje práh automatického kompaktování; včasná kontrola a cílené /compact na konci fáze brání nafouknutí okna.
+69. [`agy-context-inspect-and-compact`](tips/agy-context-inspect-and-compact.md): /context ukazuje práh autokompakce, podívej se na něj a na konci fáze spusť /compact.
 70. [`agy-context-rewind-and-fork`](tips/agy-context-rewind-and-fork.md): Zastav zacyklení včas přes Esc, slepou větev vrať přes /rewind a riskantní experiment odděl pomocí /fork.
-71. [`agy-delegation-subagents-and-workflows`](tips/agy-delegation-subagents-and-workflows.md): Read-only subagenty a fan-out v run_workflow připni na flash nebo flash_lite se schématem a /swarm spouštěj jen na skutečně paralelní práci.
+71. [`agy-delegation-subagents-and-workflows`](tips/agy-delegation-subagents-and-workflows.md): Read-only subagenty připni na tier flash se stručným výstupem a /swarm spouštěj jen na skutečně paralelní práci.
 72. [`agy-instructions-rules-budget`](tips/agy-instructions-rules-budget.md): Trvalá pravidla sdílejí rozpočet 20 000 tokenů (24 000 bajtů na soubor); postupy přesuň do .agents/skills/, které se načítají až při použití.
 73. [`agy-workflow-headless-and-usage`](tips/agy-workflow-headless-and-usage.md): Kvóty a kredity hlídej přes /usage a /credits a skriptované běhy agy -p ohranič pomocí --print-timeout a --json-schema.
 74. [`agy-routing-models-by-tier`](tips/agy-routing-models-by-tier.md): Přes agy models zkontroluj dostupné modely a pro jednorázový dotaz použij /model <model> <prompt> bez přepnutí výchozího modelu.
@@ -222,7 +224,8 @@ Bezpečné výchozí hodnoty z této sekce. Ke každému řádku patří karta n
 
 # Codex: ~/.codex/config.toml
 tool_output_token_limit = 4000
-[profiles.local]
+
+# Codex: ~/.codex/local.config.toml, codex --profile local
 web_search = "disabled"
 
 # Antigravity CLI: /model -> Orchestrator, stejný model a Effort pro Planner i Executor
@@ -239,7 +242,7 @@ git log -S'<text>' --oneline
 86. [`cc-workflow-max-turns`](tips/cc-workflow-max-turns.md): claude -p --max-turns N nebo CLAUDE_CODE_MAX_TURNS zastaví skriptovaný běh, který by jinak dokola zkoušel úkol, jenž nedokončí.
 87. [`cc-tools-web-search-cap`](tips/cc-tools-web-search-cap.md): CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION sníží výchozí strop 200 hledání, který sdílí hlavní konverzace i subagenti.
 88. [`cc-reading-file-read-cap`](tips/cc-reading-file-read-cap.md): CLAUDE_CODE_FILE_READ_MAX_OUTPUT_TOKENS pod výchozími 25 000 tokeny přiměje Clauda číst velké soubory po částech, ne celé najednou. `REPORTED`
-89. [`cc-delegation-concurrent-subagents-env`](tips/cc-delegation-concurrent-subagents-env.md): CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS omezí, kolik subagentů běží najednou. Výchozích 20 dovolí drahý fan-out.
+89. [`cc-delegation-cap-fanout`](tips/cc-delegation-cap-fanout.md): Sloučeno do této karty.
 
 ### Codex CLI 0.166.0 (ze zdrojového kódu)
 

@@ -4,12 +4,12 @@ tool: claude-code
 category: reasoning-budget
 evidence: VERIFIED
 applies_from: "Claude Code 2.1.260 and later for the cache exception"
-verified: 2026-12-06
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
 origin: seed
-title_cs: "Pro deterministickou práci použij low effort"
+title_cs: "Na deterministickou práci nastav nízký effort"
 ---
 # Use low effort for deterministic work
 
@@ -29,7 +29,7 @@ title_cs: "Pro deterministickou práci použij low effort"
 claude --model sonnet --effort low
 ```
 
-**What it costs you**: Low effort can reduce reliability on multi-step debugging.; On most models changing effort mid-session breaks the next prompt-cache hit; with an API key or a Claude subscription it does not on Fable 5.1 and later, Opus 5.5, Sonnet 5.5, and Haiku 5.5 (since v2.1.260).
+**What it costs you**: Low effort can reduce reliability on multi-step debugging.; On most models changing effort mid-session breaks the next prompt-cache hit; with an API key or a Claude subscription it does not on Fable 5.1 and later, Opus 5.5 and later, Sonnet 5.5 and later, and Haiku 5.5 (on Bedrock, Google Cloud or a Claude apps gateway this needs 2.1.347 or later).
 
 **How to verify it worked**: Inspect thinking token counts and run the same correctness checks at both efforts.
 
@@ -39,6 +39,6 @@ claude --model sonnet --effort low
 
 **Sources**
 
-- [Manage costs effectively](https://code.claude.com/docs/en/costs), tier A, accessed 2026-12-06
-- [Configure models](https://code.claude.com/docs/en/model-config), tier A, accessed 2026-12-06
-- [Prompt caching in Claude Code](https://code.claude.com/docs/en/prompt-caching), tier A, accessed 2026-12-06
+- [Manage costs effectively](https://code.claude.com/docs/en/costs), tier A, accessed 2026-12-27
+- [Configure models](https://code.claude.com/docs/en/model-config), tier A, accessed 2026-12-27
+- [Prompt caching in Claude Code](https://code.claude.com/docs/en/prompt-caching), tier A, accessed 2026-12-27

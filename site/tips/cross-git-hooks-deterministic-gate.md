@@ -4,7 +4,7 @@ tool: cross-tool
 category: workflow
 evidence: VERIFIED
 applies_from: "git 2.x (checked on 2.54.0)"
-verified: 2026-11-30
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -46,4 +46,4 @@ git config core.hooksPath .githooks
 
 **Sources**
 
-- [githooks documentation](https://git-scm.com/docs/githooks), tier A, accessed 2026-11-30
+- [githooks documentation](https://git-scm.com/docs/githooks), tier A, accessed 2026-12-27

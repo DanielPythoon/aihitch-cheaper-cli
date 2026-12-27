@@ -4,7 +4,7 @@ tool: claude-code
 category: cache-economics
 evidence: VERIFIED
 applies_from: "Claude Code 2.1.260 and later for the effort exception"
-verified: 2026-12-06
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -17,7 +17,7 @@ title_cs: "Drž cached prefix stabilní"
 
 **In Czech**: Uprostřed produktivní session neměň model, fast mode ani definice tools. Změna effortu cache nerozbije jen u novějších modelů.
 
-**Why it works**: Model, fast mode and tool definitions participate in cache keys or system/tool prefixes, so changing them invalidates the matching prefix. Effort has its own cache on most models, but with an API key or a Claude subscription the cache stays intact on Fable 5.1 and later, Opus 5.5, Sonnet 5.5, and Haiku 5.5 (since v2.1.260). On Bedrock, Google Cloud, a Claude apps gateway, or with CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS or a HIPAA configuration, effort behaves as on most models.
+**Why it works**: Model, fast mode and tool definitions participate in cache keys or system/tool prefixes, so changing them invalidates the matching prefix. Effort has its own cache on most models, but with an API key or a Claude subscription the cache stays intact on Fable 5.1 and later, Opus 5.5 and later, Sonnet 5.5 and later, and Haiku 5.5; on Bedrock, Google Cloud or a Claude apps gateway that needs 2.1.347 or later. With CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS or a HIPAA configuration the next request has no cache hits. With tool search active, the tool list stays fixed when MCP servers come and go.
 
 **Do this**
 
@@ -41,5 +41,5 @@ claude --model sonnet --effort medium
 
 **Sources**
 
-- [Prompt caching in Claude Code](https://code.claude.com/docs/en/prompt-caching), tier A, accessed 2026-12-06
-- [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching), tier A, accessed 2026-12-06
+- [Prompt caching in Claude Code](https://code.claude.com/docs/en/prompt-caching), tier A, accessed 2026-12-27
+- [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching), tier A, accessed 2026-12-27

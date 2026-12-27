@@ -4,7 +4,7 @@ tool: claude-code
 category: tool-layer
 evidence: VERIFIED
 applies_from: "Claude Code 2.1.332 (setting needs 2.1.261+)"
-verified: 2026-11-30
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -40,5 +40,5 @@ title_cs: "Sniž inline limit výstupu Bashe, zbytek počká v souboru"
 
 **Sources**
 
-- [Claude Code settings reference](https://code.claude.com/docs/en/settings-reference), tier A, accessed 2026-11-30
-- [Claude Code tools reference](https://code.claude.com/docs/en/tools-reference), tier A, accessed 2026-11-30
+- [Claude Code settings reference](https://code.claude.com/docs/en/settings-reference), tier A, accessed 2026-12-27
+- [Claude Code tools reference](https://code.claude.com/docs/en/tools-reference), tier A, accessed 2026-12-27

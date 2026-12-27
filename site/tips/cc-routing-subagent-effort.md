@@ -4,7 +4,7 @@ tool: claude-code
 category: reasoning-budget
 evidence: VERIFIED
 applies_from: "Claude Code 2.1.238"
-verified: 2026-08-21
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -37,7 +37,7 @@ effort: low
 
 **What it costs you**: Low effort may stop search early.
 
-**How to verify it worked**: Compare output_tokens_details.thinking_tokens and correctness across at least three fixed runs.
+**How to verify it worked**: Compare output tokens (and output_tokens_details.thinking_tokens where the API reports it) and correctness across at least three fixed runs.
 
 **Savings evidence**: unquantified; Mechanism verified; magnitude depends on task and repository.
 
@@ -45,4 +45,4 @@ effort: low
 
 **Sources**
 
-- [Create custom subagents](https://code.claude.com/docs/en/sub-agents), tier A, accessed 2026-08-21
+- [Create custom subagents](https://code.claude.com/docs/en/sub-agents), tier A, accessed 2026-12-27

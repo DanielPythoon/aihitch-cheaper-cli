@@ -4,7 +4,7 @@ tool: cross-tool
 category: reading-strategy
 evidence: REPORTED
 applies_from: "git 2.25+ (checked on 2.54.0)"
-verified: 2026-11-30
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -41,4 +41,4 @@ git sparse-checkout set packages/payments packages/shared
 
 **Sources**
 
-- [git-sparse-checkout documentation](https://git-scm.com/docs/git-sparse-checkout), tier A, accessed 2026-11-30
+- [git-sparse-checkout documentation](https://git-scm.com/docs/git-sparse-checkout), tier A, accessed 2026-12-27

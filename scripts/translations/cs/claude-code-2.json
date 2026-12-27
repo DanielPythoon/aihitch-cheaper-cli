@@ -1,0 +1,158 @@
+{
+"cc-context-autocompact": {
+ "problem": "Nečekaná automatická shrnutí mohou v dlouhých sessions ztratit zásadní rozhodnutí nebo se spouštět opakovaně.",
+ "mechanism": "/autocompact nastavuje okno automatické kompakce, tedy jak plný může být kontext, než ho Claude Code zkompaktuje. Bez hodnoty ukáže aktuální okno.",
+ "how_to": ["Nejdřív zkontroluj /context.", "Zvol pravidlo podle úlohy.", "Před dlouhými autonomními běhy si veď soubor s předávkou."],
+ "verify": "Potvrď zobrazené nastavení a po každé automatické kompakci zkontroluj, která omezení zůstala.",
+ "tradeoffs": ["Příliš malé okno se po každé kompakci brzy znovu zaplní a velké znamená, že každý tah nese víc kontextu."]
+},
+"cc-context-doctor": {
+ "problem": "Ruční odhadování mine konfiguraci zděděnou z uživatelské a projektové úrovně.",
+ "mechanism": "Diagnostický příkaz zkontroluje aktivní konfiguraci a to, co přispívá do kontextu.",
+ "how_to": ["Spusť /doctor z adresáře projektu.", "Návrhy nejdřív projdi, neaplikuj je naslepo.", "Po každé změně znovu zkontroluj /context."],
+ "verify": "Potvrď, že varování zmizelo a reprezentativní úloha dál dopadá správně.",
+ "tradeoffs": ["Diagnostika může navrhnout odstranění kontextu, který je pro provoz důležitý; každou navrženou změnu zkontroluj."]
+},
+"cc-cache-new-session-after-upgrade": {
+ "problem": "Pohodlné navázání na starou session může stát víc než stručné písemné uvedení do situace.",
+ "mechanism": "Aktualizace Claude Code mohou změnit systémový prefix, takže předchozí klíč cache už neodpovídá.",
+ "how_to": ["Před aktualizací ulož krátkou předávku.", "Po aktualizaci spusť novou session.", "Na starou navazuj, jen když by obnovení jejího stavu stálo víc.", "Když chceš, aby aktualizace přicházely mezi úlohami a ne uprostřed dlouhé session, nastav DISABLE_AUTOUPDATER=1 a aktualizuj ručně příkazem claude update."],
+ "verify": "Porovnej čtení z cache v prvním tahu u obnovené staré session a u nové session s předávkou.",
+ "tradeoffs": ["Nová session si musí podstatný stav znovu sestavit.", "S vypnutým automatickým aktualizátorem přijdou bezpečnostní opravy a opravy chyb až po ruční aktualizaci."]
+},
+"cc-cache-respect-ttl": {
+ "problem": "Pauzy mezi těsně souvisejícími tahy přes API mohou z levného čtení cache udělat nový zápis do cache.",
+ "mechanism": "Claude Code používá u hlavních sessions na předplatném hodinové TTL, zatímco cesty ve stylu API mají ve výchozím stavu pět minut; subagenti mají pět minut.",
+ "how_to": ["Zaznamenej způsob účtování.", "Související tahy přes API řaď za sebe bez umělých prodlev.", "Neuspěchávej review ani kontrolu správnosti jen kvůli zachování cache."],
+ "verify": "Zopakuj pevně daný druhý tah v příslušném TTL i po něm a porovnej údaje o cache.",
+ "tradeoffs": ["Kvalita lidského review je důležitější než udržený zásah do cache."]
+},
+"cc-workflow-bare-scripts": {
+ "problem": "Automatizované úlohy claude -p dědí interaktivní úpravy, hooky a režii CLAUDE.md, které nepotřebují.",
+ "mechanism": "--bare nastaví CLAUDE_CODE_SIMPLE=1 a vyžaduje výslovné přepínače pro kontext a k tomu ANTHROPIC_API_KEY nebo apiKeyHelper.",
+ "how_to": ["U deterministických úloh claude -p předávej --bare.", "Přes --append-system-prompt nebo --mcp-config dodej jen přesně potřebný kontext.", "Přihlašuj se pomocí ANTHROPIC_API_KEY nebo apiKeyHelper, protože OAuth a klíčenka se přeskakují."],
+ "verify": "Spusť claude -p --bare --output-format json a potvrď, že na startu chybí kontext navíc i hooky.",
+ "tradeoffs": ["Neumí číst přihlašovací údaje z OAuth ani z klíčenky macOS.", "Vynechá projektový CLAUDE.md a uživatelské hooky, pokud je nedodáš výslovně."]
+},
+"cc-cache-exclude-dynamic": {
+ "problem": "Cesty specifické pro stroj uvnitř systémového promptu zneplatňují cache promptů mezi kolegy a CI runnery.",
+ "mechanism": "Když je statický systémový prompt na všech strojích stejný, lépe se sdílí cache promptů mezi uživateli a v CI.",
+ "how_to": ["Ve sdílených CI nebo týmových šablonách zapni --exclude-dynamic-system-prompt-sections.", "Při použití tohoto přepínače ponech výchozí strukturu systémového promptu.", "Nekombinuj ho s vlastními přepisy přes --system-prompt, které přesun vypnou."],
+ "verify": "Porovnej cache_read_input_tokens mezi dvěma různými pracovními adresáři nebo CI runnery.",
+ "tradeoffs": ["Když předáš celý vlastní --system-prompt, přepínač se ignoruje."]
+},
+"cc-cache-system-prompt-snapshot": {
+ "problem": "Nové vykreslení dynamických vstupů promptu mezi spuštěními s --resume rozbije shodu prefixu.",
+ "mechanism": "--system-prompt-snapshot on (výchozí mimo --bare) používá vykreslený systémový prompt z prvního požadavku doslova až do kompakce.",
+ "how_to": ["V interaktivní práci i při navazování nech --system-prompt-snapshot zapnutý.", "Vypínej ho jen během aktivního ladění šablon promptu.", "Když opravdu chceš, aby se projevily upravené pokyny, napiš čistou předávku."],
+ "verify": "Obnov session a ověř, že cache_read_input_tokens zůstává v prvním obnoveném tahu vysoké.",
+ "tradeoffs": ["Úpravy souborů s pokyny uprostřed konverzace se neprojeví, dokud nezačne nová session nebo neproběhne kompakce."]
+},
+"cc-cache-subagent-ttl": {
+ "problem": "Dlouhé testy nebo pauzy uživatele mezi tahy subagenta nechají pětiminutovou cache vypršet a vyvolají úplný nový zápis.",
+ "mechanism": "Nastavení subagentPromptCacheTtl na 1h (nebo CLAUDE_CODE_SUBAGENT_PROMPT_CACHE_TTL=1h) prodlouží uchování prefixu subagenta.",
+ "how_to": ["Pro rychlá jednorázová vyhledávání ponech výchozích 5m.", "1h nastav jen dlouhodobým workerům, kteří mezi tahy stojí déle než 5 minut, ne každému subagentovi.", "Sleduj poměr cache_creation_input_tokens a cache_read_input_tokens."],
+ "verify": "U subagenta obnoveného po 6 minutách zkontroluj v JSON telemetrii, že jde o čtení z cache, ne o zápis od nuly.",
+ "tradeoffs": ["Zápisy do hodinové cache mají vyšší násobek ceny než pětiminutové, pokud se subagent zavolá jen jednou."],
+ "contradictions": ["Jedno uživatelské hlášení naměřilo, že plošné TTL 1h pro všechny subagenty vyšlo na ceně jejich promptů o 8,6 % dráž; tady to nebylo zopakováno."]
+},
+"cc-tools-builtin-subset": {
+ "problem": "I s prázdným MCP nabízí úplná sada vestavěných nástrojů Edit, Bash nebo WebFetch, když úloha potřebuje jen Read a Grep.",
+ "mechanism": "Předání --tools \"Read,Grep,Glob\" nebo \"\" zúží aktivní katalog nástrojů a vynutí provoz jen pro čtení.",
+ "how_to": ["Pro čisté hledání v kódu nebo audit předej --tools \"Read,Grep,Glob\".", "Pro čisté transformace textu použij --tools \"\".", "Když nejsou potřeba externí nástroje, přidej --strict-mcp-config."],
+ "verify": "V --output-format stream-json zkontroluj seznam nástrojů v události init a potvrď, že se načetly jen požadované.",
+ "tradeoffs": ["Bez Bash nebo Edit nemůže model v daném běhu spouštět testy ani provádět opravy."]
+},
+"cc-workflow-max-budget": {
+ "problem": "Autonomní smyčky v CI nebo cron skriptech mohou nečekaně spálit peníze za API, když se test opakuje donekonečna.",
+ "mechanism": "Oba přepínače fungují jen s --print; rozpočet omezuje odhadovanou útratu za API v daném běhu.",
+ "how_to": ["U běhů -p bez dohledu vždy přidej --max-budget-usd.", "Když úlohu nikdy neobnovuješ, přidej --no-session-persistence.", "Pamatuj, že odhady podle ceníku platí před individuálními firemními slevami."],
+ "verify": "Zkontroluj stav výsledku v JSON a že total_cost_usd zůstává pod nastaveným limitem.",
+ "tradeoffs": ["Dosažení rozpočtu zastaví práci uprostřed úlohy a zbývající kontroly se nedokončí.", "Běh s --no-session-persistence nelze obnovit."]
+},
+"cc-reasoning-inline-ultrathink": {
+ "problem": "Zvýšení effortu pro celou session plýtvá výstupem na uvažování v každém rutinním tahu.",
+ "mechanism": "Napsání ultrathink spustí jen daný tah s effortem xhigh (pokud už session není na xhigh nebo max) a effort session nemění.",
+ "how_to": ["Rutinní sessions začínej na effortu low nebo medium.", "ultrathink napiš jen do konkrétního promptu o architektuře nebo hledání příčiny.", "Zdrženlivost si ověřuj v /usage nebo na počtech výstupních tokenů."],
+ "verify": "Porovnej tokeny na uvažování a výstup u běžných tahů a u tahu se zvýšeným effortem.",
+ "tradeoffs": ["Když používáš ultrathink ze zvyku, úspora zmizí."]
+},
+"cc-context-background-worktree": {
+ "problem": "Míchání dvou nesouvisejících úprav nebo dlouhých buildů v jednom chatu vynutí brzkou kompakci a opakované čtení souborů.",
+ "mechanism": "claude -w <name> --bg vytvoří izolovaný git worktree a session na pozadí, kterou spravuješ přes claude attach, logs, stop a rm.",
+ "how_to": ["Hlavní interaktivní vlákno drž u jednoho cíle.", "Paralelní nezávislé úlohy spouštěj přes -w <branch> --bg.", "Dokončené sessions ukliď příkazem claude rm <id> a zastaralé projekty zkontroluj přes claude purge."],
+ "verify": "Sleduj je přes claude agents a claude logs <id>, aniž bys sahal na kontext aktivní interaktivní session.",
+ "tradeoffs": ["Každý worktree na pozadí začíná s vlastním studeným kontextovým oknem.", "Když staré worktrees neodstraníš, roste obsazené místo na disku."]
+},
+"cc-cache-no-midsession-switch": {
+ "problem": "Pozdní přepnutí /model nebo /fast v dlouhé session tiše zaplatí celou historii znovu za plnou vstupní cenu.",
+ "mechanism": "Klíče cache promptů zahrnují model a rychlost; /model, /fast a u většiny modelů i změna effortu způsobí, že další požadavek cache mine. S API klíčem nebo předplatným změna effortu cache zachová u Fable 5.1+, Opus 5.5+, Sonnet 5.5+ a Haiku 5.5. Také vypuštění starých obrázků z dlouhé konverzace znamená zpracovat historii od toho místa znovu.",
+ "how_to": ["Model a fast mode zvol před prvním skutečným promptem.", "Když úloha potřebuje jiný model, napiš předávku a spusť s ním novou session, místo abys přepínal pozdě.", "Fast mode zapínej na začátku session, nikdy v polovině.", "Snímky obrazovky a PDF přikládej v dlouhých sessions střídmě."],
+ "verify": "V /usage nebo v JSON telemetrii porovnej cache_read_input_tokens v tahu po přepnutí /model s tahem před ním.",
+ "tradeoffs": ["Zůstat na slabším modelu kvůli ochraně cache je falešná úspora, když úloha potřebuje silnější; přepni záměrně, brzy, nebo přes novou session."]
+},
+"cc-context-background-spend": {
+ "problem": "Spotřeba v dlouhé session roste, i když nikdo nepíše, protože tahy na pozadí posílají kontext znovu.",
+ "mechanism": "Claude Code dokumentuje několik tahů při nečinnosti nebo automatických: /loop a naplánované úlohy posílají při každém spuštění celý kontext, cíle se v nečinnosti hlásí až třikrát, dlouho nečinné konverzace se mohou zkompaktovat a návrhy promptů po každé odpovědi spustí krátký požadavek. Každý z nich jde vypnout.",
+ "how_to": ["Zastav /loop a naplánované úlohy, které už nesleduješ.", "Nastav idleCompaction na false (v2.1.290+).", "Když nepoužíváš hlášení cílů, nastav CLAUDE_CODE_GOAL_CHECKIN_MINUTES=0.", "Když návrhy promptů ignoruješ, nastav promptSuggestionEnabled na false.", "Když do této session posílají zprávy jiné sessions, nastav crossSessionInbound na hold."],
+ "verify": "Nech session hodinu nečinnou a porovnej /usage před a po, s nastavením i bez něj.",
+ "tradeoffs": ["Bez kompakce při nečinnosti se dlouhá session obnoví v plné velikosti.", "Zadržené zprávy z jiných sessions čekají, dokud si je nepřečteš.", "Bez hlášení čeká zaseknutý cíl na tebe."]
+},
+"cc-tools-hook-filter-tests": {
+ "problem": "Ruční filtrování funguje, jen když si na něj někdo vzpomene; jeden nefiltrovaný běh testů může přidat tisíce řádků, které každý další tah znovu čte.",
+ "mechanism": "Hook PreToolUse na Bash vrací hookSpecificOutput.updatedInput s přepsaným příkazem. updatedInput nahrazuje celý vstup nástroje, takže hook nový příkaz slučuje s původním vstupem. Oficiální příklad posílá výstup do tail a ztrácí návratový kód testů; přidání set -o pipefail ho zachová.",
+ "how_to": ["Ulož skript níže jako ~/.claude/hooks/filter-test-output.sh a nastav mu práva ke spuštění.", "Zaregistruj ho pod hooks.PreToolUse s matcherem Bash.", "Regulární výraz drž přísný, aby se přepisovaly jen čisté testovací příkazy.", "Ve /hooks zkontroluj, že je aktivní."],
+ "verify": "Pusť přes Claude padající test a potvrď, že výsledek nástroje ukazuje jen konec výstupu a pořád hlásí nenulový návratový kód.",
+ "tradeoffs": ["U velmi upovídaných sad testů může první selhání vypadnout z posledních 100 řádků; zvětši tail nebo přidej grep na chyby.", "Vyžaduje na stroji jq."],
+ "anti_pattern": "Dokumentovaný příklad posílá výstup do tail bez pipefail, takže padající sada hlásí návratový kód 0."
+},
+"cc-cache-main-ttl-1h": {
+ "problem": "Kontrola diffu nebo schůzka delší než pět minut udělá z dalšího tahu úplný zápis konverzace do cache.",
+ "mechanism": "promptCacheTtl (\"5m\" nebo \"1h\", v2.1.242+) nastavuje TTL hlavní konverzace; předplatná v rámci spotřeby tarifu už hodinu mají. Hodinové zápisy stojí víc než pětiminutové, takže se to vyplatí, jen když se opravdu vracíš po více než pěti minutách.",
+ "how_to": ["Nejdřív zkontroluj způsob účtování; u předplatného v rámci spotřeby tarifu je to už výchozí stav.", "Pro sessions s přirozenými pauzami nastav promptCacheTtl na 1h.", "Pro krátké skriptované dávky ponech výchozích 5m."],
+ "verify": "Udělej mezi dvěma tahy desetiminutovou pauzu a porovnej cache_creation_input_tokens s nastavením a bez něj.",
+ "tradeoffs": ["U krátkých dávek je vyšší cena hodinového zápisu vyhozená."]
+},
+"cc-routing-opusplan": {
+ "problem": "Když celou úlohu pustíš na Opusu, platíš prémiovou sazbu i za rutinní úpravy; když celou na Sonnetu, může oslabit návrh.",
+ "mechanism": "opusplan znamená Opus během plan mode a Sonnet během provádění. Každé přepnutí plan mode je proto změna modelu a začíná novou cache.",
+ "how_to": ["Začni příkazem claude --model opusplan.", "Jednou naplánuj, schval a nech Sonnet provést.", "Nepřepínej plan mode tam a zpět; každé přepnutí staví cache znovu."],
+ "verify": "V /usage zkontroluj tokeny po modelech: Opus by se měl objevit jen u plánovacích tahů.",
+ "tradeoffs": ["Časté přepínání plan mode stojí víc, než ušetří.", "Těžké implementační kroky mohou Opus pořád potřebovat; přejdi na něj záměrně."]
+},
+"cc-context-cap-1m": {
+ "problem": "Každý tah čte znovu celý kontext, takže session, která se rozroste na stovky tisíc tokenů, stojí za tah víc a často odpovídá hůř.",
+ "mechanism": "Anthropic ladí okno automatické kompakce podle modelu; u současných modelů s 1M (modely Fable, Sonnet 5 a novější včetně 5.6, Haiku 5.5, Opus 4.7 a novější včetně 5.6) je výchozí automatické okno 400K, takže kompakce proběhne kolem 367K. /autocompact 1M obnoví plné okno (kompakce kolem 967K) a CLAUDE_CODE_DISABLE_1M_CONTEXT=1 omezí sessions na 200K. Opus 4.6 a Sonnet 4.6 dosáhnou na 1M jen přes variantu [1m], což závisí na tvém tarifu.",
+ "how_to": ["Ponech výchozí automatické okno (400K), pokud úloha opravdu nepotřebuje vidět velký kód najednou.", "Když chceš kompakci dřív, nastav menší okno přes /autocompact 200k nebo CLAUDE_CODE_DISABLE_1M_CONTEXT=1.", "/autocompact 1M používej jen záměrně a místo stále rostoucích sessions dej přednost /clear a souborům s předávkou."],
+ "verify": "Spusť /autocompact a podívej se na aktuální okno; ve výchozím stavu můžeš vidět i upozornění, že se session automaticky kompaktuje kolem 400k tokenů.",
+ "tradeoffs": ["Úlohy, které potřebují velmi velký kontext, se zkompaktují dřív a mohou přijít o detaily."]
+},
+"cc-tools-cli-over-mcp": {
+ "problem": "Připojení MCP serveru ke službě, která už má dobré CLI, přidává do každé session metadata za každý nástroj.",
+ "mechanism": "Claude Code spouští CLI přes Bash, takže jedinou cenou v kontextu je příkaz a jeho (filtrovatelný) výstup. Oficiální průvodce náklady je označuje za úspornější na kontext než MCP servery.",
+ "how_to": ["Vypiš MCP servery přes /mcp.", "Odstraň ty, jejichž služba má na stroji přihlášené CLI.", "V CLAUDE.md řekni Claude, které CLI má použít (jeden řádek)."],
+ "verify": "Porovnej /context před odstraněním serveru a po něm a pak spusť jednu typickou úlohu, abys potvrdil, že CLI ji pokryje.",
+ "tradeoffs": ["Některé MCP servery nabízejí strukturovaná data nebo akce, které CLI nemá.", "Výstup CLI může být velký; filtruj ho."]
+},
+"cc-tools-bash-inline-cap": {
+ "problem": "Upovídané buildy, instalace a výpisy, které uspějí, pořád dávají do kontextu až 30 000 znaků a každý další tah je čte znovu.",
+ "mechanism": "Úspěšný výstup Bash nad vloženým limitem se uloží do souboru session; Claude dostane cestu a náhled do 2 000 znaků a soubor může podle potřeby číst nebo prohledávat. Ten limit nastavuje bashOutputMaxChars (v2.1.261+), omezený na 4 000 až 128 000 znaků, a způsobí, že Claude Code ignoruje BASH_MAX_OUTPUT_LENGTH. Nic se neztratí: celý výstup zůstává v souboru.",
+ "how_to": ["V uživatelském nebo projektovém nastavení dej bashOutputMaxChars zhruba na 8000.", "Upovídané příkazy dál filtruj jako obvykle; limit je záchranná síť, ne filtr.", "Když Claude u stejného příkazu pořád otevírá uložený soubor, limit pro daný projekt zvyš."],
+ "verify": "Spusť příkaz, který vypíše asi 20 000 znaků a uspěje; výsledek nástroje by měl místo celého textu ukázat cestu k souboru a krátký náhled.",
+ "tradeoffs": ["Když Claude prostředek výstupu opravdu potřebuje, stojí ho to tah navíc s Read nebo Grep.", "Týká se jen úspěšných příkazů; neúspěšný výstup má vlastní výňatek do 10 000 znaků."]
+},
+"cc-tools-failing-output-to-file": {
+ "problem": "Padající build nebo sada testů s dlouhým logem schová skutečnou chybu ve vyříznutém prostředku, takže Claude spustí celý příkaz znovu, aby ji viděl.",
+ "mechanism": "Claude Code bere nenulový návratový kód jako selhání (kód 1 je neškodný jen u grep, rg, find, diff, test, git diff, git grep a několika dalších) a ukáže nejvýš asi 10 000 znaků ze začátku a konce, bez uloženého souboru. Když si log přesměruješ sám a vypíšeš návratový kód a grep na chyby, zůstane celý log na disku a do kontextu jdou jen užitečné řádky.",
+ "how_to": ["Požádej Claude, nebo dej do CLAUDE.md jeden řádek, aby dlouhé buildy a testy spouštěl s výstupem přesměrovaným do logu.", "Vypisuj návratový kód a chybové řádky, ne celý log.", "Nech Claude otevřít log přes Read nebo Grep, jen když výňatek nestačí."],
+ "verify": "Rozbij jeden test ve velké sadě; Claude by měl z řádků od grep pojmenovat padající test, aniž by sadu spouštěl znovu.",
+ "tradeoffs": ["Vzor pro grep, který nesedí na formát chyb projektu, selhání skryje; uprav ho podle použité technologie.", "Přidej log do .gitignore."]
+},
+"cc-workflow-max-turns": {
+ "problem": "Úloha v CI nebo cronu narazí na neřešitelný krok, zkouší to dál a v každém tahu znovu čte celý kontext, dokud nevyprší čas.",
+ "mechanism": "--max-turns omezuje počet agentních tahů v print mode, ve výchozím stavu bez limitu. CLAUDE_CODE_MAX_TURNS platí stejný strop, když přepínač nepředáš; když jsou nastavené obě, vyhrává přepínač a hodnota, která není kladné celé číslo, zastaví Claude Code už při startu. Doplňuje --max-budget-usd, které omezuje dolary, ne tahy.",
+ "how_to": ["Změř, kolik tahů tvoje skriptovaná úloha běžně potřebuje.", "Strop nastav zhruba na dvojnásobek.", "Běh, který strop vyčerpá, ber ve skriptu jako selhání a zkontroluj ho."],
+ "verify": "Zadej běhu nesplnitelnou úlohu se stropem 3 a potvrď, že skončí po třech tazích s neúspěšným výsledkem.",
+ "tradeoffs": ["Příliš nízký strop zastaví zdravý běh v polovině a může nechat rozdělanou úpravu.", "Funguje jen v print mode."]
+}
+}

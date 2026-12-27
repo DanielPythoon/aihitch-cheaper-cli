@@ -3,8 +3,8 @@ id: cc-routing-subagent-env
 tool: claude-code
 category: model-routing
 evidence: VERIFIED
-applies_from: ">=2.1.196; FORCE semantics verified on 2.1.332"
-verified: 2026-11-29
+applies_from: ">=2.1.196; FORCE needs 2.1.257+"
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: medium
@@ -17,7 +17,7 @@ title_cs: "Nastav strop modelu pro subagenty"
 
 **In Czech**: CLAUDE_CODE_SUBAGENT_MODEL dá delegované práci jeden dočasný default.
 
-**Why it works**: CLAUDE_CODE_SUBAGENT_MODEL sets the subagent model; on 2.1.332 a per-call model parameter can still override it, while CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1 also overrides per-call and frontmatter model choices.
+**Why it works**: CLAUDE_CODE_SUBAGENT_MODEL is only a default: a per-call model and a model field in the agent definition win over it, and the built-in Explore and Plan agents ignore it. Adding CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1 (v2.1.257+) overrides all of these.
 
 **Do this**
 
@@ -42,5 +42,5 @@ CLAUDE_CODE_SUBAGENT_MODEL=haiku CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1 claude
 
 **Sources**
 
-- [Create custom subagents](https://code.claude.com/docs/en/sub-agents), tier A, accessed 2026-11-29
-- [Configure models](https://code.claude.com/docs/en/model-config), tier A, accessed 2026-11-29
+- [Create custom subagents](https://code.claude.com/docs/en/sub-agents), tier A, accessed 2026-12-27
+- [Configure models](https://code.claude.com/docs/en/model-config), tier A, accessed 2026-12-27

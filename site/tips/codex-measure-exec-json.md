@@ -4,7 +4,7 @@ tool: codex-cli
 category: measurement
 evidence: VERIFIED
 applies_from: "Codex CLI 0.149.0"
-verified: 2026-08-21
+verified: 2026-12-27
 effort: 10 min
 savings: unquantified
 risk: low
@@ -39,4 +39,4 @@ codex exec --json --sandbox read-only --skip-git-repo-check 'YOUR FIXED TASK'
 
 **Sources**
 
-- [Codex non-interactive mode](https://learn.chatgpt.com/docs/non-interactive-mode), tier A, accessed 2026-08-21
+- [Codex non-interactive mode](https://learn.chatgpt.com/docs/non-interactive-mode), tier A, accessed 2026-12-27

@@ -4,7 +4,7 @@ tool: claude-code
 category: cache-economics
 evidence: VERIFIED
 applies_from: "Claude Code 2.1.332 (setting needs 2.1.242+)"
-verified: 2026-11-29
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -42,6 +42,6 @@ CLAUDE_CODE_PROMPT_CACHE_TTL=1h claude
 
 **Sources**
 
-- [Prompt caching in Claude Code](https://code.claude.com/docs/en/prompt-caching), tier A, accessed 2026-11-29
-- [Claude Code settings](https://code.claude.com/docs/en/settings), tier A, accessed 2026-11-29
-- [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching), tier A, accessed 2026-11-29
+- [Prompt caching in Claude Code](https://code.claude.com/docs/en/prompt-caching), tier A, accessed 2026-12-27
+- [Claude Code settings](https://code.claude.com/docs/en/settings), tier A, accessed 2026-12-27
+- [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching), tier A, accessed 2026-12-27

@@ -3,8 +3,8 @@ id: cc-cache-no-midsession-switch
 tool: claude-code
 category: cache-economics
 evidence: VERIFIED
-applies_from: "Claude Code 2.1.332"
-verified: 2026-11-29
+applies_from: "Claude Code 2.1.358"
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -17,7 +17,7 @@ title_cs: "Model, effort a fast mode vol na začátku session"
 
 **In Czech**: Každý model i rychlost mají vlastní cache. Přepnutí uprostřed práce znovu načte celou konverzaci bez cache.
 
-**Why it works**: Prompt cache keys include the model and speed; /model, /fast, and on most models an effort change make the next request miss the cache. With an API key or subscription, effort changes keep the cache on Fable 5.1+, Opus 5.5, Sonnet 5.5, and Haiku 5.5. Dropping old images from a long conversation also reprocesses history from that point.
+**Why it works**: Prompt cache keys include the model and speed; /model, /fast, and on most models an effort change make the next request miss the cache. With an API key or subscription, effort changes keep the cache on Fable 5.1+, Opus 5.5+, Sonnet 5.5+, and Haiku 5.5. Dropping old images from a long conversation also reprocesses history from that point.
 
 **Do this**
 
@@ -42,6 +42,6 @@ claude --model opus
 
 **Sources**
 
-- [Prompt caching in Claude Code](https://code.claude.com/docs/en/prompt-caching), tier A, accessed 2026-11-29
-- [Configure models](https://code.claude.com/docs/en/model-config), tier A, accessed 2026-11-29
-- [Speed up responses with fast mode](https://code.claude.com/docs/en/fast-mode), tier A, accessed 2026-11-29
+- [Prompt caching in Claude Code](https://code.claude.com/docs/en/prompt-caching), tier A, accessed 2026-12-27
+- [Configure models](https://code.claude.com/docs/en/model-config), tier A, accessed 2026-12-27
+- [Speed up responses with fast mode](https://code.claude.com/docs/en/fast-mode), tier A, accessed 2026-12-27

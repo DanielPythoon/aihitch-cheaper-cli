@@ -4,7 +4,7 @@ tool: agy-cli
 category: reading-strategy
 evidence: VERIFIED
 applies_from: "Antigravity CLI 1.5.18"
-verified: 2026-11-29
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -39,6 +39,6 @@ agy --mode plan -i "@src/auth.ts Explain the session check and propose the small
 
 **Sources**
 
-- [Antigravity docs: CLI best practices](https://antigravity.google/docs/cli/best-practices), tier A, accessed 2026-11-29
-- [Antigravity docs: CLI commands](https://antigravity.google/docs/cli/reference), tier A, accessed 2026-11-29
-- [Antigravity docs: Choose an execution mode](https://antigravity.google/docs/cli/modes), tier A, accessed 2026-11-29
+- [Antigravity docs: CLI best practices](https://antigravity.google/docs/cli/best-practices), tier A, accessed 2026-12-27
+- [Antigravity docs: CLI commands](https://antigravity.google/docs/cli/reference), tier A, accessed 2026-12-27
+- [Antigravity docs: Choose an execution mode](https://antigravity.google/docs/cli/modes), tier A, accessed 2026-12-27

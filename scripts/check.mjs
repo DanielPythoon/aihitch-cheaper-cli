@@ -23,11 +23,15 @@ const REQUIRED = ['id', 'tool', 'category', 'title_en', 'title_cs', 'one_liner_e
 const findings = JSON.parse(readFileSync(path.join(site, 'research', 'findings.json'), 'utf8'));
 if (!Array.isArray(findings) || findings.length === 0) fail('findings.json: expected a non-empty array');
 const ids = new Set();
+const aliases = new Map();
+const TOOLS = new Set(['claude-code', 'codex-cli', 'mistral-vibe', 'agy-cli', 'cross-tool']);
 for (const tip of findings) {
   const where = `findings.json[${tip.id ?? '?'}]`;
   for (const key of REQUIRED) if (!(key in tip)) fail(`${where}: missing "${key}"`);
   if (ids.has(tip.id)) fail(`${where}: duplicate id`);
   ids.add(tip.id);
+  if (!TOOLS.has(tip.tool)) fail(`${where}: unknown tool ${tip.tool}`);
+  for (const old of tip.aliases ?? []) aliases.set(old, tip.id);
   if (!/^[a-z0-9]+(-[a-z0-9.]+)+$/.test(tip.id ?? '')) fail(`${where}: id is not kebab-case`);
   if (!['VERIFIED', 'REPORTED', 'UNVERIFIED'].includes(tip.evidence_tier)) fail(`${where}: invalid evidence_tier`);
   if (!Array.isArray(tip.sources) || tip.sources.length === 0) fail(`${where}: needs at least one source`);
@@ -37,8 +41,45 @@ for (const tip of findings) {
   }
   if (!existsSync(path.join(site, 'tips', `${tip.id}.md`))) fail(`${where}: missing tips/${tip.id}.md`);
 }
+// Every card has a complete Czech translation with the same code blocks.
+const TRANSLATED = ['problem', 'mechanism', 'how_to', 'verify', 'tradeoffs', 'contradictions', 'anti_pattern'];
+const codeBlocks = (text) => JSON.stringify(text.match(/^```[\s\S]*?^```/gm) ?? []);
+const filled = (value) => typeof value === 'string' && value.trim().length > 0;
+for (const tip of findings) {
+  const where = `findings.json[${tip.id}]`;
+  for (const key of TRANSLATED) {
+    const en = tip[key];
+    const cs = tip[`${key}_cs`];
+    if (en == null || en === '' || (Array.isArray(en) && en.length === 0)) continue;
+    const complete = Array.isArray(en)
+      ? Array.isArray(cs) && cs.length === en.length && cs.every(filled)
+      : filled(cs);
+    if (!complete) fail(`${where}: missing or incomplete ${key}_cs`);
+  }
+  for (const key of ['title', 'one_liner']) if (!filled(tip[`${key}_cs`])) fail(`${where}: missing ${key}_cs`);
+  for (const key of ['conditions', 'quality_gate']) {
+    if (!filled(tip.savings?.[`${key}_cs`])) fail(`${where}: missing savings.${key}_cs`);
+  }
+  const english = path.join(site, 'tips', `${tip.id}.md`);
+  const czech = path.join(site, 'tips', 'cs', `${tip.id}.md`);
+  if (!existsSync(czech)) fail(`${where}: missing tips/cs/${tip.id}.md`);
+  else if (existsSync(english)) {
+    const cs = readFileSync(czech, 'utf8');
+    if (codeBlocks(readFileSync(english, 'utf8')) !== codeBlocks(cs)) fail(`${where}: code blocks differ between EN and CS card`);
+    if (cs.replace(/^```[\s\S]*?^```/gm, '').includes('\u2014')) fail(`tips/cs/${tip.id}.md: em dash in Czech text`);
+  }
+}
 const cards = tracked.filter((file) => file.startsWith('site/tips/') && file.endsWith('.md'));
-for (const card of cards) if (!ids.has(path.basename(card, '.md'))) fail(`${card}: no matching finding`);
+for (const card of cards) {
+  const id = path.basename(card, '.md');
+  if (!ids.has(id) && !aliases.has(id)) fail(`${card}: no matching finding`);
+}
+const appSource = read('site/assets/app.js');
+for (const [old, target] of aliases) {
+  if (ids.has(old)) fail(`${old}: alias is also a live id`);
+  if (!existsSync(path.join(site, 'tips', `${old}.md`))) fail(`${old}: missing redirect card`);
+  if (!appSource.includes(`'tips/${old}.md': 'tips/${target}.md'`)) fail(`app.js: missing redirect ${old} -> ${target}`);
+}
 
 // 2. relative Markdown links resolve
 for (const file of textFiles.filter((f) => f.endsWith('.md'))) {
@@ -58,7 +99,7 @@ for (const file of textFiles.filter((f) => f.endsWith('.md'))) {
 // 3. no em dash in Czech text
 const EM = '—';
 const CZECH = /[ěščřžůňťď]/i;
-const czechFiles = new Set(['site/FIELD_GUIDE_CS.md']);
+const czechFiles = new Set(['site/FIELD_GUIDE_CS.md', 'site/START_HERE_CS.md']);
 for (const file of textFiles.filter((f) => /\.(md|html|js)$/.test(f))) {
   const lines = read(file).split('\n');
   let inCzechSection = false;

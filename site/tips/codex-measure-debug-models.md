@@ -4,7 +4,7 @@ tool: codex-cli
 category: measurement
 evidence: VERIFIED
 applies_from: "Codex CLI 0.166.0"
-verified: 2026-11-30
+verified: 2026-12-27
 effort: 2 min
 savings: unquantified
 risk: low
@@ -27,7 +27,7 @@ title_cs: "Výchozí hodnoty modelů čti offline přes codex debug models"
 
 ```text
 codex debug models > codex-models.json
-jq '.[] | {slug, context_window, truncation_policy, default_verbosity}' codex-models.json
+jq '.models[] | {slug, context_window, truncation_policy, default_verbosity}' codex-models.json
 ```
 
 **What it costs you**: The local catalog can differ from what the server applies; confirm with a real run.
@@ -40,5 +40,5 @@ jq '.[] | {slug, context_window, truncation_policy, default_verbosity}' codex-mo
 
 **Sources**
 
-- [Codex CLI documentation](https://learn.chatgpt.com/docs/codex/cli), tier A, accessed 2026-11-30
-- [Codex source: model_info.rs (rust-v0.166.0)](https://github.com/openai/codex/blob/rust-v0.166.0/codex-rs/models-manager/src/model_info.rs), tier A, accessed 2026-11-30
+- [Codex CLI documentation](https://learn.chatgpt.com/docs/codex/cli), tier A, accessed 2026-12-27
+- [Codex source: model_info.rs (rust-v0.166.0)](https://github.com/openai/codex/blob/rust-v0.166.0/codex-rs/models-manager/src/model_info.rs), tier A, accessed 2026-12-27

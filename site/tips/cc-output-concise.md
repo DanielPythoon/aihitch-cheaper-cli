@@ -3,8 +3,8 @@ id: cc-output-concise
 tool: claude-code
 category: output-discipline
 evidence: VERIFIED
-applies_from: ">=2.1.237 for built-in Concise style"
-verified: 2026-08-21
+applies_from: ">=2.1.237 for built-in Concise style; /output-style command needs 2.1.269+"
+verified: 2026-12-27
 effort: 5 min
 savings: benchmarked
 risk: low
@@ -41,4 +41,4 @@ title_cs: "Žádej stručný výstup, ale měř celou smyčku"
 
 **Sources**
 
-- [Adapt Claude Code to uses beyond software engineering](https://code.claude.com/docs/en/output-styles), tier A, accessed 2026-08-21
+- [Adapt Claude Code to uses beyond software engineering](https://code.claude.com/docs/en/output-styles), tier A, accessed 2026-12-27

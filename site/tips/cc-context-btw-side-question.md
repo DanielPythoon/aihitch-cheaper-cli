@@ -4,7 +4,7 @@ tool: claude-code
 category: context-hygiene
 evidence: VERIFIED
 applies_from: "Verified on 2.1.238; minimum version not established"
-verified: 2026-08-21
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -38,4 +38,4 @@ title_cs: "Vedlejší dotazy nenechávej v historii"
 
 **Sources**
 
-- [Interactive mode commands](https://code.claude.com/docs/en/commands), tier A, accessed 2026-08-21
+- [Interactive mode commands](https://code.claude.com/docs/en/commands), tier A, accessed 2026-12-27

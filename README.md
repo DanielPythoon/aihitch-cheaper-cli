@@ -1,6 +1,6 @@
 # Cheaper CLI Sessions · HUMAN → SYSTEM
 
-A field guide for spending fewer tokens in AI coding CLIs without losing quality: **Claude Code**, **OpenAI Codex CLI** and **Antigravity CLI**.
+A field guide for spending fewer tokens in AI coding CLIs without losing quality: **Claude Code**, **OpenAI Codex CLI**, **Mistral Vibe** and **Antigravity CLI**.
 
 [![check](https://github.com/DanielPythoon/aihitch-cheaper-cli/actions/workflows/check.yml/badge.svg)](https://github.com/DanielPythoon/aihitch-cheaper-cli/actions/workflows/check.yml)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
@@ -12,7 +12,8 @@ A field guide for spending fewer tokens in AI coding CLIs without losing quality
 
 ## What it is
 
-- **105 tips** in a filterable library: 53 for Claude Code, 26 for Codex CLI, 15 for Antigravity CLI and 11 that apply across tools, including git techniques that work with every CLI.
+- **155 tips** in a filterable library: 63 for Claude Code, 33 for Codex CLI, 29 for Mistral Vibe, 15 for Antigravity CLI and 15 that apply across tools, including git techniques that work with every CLI.
+- [Start here](site/START_HERE_EN.md): first five steps, a comparison table, recipes and ready-made rule files.
 - Every tip records what it fixes, why it works, how to apply and verify it, what it costs you, its risk, the tool versions and billing modes it was checked on, and its sources. 95 tips are marked `VERIFIED`, 10 `REPORTED`.
 - Long-form field guides in [English](site/FIELD_GUIDE_EN.md) and [Czech](site/FIELD_GUIDE_CS.md) covering all three tools, a [prompt library](site/PROMPT_LIBRARY.md) and a [changelog watchlist](site/CHANGELOG_WATCH.md).
 - A small, reproducible [measurement report](site/research/measurements.md) with the raw runs, the benchmark harness and the fixture generator. Savings are only stated where they were measured; everything else is labelled as a mechanism, not a number.
@@ -72,4 +73,4 @@ The soundtrack button links to a track on YouTube; no audio is included in this 
 
 ## Independence
 
-This is an independent project by AI HITCH. It is not affiliated with, endorsed by or sponsored by Anthropic, OpenAI or Google. Claude, Claude Code, Codex, Gemini and Antigravity are trademarks of their respective owners.
+This is an independent project by AI HITCH. It is not affiliated with, endorsed by or sponsored by Anthropic, OpenAI, Mistral AI or Google. Claude, Claude Code, Codex, Mistral Vibe, Gemini and Antigravity are trademarks of their respective owners.

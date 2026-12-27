@@ -4,7 +4,7 @@ tool: codex-cli
 category: delegation
 evidence: VERIFIED
 applies_from: "Codex CLI 0.149.0"
-verified: 2026-08-21
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -17,7 +17,7 @@ title_cs: "Nastav strop concurrency"
 
 **In Czech**: Omez současné Codex workery, aby chyba v plánu nekontrolovaně nenásobila spotřebu contextu.
 
-**Why it works**: The [agents] configuration exposes max_threads for aggregate subagent concurrency.
+**Why it works**: agents.max_concurrent_threads_per_session limits how many subagent threads run at once, not counting the primary thread; max_threads is its legacy alias.
 
 **Do this**
 
@@ -27,7 +27,7 @@ title_cs: "Nastav strop concurrency"
 
 ```text
 [agents]
-max_threads = 3
+max_concurrent_threads_per_session = 3
 ```
 
 **What it costs you**: Lower concurrency increases wall-clock time.
@@ -40,5 +40,5 @@ max_threads = 3
 
 **Sources**
 
-- [Codex configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference), tier A, accessed 2026-08-21
-- [Codex subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents), tier A, accessed 2026-08-21
+- [Codex configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference), tier A, accessed 2026-12-27
+- [Codex subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents), tier A, accessed 2026-12-27

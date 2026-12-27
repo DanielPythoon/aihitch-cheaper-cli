@@ -4,7 +4,7 @@ tool: agy-cli
 category: context-hygiene
 evidence: VERIFIED
 applies_from: "Antigravity CLI 1.5.18"
-verified: 2026-11-29
+verified: 2026-12-27
 effort: 5 min
 savings: unquantified
 risk: low
@@ -15,19 +15,19 @@ title_cs: "Kontroluj /context a spouštěj /compact včas před automatikou"
 
 **What it fixes**: Waiting for late background compaction drags megabytes of stale tool output through dozens of expensive turns.
 
-**In Czech**: /context ukazuje práh automatického kompaktování; včasná kontrola a cílené /compact na konci fáze brání nafouknutí okna.
+**In Czech**: /context ukazuje práh automatického kompaktování; včasná kontrola a /compact na konci fáze brání nafouknutí okna.
 
-**Why it works**: /context shows message, rule, and MCP token shares; /compact [message] compresses history around what the next phase needs.
+**Why it works**: /context shows message, rule, and MCP token shares; /compact [message] summarizes the conversation into a checkpoint and then continues with the message as the next request; the message is not a preservation filter.
 
 **Do this**
 
 1. Run /context whenever a session feels sluggish or after large file reads.
-2. Run /compact Keep modified paths, failing tests, and next 3 steps at phase boundaries.
+2. At a phase boundary write down modified paths, failing tests and next steps, then run /compact, optionally followed by the next request.
 3. Lower the threshold with AGY_CLI_AUTO_COMPACT_OVERRIDE (e.g. 60%) if sessions routinely grow too large.
 
 ```text
 /context
-/compact Preserve modified files, failing test output, and next two tasks.
+/compact Now fix the first failing test
 ```
 
 **What it costs you**: Over-aggressive compacting can drop nuanced context and force re-reads.
@@ -40,6 +40,6 @@ title_cs: "Kontroluj /context a spouštěj /compact včas před automatikou"
 
 **Sources**
 
-- [Antigravity docs: CLI commands](https://antigravity.google/docs/cli/reference), tier A, accessed 2026-11-29
-- [Antigravity docs: Managing conversations](https://antigravity.google/docs/cli/conversations), tier A, accessed 2026-11-29
-- [Antigravity docs: CLI best practices](https://antigravity.google/docs/cli/best-practices), tier A, accessed 2026-11-29
+- [Antigravity docs: CLI commands](https://antigravity.google/docs/cli/reference), tier A, accessed 2026-12-27
+- [Antigravity docs: Managing conversations](https://antigravity.google/docs/cli/conversations), tier A, accessed 2026-12-27
+- [Antigravity docs: CLI best practices](https://antigravity.google/docs/cli/best-practices), tier A, accessed 2026-12-27
