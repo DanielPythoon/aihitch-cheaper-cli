@@ -168,10 +168,11 @@
     "one_liner_en": "Current agent frontmatter supports an effort budget independent of the parent session.",
     "one_liner_cs": "Aktuální frontmatter agenta umí vlastní effort nezávislý na hlavní session.",
     "problem": "A cheap model can still spend unnecessary reasoning tokens on mechanical lookup.",
-    "mechanism": "The effort frontmatter field bounds reasoning for that agent without changing every session turn.",
+    "mechanism": "The effort frontmatter field bounds reasoning for that agent without changing every session turn. CLAUDE_CODE_SUBAGENT_EFFORT (2.1.316+) sets a level for subagents when nothing else names one; the frontmatter field, a per-call effort and CLAUDE_CODE_EFFORT_LEVEL win over it, and it does not apply to forks or teammates. On a model other than the main one, the session effort level does not apply.",
     "how_to": [
       "Add effort: low to deterministic lookup agents.",
       "Keep medium or higher for diagnosis and architecture.",
+      "For agents without an effort field, set CLAUDE_CODE_SUBAGENT_EFFORT as the default (2.1.316+).",
       "Evaluate correctness on representative repository tasks."
     ],
     "copy_paste": "---\nname: locator\ndescription: Finds symbols and files only\ntools: Read, Grep, Glob\nmodel: haiku\neffort: low\n---",
@@ -180,14 +181,14 @@
     "anti_pattern": null,
     "measurement_id": null,
     "applies_to": {
-      "tool_versions": "Claude Code 2.1.238",
+      "tool_versions": "Claude Code 2.1.238 (variable needs 2.1.316+)",
       "billing_modes": [
         "api",
         "subscription",
         "enterprise"
       ],
       "verified_on": "2026-12-27",
-      "tool_versions_cs": "Claude Code 2.1.238"
+      "tool_versions_cs": "Claude Code 2.1.238 (proměnná vyžaduje 2.1.316+)"
     },
     "savings": {
       "type": "unquantified",
@@ -211,6 +212,18 @@
         "title": "Create custom subagents",
         "accessed": "2026-12-27",
         "tier": "A"
+      },
+      {
+        "url": "https://code.claude.com/docs/en/env-vars",
+        "title": "Claude Code environment variables",
+        "accessed": "2026-12-27",
+        "tier": "A"
+      },
+      {
+        "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
+        "title": "Claude Code CHANGELOG.md",
+        "accessed": "2026-12-27",
+        "tier": "A"
       }
     ],
     "contradictions": [],
@@ -218,10 +231,11 @@
     "situations": [],
     "aliases": [],
     "problem_cs": "I levný model může na mechanické vyhledávání spotřebovat zbytečné tokeny na uvažování.",
-    "mechanism_cs": "Pole effort ve frontmatteru omezuje uvažování daného agenta a nemění každý tah session.",
+    "mechanism_cs": "Pole effort ve frontmatteru omezuje uvažování daného agenta a nemění každý tah session. CLAUDE_CODE_SUBAGENT_EFFORT (2.1.316+) nastaví úroveň subagentům, když ji nic jiného neurčuje; přednost před ní má pole ve frontmatteru, effort u konkrétního volání i CLAUDE_CODE_EFFORT_LEVEL a neplatí pro forky ani teammates. Na jiném modelu, než běží hlavní konverzace, se effort session neuplatní.",
     "how_to_cs": [
       "Deterministickým vyhledávacím agentům přidej effort: low.",
       "Na diagnostiku a architekturu nech medium nebo vyšší.",
+      "Agentům bez pole effort nastav výchozí hodnotu přes CLAUDE_CODE_SUBAGENT_EFFORT (2.1.316+).",
       "Správnost vyhodnoť na reprezentativních úlohách z repozitáře."
     ],
     "verify_cs": "Porovnej výstupní tokeny (a output_tokens_details.thinking_tokens tam, kde ho API hlásí) a správnost aspoň ve třech pevně daných bězích.",
@@ -2948,10 +2962,11 @@
     "one_liner_en": "Subscription users should optimize remaining capacity, not pretend every turn is an invoice charge.",
     "one_liner_cs": "U subscription optimalizuj zbývající kapacitu, ne fiktivní cenu každého turnu.",
     "problem": "API pricing and included-plan limits are different economic systems.",
-    "mechanism": "Codex exposes remaining limits in /status; API-key use follows token pricing instead.",
+    "mechanism": "Codex exposes remaining limits in /status; API-key use follows token pricing instead. On Plus, Pro and Business, ChatGPT and Codex can draw on one shared allowance (text chats on Instant do not count). Plus and standard Business have a five-hour and a weekly window; Pro and premium Business have a weekly window only. Since 0.178.0 /status also shows monthly spending for supported providers and gateways, with warnings at 70% and 85% of the spending limit.",
     "how_to": [
       "Record whether the session uses ChatGPT credits or an API key.",
       "Capture /status before and after the benchmark block.",
+      "Avoid other ChatGPT work on the same account while measuring, because it can use the same allowance.",
       "Do not convert subscription tokens to a fake invoice cost."
     ],
     "copy_paste": "/status",
@@ -2960,14 +2975,14 @@
     "anti_pattern": null,
     "measurement_id": null,
     "applies_to": {
-      "tool_versions": "Codex CLI 0.149.0",
+      "tool_versions": "Codex CLI 0.149.0 (spending view needs 0.178.0+)",
       "billing_modes": [
         "api",
         "subscription",
         "enterprise"
       ],
       "verified_on": "2026-12-27",
-      "tool_versions_cs": "Codex CLI 0.149.0"
+      "tool_versions_cs": "Codex CLI 0.149.0 (spending view vyžaduje 0.178.0+)"
     },
     "savings": {
       "type": "unquantified",
@@ -2991,6 +3006,18 @@
         "title": "Codex pricing",
         "accessed": "2026-12-27",
         "tier": "A"
+      },
+      {
+        "url": "https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits",
+        "title": "Understanding ChatGPT and Codex usage limits",
+        "accessed": "2026-12-27",
+        "tier": "A"
+      },
+      {
+        "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0",
+        "title": "Codex CLI 0.178.0 release notes",
+        "accessed": "2026-12-27",
+        "tier": "A"
       }
     ],
     "contradictions": [],
@@ -2998,10 +3025,11 @@
     "situations": [],
     "aliases": [],
     "problem_cs": "Ceny API a limity zahrnuté v tarifu jsou dva různé ekonomické systémy.",
-    "mechanism_cs": "Codex ukazuje zbývající limity v /status; při použití API klíče se naopak účtuje podle ceny tokenů.",
+    "mechanism_cs": "Codex ukazuje zbývající limity v /status; při použití API klíče se naopak účtuje podle ceny tokenů. V tarifech Plus, Pro a Business mohou ChatGPT a Codex čerpat jeden společný příděl (textové chaty na Instant se nepočítají). Plus a standardní Business mají pětihodinové i týdenní okno, Pro a prémiový Business jen týdenní. Od 0.178.0 ukazuje /status u podporovaných poskytovatelů a bran i měsíční útratu a varuje při 70 % a 85 % limitu útraty.",
     "how_to_cs": [
       "Zaznamenej, jestli session používá kredity ChatGPT, nebo API klíč.",
       "Zachyť /status před blokem benchmarků a po něm.",
+      "Během měření nepouštěj na stejném účtu jinou práci v ChatGPT, může čerpat stejný příděl.",
       "Nepřepočítávej tokeny z předplatného na smyšlenou fakturovanou cenu."
     ],
     "verify_cs": "Potvrď, že zobrazené okno limitu a způsob účtování odpovídají skutečně používanému účtu.",
@@ -5058,9 +5086,10 @@
     "one_liner_en": "Fast mode spends more credits or plan usage in exchange for speed; Standard is the default and the cheaper choice when wall time is not critical.",
     "one_liner_cs": "Fast mode bere za rychlost víc kreditů či limitu tarifu; Standard je výchozí a levnější volba, když na čase nezáleží.",
     "problem": "Leaving the fast tier selected, with service_tier = \"fast\" or /fast, makes everyday work burn plan capacity faster.",
-    "mechanism": "service_tier or the /fast command selects the speed tier, and the CLI saves the choice. [features] fast_mode only enables the Fast controls (on by default) and does not select a tier. The higher rates apply to ChatGPT sign-in; on ChatGPT Business, Fast uses the Standard rate through 31 December 2026.",
+    "mechanism": "service_tier or the /fast command selects the speed tier, and the CLI saves the choice. [features] fast_mode only enables the Fast controls (on by default) and does not select a tier. The higher rates apply to ChatGPT sign-in; on ChatGPT Business, Fast uses the Standard rate through 31 December 2026. As of 27 December 2026, Fast uses included usage at 2x to 2.5x the Standard rate. Ultrafast uses it at 6x (GPT-6.2 Astra and Sol) or 8x (GPT-6 Astra, GPT-6.1 Sol); with purchased credits GPT-6.2 Ultrafast costs 3x through 28 February 2027 and 6x from 1 March 2027.",
     "how_to": [
       "Keep the default Standard tier for everyday work.",
+      "Treat Ultrafast as an exception for urgent turns and check the current multiplier first.",
       "Use /fast only for time-critical interactive debugging, then repeat it to return to Standard.",
       "Check that no config or profile sets service_tier = \"fast\" for batch and background jobs."
     ],
@@ -5120,9 +5149,10 @@
     "situations": [],
     "aliases": [],
     "problem_cs": "Když necháš vybranou rychlou úroveň (service_tier = \"fast\" nebo /fast), běžná práce pálí kapacitu tarifu rychleji.",
-    "mechanism_cs": "Úroveň rychlosti vybírá service_tier nebo příkaz /fast a CLI si volbu uloží. [features] fast_mode jen zapíná ovládání Fast (ve výchozím stavu zapnuté) a žádnou úroveň nevybírá. Vyšší sazby platí při přihlášení přes ChatGPT; v ChatGPT Business se Fast do 31. prosince 2026 účtuje standardní sazbou.",
+    "mechanism_cs": "Úroveň rychlosti vybírá service_tier nebo příkaz /fast a CLI si volbu uloží. [features] fast_mode jen zapíná ovládání Fast (ve výchozím stavu zapnuté) a žádnou úroveň nevybírá. Vyšší sazby platí při přihlášení přes ChatGPT; v ChatGPT Business se Fast do 31. prosince 2026 účtuje standardní sazbou. K 27. prosinci 2026 čerpá Fast zahrnutý limit 2x až 2,5x rychleji než Standard. Ultrafast ho čerpá 6x (GPT-6.2 Astra a Sol) nebo 8x (GPT-6 Astra, GPT-6.1 Sol); z dokoupených kreditů stojí Ultrafast u GPT-6.2 do 28. února 2027 trojnásobek a od 1. března 2027 šestinásobek.",
     "how_to_cs": [
       "Pro běžnou práci nech výchozí úroveň Standard.",
+      "Ultrafast ber jako výjimku pro urgentní tahy a nejdřív si ověř aktuální násobitel.",
       "/fast používej jen pro časově kritické interaktivní ladění a potom ho zadej znovu, čímž se vrátíš na Standard.",
       "Zkontroluj, že žádná konfigurace ani profil nenastavuje service_tier = \"fast\" pro dávkové úlohy a úlohy na pozadí."
     ],
@@ -5734,9 +5764,10 @@
     "one_liner_en": "Monitor 5-hour and weekly quotas (weekly only on Free and Plus) or AI credits via /usage and /credits, and bound agy -p jobs with --print-timeout and --json-schema.",
     "one_liner_cs": "Kvóty a kredity hlídej přes /usage a /credits a skriptované běhy agy -p ohranič pomocí --print-timeout a --json-schema.",
     "problem": "Unbounded headless runs or unnoticed quota exhaustion interrupt work mid-task without structured output.",
-    "mechanism": "agy -p supports --output-format json|stream-json, --json-schema, and --print-timeout; /usage and /credits report live remaining limits.",
+    "mechanism": "agy -p supports --output-format json|stream-json, --json-schema, and --print-timeout; /usage and /credits report live remaining limits. Since 1.5.22 the agy usage subcommand checks the quota from the shell without starting a conversation, with --json for scripts.",
     "how_to": [
       "Check /usage and /credits before launching heavy multi-agent sessions.",
+      "In scripts, read the quota with agy usage --json (1.5.22+) before starting a heavy job.",
       "For CI/scripts put the prompt right after -p (it takes the next argument as the prompt), then --output-format json and --print-timeout.",
       "Separate personal Google Sign-In quotas from GEMINI_API_KEY / GCP billing in tests."
     ],
@@ -5746,14 +5777,14 @@
     "anti_pattern": null,
     "measurement_id": null,
     "applies_to": {
-      "tool_versions": "Antigravity CLI 1.5.18",
+      "tool_versions": "Antigravity CLI 1.5.18 (agy usage needs 1.5.22+)",
       "billing_modes": [
         "api",
         "subscription",
         "enterprise"
       ],
       "verified_on": "2026-12-27",
-      "tool_versions_cs": "Antigravity CLI 1.5.18"
+      "tool_versions_cs": "Antigravity CLI 1.5.18 (agy usage vyžaduje 1.5.22+)"
     },
     "savings": {
       "type": "unquantified",
@@ -5808,9 +5839,10 @@
     "situations": [],
     "aliases": [],
     "problem_cs": "Neomezené headless běhy nebo nepozorované vyčerpání kvóty přeruší práci uprostřed úlohy bez strukturovaného výstupu.",
-    "mechanism_cs": "agy -p podporuje --output-format json|stream-json, --json-schema a --print-timeout; /usage a /credits hlásí aktuální zbývající limity.",
+    "mechanism_cs": "agy -p podporuje --output-format json|stream-json, --json-schema a --print-timeout; /usage a /credits hlásí aktuální zbývající limity. Od 1.5.22 zjistí podpříkaz agy usage kvótu přímo z shellu bez založení konverzace, pro skripty s přepínačem --json.",
     "how_to_cs": [
       "Před spuštěním těžkých sessions s více agenty zkontroluj /usage a /credits.",
+      "Ve skriptech si před náročnou úlohou přečti kvótu přes agy usage --json (1.5.22+).",
       "V CI a skriptech dej prompt hned za -p (další argument bere jako prompt) a teprve potom --output-format json a --print-timeout.",
       "V testech odděluj kvóty osobního přihlášení přes Google od účtování GEMINI_API_KEY / GCP."
     ],
@@ -6274,7 +6306,7 @@
     "one_liner_en": "The opusplan alias uses Opus in plan mode and Sonnet for execution, so the expensive model only does the reasoning-heavy part.",
     "one_liner_cs": "Alias opusplan použije Opus v plan mode a Sonnet pro provedení. Drahý model dělá jen část náročnou na uvažování.",
     "problem": "Running a whole task on Opus pays premium rates for routine edits; running it all on Sonnet can weaken the design step.",
-    "mechanism": "opusplan resolves to Opus during plan mode and Sonnet during execution. Each plan-mode toggle is therefore a model switch and starts a fresh cache.",
+    "mechanism": "opusplan resolves to Opus during plan mode and Sonnet during execution. Each plan-mode toggle is therefore a model switch and starts a fresh cache. Since 2.1.326 automatic compaction in plan mode uses the model that is answering, so under opusplan it can run on Opus and cost more.",
     "how_to": [
       "Start with claude --model opusplan.",
       "Plan once, approve, then let Sonnet execute.",
@@ -6324,6 +6356,12 @@
         "title": "Prompt caching in Claude Code",
         "accessed": "2026-12-27",
         "tier": "A"
+      },
+      {
+        "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
+        "title": "Claude Code CHANGELOG.md",
+        "accessed": "2026-12-27",
+        "tier": "A"
       }
     ],
     "contradictions": [],
@@ -6331,7 +6369,7 @@
     "situations": [],
     "aliases": [],
     "problem_cs": "Když celou úlohu pustíš na Opusu, platíš prémiovou sazbu i za rutinní úpravy; když celou na Sonnetu, může oslabit návrh.",
-    "mechanism_cs": "opusplan znamená Opus během plan mode a Sonnet během provádění. Každé přepnutí plan mode je proto změna modelu a začíná novou cache.",
+    "mechanism_cs": "opusplan znamená Opus během plan mode a Sonnet během provádění. Každé přepnutí plan mode je proto změna modelu a začíná novou cache. Od 2.1.326 používá automatická kompakce v plan mode model, který zrovna odpovídá, takže u opusplan může běžet na Opusu a stát víc.",
     "how_to_cs": [
       "Začni příkazem claude --model opusplan.",
       "Jednou naplánuj, schval a nech Sonnet provést.",
@@ -9344,9 +9382,10 @@
     "one_liner_en": "max_goal_token_budget limits what a /goal may set and is the budget of a goal created without one.",
     "one_liner_cs": "max_goal_token_budget omezí, co smí /goal nastavit, a platí i pro cíl bez rozpočtu.",
     "problem": "An autonomous goal without a budget keeps working until someone notices.",
-    "mechanism": "Unset, any budget is allowed and a goal without one has none.",
+    "mechanism": "Unset, any budget is allowed and a goal without one has none. Since 3.2.5 a goal can also have a cost budget in US dollars, set in /goal edit; it stops at budget_limited once the estimated cost reaches it, and it needs a model with prices.",
     "how_to": [
       "Set a ceiling you are willing to pay for.",
+      "For a running goal, add a dollar budget in /goal edit (3.2.5+) when the model has prices.",
       "Raise it per project only with a measured reason."
     ],
     "copy_paste": "max_goal_token_budget = 2000000",
@@ -9375,7 +9414,8 @@
       "quality_gate_cs": "neuplatňuje se"
     },
     "tradeoffs": [
-      "A long legitimate task stops early."
+      "A long legitimate task stops early.",
+      "The cost figure is an estimate from configured prices, not the bill."
     ],
     "risk": "low",
     "effort_minutes": 1,
@@ -9386,6 +9426,18 @@
         "title": "Mistral Vibe 3.2.9 built-in reference (SKILL.md)",
         "accessed": "2026-12-27",
         "tier": "A"
+      },
+      {
+        "url": "https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/CHANGELOG.md",
+        "title": "Mistral Vibe CHANGELOG",
+        "accessed": "2026-12-27",
+        "tier": "A"
+      },
+      {
+        "url": "https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/plugins/cli/vibe-cli/skills/cli/SKILL.md",
+        "title": "Mistral Vibe 3.2.9 CLI reference (SKILL.md)",
+        "accessed": "2026-12-27",
+        "tier": "A"
       }
     ],
     "contradictions": [],
@@ -9394,14 +9446,95 @@
     "situations": [],
     "aliases": [],
     "problem_cs": "Autonomní cíl bez rozpočtu pracuje dál, dokud si toho někdo nevšimne.",
-    "mechanism_cs": "Když není nastaveno, je povolený jakýkoli rozpočet a cíl bez rozpočtu žádný nemá.",
+    "mechanism_cs": "Když není nastaveno, je povolený jakýkoli rozpočet a cíl bez rozpočtu žádný nemá. Od 3.2.5 může mít cíl i rozpočet v amerických dolarech, který se zadává v /goal edit; po dosažení odhadované ceny se zastaví se stavem budget_limited a potřebuje model s cenami.",
     "how_to_cs": [
       "Nastav strop, který jsi ochotný zaplatit.",
+      "U běžícího cíle přidej v /goal edit (3.2.5+) dolarový rozpočet, pokud má model ceny.",
       "Pro jednotlivý projekt ho zvyšuj jen s důvodem podloženým měřením."
     ],
     "verify_cs": "Vytvoř cíl bez rozpočtu a zkontroluj, že hlásí tento strop.",
     "tradeoffs_cs": [
-      "Dlouhá oprávněná úloha se zastaví předčasně."
+      "Dlouhá oprávněná úloha se zastaví předčasně.",
+      "Cena je odhad z nastavených cen, ne faktura."
+    ]
+  },
+  {
+    "id": "vibe-measure-weekly-limit",
+    "tool": "mistral-vibe",
+    "category": "measurement",
+    "title_en": "Check the weekly limit in /usage",
+    "title_cs": "Týdenní limit zkontroluj v /usage",
+    "one_liner_en": "On a Vibe plan with a weekly limit, /usage shows the week next to the month, with its reset time.",
+    "one_liner_cs": "U tarifu Vibe s týdenním limitem ukazuje /usage vedle měsíce i týden a čas jeho obnovení.",
+    "problem": "Watching only the monthly gauge can leave you stopped by the week in the middle of a task.",
+    "mechanism": "Since 3.2.8 /usage adds a gauge for the week when the plan has a weekly limit. A spent week is reported with its reset in UTC, and pay-as-you-go can be enabled to continue at extra cost.",
+    "how_to": [
+      "Open /usage before a long session or a large delegated job.",
+      "Note both the monthly and the weekly gauge and the reset time.",
+      "Decide in advance whether to wait for the reset or to pay as you go."
+    ],
+    "copy_paste": "/usage",
+    "verify": "Open /usage with a Vibe plan key and check that the plan part shows the week; a plan without a weekly limit shows only the month.",
+    "origin": "new",
+    "anti_pattern": null,
+    "measurement_id": null,
+    "applies_to": {
+      "tool_versions": "Mistral Vibe 3.2.8+",
+      "billing_modes": [
+        "api",
+        "subscription",
+        "enterprise"
+      ],
+      "verified_on": "2026-12-27",
+      "tool_versions_cs": "Mistral Vibe 3.2.8+"
+    },
+    "savings": {
+      "type": "unquantified",
+      "metric": "cost per correct result",
+      "before": null,
+      "after": null,
+      "conditions": "Mechanism verified; magnitude depends on task and repository.",
+      "quality_gate": "not_applicable",
+      "conditions_cs": "Mechanismus ověřen; velikost úspory závisí na úloze a repozitáři.",
+      "quality_gate_cs": "neuplatňuje se"
+    },
+    "tradeoffs": [
+      "The gauge shows capacity, not which task used it.",
+      "API and Codestral keys have no plan view."
+    ],
+    "risk": "low",
+    "effort_minutes": 1,
+    "evidence_tier": "VERIFIED",
+    "sources": [
+      {
+        "url": "https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/CHANGELOG.md",
+        "title": "Mistral Vibe CHANGELOG",
+        "accessed": "2026-12-27",
+        "tier": "A"
+      },
+      {
+        "url": "https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/plugins/cli/vibe-cli/skills/cli/SKILL.md",
+        "title": "Mistral Vibe 3.2.9 CLI reference (SKILL.md)",
+        "accessed": "2026-12-27",
+        "tier": "A"
+      }
+    ],
+    "contradictions": [],
+    "added_in": "2.0",
+    "impact": "medium",
+    "situations": [],
+    "aliases": [],
+    "problem_cs": "Když sleduješ jen měsíční ukazatel, může tě uprostřed úlohy zastavit týdenní limit.",
+    "mechanism_cs": "Od 3.2.8 přidává /usage ukazatel za týden, pokud má tarif týdenní limit. U vyčerpaného týdne uvede čas obnovení v UTC a pro pokračování za příplatek lze zapnout pay-as-you-go.",
+    "how_to_cs": [
+      "Před dlouhou session nebo velkou delegovanou úlohou otevři /usage.",
+      "Zapiš si měsíční i týdenní ukazatel a čas obnovení.",
+      "Předem se rozhodni, jestli počkáš na obnovení, nebo budeš platit podle spotřeby."
+    ],
+    "verify_cs": "Otevři /usage s klíčem tarifu Vibe a zkontroluj, že část o tarifu ukazuje týden; tarif bez týdenního limitu ukazuje jen měsíc.",
+    "tradeoffs_cs": [
+      "Ukazatel říká, kolik kapacity zbývá, ne která úloha ji spotřebovala.",
+      "U API a Codestral klíčů pohled na tarif není."
     ]
   },
   {

@@ -17,13 +17,14 @@ title_cs: "Nezaměňuj rychlost za úsporu u service_tier a fast_mode"
 
 **Stručně**: Fast mode bere za rychlost víc kreditů či limitu tarifu; Standard je výchozí a levnější volba, když na čase nezáleží.
 
-**Proč to funguje**: Úroveň rychlosti vybírá service_tier nebo příkaz /fast a CLI si volbu uloží. [features] fast_mode jen zapíná ovládání Fast (ve výchozím stavu zapnuté) a žádnou úroveň nevybírá. Vyšší sazby platí při přihlášení přes ChatGPT; v ChatGPT Business se Fast do 31. prosince 2026 účtuje standardní sazbou.
+**Proč to funguje**: Úroveň rychlosti vybírá service_tier nebo příkaz /fast a CLI si volbu uloží. [features] fast_mode jen zapíná ovládání Fast (ve výchozím stavu zapnuté) a žádnou úroveň nevybírá. Vyšší sazby platí při přihlášení přes ChatGPT; v ChatGPT Business se Fast do 31. prosince 2026 účtuje standardní sazbou. K 27. prosinci 2026 čerpá Fast zahrnutý limit 2x až 2,5x rychleji než Standard. Ultrafast ho čerpá 6x (GPT-6.2 Astra a Sol) nebo 8x (GPT-6 Astra, GPT-6.1 Sol); z dokoupených kreditů stojí Ultrafast u GPT-6.2 do 28. února 2027 trojnásobek a od 1. března 2027 šestinásobek.
 
 **Postup**
 
 1. Pro běžnou práci nech výchozí úroveň Standard.
-2. /fast používej jen pro časově kritické interaktivní ladění a potom ho zadej znovu, čímž se vrátíš na Standard.
-3. Zkontroluj, že žádná konfigurace ani profil nenastavuje service_tier = "fast" pro dávkové úlohy a úlohy na pozadí.
+2. Ultrafast ber jako výjimku pro urgentní tahy a nejdřív si ověř aktuální násobitel.
+3. /fast používej jen pro časově kritické interaktivní ladění a potom ho zadej znovu, čímž se vrátíš na Standard.
+4. Zkontroluj, že žádná konfigurace ani profil nenastavuje service_tier = "fast" pro dávkové úlohy a úlohy na pozadí.
 
 ```text
 # in a session: select Fast, repeat to return to Standard

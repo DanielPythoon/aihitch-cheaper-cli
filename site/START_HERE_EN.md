@@ -1,6 +1,14 @@
 # Start here: Claude Code, Codex and Mistral Vibe
 
-Five steps per CLI, the same control in all three, four recipes and rule files to copy. We did not measure savings for these steps; the order is our estimate of impact.
+> **Holiday limits (valid until 3 January 2027, 4pm PT)**
+> - **Claude subscriptions:** from 21 December 2026 usage counts only half toward five-hour and weekly limits. Pro, Max, Ultra, Team and seat-based Enterprise, on web, desktop, mobile and Claude Code. The account or organization must have been created before 21 December 2026, 10am PT. Nothing to switch on.
+> - **Not covered:** the API, usage credits, Bedrock, Claude Platform on AWS, Google Cloud, Microsoft Foundry, Free plans and some Enterprise types.
+> - **API and turns:** we found no holiday offer for the API. `--max-turns` and `--max-budget-usd` work only with `-p` and set no limit unless you pass them; the budget can be overshot slightly.
+> - **Codex, Mistral Vibe, Antigravity:** as of 27 December 2026 we found no official holiday offer.
+>
+> Source: [Holiday 2026 usage promotion](https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion), checked 27 December 2026. This box expires after 3 January.
+
+Five steps per CLI, the same control in all three, four recipes and rule files to copy. We did not measure savings for these steps; the order is our estimate of impact. Flags, defaults, model names and prices on this page are as of 27 December 2026.
 
 ## First five steps
 

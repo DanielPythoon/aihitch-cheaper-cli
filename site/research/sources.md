@@ -2,6 +2,8 @@
 
 Research completed and links rechecked on 2026-08-21 (Europe/Prague); sources for the cards added on 2026-11-29 are listed in their own section below. Product behavior was verified against Claude Code 2.1.238 and Codex CLI 0.149.0 where a local command could settle a naming or syntax question.
 
+This ledger is a dated record: each section and row describes what a source showed on its access date, so versions, prices and model behaviour in older sections may no longer apply. The current state is in the cards, last checked on 2026-12-27.
+
 ## Evidence policy
 
 - **Tier A:** vendor documentation, vendor pricing, vendor changelog/release behavior, or the locally installed CLI's help/config validation.
@@ -146,7 +148,7 @@ Old documentation and articles said the built-in Explore agent used Haiku. Claud
 
 ### `CLAUDE_CODE_SUBAGENT_MODEL=inherit`
 
-Before 2.1.196, setting `inherit` forced inheritance. Current docs say it is treated like an unset value. The guide uses `haiku` explicitly and dates the semantics.
+Before 2.1.196, setting `inherit` forced inheritance. Current docs say it is treated like an unset value. The guide uses `haiku` explicitly and dates the semantics. As of 2026-12-27 the variable is only a default: per-call and frontmatter models win unless `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1` (2.1.257+) is set.
 
 ### Codex profiles
 
@@ -263,6 +265,11 @@ Sources behind the 22 cards added on 2026-11-30. Local checks on that date: `cla
 | [Antigravity docs: Choose a model](https://antigravity.google/docs/models) | A | 3 |
 | [Antigravity docs: CLI commands](https://antigravity.google/docs/cli/reference) | A | 9 |
 | [Antigravity pricing](https://antigravity.google/pricing) | A | 2 |
+| [Claude plans and pricing](https://claude.com/pricing) | A | guides: Pro $20 monthly, Max $100, Ultra $200 |
+| [CNB daily exchange rates](https://www.cnb.cz/cs/financni-trhy/devizovy-trh/kurzy-devizoveho-trhu/kurzy-devizoveho-trhu/denni_kurz.txt?date=27.12.2026) | A | Czech guide: 22.915 CZK/USD, published 2026-12-23 |
+| [Mistral Large 4](https://docs.mistral.ai/models/mistral-large-4-0) | A | Start here config: 0.70 input, 0.07 cached, 2.10 output |
+| [Codex CLI 0.178.0 release notes](https://github.com/openai/codex/releases/tag/rust-v0.178.0) | A | [`codex-measure-status`](../tips/codex-measure-status.md) |
+| [ChatGPT and Codex usage limits](https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits) | A | [`codex-measure-status`](../tips/codex-measure-status.md) |
 | [Antigravity docs: Effort command](https://antigravity.google/docs/cli/commands/effort) | A | 1 |
 | [Antigravity docs: Compact command](https://antigravity.google/docs/commands/compact) | A | 2 |
 | [antigravity-cli CHANGELOG](https://github.com/google-antigravity/antigravity-cli/blob/main/CHANGELOG.md) | A | 9 |

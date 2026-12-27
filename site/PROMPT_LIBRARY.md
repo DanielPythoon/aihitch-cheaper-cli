@@ -1,6 +1,6 @@
 # Prompt library: cost-aware Claude Code and Codex workflows
 
-Verified 2026-08-21. These blocks are operating procedures, not guaranteed savings. Run configuration prompts in read-only/review mode first, inspect every diff, and preserve a rollback. Model names, keys, and CLI behavior should be rechecked against current vendor documentation before reuse.
+First verified 2026-08-21; model names, settings and precedence rules rechecked against the cards on 2026-12-27. These blocks are operating procedures, not guaranteed savings. Run configuration prompts in read-only/review mode first, inspect every diff, and preserve a rollback. Model names, keys, and CLI behavior should be rechecked against current vendor documentation before reuse.
 
 ## 1. Install a small family of read-only Claude agents
 
@@ -8,7 +8,7 @@ Verified 2026-08-21. These blocks are operating procedures, not guaranteed savin
 
 **Expect:** six reusable roles with explicit tools, model, effort, output contract, and stop condition. Invoke only the role needed. Do not launch all six by default.
 
-**Watch for:** project agents can override built-in agents with the same name. Haiku may miss unconventional code. A worker still consumes its own context, and `CLAUDE_CODE_SUBAGENT_MODEL` can override frontmatter.
+**Watch for:** project agents can override built-in agents with the same name. Haiku may miss unconventional code. A worker still consumes its own context. `CLAUDE_CODE_SUBAGENT_MODEL` alone does not override a frontmatter `model`; with `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1` (2.1.257+) it does.
 
 Copy each block into the named file under `.claude/agents/`.
 
@@ -245,7 +245,7 @@ without workload evidence. Explain price/capacity trade-offs for API versus
 subscription and give a harmless validation command using --strict-config.
 ```
 
-Minimal verified shape, for orientation only:
+Minimal verified shape, for orientation only (model name as of 2026-12-27; check your account's model list):
 
 ```toml
 # ~/.codex/fast.config.toml

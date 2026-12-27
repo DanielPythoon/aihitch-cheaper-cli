@@ -3,7 +3,7 @@ id: agy-workflow-headless-and-usage
 tool: agy-cli
 category: measurement
 evidence: VERIFIED
-applies_from: "Antigravity CLI 1.5.18"
+applies_from: "Antigravity CLI 1.5.18 (agy usage needs 1.5.22+)"
 verified: 2026-12-27
 effort: 5 min
 savings: unquantified
@@ -17,13 +17,14 @@ title_cs: "Sleduj /usage, /credits a skripty omez přes agy -p --print-timeout"
 
 **In Czech**: Kvóty a kredity hlídej přes /usage a /credits a skriptované běhy agy -p ohranič pomocí --print-timeout a --json-schema.
 
-**Why it works**: agy -p supports --output-format json|stream-json, --json-schema, and --print-timeout; /usage and /credits report live remaining limits.
+**Why it works**: agy -p supports --output-format json|stream-json, --json-schema, and --print-timeout; /usage and /credits report live remaining limits. Since 1.5.22 the agy usage subcommand checks the quota from the shell without starting a conversation, with --json for scripts.
 
 **Do this**
 
 1. Check /usage and /credits before launching heavy multi-agent sessions.
-2. For CI/scripts put the prompt right after -p (it takes the next argument as the prompt), then --output-format json and --print-timeout.
-3. Separate personal Google Sign-In quotas from GEMINI_API_KEY / GCP billing in tests.
+2. In scripts, read the quota with agy usage --json (1.5.22+) before starting a heavy job.
+3. For CI/scripts put the prompt right after -p (it takes the next argument as the prompt), then --output-format json and --print-timeout.
+4. Separate personal Google Sign-In quotas from GEMINI_API_KEY / GCP billing in tests.
 
 ```text
 agy -p 'List modified files and test risk' --output-format json --print-timeout 5m

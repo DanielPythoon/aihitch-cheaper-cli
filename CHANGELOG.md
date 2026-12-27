@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased (2.1.0)
+
+- Holiday 2026 usage limits at the top of both field guides and Start here (valid until 3 January 2027).
+- Guides refreshed: current versions, models and prices with an "as of" date.
+- One new card (Mistral Vibe weekly limit) and six updated cards for recent changes. 156 tips, 144 `VERIFIED`, 12 `REPORTED`.
+
 ## 2026-12-27, v2.0.0
 
 - All 155 cards were fact-checked a second time, independently. 39 did not hold up and were fixed, among them a git hook and a test filter that hid failures, a command that could not run and settings whose side effects were not stated. Three more cards are now `REPORTED` (143 `VERIFIED`, 12 `REPORTED`), and two savings figures not supported by the raw data were replaced by token counts. Checked against documentation and source, without model runs.

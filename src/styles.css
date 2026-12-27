@@ -449,7 +449,8 @@
     @apply mt-8 rounded-r-lg py-5 pl-6 pr-6;
     border-left: 3px solid hsl(var(--brand)); background: hsl(var(--ink)); color: hsl(var(--ink-foreground));
   }
-  .prose blockquote :is(p, strong) { color: inherit; }
+  .prose blockquote :is(p, strong, li, li::marker) { color: inherit; }
+  .prose blockquote > :first-child { margin-top: 0; }
   .prose hr { @apply mt-14 border-0 border-t border-border; }
   .heading-anchor { @apply absolute top-0 flex items-center justify-end font-mono text-sm text-muted-foreground no-underline opacity-0 transition-opacity; right: 100%; width: 2.75rem; min-height: 2.75rem; padding-right: .6rem; }
   .prose :is(h2, h3, h4):hover .heading-anchor, .heading-anchor:focus { opacity: 1; }

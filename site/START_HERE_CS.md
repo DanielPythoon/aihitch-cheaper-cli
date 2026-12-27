@@ -1,6 +1,14 @@
 # Začni tady: Claude Code, Codex a Mistral Vibe
 
-Pět kroků pro každé CLI, stejná páka ve všech třech, čtyři recepty a hotová pravidla ke zkopírování. Úspory jsme pro tyto kroky neměřili, pořadí je náš odhad dopadu.
+> **Sváteční limity (platí do 3. ledna 2027, 16:00 PT, tedy 4. ledna 01:00 našeho času)**
+> - **Claude, předplatné:** od 21. prosince 2026 se spotřeba počítá do pětihodinových i týdenních limitů jen z poloviny. Tarify Pro, Max, Ultra, Team a Enterprise s licencí na místo, na webu, v aplikacích i v Claude Code. Účet nebo organizace musely vzniknout před 21. prosincem 2026, 10:00 PT. Nic se nezapíná.
+> - **Nevztahuje se na:** API, kredity za usage, Bedrock, Claude Platform on AWS, Google Cloud, Microsoft Foundry, tarif Free a některé typy Enterprise.
+> - **API a turny:** pro API jsme žádnou sváteční akci nenašli. `--max-turns` a `--max-budget-usd` fungují jen v režimu `-p` a samy od sebe limit nenastavují; rozpočet se může o něco překročit.
+> - **Codex, Mistral Vibe, Antigravity:** k 27. prosinci 2026 jsme oficiální sváteční nabídku nenašli.
+>
+> Zdroj: [Holiday 2026 usage promotion](https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion), ověřeno 27. prosince 2026. Po 4. lednu tento box neplatí.
+
+Pět kroků pro každé CLI, stejná páka ve všech třech, čtyři recepty a hotová pravidla ke zkopírování. Úspory jsme pro tyto kroky neměřili, pořadí je náš odhad dopadu. Přepínače, výchozí hodnoty, názvy modelů a ceny na této stránce platí k 27. prosinci 2026.
 
 ## Prvních pět kroků
 
