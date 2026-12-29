@@ -1,6 +1,6 @@
 # Cheaper CLI Sessions · HUMAN → SYSTEM
 
-A field guide for spending fewer tokens in AI coding CLIs without losing quality: **Claude Code**, **OpenAI Codex CLI**, **Mistral Vibe** and **Antigravity CLI**.
+A field guide for spending fewer tokens in AI coding CLIs without losing quality: **Claude Code**, **OpenAI Codex CLI**, **Mistral Vibe**, **Antigravity CLI**, **Grok Build**, **DeepSeek** (API in the terminal), **GitHub Copilot CLI**, **Gemini CLI** and **OpenCode**.
 
 [![check](https://github.com/DanielPythoon/aihitch-cheaper-cli/actions/workflows/check.yml/badge.svg)](https://github.com/DanielPythoon/aihitch-cheaper-cli/actions/workflows/check.yml)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
@@ -27,9 +27,9 @@ One habit for each CLI to try first:
 
 ## What it is
 
-- **156 tips** in a filterable library: 63 for Claude Code, 33 for Codex CLI, 30 for Mistral Vibe, 15 for Antigravity CLI and 15 that apply across tools, including git techniques that work with every CLI.
+- **225 tips** in a filterable library: 63 for Claude Code, 33 for Codex CLI, 30 for Mistral Vibe, 24 for Antigravity CLI, 18 for Grok Build, 16 for DeepSeek, 9 for Copilot CLI, 9 for OpenCode, 8 for Gemini CLI and 15 that apply across tools, including git techniques that work with every CLI.
 - [Start here](site/START_HERE_EN.md): first five steps, a comparison table, recipes and ready-made rule files.
-- Every tip records what it fixes, why it works, how to apply and verify it, what it costs you, its risk, the tool versions and billing modes it was checked on, and its sources. 144 tips are marked `VERIFIED`, 12 `REPORTED`.
+- Every tip records what it fixes, why it works, how to apply and verify it, what it costs you, its risk, the tool versions and billing modes it was checked on, and its sources. 170 tips are marked `VERIFIED`, 55 `REPORTED`. 19 tips come from users (issues, forums, Hacker News, blogs) and are filtered by the situation "Tips from users".
 - Long-form field guides in [English](site/FIELD_GUIDE_EN.md) and [Czech](site/FIELD_GUIDE_CS.md) for Claude Code, Codex CLI and Antigravity CLI (Mistral Vibe is covered in Start here and the library), a [prompt library](site/PROMPT_LIBRARY.md) and a [changelog watchlist](site/CHANGELOG_WATCH.md).
 - A small, reproducible [measurement report](site/research/measurements.md) with the raw runs, the benchmark harness and the fixture generator. Savings are only stated where they were measured; everything else is labelled as a mechanism, not a number.
 

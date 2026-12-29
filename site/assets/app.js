@@ -15,7 +15,7 @@ const UI = {
     contextFill: 'Zaplnění okna', contextFull: 'skoro plné', contextRoom: 'zbývá místo',
     exploreTips: 'Prozkoumat tipy', t3Cta: 'T3 Code', t3Note: 'Agenti z telefonu', t3Href: 'https://aihitch.cz/labs/t3-code/cs/', methodology: 'Metoda AI HITCH',
     repoCta: 'Open source na GitHubu', repoCtaNote: 'Přidejte tip nebo opravu',
-    libraryLead: 'Ověřené postupy pro Claude Code, Codex, Mistral Vibe a Antigravity CLI, které dávají cenu, kapacitu a kvalitu do stejné rovnice.',
+    libraryLead: 'Ověřené postupy pro Claude Code, Codex, Mistral Vibe, Antigravity, Grok Build, DeepSeek, Copilot CLI, Gemini CLI a OpenCode, které dávají cenu, kapacitu a kvalitu do stejné rovnice.',
     mainGuides: 'Hlavní průvodci', readGuide: 'Číst průvodce',
     methodologyNote: 'Mechanismus, verze a riziko jsou oddělené od marketingového procenta.',
     seeMeasurements: 'Prohlédnout měření', tipLibrary: 'Knihovna tipů', practicalTips: 'praktických tipů',
@@ -25,17 +25,17 @@ const UI = {
     dealReturn: 'Protihodnota', dealOutcome: 'ověřený výsledek', playOnYouTube: 'Pustit na YouTube',
     openSoundtrack: 'Pustit soundtrack Deal With Us na YouTube (otevře se v novém panelu)',
     searchTips: 'Hledat v tipech', searchPlaceholder: 'Slova z názvu, problému nebo příkazu…', tool: 'Nástroj',
-    toolAll: 'Vše', toolCross: 'Společné', toolMore: 'Další', moreFilters: 'Filtry a řazení',
+    toolAll: 'Všechny nástroje', toolCross: 'Společné', toolsTitle: 'Přehled nástrojů: instalace, účtování, spotřeba', toolInstall: 'Instalace', toolBilling: 'Účtování', toolUsage: 'Kde je spotřeba', toolDocs: 'Dokumentace', toolChecked: 'Ověřeno', moreFilters: 'Filtry a řazení',
     impact: 'Dopad', allImpacts: 'Každý dopad', impact_high: 'Vysoký dopad', impact_medium: 'Střední dopad', impact_low: 'Malý dopad',
     situation: 'Situace', allSituations: 'Všechny situace', 'situation_long-session': 'Dlouhá session', 'situation_large-repo': 'Velké repo',
-    'situation_build-log': 'Drahý log z buildu', situation_ci: 'CI a skripty',
+    'situation_build-log': 'Drahý log z buildu', situation_ci: 'CI a skripty', situation_community: 'Tipy od uživatelů',
     sort: 'Řazení', sort_impact: 'Podle dopadu', sort_verified: 'Naposledy zkontrolované', sort_effort: 'Nejrychleji zavedené',
     copyCommand: 'Kopírovat příkaz', commandCopied: 'Příkaz zkopírován', checkedOn: 'Zkontrolováno {date}', versions: 'Verze: {value}',
     stale: 'Starší než 90 dní, ověř znovu', startEyebrow: 'Pět kroků na nástroj', startTitle: 'Začni tady',
     startLead: 'Kroky s největší pákou. Úspory jsme u nich neměřili, pořadí je náš odhad dopadu.', startMore: 'Recepty a pravidla ke zkopírování',
     allTools: 'Všechny nástroje', category: 'Kategorie', allCategories: 'Všechny kategorie',
     allEvidence: 'Všechny úrovně', clearFilters: 'Vymazat filtry', breadcrumbs: 'Drobečková navigace',
-    statVerified: 'ověřených', statNew: 'nových ve 2.0', riskIn: 'Riziko: {value}', effortIn: 'Náročnost: {value}',
+    statVerified: 'ověřených', statNew: 'nových ve 2.2', riskIn: 'Riziko: {value}', effortIn: 'Náročnost: {value}',
     value_VERIFIED: 'Ověřeno', value_REPORTED: 'Ohlášeno', value_UNVERIFIED: 'Neověřeno',
     value_low: 'nízké', value_medium: 'střední', value_high: 'vysoké',
     value_benchmarked: 'změřená', value_unquantified: 'nevyčíslená',
@@ -81,7 +81,7 @@ const UI = {
     contextFill: 'Window fill', contextFull: 'almost full', contextRoom: 'room left',
     exploreTips: 'Explore the tips', t3Cta: 'T3 Code', t3Note: 'Agents from your phone', t3Href: 'https://aihitch.cz/labs/t3-code/', methodology: 'AI HITCH method',
     repoCta: 'Open source on GitHub', repoCtaNote: 'Suggest a tip or a fix',
-    libraryLead: 'Verified practices for Claude Code, Codex, Mistral Vibe, and Antigravity CLI that put cost, capacity, and quality into the same equation.',
+    libraryLead: 'Verified practices for Claude Code, Codex, Mistral Vibe, Antigravity, Grok Build, DeepSeek, Copilot CLI, Gemini CLI, and OpenCode that put cost, capacity, and quality into the same equation.',
     mainGuides: 'Main guides', readGuide: 'Read the guide',
     methodologyNote: 'Mechanism, version, and risk are kept separate from a marketing percentage.',
     seeMeasurements: 'Review the measurements', tipLibrary: 'Tip library', practicalTips: 'practical tips',
@@ -91,17 +91,17 @@ const UI = {
     dealReturn: 'Return', dealOutcome: 'verified outcome', playOnYouTube: 'Play on YouTube',
     openSoundtrack: 'Play the Deal With Us soundtrack on YouTube (opens in a new tab)',
     searchTips: 'Search tips', searchPlaceholder: 'Words from a title, problem, or command…', tool: 'Tool',
-    toolAll: 'All', toolCross: 'Cross-tool', toolMore: 'More', moreFilters: 'Filters and sorting',
+    toolAll: 'All tools', toolCross: 'Cross-tool', toolsTitle: 'Tool overview: install, billing, usage', toolInstall: 'Install', toolBilling: 'Billing', toolUsage: 'Where usage shows', toolDocs: 'Docs', toolChecked: 'Checked', moreFilters: 'Filters and sorting',
     impact: 'Impact', allImpacts: 'Any impact', impact_high: 'High impact', impact_medium: 'Medium impact', impact_low: 'Low impact',
     situation: 'Situation', allSituations: 'All situations', 'situation_long-session': 'Long session', 'situation_large-repo': 'Large repository',
-    'situation_build-log': 'Expensive build log', situation_ci: 'CI and scripts',
+    'situation_build-log': 'Expensive build log', situation_ci: 'CI and scripts', situation_community: 'Tips from users',
     sort: 'Sort by', sort_impact: 'Impact', sort_verified: 'Last checked', sort_effort: 'Quickest to apply',
     copyCommand: 'Copy command', commandCopied: 'Command copied', checkedOn: 'Checked {date}', versions: 'Versions: {value}',
     stale: 'Older than 90 days, check again', startEyebrow: 'Five steps per tool', startTitle: 'Start here',
     startLead: 'The steps with the most leverage. We have not measured their savings; the order is our estimate of impact.', startMore: 'Recipes and copy-ready rules',
     allTools: 'All tools', category: 'Category', allCategories: 'All categories',
     allEvidence: 'All evidence levels', clearFilters: 'Clear filters', breadcrumbs: 'Breadcrumbs',
-    statVerified: 'verified', statNew: 'new in 2.0', riskIn: 'Risk: {value}', effortIn: 'Effort: {value}',
+    statVerified: 'verified', statNew: 'new in 2.2', riskIn: 'Risk: {value}', effortIn: 'Effort: {value}',
     value_VERIFIED: 'Verified', value_REPORTED: 'Reported', value_UNVERIFIED: 'Unverified',
     value_low: 'low', value_medium: 'medium', value_high: 'high',
     value_benchmarked: 'benchmarked', value_unquantified: 'unquantified',
@@ -139,13 +139,8 @@ const DOCUMENTS = new Map([
   ['CHANGELOG_WATCH.md', { type: 'evidence', language: 'en', label: 'Changelog watch' }],
 ]);
 
-const TOOL_LABELS = {
-  'claude-code': 'Claude Code',
-  'codex-cli': 'Codex',
-  'mistral-vibe': 'Mistral Vibe',
-  'agy-cli': 'Antigravity CLI',
-  'cross-tool': 'Cross-tool',
-};
+// Filled from research/tools.json, the one list of tools.
+const TOOL_LABELS = {};
 
 // Retired tip ids: old links open the card that absorbed them.
 const TIP_ALIASES = {
@@ -193,9 +188,8 @@ const els = {
   results: document.querySelector('#tip-results'),
   resultSummary: document.querySelector('#result-summary'),
   query: document.querySelector('#tip-query'),
-  toolToggles: document.querySelector('#tool-toggles'),
-  toolMore: document.querySelector('#tool-more'),
-  toolExtra: document.querySelector('#tool-extra'),
+  tool: document.querySelector('#tool-filter'),
+  toolOverview: document.querySelector('#tool-overview-list'),
   moreFilters: document.querySelector('#more-filters'),
   impact: document.querySelector('#impact-filter'),
   situation: document.querySelector('#situation-filter'),
@@ -221,6 +215,7 @@ const els = {
 };
 
 const state = {
+  tools: [],
   findings: [],
   findingsById: new Map(),
   findingsError: null,
@@ -679,8 +674,29 @@ function typeLabel(type) {
   return type === 'guide' ? t('guide') : type === 'tip' ? t('tip') : type === 'evidence' ? t('evidenceDocument') : t('projectDocument');
 }
 
+async function loadTools() {
+  const response = await fetch('research/tools.json', { cache: 'no-cache' });
+  if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
+  state.tools = await response.json();
+  for (const tool of state.tools) TOOL_LABELS[tool.id] = tool.label;
+}
+
+function renderToolOverview() {
+  const cs = state.uiLocale === 'cs';
+  els.toolOverview.innerHTML = state.tools.filter(tool => tool.docs).map(tool => `<li>
+      <h4>${escapeHtml(tool.label)}</h4>
+      <dl>
+        <dt>${escapeHtml(t('toolInstall'))}</dt><dd><code>${escapeHtml((cs && tool.install_cs) || tool.install)}</code></dd>
+        <dt>${escapeHtml(t('toolBilling'))}</dt><dd>${escapeHtml(cs ? tool.billing_cs : tool.billing_en)}</dd>
+        <dt>${escapeHtml(t('toolUsage'))}</dt><dd>${escapeHtml(cs ? tool.usage_cs : tool.usage_en)}</dd>
+        <dt>${escapeHtml(t('toolChecked'))}</dt><dd>${escapeHtml(tool.checked)} · <a href="${escapeHtml(tool.docs)}" rel="noopener" target="_blank">${escapeHtml(t('toolDocs'))}</a></dd>
+      </dl>
+    </li>`).join('');
+}
+
 async function loadFindings() {
   try {
+    await loadTools();
     const response = await fetch('research/findings.json', { cache: 'no-cache' });
     if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
     const data = await response.json();
@@ -706,7 +722,7 @@ async function loadFindings() {
 function updateFindingCounts() {
   const total = state.findings.length;
   const verified = state.findings.filter(item => item.evidence_tier === 'VERIFIED').length;
-  const fresh = state.findings.filter(item => item.added_in === '2.0').length;
+  const fresh = state.findings.filter(item => item.added_in === '2.2').length;
   for (const [selector, value] of [
     ['#nav-tip-count', total], ['#summary-total', total], ['#summary-verified', verified],
     ['#summary-new', fresh], ['#library-count-heading', total], ['#hero-total', total],
@@ -765,28 +781,16 @@ function populateFilterOptions() {
   fillSelect(els.situation, t('allSituations'), unique(state.findings.flatMap(item => item.situations || [])), value => t(`situation_${value}`));
   // The default order has an empty value so it never shows up in the URL.
   fillSelect(els.sort, '', [['', t('sort_impact')], ['verified', t('sort_verified')], ['effort', t('sort_effort')]]);
-  for (const button of els.toolToggles.querySelectorAll('[data-tool]')) {
-    const tool = button.dataset.tool;
-    button.querySelector('small').textContent = state.findings.filter(item => !tool || item.tool === tool).length;
-  }
-}
-
-function syncToolToggles(tool) {
-  for (const button of els.toolToggles.querySelectorAll('[data-tool]')) {
-    button.setAttribute('aria-pressed', String(button.dataset.tool === tool));
-  }
-  if (tool === 'agy-cli') setToolExtra(true);
-}
-
-function setToolExtra(open) {
-  els.toolExtra.hidden = !open;
-  els.toolMore.setAttribute('aria-expanded', String(open));
+  const count = id => state.findings.filter(item => !id || item.tool === id).length;
+  const label = tool => (tool.id === 'cross-tool' ? t('toolCross') : tool.label);
+  const options = [['', `${t('toolAll')} (${count('')})`], ...state.tools.map(tool => [tool.id, `${label(tool)} (${count(tool.id)})`])];
+  fillSelect(els.tool, '', options);
+  renderToolOverview();
 }
 
 function syncFilterControls(filters) {
   if (els.query.value.trim() !== filters.q) els.query.value = filters.q;
-  syncToolToggles(filters.tool);
-  for (const key of ['category', 'evidence', 'impact', 'situation', 'sort']) els[key].value = filters[key];
+  for (const key of ['tool', 'category', 'evidence', 'impact', 'situation', 'sort']) els[key].value = filters[key];
   if (['category', 'evidence', 'impact', 'situation', 'sort'].some(key => filters[key])) els.moreFilters.open = true;
   els.clearFilters.disabled = !Object.values(filters).some(Boolean);
 }
@@ -1008,8 +1012,8 @@ function updateFilterUrl() {
   url.searchParams.set('lang', state.uiLocale);
   url.searchParams.delete('focus');
   const values = {
-    q: els.query.value.trim(), tool: url.searchParams.get('tool') || '',
-    ...Object.fromEntries(['category', 'evidence', 'impact', 'situation', 'sort'].map(key => [key, els[key].value])),
+    q: els.query.value.trim(),
+    ...Object.fromEntries(['tool', 'category', 'evidence', 'impact', 'situation', 'sort'].map(key => [key, els[key].value])),
   };
   for (const [key, value] of Object.entries(values)) {
     if (value) url.searchParams.set(key, value);
@@ -1020,18 +1024,10 @@ function updateFilterUrl() {
   renderLibrary({ animate: true });
 }
 
-function setToolFilter(tool) {
-  const url = new URL(location.href);
-  if (tool) url.searchParams.set('tool', tool);
-  else url.searchParams.delete('tool');
-  history.replaceState(null, '', url);
-  updateFilterUrl();
-}
-
 function clearFilters({ focus = true } = {}) {
   els.query.value = '';
-  for (const key of ['category', 'evidence', 'impact', 'situation', 'sort']) els[key].value = '';
-  setToolFilter('');
+  for (const key of ['tool', 'category', 'evidence', 'impact', 'situation', 'sort']) els[key].value = '';
+  updateFilterUrl();
   if (focus) els.query.focus();
 }
 
@@ -1761,14 +1757,8 @@ els.query.addEventListener('compositionend', () => {
 els.query.addEventListener('input', () => {
   if (!state.isComposingSearch) updateFilterUrl();
 });
-for (const select of [els.category, els.evidence, els.impact, els.situation, els.sort]) select.addEventListener('change', updateFilterUrl);
+for (const select of [els.tool, els.category, els.evidence, els.impact, els.situation, els.sort]) select.addEventListener('change', updateFilterUrl);
 els.filterForm.addEventListener('submit', event => event.preventDefault());
-els.toolToggles.addEventListener('click', event => {
-  const button = event.target.closest('button');
-  if (!button) return;
-  if (button === els.toolMore) setToolExtra(els.toolExtra.hidden);
-  else setToolFilter(button.dataset.tool);
-});
 els.clearFilters.addEventListener('click', () => clearFilters());
 
 document.addEventListener('keydown', event => {

@@ -207,6 +207,104 @@ Antigravity CLI (`agy`) je terminálový coding agent od Googlu. Má vlastní mo
 76. [`agy-reasoning-effort-budget`](tips/agy-reasoning-effort-budget.md): Pro jednorázovou práci použij --effort při startu, aby mechanické úpravy nepálily hluboký thinking budget. /effort v session uloží úroveň jako výchozí.
 77. [`agy-tools-trim-mcp-and-hooks`](tips/agy-tools-trim-mcp-and-hooks.md): Nepotřebné MCP servery vypni přes agy mcp disable (platí globálně) a deterministické kontroly přesuň do .agents/hooks.json místo dalších kol agenta.
 
+## Grok Build, DeepSeek a nové tipy pro Antigravity (28. prosince 2026)
+
+Žádnou z těchto karet jsme nevyzkoušeli během modelu, proto mají všechny stav `REPORTED`. Karty označené „Od uživatelů“ pocházejí z issues, fór, Hacker News a blogů; ber je jako stopu a ověř je na své práci. DeepSeek tady znamená jeho API v existujících CLI: vlastní oficiální terminálové CLI pro kód jsme u DeepSeeku nenašli.
+
+### Grok Build
+
+- [`grok-users-api-key-billing`](tips/grok-users-api-key-billing.md): Od uživatelů: exportovaný klíč může přesunout práci z předplatného na sazby API.
+- [`grok-users-secrets-isolation`](tips/grok-users-secrets-isolation.md): Od uživatelů: o verzi 0.2.93 se psalo, že nahrávala celé git repozitáře včetně historie.
+- [`grok-users-weekly-pool`](tips/grok-users-weekly-pool.md): Od uživatelů: zkušenosti s týdenním limitem se hodně liší.
+- [`grok-users-price-band-compaction`](tips/grok-users-price-band-compaction.md): Od uživatelů: jeden projekt zastropoval kontext Groku u 190 tisíc, když session narostly přes 400 tisíc.
+- [`grok-users-commit-before-rewind`](tips/grok-users-commit-before-rewind.md): Od uživatelů: jeden návod varuje, že /rewind zahodí necommitnuté úpravy.
+- [`grok-users-hooks-fail-closed`](tips/grok-users-hooks-fail-closed.md): Od uživatelů: hook, který spadne nebo vyprší, ve výchozím stavu volání pustí.
+- [`grok-users-third-party-oauth`](tips/grok-users-third-party-oauth.md): Od uživatelů: api.x.ai a proxy pro CLI mohou čerpat z různých limitů.
+- [`grok-measure-usage-context`](tips/grok-measure-usage-context.md): /usage ukáže čerpání kreditu a /context zaplnění okna.
+- [`grok-reasoning-effort`](tips/grok-reasoning-effort.md): Na konkrétní úkol použij --effort nebo /effort a v config.toml měj umírněný default.
+- [`grok-context-compact-threshold`](tips/grok-context-compact-threshold.md): Na konci fáze použij /compact a u rostoucích session sniž auto_compact_threshold_percent.
+- [`grok-instructions-inspect-rules`](tips/grok-instructions-inspect-rules.md): Grok načítá AGENTS.md, CLAUDE.md i složky s pravidly celé a bez limitu velikosti.
+- [`grok-tools-compat-mcp`](tips/grok-tools-compat-mcp.md): Grok načítá MCP servery i z konfigurací Claude, Cursoru a .mcp.json.
+- [`grok-reading-respect-gitignore`](tips/grok-reading-respect-gitignore.md): respect_gitignore je ve výchozím stavu vypnuté, takže hledání a čtení vidí i výstupy buildu.
+- [`grok-tools-bash-output-limit`](tips/grok-tools-bash-output-limit.md): Nižší strop brání tomu, aby dlouhé logy zaplnily okno.
+- [`grok-delegation-limit-subagents`](tips/grok-delegation-limit-subagents.md): Subagenti jsou ve výchozím stavu zapnutí a každý má vlastní kontext.
+- [`grok-workflow-headless-bounds`](tips/grok-workflow-headless-bounds.md): Omez počet tahů, vypni nepotřebné hledání na webu a čti výstup v JSON.
+- [`grok-workflow-disable-goal-workflows`](tips/grok-workflow-disable-goal-workflows.md): /goal a workflows běží mnoho kol nebo se rozvětví na subagenty.
+
+### DeepSeek
+
+- [`deepseek-users-attribution-header`](tips/deepseek-users-attribution-header.md): Od uživatelů: proměnlivý otisk na začátku system promptu může rozbít cache prefixu.
+- [`deepseek-users-plugin-prefix`](tips/deepseek-users-plugin-prefix.md): Od uživatelů: plugin, který psal velikost session do system promptu, srazil čtení z cache na 14,6 %.
+- [`deepseek-users-routed-cache`](tips/deepseek-users-routed-cache.md): Od uživatelů: pár ztracených prefixů může dělat čtvrtinu účtu, i když průměr vypadá dobře.
+- [`deepseek-users-plan-then-flash`](tips/deepseek-users-plan-then-flash.md): Od uživatelů: Flash funguje dobře s úplným plánem a co v plánu chybí, to si domyslí.
+- [`deepseek-users-effort-when-looping`](tips/deepseek-users-effort-when-looping.md): Od uživatelů: nízký effort není vždy levnější, když opakovaně selhává.
+- [`deepseek-users-reasoning-content-400`](tips/deepseek-users-reasoning-content-400.md): Od uživatelů: starší routery a klienti zahazují text uvažování, který se u volání nástrojů musí posílat zpět.
+- [`deepseek-users-harness-lockdown`](tips/deepseek-users-harness-lockdown.md): Od uživatelů: rozbor release candidate zjistil, že sandbox omezuje zápis, ne čtení ani síť.
+- [`deepseek-setup-claude-code`](tips/deepseek-setup-claude-code.md): DeepSeek dokumentuje proměnné prostředí, které Claude Code nasměrují na jeho Anthropic kompatibilní endpoint.
+- [`deepseek-routing-model-mapping`](tips/deepseek-routing-model-mapping.md): Požadavky na modely claude-opus běží na deepseek-v4-pro a účtují se cenou Pro.
+- [`deepseek-reasoning-effort`](tips/deepseek-reasoning-effort.md): Ukázka DeepSeeku nastavuje CLAUDE_CODE_EFFORT_LEVEL=max, výchozí hodnota API je high.
+- [`deepseek-budget-off-peak`](tips/deepseek-budget-off-peak.md): Ceny mimo špičku jsou poloviční oproti špičkovým.
+- [`deepseek-cache-stable-prefix`](tips/deepseek-cache-stable-prefix.md): Cache je automatická a trefí jen shodný začátek.
+- [`deepseek-context-compact-window`](tips/deepseek-context-compact-window.md): Ukázka nechá kontext narůst až na 786432 tokenů, než se zkompaktuje.
+- [`deepseek-setup-codex-review-script`](tips/deepseek-setup-codex-review-script.md): DeepSeek nabízí skript, který přepíše nastavení Codexu; nejdřív ho stáhni a přečti.
+- [`deepseek-tools-web-search-tokens`](tips/deepseek-tools-web-search-tokens.md): Samotné hledání na serveru se neúčtuje, ale jeho výsledky a shrnutí ano.
+- [`deepseek-setup-opencode`](tips/deepseek-setup-opencode.md): OpenCode má providera DeepSeek vestavěného, proměnné prostředí nejsou potřeba.
+
+### Antigravity CLI
+
+- [`agy-users-cache-pause`](tips/agy-users-cache-pause.md): Od uživatelů: podle jedněch zveřejněných měření klesne po 15 minutách pauzy zásah do cache na nulu.
+- [`agy-users-high-tier-long-turns`](tips/agy-users-high-tier-long-turns.md): Od uživatelů: podle příspěvku na fóru ztrácí nejsilnější model cache během dlouhých tahů.
+- [`agy-users-compact-override-200k`](tips/agy-users-compact-override-200k.md): Od uživatelů: kdo naráží na brzké kompaktování, nastavuje práh absolutním číslem.
+- [`agy-users-update-precheck-drain`](tips/agy-users-update-precheck-drain.md): Od uživatelů: bezpečnostní kontrola na pozadí dříve odčerpávala kvótu tarifu; novější verze to změnily.
+- [`agy-users-ab-usage`](tips/agy-users-ab-usage.md): Od uživatelů: místo obecných rad si přečti kvótu před stejným úkolem a po něm.
+- [`agy-budget-ai-credits-off`](tips/agy-budget-ai-credits-off.md): useG1Credits určuje, jestli po vyčerpání kvóty tarifu běží požadavky dál za placené AI kredity.
+- [`agy-measure-usage-indicators`](tips/agy-measure-usage-indicators.md): Volitelné usageIndicators drží na očích zaplnění kontextu, zbývající kvótu a čas do obnovení.
+- [`agy-delegation-scope-goal-swarm`](tips/agy-delegation-scope-goal-swarm.md): Autonomní a multiagentní příkazy mají velký dosah a /goal nemá strop iterací.
+- [`agy-context-btw-side-question`](tips/agy-context-btw-side-question.md): /btw odpoví na vedlejší otázku na pozadí a nepřeruší hlavní konverzaci.
+
+## Copilot CLI, Gemini CLI a OpenCode (28. prosince 2026)
+
+Copilot CLI 1.0.129 a OpenCode 2.7.0 jsme zkontrolovali lokálně (nápověda, nastavení, načtení konfigurace) bez volání modelu. Karty pro Gemini jsme zkontrolovali proti dokumentaci verze 0.59.0 a `--help` (stabilní je 0.74.1) a platí jen pro licence Code Assist a placené API klíče. Cursor CLI je dnes součástí Grok Buildu.
+
+### GitHub Copilot CLI
+
+- [`copilot-measure-usage-context`](tips/copilot-measure-usage-context.md): /usage ukáže tokeny po modelech za session a /context to, co plní okno.
+- [`copilot-budget-session-limit`](tips/copilot-budget-session-limit.md): --max-ai-credits nastaví měkký limit; neinteraktivní běh po jeho dosažení skončí.
+- [`copilot-routing-model-effort-early`](tips/copilot-routing-model-effort-early.md): Změna modelu, effortu, velikosti kontextu nebo nástrojů uprostřed session zahodí cache.
+- [`copilot-context-clear-compact`](tips/copilot-context-clear-compact.md): Dlouhé vlákno posílá celou historii s každým požadavkem; /ask drží odbočky mimo ni.
+- [`copilot-rules-instruction-files`](tips/copilot-rules-instruction-files.md): Slučuje soubory Copilotu, AGENTS.md, CLAUDE.md i GEMINI.md, takže se posílají i duplicity.
+- [`copilot-tools-trim-mcp`](tips/copilot-tools-trim-mcp.md): Definice nástrojů zvětšují kontext každého požadavku, i u vestavěného GitHub MCP serveru.
+- [`copilot-delegation-subagent-models`](tips/copilot-delegation-subagent-models.md): Subagenti běží ve vlastních session a /fleet může spotřebovat víc AI kreditů.
+- [`copilot-workflow-headless-permissions`](tips/copilot-workflow-headless-permissions.md): Povol jen nástroje, které úkol potřebuje; zákaz platí i při --allow-all.
+- [`copilot-configuration-data-sync`](tips/copilot-configuration-data-sync.md): Lokální session se ve výchozím stavu synchronizují do GitHub účtu; synchronizace, telemetrie a trénování mají samostatné přepínače.
+
+### Gemini CLI
+
+- [`gemini-measure-stats`](tips/gemini-measure-stats.md): /stats model ukáže tokeny a kvótu po modelech; cachované tokeny uvidíš jen s API klíčem nebo Vertex AI.
+- [`gemini-context-compression`](tips/gemini-context-compression.md): /compress nahradí historii shrnutím; model.compressionThreshold posouvá automatický bod.
+- [`gemini-rules-memory-and-tree`](tips/gemini-rules-memory-and-tree.md): /memory show vypíše vše spojené; context.includeDirectoryTree jde vypnout.
+- [`gemini-reading-geminiignore`](tips/gemini-reading-geminiignore.md): Cesty v .geminiignore přeskočí nástroje, které ho podporují, včetně odkazů přes @.
+- [`gemini-tools-limit-mcp-output`](tips/gemini-tools-limit-mcp-output.md): includeTools je seznam povolených nástrojů serveru; tools.truncateToolOutputThreshold omezí dlouhé výstupy.
+- [`gemini-delegation-subagent-turns`](tips/gemini-delegation-subagent-turns.md): Subagent drží hledání mimo hlavní historii, ale jeho smyčka má výchozích 30 kroků.
+- [`gemini-budget-headless-turns`](tips/gemini-budget-headless-turns.md): model.maxSessionTurns zastaví zacyklený běh; JSON výstup obsahuje statistiky tokenů.
+- [`gemini-configuration-privacy`](tips/gemini-configuration-privacy.md): privacy.usageStatisticsEnabled je ve výchozím stavu zapnuté; security.disableYoloMode zakáže schvalování všeho.
+
+### OpenCode
+
+- [`opencode-measure-stats`](tips/opencode-measure-stats.md): opencode stats ukáže zaznamenanou spotřebu po dnech, modelech a projektech.
+- [`opencode-routing-subagent-models`](tips/opencode-routing-subagent-models.md): Subagent bez vlastního modelu zdědí model rodičovské session.
+- [`opencode-reasoning-variants`](tips/opencode-reasoning-variants.md): provider/model#variant vybírá volby, třeba míru uvažování.
+- [`opencode-context-compaction`](tips/opencode-context-compaction.md): compaction.buffer je volná část okna; větší hodnota znamená dřívější kompakci.
+- [`opencode-rules-agents-md`](tips/opencode-rules-agents-md.md): Kde chybí AGENTS.md, čte OpenCode CLAUDE.md, i ten globální.
+- [`opencode-tools-mcp-deny`](tips/opencode-tools-mcp-deny.md): Vypnutý server se nepřipojí a server se všemi nástroji zakázanými přijde i o instrukce.
+- [`opencode-workflow-headless-steps`](tips/opencode-workflow-headless-steps.md): steps omezí počet kroků agenta; opencode run ho vybere přes --agent.
+- [`opencode-cache-warming-cost`](tips/opencode-cache-warming-cost.md): Zahřívání posílá skutečné požadavky před vypršením cache; delší TTL zdražuje zápis.
+- [`opencode-configuration-data`](tips/opencode-configuration-data.md): Některé bezplatné modely v Console jsou výjimkou ze zásady neuchovávání dat.
+
+### Cursor CLI
+
+- [`grok-reading-cursorignore-not-read`](tips/grok-reading-cursorignore-not-read.md): Cursor CLI je dnes součástí Grok Buildu a jeho terminálové rozhraní nečte .cursorignore ani .cursorindexingignore.
+
 ## Praktiky společné pro všechny nástroje
 
 78. [`cross-measure-correct-solve`](tips/cross-measure-correct-solve.md): Fixni fixture a acceptance rubric; publikuj median, rozsah, cache fields a podíl správných běhů.

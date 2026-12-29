@@ -1,0 +1,105 @@
+{
+ "gemini-measure-stats": {
+  "problem": "Útrata není vidět a počítá se se slevou za cache, která nemusí platit.",
+  "mechanism": "/stats pokrývá jen session. Stránka o cache uvádí, že přihlášení Google účtem vytváření cachovaného obsahu nepodporuje, API klíč a Vertex AI ano.",
+  "how_to": [
+   "Po několika krocích spusť /stats model.",
+   "Přes /stats tools zjisti, které nástroje se používají.",
+   "Účet zkontroluj v Google Cloud nebo AI Studiu."
+  ],
+  "verify": "Počty s každým krokem rostou.",
+  "tradeoffs": [
+   "Platí jen pro session; rozhoduje faktura."
+  ]
+ },
+ "gemini-context-compression": {
+  "problem": "Staré kroky se posílají s každým novým požadavkem.",
+  "mechanism": "Automatická komprese se spouští při zlomku okna daném model.compressionThreshold (výchozí 0.5). /clear začne historii znovu.",
+  "how_to": [
+   "Při změně tématu použij /clear.",
+   "Po dokončené fázi použij /compress.",
+   "Pro rutinní práci práh sniž a restartuj."
+  ],
+  "verify": "Porovnej /stats model před a po.",
+  "tradeoffs": [
+   "Shrnutí ztrácí detaily; 0.3 je příklad, ne doporučení."
+  ]
+ },
+ "gemini-rules-memory-and-tree": {
+  "problem": "Posílá se každý GEMINI.md z hierarchie a k tomu strom složky.",
+  "mechanism": "Obsah paměti vzniká spojením hierarchických souborů. includeDirectoryTree je ve výchozím stavu true a přidává do prvního požadavku strom pracovní složky.",
+  "how_to": [
+   "Spusť /memory show a smaž, co už neplatí.",
+   "Zřídka potřebné detaily přesuň do souborů, které agent čte na vyžádání.",
+   "Ve velkém repu zkus strom vypnout."
+  ],
+  "verify": "V nové session porovnej vstupní tokeny v /stats model.",
+  "tradeoffs": [
+   "Bez stromu může model utratit volání nástrojů za hledání struktury."
+  ]
+ },
+ "gemini-reading-geminiignore": {
+  "problem": "Odkaz na složku přes @ natáhne do kontextu i generované soubory.",
+  "mechanism": "Soubor používá vzory jako gitignore v kořeni projektu a čte se při startu session.",
+  "how_to": [
+   "Vytvoř .geminiignore v kořeni projektu.",
+   "Zapiš do něj výstupy buildu, logy a dumpy.",
+   "Restartuj session."
+  ],
+  "verify": "Odkaž na složku přes @ a ověř, že ignorované soubory chybí.",
+  "tradeoffs": [
+   "Není to bezpečnostní hranice; řídí se jím jen nástroje, které ho podporují."
+  ]
+ },
+ "gemini-tools-limit-mcp-output": {
+  "problem": "Server nabízí desítky nástrojů a upovídaný příkaz zaplaví kontext.",
+  "mechanism": "Ze serveru jsou dostupné jen nástroje uvedené v includeTools. gemini mcp disable vypne celý server.",
+  "how_to": [
+   "Vypiš servery přes gemini mcp list.",
+   "Doplň includeTools nebo server vypni.",
+   "U upovídaných projektů sniž práh ořezu."
+  ],
+  "verify": "/mcp desc vypíše jen povolené nástroje.",
+  "tradeoffs": [
+   "Ořez může schovat samotnou chybu; hodnota je příklad."
+  ]
+ },
+ "gemini-delegation-subagent-turns": {
+  "problem": "Subagent pořád zkoumá a pálí tokeny, které v hlavním chatu nevidíš.",
+  "mechanism": "agents.overrides.<name>.runConfig.maxTurns omezí jednoho subagenta; experimental.enableAgents (výchozí true) je vypne. --model model subagentů nemění.",
+  "how_to": [
+   "Nastav maxTurns průzkumnému subagentovi.",
+   "Na malé jasné úkoly subagenty vypni."
+  ],
+  "verify": "Porovnej /stats model u stejného úkolu.",
+  "tradeoffs": [
+   "Omezený subagent může vrátit neúplnou odpověď; bez subagentů roste hlavní historie."
+  ]
+ },
+ "gemini-budget-headless-turns": {
+  "problem": "maxSessionTurns je ve výchozím stavu bez limitu, takže skript se může zacyklit.",
+  "mechanism": "Po překročení limitu neinteraktivní běh skončí s kódem 53. --approval-mode plan drží běh jen pro čtení a --output-format json vrací stats.",
+  "how_to": [
+   "Nastav maxSessionTurns v nastavení projektu.",
+   "Na analýzy použij režim plan.",
+   "Loguj pole stats z každého běhu."
+  ],
+  "verify": "Zkontroluj návratový kód a pole stats.",
+  "tradeoffs": [
+   "Limit kroků není limit peněz a může úkol zastavit v půlce."
+  ]
+ },
+ "gemini-configuration-privacy": {
+  "problem": "Statistiky se sbírají bez rozhodnutí a jeden přepínač umí schválit každý příkaz.",
+  "mechanism": "usageStatisticsEnabled je ve výchozím stavu true. Export telemetrie je vypnutý, ale po zapnutí je logPrompts true. --sandbox spouští nástroje v sandboxu.",
+  "how_to": [
+   "Nastav oba klíče v ~/.gemini/settings.json.",
+   "Pokud exportuješ telemetrii, nastav logPrompts na false.",
+   "U cizího kódu použij --sandbox."
+  ],
+  "verify": "Po restartu se gemini --yolo odmítne.",
+  "tradeoffs": [
+   "Prompty dál jdou poskytovateli modelu; tohle omezí jen statistiky a schvalování."
+  ]
+ }
+}

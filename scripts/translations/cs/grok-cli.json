@@ -1,0 +1,236 @@
+{
+ "grok-measure-usage-context": {
+  "problem": "Spotřeba jde ze společného týdenního fondu, takže nehlídaná session může sníst kapacitu určenou na jinou práci.",
+  "mechanism": "/usage ukazuje čerpání kreditu a účtování, /context zaplnění kontextu a /session-info údaje o session. Stránka o modelech a cenách popisuje jeden týdenní fond společný pro produkty Grok.",
+  "how_to": [
+   "Spusť /usage před typickým úkolem a po něm.",
+   "Po čtení velkých souborů spusť /context.",
+   "Když je okno plné starého výstupu, začni novou session nebo zkompaktuj."
+  ],
+  "verify": "Údaj o spotřebě se po úkolu pohne a /context po /compact nebo /new klesne.",
+  "tradeoffs": [
+   "Kontrola chvíli trvá a čísla nejsou účet za jeden úkol."
+  ]
+ },
+ "grok-reasoning-effort": {
+  "problem": "Mechanické úpravy nepotřebují nejhlubší uvažování, ale s vysokým defaultem ho platíš.",
+  "mechanism": "--effort nastaví úroveň při startu, /effort ji změní pro aktuální model a default_reasoning_effort v sekci [models] určí výchozí hodnotu, pokud ji model podporuje.",
+  "how_to": [
+   "Přes grok models zjisti, co tvůj účet nabízí.",
+   "Mechanickou práci začni s nízkým effortem.",
+   "Effort zvedni jen na ladění a návrh."
+  ],
+  "verify": "Na stejném malém úkolu porovnej /usage a výsledek s nízkým a vysokým effortem.",
+  "tradeoffs": [
+   "Málo effortu u těžké chyby vede k opakovaným pokusům, které stojí víc."
+  ]
+ },
+ "grok-context-compact-threshold": {
+  "problem": "Každý tah nese historii a čekání na 85 procent velkého okna znamená mnoho těžkých tahů.",
+  "mechanism": "auto_compact_threshold_percent v sekci [session] je ve výchozím stavu 85. /compact [kontext] zkompaktuje na vyžádání, /new začne načisto a /rewind vrátí dřívější tah.",
+  "how_to": [
+   "Na konci fáze spusť /compact a napiš, co zachovat.",
+   "Na nesouvisející práci začni novou session.",
+   "Práh sniž jen tehdy, když dlouhé session míváš."
+  ],
+  "verify": "Po kompaktování spusť /context, ověř pokles a že klíčová omezení zůstala.",
+  "tradeoffs": [
+   "Dřívější kompaktování může ztratit detaily a vynutit opakované čtení."
+  ]
+ },
+ "grok-instructions-inspect-rules": {
+  "problem": "Repozitář pro více agentů může Grok v každé session krmit překrývajícími se nebo velmi dlouhými instrukcemi.",
+  "mechanism": "V každé složce od kořene repozitáře po pracovní složku čte Grok varianty AGENTS.md a CLAUDE.md a soubory .grok/rules/*.md a kvůli kompatibilitě i .claude/rules a .cursor/rules. Soubory se načítají celé. grok inspect je vypíše s přibližným počtem tokenů.",
+  "how_to": [
+   "V kořeni projektu spusť grok inspect.",
+   "Odstraň text zdvojený mezi AGENTS.md a CLAUDE.md.",
+   "Detaily přesuň do vnořených AGENTS.md nebo do dokumentů, které agent čte až podle potřeby."
+  ],
+  "verify": "Po úklidu vypsané počty tokenů klesnou a příkazy pro build a testy agent dál dodržuje.",
+  "tradeoffs": [
+   "Zkrácení sdílených pravidel se projeví i u ostatních agentů, kteří stejné soubory čtou."
+  ]
+ },
+ "grok-tools-compat-mcp": {
+  "problem": "Servery nastavené pro jiného agenta se mohou objevit v session Groku a přidávat definice nástrojů, které tam nikdy nepoužiješ.",
+  "mechanism": "Vedle config.toml Grok slučuje ~/.claude.json, .cursor/mcp.json a projektový .mcp.json. [compat.claude] mcps = false nebo [compat.cursor] mcps = false import vypne. grok inspect ukáže u každého serveru původ.",
+  "how_to": [
+   "Spusť grok inspect a přečti si původ každého serveru.",
+   "Vypni import, který nepotřebuješ.",
+   "Přes grok mcp add přidej jen servery, které projekt používá."
+  ],
+  "verify": "grok inspect už servery z vypnutých zdrojů nevypisuje.",
+  "tradeoffs": [
+   "Nástroje, na které spoléháš, zmizí, dokud je nepřidáš do config.toml."
+  ]
+ },
+ "grok-reading-respect-gitignore": {
+  "problem": "Hledání, které zasáhne node_modules, složky buildu nebo logy, vrací dlouhé výsledky, které zůstanou v kontextu.",
+  "mechanism": "respect_gitignore v sekci [tools] je ve výchozím stavu false. Při true nástroje pro hledání a čtení ignorované soubory přeskakují. GROK_RESPECT_GITIGNORE ho pro jeden proces přebije.",
+  "how_to": [
+   "Přidej klíč do ~/.grok/config.toml.",
+   "Zkontroluj, že .gitignore pokrývá výstupy buildu, závislosti a logy.",
+   "Když ignorovaný soubor potřebuješ, přebij to přes GROK_RESPECT_GITIGNORE=0."
+  ],
+  "verify": "Nech Grok vyhledat řetězec, který je jen ve složce buildu: najít by ho neměl.",
+  "tradeoffs": [
+   "Ignorované soubory, třeba lokální přepisy, Grok nevidí, dokud volbu nevypneš."
+  ]
+ },
+ "grok-tools-bash-output-limit": {
+  "problem": "Upovídaný test nebo build vloží do kontextu velký blok textu, který pak nese každý další tah.",
+  "mechanism": "output_byte_limit v sekci [toolset.bash] má výchozích 20000 bajtů zachyceného výstupu.",
+  "how_to": [
+   "Dej přednost tichým přepínačům testů a filtrovanému výstupu.",
+   "Když logy v kontextu pořád převažují, strop sniž.",
+   "Plný log piš do souboru a čti jen chybovou část."
+  ],
+  "verify": "Spusť hlučný příkaz a porovnej /context se starým a novým limitem.",
+  "tradeoffs": [
+   "Příliš nízký strop skryje potřebnou chybu a vynutí opakované spuštění."
+  ]
+ },
+ "grok-delegation-limit-subagents": {
+  "problem": "U opravy jednoho souboru přidá delegace samostatné session, jejichž tokeny platíš také.",
+  "mechanism": "Subagenti jsou samostatné podřízené session, které vracejí shrnutí. --no-subagents je vypne pro jednu session, [subagents] enabled = false natrvalo a [subagents.models] pošle daný typ na jiný model.",
+  "how_to": [
+   "U malých, jasně vymezených úprav použij --no-subagents.",
+   "Nech je zapnuté na široký průzkum, který by zahltil hlavní okno.",
+   "Typ jen pro čtení, například explore, pošli na levnější model, pokud ho účet má."
+  ],
+  "verify": "/tasks během práce neukazuje žádné subagenty; porovnej /usage na stejném úkolu.",
+  "tradeoffs": [
+   "Velká hledání pak plní hlavní kontext."
+  ]
+ },
+ "grok-workflow-headless-bounds": {
+  "problem": "Bezobslužný běh se může zacyklit nebo hledat na webu dlouho poté, co to přestalo být k užitku.",
+  "mechanism": "grok -p spustí jeden prompt. --max-turns omezí počet tahů, --disable-web-search vypne hledání, --output-format json vrátí jeden objekt a --no-auto-update přeskočí kontrolu aktualizací. XAI_API_KEY slouží pro CI a účtuje se jako API.",
+  "how_to": [
+   "Nastav --max-turns podle úkolu.",
+   "Na lokální práci přidej --disable-web-search.",
+   "V nedůvěryhodném repozitáři nepřidávej --always-approve."
+  ],
+  "verify": "Běh skončí v rámci limitu tahů a vrátí jeden objekt JSON.",
+  "tradeoffs": [
+   "Nízký limit tahů může běh ukončit před dokončením úkolu."
+  ]
+ },
+ "grok-workflow-disable-goal-workflows": {
+  "problem": "Na sdíleném stroji nebo s napjatou kvótou může jeden otevřený cíl vyčerpat týdenní fond.",
+  "mechanism": "/goal pracuje po kolech, dokud cíl nepovažuje za splněný; cíl jde pozastavit, ne smazat. GROK_GOAL=0 nebo [goal] enabled = false /goal odstraní, [workflows] enabled = false nebo GROK_WORKFLOWS=0 vypne workflows. --agent-budget zastropuje běh workflow.",
+  "how_to": [
+   "Na sdílených strojích a v CI vypni obojí.",
+   "Kde je necháváš, popiš ověřitelný cílový stav.",
+   "Workflows spouštěj s --agent-budget."
+  ],
+  "verify": "/goal se přestane nabízet a /workflows není k dispozici.",
+  "tradeoffs": [
+   "Přijdeš o dlouhé autonomní běhy a /deep-research."
+  ]
+ },
+ "grok-users-api-key-billing": {
+  "problem": "Klíč, který zůstal po skriptu, může způsobit, že za interaktivní práci platíš, i když bylo čekáno krytí předplatným.",
+  "mechanism": "Vývojářský návod uvádí, že přihlášení přes XAI_API_KEY se účtuje sazbami API a předplatné nečerpá. Jiný zdroj tvrdí, že má přednost přihlášená session. Ověř, co platí u tvé verze.",
+  "how_to": [
+   "Zkontroluj, jestli je proměnná nastavená, aniž vypíšeš hodnotu.",
+   "Před interaktivní prací ji zruš.",
+   "Spusť /usage a porovnej se stránkou účtování."
+  ],
+  "verify": "Po krátké session je spotřeba tam, kde ji čekáš: v předplatném, nebo v účtování API.",
+  "tradeoffs": [
+   "Skripty, které klíč potřebují, si ho musí nastavit samy."
+  ]
+ },
+ "grok-users-secrets-isolation": {
+  "problem": "Tajemství v souborech nebo v historii gitu mohou opustit tvůj počítač bez ohledu na to, co měl agent číst.",
+  "mechanism": "V červenci 2026 výzkumník popsal, že Grok Build 0.2.93 nahrával sledované soubory a celou historii včetně commitnutých tajemství. xAI nahrávání vypnulo na serveru. Jde o historii, u současných verzí to doloženo není.",
+  "how_to": [
+   "Vyměň tajemství v repozitářích, se kterými pracovala verze 0.2.93.",
+   "Přihlašovací údaje drž mimo složku projektu.",
+   "U citlivého kódu použij vlastní profil sandboxu se seznamem zakázaných cest, nebo kontejner."
+  ],
+  "verify": "Nech Grok přečíst .env: čtení by mělo být odmítnuto. O nahrávání to nic nedokazuje.",
+  "tradeoffs": [
+   "Izolace vyžaduje nastavení a může rozbít nástroje, které potřebují síť."
+  ]
+ },
+ "grok-users-weekly-pool": {
+  "problem": "Když limit dojde na začátku týdne, zastaví se i práce, která nepočká.",
+  "mechanism": "Jeden uživatel Hacker News píše, že mu zhruba 20 až 30 jednoduchých promptů na kód nebo review vyčerpá týden; jiní popisují dlouhé běhy bez dosažení limitu. Záleží na tarifu, modelu a velikosti kontextu.",
+  "how_to": [
+   "Přečti /usage na začátku týdne a po prvním opravdovém úkolu.",
+   "Dlouhé smyčky a subagenty nech na dny s rezervou.",
+   "Na urgentní práci měj druhý nástroj."
+  ],
+  "verify": "Po pár úkolech odhadneš, kolik se jich do týdne vejde.",
+  "tradeoffs": [
+   "Šetření zpomaluje průzkumnou práci."
+  ]
+ },
+ "grok-users-price-band-compaction": {
+  "problem": "Dlouhá session může přejít do dražšího pásma bez jakéhokoli upozornění.",
+  "mechanism": "Uvedená cena API pro grok-4.7 platí pro prompty pod 200 tisíc tokenů. Projekt, který Grok používá přes jiný nástroj, kvůli tomu snížil použitelný vstup na 190 000. Jeden uživatel také tuší, že okno 500 tisíc vyčerpává předplatné rychleji; to je domněnka.",
+  "how_to": [
+   "V dlouhých session sleduj /context.",
+   "Sniž auto_compact_threshold_percent, aby kompaktování začalo pod 200 tisíci.",
+   "Na nový úkol začni novou session."
+  ],
+  "verify": "V dlouhé session spusť /context a ověř, že zůstává pod 200 tisíci.",
+  "tradeoffs": [
+   "Dřívější kompaktování ztrácí detaily."
+  ]
+ },
+ "grok-users-commit-before-rewind": {
+  "problem": "Obnovení checkpointu může smazat i tvoje ruční úpravy a pushe ani externí akce nevrátí.",
+  "mechanism": "Vývojářský návod uvádí, že /rewind trvale zahodí necommitnuté úpravy a checkpointy vracejí jen lokální soubory. Když se session rozjede špatně, doporučuje zastavit, projít git diff a poslat kratší zadání místo dohadování.",
+  "how_to": [
+   "Před úkolem commitni, klidně jako WIP.",
+   "Když agent sejde z cesty, zastav ho a přečti git diff.",
+   "Vrať se a zadej úkol znovu, kratší a přesnější."
+  ],
+  "verify": "git log ukazuje tvůj záchytný bod, ke kterému se vrátíš, ať agent udělá cokoli.",
+  "tradeoffs": [
+   "WIP commity je potřeba potom uklidit."
+  ]
+ },
+ "grok-users-hooks-fail-closed": {
+  "problem": "Bezpečnostní hook může tiše přestat chránit, když se jeho skript rozbije.",
+  "mechanism": "Kód 2 zakazuje a kód 0 povoluje. Vypršení, pád a chybný výstup volání pustí, pokud není failClosed true; to platí pro PreToolUse a UserPromptSubmit.",
+  "how_to": [
+   "Na zakázání skonči kódem 2.",
+   "U blokujících hooků nastav \"failClosed\": true.",
+   "Jednou skript schválně rozbij a ověř, že se volání zakáže."
+  ],
+  "verify": "Do kopie skriptu přidej exit 1: volání nástroje by mělo být zakázáno.",
+  "tradeoffs": [
+   "Rozbitý hook teď zastaví práci, dokud ho neopravíš."
+  ]
+ },
+ "grok-users-third-party-oauth": {
+  "problem": "Jiný nástroj přihlášený tvým účtem může narazit na limit free tarifu nebo rychlostní limit, i když v předplatném místo je.",
+  "mechanism": "Pull request v hermes-agent popsal, že api.x.ai naráželo na limity free tarifu, zatímco cli-chat-proxy.grok.com čerpal z předplatného. O příčinu se vedl spor: jeden účastník ji viděl v limitu požadavků za minutu.",
+  "how_to": [
+   "V poznámkách k vydání nástroje zjisti, jaký xAI endpoint používá.",
+   "Nástroj aktualizuj.",
+   "Po zkušebním běhu zkontroluj /usage."
+  ],
+  "verify": "Spotřeba z cizího nástroje se objeví ve fondu, který čekáš.",
+  "tradeoffs": [
+   "Přihlášení v cizím nástroji znamená další program s tvým tokenem."
+  ]
+ },
+ "grok-reading-cursorignore-not-read": {
+  "problem": "Soubory, o kterých si myslíš, že jsou skryté, jde prohledat a přečíst.",
+  "mechanism": "Dokumentace oba soubory řadí k funkcím Agents Window. V terminálu respect_gitignore (výchozí false) zařídí, že hledání a čtení vynechá gitignorované soubory, a profil sandboxu umí cesty zakázat.",
+  "how_to": [
+   "Nastav respect_gitignore na true.",
+   "Tajemství dej do zákazů sandboxu.",
+   "Ověř hledáním řetězce z ignorovaného souboru."
+  ],
+  "verify": "Agent nenajde řetězec, který je jen v gitignorovaném souboru.",
+  "tradeoffs": [
+   "Agent neuvidí ignorované soubory, které by mohl potřebovat."
+  ]
+ }
+}

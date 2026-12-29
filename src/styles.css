@@ -69,8 +69,8 @@
            text-sm font-medium text-foreground no-underline transition-colors duration-150;
   }
   .control:hover, .icon-button:hover { @apply border-input bg-secondary; }
-  :is(.control, .icon-button, .tool-toggle, .hero-bridge, .hero-repo, .context-modes button) { transition-property: color, background-color, border-color, transform; transition-duration: .18s; }
-  :is(.control, .icon-button, .tool-toggle, .hero-bridge, .hero-repo, .context-modes button):active { transform: scale(.965); }
+  :is(.control, .icon-button, .hero-bridge, .hero-repo, .context-modes button) { transition-property: color, background-color, border-color, transform; transition-duration: .18s; }
+  :is(.control, .icon-button, .hero-bridge, .hero-repo, .context-modes button):active { transform: scale(.965); }
   .control:disabled { @apply pointer-events-none opacity-40; }
   .icon-button { @apply w-11 shrink-0 px-0; }
 
@@ -334,15 +334,14 @@
   .filter-panel { @apply grid gap-4 py-5; grid-template-columns: minmax(0, 1fr); }
   .filter-panel label { @apply flex min-w-0 flex-col gap-1.5; }
   .filter-panel label > span:first-child, .filter-label { @apply font-mono text-[.64rem] font-semibold uppercase text-muted-foreground; letter-spacing: .14em; }
-  .tool-filter { @apply flex flex-col gap-1.5; }
-  .tool-toggles { @apply flex flex-wrap gap-2; }
-  .tool-extra { display: contents; }
-  .tool-toggle {
-    @apply inline-flex min-h-[2.75rem] min-w-[2.75rem] items-center justify-center gap-2 rounded-md border border-input bg-card px-4 text-sm font-medium text-foreground transition-colors;
-  }
-  .tool-toggle:hover { @apply bg-secondary; }
-  .tool-toggle[aria-pressed="true"] { @apply border-brand bg-brand text-brand-foreground; }
-  .tool-toggle small { @apply font-mono text-[.68rem]; }
+  .tool-filter select { @apply min-h-[2.75rem] w-full max-w-sm rounded-md border border-input bg-card px-3 text-sm text-foreground; }
+  .tool-overview > summary { @apply flex min-h-[2.75rem] cursor-pointer items-center text-sm font-medium text-foreground; }
+  .tool-overview ul { @apply grid gap-3 py-3; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); list-style: none; }
+  .tool-overview li { @apply min-w-0 rounded-md border border-input bg-card p-4; }
+  .tool-overview h4 { @apply text-base font-semibold text-foreground; }
+  .tool-overview dt { @apply mt-2 font-mono text-[.64rem] font-semibold uppercase text-muted-foreground; letter-spacing: .14em; }
+  .tool-overview dd { @apply text-sm text-foreground; overflow-wrap: anywhere; }
+  .tool-overview a { @apply inline-flex min-h-[2.75rem] items-center underline; }
   .more-filters > summary { @apply inline-flex min-h-[2.75rem] cursor-pointer items-center gap-2 text-sm font-medium text-foreground; list-style: none; }
   .more-filters > summary::-webkit-details-marker { display: none; }
   .more-filters > summary::after { content: "+"; @apply font-mono text-highlight; }
@@ -631,7 +630,6 @@
   .context-files .context-track { grid-area: 2 / 1 / auto / -1; }
   .hero-repo { @apply gap-2; }
   .filter-grid { grid-template-columns: minmax(0, 1fr); }
-  .tool-toggle { padding-inline: .75rem; }
   .tip-metadata { grid-template-columns: minmax(0, 1fr); }
   .soundtrack-note { grid-template-columns: minmax(0, 1fr); }
   .soundtrack-mark { display: none; }
@@ -648,5 +646,5 @@
 }
 @media (forced-colors: active) {
   .tip-result::before, .brand-mark::before, .context-track, .context-track i { forced-color-adjust: none; }
-  .tool-toggle[aria-pressed="true"], .context-modes button[aria-pressed="true"] { outline: 2px solid Highlight; }
+  .context-modes button[aria-pressed="true"] { outline: 2px solid Highlight; }
 }

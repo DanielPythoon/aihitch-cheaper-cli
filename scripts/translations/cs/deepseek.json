@@ -1,0 +1,211 @@
+{
+ "deepseek-setup-claude-code": {
+  "problem": "Vlastní terminálové CLI pro kód jsme u DeepSeeku nenašli a trvalý export v profilu shellu tiše přesměruje i každou další session Claude Code.",
+  "mechanism": "ANTHROPIC_BASE_URL a ANTHROPIC_AUTH_TOKEN posílají požadavky do DeepSeeku a modelové proměnné určují, co poběží. Tvoje prompty a kód pak jdou k DeepSeeku a platí se tam za tokeny.",
+  "how_to": [
+   "Klíč drž v DEEPSEEK_API_KEY mimo repozitář.",
+   "Proměnné exportuj v samostatném terminálu, ne v profilu.",
+   "Zavřením terminálu se vrátíš k běžnému nastavení."
+  ],
+  "verify": "V Claude Code spusť /status a zkontroluj base URL; požadavky by měly být vidět v přehledu spotřeby DeepSeeku.",
+  "tradeoffs": [
+   "Kód odchází k jinému poskytovateli s vlastními podmínkami; před prací s daty klientů si je ověř."
+  ]
+ },
+ "deepseek-routing-model-mapping": {
+  "problem": "Subagent nebo nastavení, které pořád jmenuje model Opus, tiše přesune práci na dražší model.",
+  "mechanism": "Endpoint mapuje claude-opus* na deepseek-v4-pro a claude-haiku nebo claude-sonnet na deepseek-flash. K 28. prosinci 2026 byla uvedená cena mimo špičku za milion výstupních tokenů 0,6 USD u Flash a 1,98 USD u Pro.",
+  "how_to": [
+   "ANTHROPIC_DEFAULT_OPUS_MODEL nastav na deepseek-flash[1m], jak ukazuje DeepSeek.",
+   "V definicích agentů vyhledej model: opus.",
+   "deepseek-v4-pro vol vědomě na těžké problémy."
+  ],
+  "verify": "Přehled spotřeby DeepSeeku ukazuje jen modely, které čekáš.",
+  "tradeoffs": [
+   "Flash může u těžkých úkolů potřebovat víc pokusů než Pro. Ceny se mohou změnit."
+  ]
+ },
+ "deepseek-reasoning-effort": {
+  "problem": "Kdo ukázku jen zkopíruje, nechá každý rutinní požadavek přemýšlet co nejhlouběji.",
+  "mechanism": "Uvažování je ve výchozím stavu zapnuté s effortem high. Úrovně jsou low, high a max; na Anthropic endpointu platí jen output_config.effort a budget_tokens se ignoruje. Tokeny uvažování jsou výstupní tokeny.",
+  "how_to": [
+   "Rutinní práci začni na low nebo high.",
+   "max použij jen na těžkou diagnostiku.",
+   "Mapování effortu si ověř v návodu k režimu uvažování."
+  ],
+  "verify": "Na stejném úkolu porovnej v přehledu spotřeby výstupní tokeny u low a max.",
+  "tradeoffs": [
+   "Nízký effort může přehlédnout jemné chyby a stát další pokus."
+  ]
+ },
+ "deepseek-budget-off-peak": {
+  "problem": "Stejná dávková úloha stojí dvojnásobek, když začne ve špičce.",
+  "mechanism": "Podle ceníku čteného 28. prosince 2026 je špička 01:00 až 04:00 a 06:00 až 10:00 UTC od pondělí do pátku mimo čínské státní svátky. Vše ostatní je mimo špičku.",
+  "how_to": [
+   "Aktuální hodiny si ověř na stránce s ceníkem.",
+   "Přepočti na svůj čas: v zimním středoevropském čase je špička 02:00 až 05:00 a 07:00 až 11:00.",
+   "Dávkové refaktory, generování testů a indexaci spouštěj mimo tato okna."
+  ],
+  "verify": "V exportu spotřeby je úloha účtovaná sazbou mimo špičku.",
+  "tradeoffs": [
+   "Čekání oddálí výsledek; interaktivní práce dopoledne zůstává za špičkovou cenu."
+  ]
+ },
+ "deepseek-cache-stable-prefix": {
+  "problem": "Změna na začátku, třeba časové razítko nebo seznam nástrojů, udělá z levného vstupu z cache vstup za plnou cenu.",
+  "mechanism": "Disková cache je ve výchozím stavu zapnutá a bez záruky trefuje uložené úseky začátku. Odpověď vrací prompt_cache_hit_tokens a prompt_cache_miss_tokens. K 28. prosinci 2026 stál vstup Flash mimo špičku za milion tokenů 0,003 USD při zásahu a 0,15 USD bez něj. cache_control se na Anthropic endpointu ignoruje.",
+  "how_to": [
+   "Pevné instrukce a podklady dej na začátek a otázku na konec.",
+   "Na začátek nedávej aktuální čas ani náhodná id.",
+   "Na související otázky použij jednu session."
+  ],
+  "verify": "Pošli dvakrát dlouhý shodný začátek a v usage přečti obě pole o cache. Jde o placený požadavek.",
+  "tradeoffs": [
+   "Zásah není zaručený a nevyužitá cache se po hodinách až dnech maže."
+  ]
+ },
+ "deepseek-context-compact-window": {
+  "problem": "Velmi velké okno znamená, že každý pozdní tah posílá stovky tisíc tokenů, ať už z cache, nebo ne.",
+  "mechanism": "CLAUDE_CODE_AUTO_COMPACT_WINDOW určuje okno, vůči kterému Claude Code kompaktuje. Modely DeepSeeku nabízejí kontext 1M a ukázka používá 786432.",
+  "how_to": [
+   "Zvol okno podle běžného úkolu, například 200000.",
+   "Mezi nesouvisejícími úkoly použij /clear.",
+   "Zvětši ho jen tehdy, když úkol opravdu potřebuje celý repozitář."
+  ],
+  "verify": "V dlouhé session spusť /context a ověř, že kompaktování začne dřív.",
+  "tradeoffs": [
+   "Dřívější kompaktování může ztratit detaily a navíc zruší nacachovaný začátek."
+  ]
+ },
+ "deepseek-setup-codex-review-script": {
+  "problem": "Když vzdálený skript pošleš rovnou do shellu, změní ~/.codex, aniž bys viděl jak.",
+  "mechanism": "Dokumentovaný skript vyžaduje Codex 0.164 nebo novější, zapíše ~/.codex/models.json a do config.toml přidá providera deepseek s wire_api = \"responses\". Klíč ukládá do experimental_bearer_token. Volba 9 obnoví předchozí nastavení.",
+  "how_to": [
+   "Zazálohuj ~/.codex/config.toml.",
+   "Skript stáhni do souboru a přečti.",
+   "Spusť ho, jen když se změnami souhlasíš, a model_reasoning_effort pak nastav podle úkolu."
+  ],
+  "verify": "Po spuštění porovnej config.toml se zálohou a ověř, že se změnily jen očekávané klíče.",
+  "tradeoffs": [
+   "API klíč skončí v konfiguračním souboru jako prostý text; omez k němu práva."
+  ],
+  "anti_pattern": "bash <(curl ...) bez přečtení skriptu."
+ },
+ "deepseek-tools-web-search-tokens": {
+  "problem": "Hledání vypadá zdarma, ale vrácené stránky zaplní kontext a platíš je v každém dalším tahu.",
+  "mechanism": "DeepSeek podporuje webové hledání v Claude Code. Od 18. listopadu 2026 se volání hledání a načtení neúčtují, ale vrácený obsah se přidá do kontextu a účtuje jako tokeny a jeho shrnutí stojí další požadavky na model.",
+  "how_to": [
+   "Na práci uvnitř repozitáře webové hledání vypni.",
+   "Když ho potřebuješ, ptej se úzce.",
+   "Po rešerši začni novou session."
+  ],
+  "verify": "Zeptej se na něco nového: Claude Code by hledání volat neměl a vstupních tokenů bude méně.",
+  "tradeoffs": [
+   "Bez hledání se model může opřít o zastaralé znalosti."
+  ]
+ },
+ "deepseek-setup-opencode": {
+  "problem": "Ručně psaná konfigurace providera se snadno splete a může mířit na vyřazený název modelu.",
+  "mechanism": "DeepSeek dokumentuje spustit v OpenCode /connect, vybrat deepseek a zadat klíč; doporučuje OpenCode 1.18.30 nebo novější. Starší název deepseek-v4-flash se stále přijímá a obsluhuje ho aktuální model Flash.",
+  "how_to": [
+   "Aktualizuj OpenCode.",
+   "Spusť opencode, napiš /connect a zvol deepseek.",
+   "Na rutinní práci vyber model Flash."
+  ],
+  "verify": "Výběr modelu ukazuje DeepSeek a požadavek je vidět v přehledu spotřeby.",
+  "tradeoffs": [
+   "Názvy modelů ve výběru cizích nástrojů se mohou opožďovat za názvy v API."
+  ]
+ },
+"deepseek-users-attribution-header": {
+ "problem": "S vlastní base URL může každý požadavek minout cache, i když se konverzace nezměnila.",
+ "mechanism": "Claude Code dává na začátek system promptu blok s verzí klienta a otiskem promptu. Proměnná nastavená na 0 ho vynechá. Účinek u DeepSeeku jsme neměřili.",
+ "how_to": [
+  "Proměnnou nastav ve stejném shellu jako proměnné pro DeepSeek.",
+  "Pošli dva související požadavky.",
+  "V přehledu spotřeby DeepSeeku porovnej tokeny se zásahem a bez něj."
+ ],
+ "verify": "Podíl zásahů do cache u druhého požadavku vzroste. Když byl vysoký už předtím, nic se nezmění.",
+ "tradeoffs": [
+  "Poskytovatel už nevidí verzi klienta."
+ ]
+},
+"deepseek-users-plugin-prefix": {
+ "problem": "Cokoli, co vkládá měnící se hodnotu blízko začátku promptu, udělá z levného vstupu z cache plnohodnotný.",
+ "mechanism": "V issue projektu OpenCode autor obvinil poskytovatele a pak našel vlastní plugin, který v každém tahu přidával do systémové připomínky velikost session. S ním bylo čtení z cache 14,6 %, se stálým textem 97,7 %.",
+ "how_to": [
+  "Vypni pluginy a hooky, které přidávají text do system promptu.",
+  "Zopakuj stejnou práci a porovnej čtení z cache.",
+  "Datum, počítadla a id buildu dej na konec uživatelské zprávy."
+ ],
+ "verify": "Tokeny čtené z cache zůstávají vysoké i v dalších tazích.",
+ "tradeoffs": [
+  "Přijdeš o připomínky, které plugin přidával."
+ ]
+},
+"deepseek-users-routed-cache": {
+ "problem": "Průměrný podíl zásahů schová jednotlivé požadavky, které znovu čtou celou konverzaci.",
+ "mechanism": "Hlášení z hostované cesty (OpenCode Go s deepseek-v4.1-flash) našlo 25 z 1 526 velkých požadavků bez cache, asi 25 % nákladů, zatímco zbytek měl průměrně 99 %. Podezření je na přepínání backendů, potvrzené není.",
+ "how_to": [
+  "Vyexportuj spotřebu po požadavcích.",
+  "Hledej uprostřed session požadavky s čtením z cache kolem nuly.",
+  "Stejnou práci porovnej s přímým API DeepSeeku."
+ ],
+ "verify": "Na endpointu, který si necháš, je požadavků bez cache téměř nula.",
+ "tradeoffs": [
+  "Porovnávání endpointů stojí tokeny."
+ ]
+},
+"deepseek-users-plan-then-flash": {
+ "problem": "Levný model s vágním zadáním vyrobí práci, kterou zaplatíš dvakrát.",
+ "mechanism": "Vývojářský článek doporučuje úplný písemný plán, na provedení Flash a při neúspěchu nejdřív zpřesnit plán, než změníš model. Uživatel Hacker News popisuje V4.1 Flash jako levný, rychlý a občas nepozorný a radí silnější řídicí model.",
+ "how_to": [
+  "Silnější model ať zapíše soubory, kroky a kontrolu hotovosti do PLAN.md.",
+  "Flash ať implementuje po jednom kroku.",
+  "Před dalším krokem přečti diff a spusť testy."
+ ],
+ "verify": "Každý krok projde kontrolou bez dodatečných oprav.",
+ "tradeoffs": [
+  "Dva modely znamenají dva účty a předávání."
+ ]
+},
+"deepseek-users-effort-when-looping": {
+ "problem": "Opakované neúspěšné pokusy stojí víc než jeden pokus s větším uvažováním.",
+ "mechanism": "Uživatel Hacker News píše, že některé úkoly na low opakovaně selhávají a na medium projdou napoprvé a že low se umí zacyklit. DeepSeek dokumentuje úrovně low, high a max, takže si ověř, jak mapuje jiné názvy.",
+ "how_to": [
+  "Rutinní práci začni na low.",
+  "Po dvou neúspěšných pokusech zastav a effort zvedni.",
+  "Začni čistou session s tím, co už víš."
+ ],
+ "verify": "Stejný úkol projde testem na jeden pokus.",
+ "tradeoffs": [
+  "Vyšší effort spotřebuje v každém požadavku víc výstupních tokenů."
+ ]
+},
+"deepseek-users-reasoning-content-400": {
+ "problem": "Session uprostřed úkolu spadne po volání nástroje s chybou 400.",
+ "mechanism": "DeepSeek vyžaduje, aby se při práci s nástroji posílal reasoning_content předchozích tahů zpět. Issues v claude-code-router a OpenCode popisují klienty, kteří ho zahazovali; opravy přišly v novějších verzích, někteří uživatelé měli potíže dál.",
+ "how_to": [
+  "Aktualizuj klienta i seznam modelů.",
+  "Začni novou session.",
+  "Když chyba trvá, použij místo routeru dokumentované přímé napojení."
+ ],
+ "verify": "Úkol s několika voláními nástrojů doběhne bez chyby 400.",
+ "tradeoffs": [
+  "Nová session přijde o nacachovaný začátek."
+ ]
+},
+"deepseek-users-harness-lockdown": {
+ "problem": "Vývojářský náhled může číst a odesílat víc, než předpokládáš.",
+ "mechanism": "Bezpečnostní rozbor verze rc.6 uvádí, že sandbox omezuje jen zápis, stdio MCP servery běží mimo něj a jakákoli neprázdná hodnota DSH_TELEMETRY_DISABLED vypne plugin telemetrie. Zjištění platí pro konkrétní verzi.",
+ "how_to": [
+  "Před spuštěním nastav DSH_TELEMETRY_DISABLED.",
+  "Spouštěj ho v kontejneru nebo nad kopií bez přihlašovacích údajů.",
+  "Přečti SAFETY.md pro svou verzi."
+ ],
+ "verify": "Proměnná je nastavená v shellu, ze kterého ho spouštíš, a z pracovní složky se k přihlašovacím údajům nedostane.",
+ "tradeoffs": [
+  "Kontejner vyžaduje nastavení."
+ ]
+}
+}

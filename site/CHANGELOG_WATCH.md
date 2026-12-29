@@ -25,6 +25,14 @@ Flag any entry containing: `model`, `effort`, `Explore`, `Plan`, `subagent`, `ag
 
 Flag any entry containing: `model`, `reasoning`, `profile`, `config`, `compact`, `context`, `cached input`, `usage`, `exec`, `JSONL`, `MCP`, `AGENTS.md`, `subagent`, `thread`, `concurrency`, or `pricing`.
 
+### Grok Build, DeepSeek, Copilot CLI, Gemini CLI, OpenCode
+
+- [Grok Build: what is new](https://docs.grok.com/build/whats-new)
+- [DeepSeek API docs](https://api-docs.deepseek.com/)
+- [Copilot CLI changelog](https://github.com/github/copilot-cli/blob/main/changelog.md)
+- [Gemini CLI releases](https://github.com/google-gemini/gemini-cli/releases)
+- [OpenCode releases](https://github.com/anomalyco/opencode/releases)
+
 ### Antigravity CLI
 
 - [Antigravity CLI changelog](https://github.com/google-antigravity/antigravity-cli/blob/main/CHANGELOG.md)

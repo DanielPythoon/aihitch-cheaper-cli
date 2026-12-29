@@ -103,5 +103,123 @@
  "how_to": ["Skriptovaným běhům přidej --output-format json.", "Když je přítomné finished_reason, úlohu označ za neúspěšnou nebo ji zopakuj.", "Ponech --print-timeout jako strop pro úlohy, které se utrhnou."],
  "verify": "Spusť dlouhý prompt s velmi krátkým timeoutem a potvrď, že finished_reason je print_timeout.",
  "tradeoffs": ["Příliš krátký timeout zahodí částečný běh; nastav ho podle změřených dob."]
+},
+"agy-budget-ai-credits-off": {
+ "problem": "Po vyčerpání kvóty tarifu může dlouhý běh agenta pokračovat za AI kredity, aniž by sis útraty všiml.",
+ "mechanism": "useG1Credits v settings.json je ve výchozím stavu false. Když je true, po vyčerpání kvóty tarifu se požadavky platí AI kredity. Přečerpání jde zapnout i z okna o vyčerpaném limitu. Pro firemní účty volba není.",
+ "how_to": [
+  "Otevři ~/.gemini/antigravity-cli/settings.json a zkontroluj useG1Credits.",
+  "Pro bezobslužnou a průzkumnou práci ho nech na false.",
+  "Než ho zapneš, podívej se přes /credits na zůstatek."
+ ],
+ "verify": "S vypnutou volbou a vyčerpanou kvótou agy ukáže okno o limitu a za kredity nepokračuje. Porovnej /credits před session a po ní.",
+ "tradeoffs": [
+  "Na limitu práce stojí do obnovení kvóty, pokud kredity nezapneš."
+ ]
+},
+"agy-measure-usage-indicators": {
+ "problem": "Bez průběžného ukazatele zjistíš plný kontext nebo vyčerpanou kvótu, až když se práce zastaví nebo začne kompaktování.",
+ "mechanism": "usageIndicators přijímá \"context\" (zaplnění okna vztažené k hranici automatického kompaktování), \"quota\" (zbývající kvóta aktivního modelu) a \"reset\" (čas do obnovení). Ve výchozím stavu je prázdné.",
+ "how_to": [
+  "Otevři /config a zvol Usage Indicators, nebo pole nastav v settings.json.",
+  "Zapni nejdřív context, pak quota a reset.",
+  "Když procento kontextu roste, zkompaktuj nebo ukonči fázi."
+ ],
+ "verify": "U promptu je ctx s procentem a ve stavovém řádku ukazatel kvóty.",
+ "tradeoffs": [
+  "Na úzkém terminálu je stavová oblast plnější."
+ ]
+},
+"agy-delegation-scope-goal-swarm": {
+ "problem": "Vágní /goal nebo /swarm pracuje přes mnoho tahů a několik agentů a může vyčerpat týdenní kvótu.",
+ "mechanism": "Stránka o tarifech uvádí, že /goal běží bez stropu iterací, a doporučuje nejdřív /plan, jmenované soubory a ověřovací příkazy, lehčí modely pro jednoduché role a /usage před velkým během. Člen swarmu, který narazí na limit, se pozastaví a sám nepokračuje.",
+ "how_to": [
+  "Spusť /usage a přečti si časy obnovení.",
+  "U velké změny nejdřív /plan.",
+  "Do /goal napiš přesné soubory, ověřovací příkaz a cílový stav; drobné úpravy nech jednomu agentovi."
+ ],
+ "verify": "Běh skončí na tvém cílovém stavu; porovnej /usage před a po.",
+ "tradeoffs": [
+  "Sepsání rozsahu zabere pár minut a agent se může zastavit před souvisejícími opravami."
+ ],
+ "anti_pattern": "Spustit /goal jednořádkovým přáním bez podmínky konce."
+},
+"agy-context-btw-side-question": {
+ "problem": "Vedlejší otázka poslaná jako běžná zpráva se stane součástí hlavního vlákna a nese se do každého dalšího tahu.",
+ "mechanism": "/btw <dotaz> se ptá na pozadí a nepřeruší hlavní konverzaci; /copy btw zkopíruje poslední odpověď. Kvótu vedlejší dotaz čerpá také.",
+ "how_to": [
+  "/btw použij na rychlé vyjasnění, které úkol nepotřebuje.",
+  "Když chceš odpověď zachovat, zkopíruj ji přes /copy btw.",
+  "Skutečnou změnu směru pošli jako běžnou zprávu."
+ ],
+ "verify": "Spusť /context před a po: hlavní konverzace by o vedlejší výměnu narůst neměla.",
+ "tradeoffs": [
+  "Hlavní agent se z vedlejší odpovědi nic nedozví."
+ ]
+},
+"agy-users-cache-pause": {
+ "problem": "Návrat k velké session po pauze může znovu načíst celý kontext bez cache.",
+ "mechanism": "Jeden uživatel zaznamenal 3 060 dvojic volání: při odstupu do minuty byl zásah do cache 98 %, při 3 až 5 minutách 74 %, při 5 až 8 minutách 39 % a nad 15 minut 0 %. Čísla nikdo nezávisle nepotvrdil.",
+ "how_to": [
+  "Před delší pauzou zapiš stav a další krok do souboru.",
+  "Po pauze začni novou konverzaci z toho souboru.",
+  "Malou session klidně nech běžet."
+ ],
+ "verify": "Porovnej /usage u prvního tahu po pauze s tahem v aktivní session.",
+ "tradeoffs": [
+  "Nová konverzace ztratí, co není zapsané."
+ ]
+},
+"agy-users-high-tier-long-turns": {
+ "problem": "Dlouhý autonomní tah na nejsilnějším tieru může stát několikanásobně víc kvóty, než čekáš.",
+ "mechanism": "Stejný příspěvek naměřil u gemini-4-carbon-high průměrný zásah do cache 87,6 % s propadem na 34,8 % v dlouhém běhu, proti 96,6 % u neon-medium a 99,5 % u hydrogen-high, a cenu toho běhu odhadl na 5,5násobek. Google to mezitím mohl opravit.",
+ "how_to": [
+  "Plánuj na silném modelu a implementuj na lehčím.",
+  "Dlouhou práci rozděl na kratší tahy.",
+  "Po prvním dlouhém běhu zkontroluj /usage, než ho zopakuješ."
+ ],
+ "verify": "Stejný úkol spusť na dvou tierech a porovnej úbytek kvóty v /usage.",
+ "tradeoffs": [
+  "Lehčí model může znamenat opravy."
+ ]
+},
+"agy-users-compact-override-200k": {
+ "problem": "Automatické kompaktování kolem 140 až 150 tisíc tokenů podle hlášení způsobovalo, že agent uprostřed úkolu zapomněl omezení.",
+ "mechanism": "Komentující v issue 878 nastavuje AGY_CLI_AUTO_COMPACT_OVERRIDE=200K. Zkušenosti se liší: další komentář říká, že pro ACP nefunguje, a odpověď na fóru Googlu tehdy uváděla, že práh nastavit nejde.",
+ "how_to": [
+  "Proměnnou nastav v shellu před spuštěním agy.",
+  "Restartuj agy a práh zkontroluj v /context.",
+  "Vyšší hodnota drží víc historie, nižší posílá méně v každém tahu."
+ ],
+ "verify": "Práh v /context se změní. Když ne, tvoje verze proměnnou ignoruje.",
+ "tradeoffs": [
+  "Vyšší práh posílá v každém tahu víc tokenů."
+ ]
+},
+"agy-users-update-precheck-drain": {
+ "problem": "Kvóta může ubývat mnohem rychleji, než vysvětlují tvoje vlastní požadavky.",
+ "mechanism": "Issue 1886 popsalo zhruba 2,6násobnou spotřebu na 1.5.17: když kontrola na pozadí narazila na HTTP 429, každé volání nástroje znovu posuzoval větší model. Issue je zavřené, správce hlásí opravu v novějších verzích, ale jeden uživatel problém viděl ještě 22. prosince 2026.",
+ "how_to": [
+  "Zkontroluj agy --version a spusť agy update.",
+  "Po aktualizaci porovnej úbytek kvóty na stejném malém úkolu.",
+  "Když trvá, nahlas ho s výřezem logu bez údajů o účtu."
+ ],
+ "verify": "Na stejném úkolu po aktualizaci ubude v /usage méně.",
+ "tradeoffs": [
+  "Aktualizace může změnit chování, na které spoléháš."
+ ]
+},
+"agy-users-ab-usage": {
+ "problem": "Cizí rady závisí na jejich verzi, modelu a repozitáři.",
+ "mechanism": "Uživatelé porovnávají stav kvóty kolem pevně daného úkolu. Procenta jsou hrubá a souběžné session je zkreslují.",
+ "how_to": [
+  "Vyber jeden malý opakovatelný úkol.",
+  "Zavři ostatní session agy.",
+  "Přečti kvótu, spusť úkol s jednou změnou a přečti ji znovu."
+ ],
+ "verify": "Každou variantu zopakuj aspoň dvakrát a porovnávej rozdíl, ne jedno čtení.",
+ "tradeoffs": [
+  "Samotný test čerpá kvótu."
+ ]
 }
 }

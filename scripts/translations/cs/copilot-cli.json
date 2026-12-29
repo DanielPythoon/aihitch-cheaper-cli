@@ -1,0 +1,119 @@
+{
+ "copilot-measure-usage-context": {
+  "problem": "Útrata není vidět, dokud nedojde měsíční příděl AI kreditů.",
+  "mechanism": "Při účtování podle spotřeby se tokeny převádějí na AI kredity (1 kredit = 0,01 USD, stav k 28. 12. 2026). /usage vypíše metriky session s tokeny po modelech; /context rozdělí okno na system prompt, instrukce, nástroje, MCP nástroje a zprávy.",
+  "how_to": [
+   "Na začátku session spusť /context.",
+   "Po každém dokončeném úkolu spusť /usage.",
+   "Měsíční součet zkontroluj na github.com v Settings, Billing, AI usage."
+  ],
+  "verify": "Po session porovnej /usage se stránkou AI usage na github.com.",
+  "tradeoffs": [
+   "Webová stránka obvykle neumí přiřadit kredity ke konkrétnímu promptu nebo session."
+  ]
+ },
+ "copilot-budget-session-limit": {
+  "problem": "Zacyklený agent může pálit kredity, i když se nikdo nedívá.",
+  "mechanism": "Limit musí být aspoň 30 AI kreditů a je měkký: rozběhnutá odpověď ho může překročit. Podle nápovědy verze 1.0.129 platí pro celou aktuální konverzaci a /clear a /new vynulují spotřebované kredity, ale limit ponechají; jedna stránka dokumentace ale uvádí, že platí na každou odpověď.",
+  "how_to": [
+   "Ve skriptech přidej k -p volbu --max-ai-credits.",
+   "Interaktivně použij /limits set max-ai-credits.",
+   "Pro tvrdý měsíční strop nastav na github.com rozpočet AI kreditů."
+  ],
+  "verify": "V /limits zkontroluj aktivní hodnotu a na malém běhu sleduj, že se na ní zastaví.",
+  "tradeoffs": [
+   "Práce může skončit nedokončená. Funkce byla 28. 12. 2026 ve veřejném preview."
+  ]
+ },
+ "copilot-routing-model-effort-early": {
+  "problem": "Nejdražší model s vysokým effortem na rutinu a pak přepnutí v půlce, po kterém se znovu platí celý prefix.",
+  "mechanism": "GitHub dokumentuje, že jiný model cache nevyužije a že změna effortu, velikosti kontextu nebo zapnutých nástrojů a MCP serverů ji zneplatní. Changelog u některých novějších modelů uvádí pro effort výjimky.",
+  "how_to": [
+   "Vyber při startu přes --model a --effort.",
+   "Dlouhý kontext zapínej, jen když ho úkol potřebuje.",
+   "Modely přepínej mezi úkoly, ne uvnitř jednoho."
+  ],
+  "verify": "Stavový řádek ukazuje model; /usage vypisuje tokeny po modelech.",
+  "tradeoffs": [
+   "Levnější model nebo nižší effort může potřebovat druhý pokus."
+  ]
+ },
+ "copilot-context-clear-compact": {
+  "problem": "Včerejší úkol se pořád posílá s dnešními požadavky.",
+  "mechanism": "/clear začne nanovo. /compact přijímá instrukce, na co se zaměřit, a sám se spouští zhruba při 80 % okna. /ask (alias /btw) odpoví, aniž by se to přidalo do historie.",
+  "how_to": [
+   "Při změně tématu spusť /clear.",
+   "Po dokončené fázi spusť /compact se zaměřením.",
+   "Na odbočku použij /ask."
+  ],
+  "verify": "Porovnej /context před a po.",
+  "tradeoffs": [
+   "Kompakci nejde vrátit, sama je voláním modelu a nezaručuje využití cache. /ask neumí používat nástroje."
+  ]
+ },
+ "copilot-rules-instruction-files": {
+  "problem": "Repozitář připravený pro víc agentů opakuje stejná pravidla v každém požadavku.",
+  "mechanism": "Všechna uvedená umístění se načítají najednou a slučují, včetně .claude/rules. Pravidla omezená přes paths nebo applyTo se doručí, až když se čte nebo upravuje odpovídající soubor. Ve stránkách, které jsme četli, limit velikosti uvedený není.",
+  "how_to": [
+   "Vypiš načtené soubory přes /instructions.",
+   "Společná pravidla drž na jednom místě a kopie smaž.",
+   "Pravidla pro jazyk nebo složku omez přes paths nebo applyTo."
+  ],
+  "verify": "Sleduj řádek Custom Instructions v /context.",
+  "tradeoffs": [
+   "Dobré instrukce šetří zkoumání repa, takže přílišné škrtání může vyjít dráž."
+  ]
+ },
+ "copilot-tools-trim-mcp": {
+  "problem": "Kódovací úkol s sebou nese nástroje serverů, které nikdy nezavolá.",
+  "mechanism": "--disable-mcp-server vypne jeden server a --disable-builtin-mcps vestavěné pro daný běh. /mcp disable to udělá uvnitř session, ale změna nástrojů v průběhu zneplatní cache.",
+  "how_to": [
+   "Vypiš servery přes /mcp list.",
+   "Rutinní práci spouštěj s vypnutými vestavěnými servery.",
+   "Server zapni jen pro úkol, který ho potřebuje."
+  ],
+  "verify": "Porovnej řádek MCP Tools v /context.",
+  "tradeoffs": [
+   "Co vypneš, agent neumí, třeba práci s issues na GitHubu."
+  ]
+ },
+ "copilot-delegation-subagent-models": {
+  "problem": "Paralelní agenti násobí volání modelu z hlavní session.",
+  "mechanism": "/subagents nastavuje výchozí model i modely jednotlivých agentů. Subagenti nedědí hlavní konverzaci. Limity souběhu a hloubky závisí na tarifu; dokumentace uvádí na dvou místech různé výchozí hodnoty, proto si nastav vlastní.",
+  "how_to": [
+   "V /subagents vyber malý výchozí model.",
+   "Sniž subagents.maxConcurrency a maxDepth.",
+   "/fleet používej jen na opravdu nezávislé části."
+  ],
+  "verify": "Během běhu sleduj /tasks a potom v /usage součty po modelech.",
+  "tradeoffs": [
+   "S menším souběhem je to pomalejší a malý model může něco přehlédnout. Nastavení platí jen pro tarify účtované podle spotřeby."
+  ]
+ },
+ "copilot-workflow-headless-permissions": {
+  "problem": "Běh bez dozoru s plnými právy může cokoli, co tvůj účet.",
+  "mechanism": "--allow-tool a --deny-tool přijímají vzory jako shell(git:*) a zákaz má přednost. Existuje lokální sandbox, ale ve výchozím stavu je vypnutý.",
+  "how_to": [
+   "Povol jen příkazy, které úloha spouští.",
+   "Zakaž push a další nevratné příkazy.",
+   "U cizího kódu zapni /sandbox enable."
+  ],
+  "verify": "Zkus zakázaný příkaz a ověř, že ho odmítne; /sandbox status ukáže stav sandboxu.",
+  "tradeoffs": [
+   "Zablokovaný nástroj může úkol zastavit. Lokální sandbox je slabší izolace než kontejner."
+  ]
+ },
+ "copilot-configuration-data-sync": {
+  "problem": "Historie session s kódem a cestami odchází z počítače, aniž bys o tom vědomě rozhodl.",
+  "mechanism": "--sync-session=off nebo remoteExport false nahrávání zastaví (vzdálené ovládání ho znovu zapne). --disable-client-telemetry vypne jen telemetrii klienta. Od 24. 4. 2026 mohou být u individuálních tarifů data z interakcí použita k trénování, pokud to v nastavení účtu nevypneš.",
+  "how_to": [
+   "Nastav remoteExport na false.",
+   "V nastavení Copilotu na github.com vypni trénování na svých datech.",
+   "Pro citlivou práci zvaž vlastní model s COPILOT_OFFLINE=true."
+  ],
+  "verify": "Znovu načti nastavení na github.com; nová session by se neměla objevit mezi synchronizovanými.",
+  "tradeoffs": [
+   "Přijdeš o historii napříč zařízeními. Už nahrané session zůstanou, dokud je nesmažeš."
+  ]
+ }
+}

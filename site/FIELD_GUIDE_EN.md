@@ -207,6 +207,104 @@ Antigravity CLI (`agy`) is Google's terminal coding agent. It has its own models
 76. [`agy-reasoning-effort-budget`](tips/agy-reasoning-effort-budget.md) — Use --effort at launch for one-off work so mechanical edits do not burn deep thinking budgets; /effort in a session saves the level as your default.
 77. [`agy-tools-trim-mcp-and-hooks`](tips/agy-tools-trim-mcp-and-hooks.md) — Disable unused servers with agy mcp disable (a global setting) and run deterministic lint/output filters via .agents/hooks.json instead of agent turns.
 
+## Grok Build, DeepSeek and new Antigravity tips (28 December 2026)
+
+None of these cards was reproduced with a model run, so all are `REPORTED`. Cards marked "From users" come from issues, forums, Hacker News and blogs; treat them as leads and check them on your own work. DeepSeek here means its API inside existing coding CLIs: we found no official terminal coding CLI from DeepSeek.
+
+### Grok Build
+
+- [`grok-users-api-key-billing`](tips/grok-users-api-key-billing.md): From users: an exported key can move work from the subscription pool to API rates.
+- [`grok-users-secrets-isolation`](tips/grok-users-secrets-isolation.md): From users: version 0.2.93 was reported to upload whole Git repositories including history.
+- [`grok-users-weekly-pool`](tips/grok-users-weekly-pool.md): From users: reports about the weekly allowance differ widely.
+- [`grok-users-price-band-compaction`](tips/grok-users-price-band-compaction.md): From users: one project capped its Grok context near 190K after sessions grew past 400K.
+- [`grok-users-commit-before-rewind`](tips/grok-users-commit-before-rewind.md): From users: a guide warns that /rewind drops uncommitted edits.
+- [`grok-users-hooks-fail-closed`](tips/grok-users-hooks-fail-closed.md): From users: a crashed or timed-out hook lets the call through by default.
+- [`grok-users-third-party-oauth`](tips/grok-users-third-party-oauth.md): From users: api.x.ai and the CLI proxy can draw from different limits.
+- [`grok-measure-usage-context`](tips/grok-measure-usage-context.md): /usage shows credit use and /context shows how full the window is.
+- [`grok-reasoning-effort`](tips/grok-reasoning-effort.md): Use --effort or /effort for the task at hand and keep a moderate default in config.toml.
+- [`grok-context-compact-threshold`](tips/grok-context-compact-threshold.md): Use /compact at phase boundaries and lower auto_compact_threshold_percent if sessions grow.
+- [`grok-instructions-inspect-rules`](tips/grok-instructions-inspect-rules.md): Grok loads AGENTS.md, CLAUDE.md and rule folders in full, with no size cap.
+- [`grok-tools-compat-mcp`](tips/grok-tools-compat-mcp.md): Grok also loads MCP servers from Claude, Cursor and .mcp.json configs.
+- [`grok-reading-respect-gitignore`](tips/grok-reading-respect-gitignore.md): respect_gitignore is off by default, so search and read tools can see build output.
+- [`grok-tools-bash-output-limit`](tips/grok-tools-bash-output-limit.md): A smaller cap keeps long logs from filling the window.
+- [`grok-delegation-limit-subagents`](tips/grok-delegation-limit-subagents.md): Subagents are on by default and each runs its own context.
+- [`grok-workflow-headless-bounds`](tips/grok-workflow-headless-bounds.md): Limit turns, switch off web search when not needed and read JSON output.
+- [`grok-workflow-disable-goal-workflows`](tips/grok-workflow-disable-goal-workflows.md): /goal and workflows run many rounds or fan out to subagents.
+
+### DeepSeek
+
+- [`deepseek-users-attribution-header`](tips/deepseek-users-attribution-header.md): From users: a changing fingerprint at the start of the system prompt can break prefix caching.
+- [`deepseek-users-plugin-prefix`](tips/deepseek-users-plugin-prefix.md): From users: one plugin that wrote the session size into the system prompt dropped cache reads to 14.6%.
+- [`deepseek-users-routed-cache`](tips/deepseek-users-routed-cache.md): From users: a few lost prefixes can be a quarter of the bill while the average looks fine.
+- [`deepseek-users-plan-then-flash`](tips/deepseek-users-plan-then-flash.md): From users: Flash does well with a complete plan and invents what the plan leaves out.
+- [`deepseek-users-effort-when-looping`](tips/deepseek-users-effort-when-looping.md): From users: low effort is not always cheaper if it fails repeatedly.
+- [`deepseek-users-reasoning-content-400`](tips/deepseek-users-reasoning-content-400.md): From users: older routers and clients drop the reasoning text that tool-call turns must send back.
+- [`deepseek-users-harness-lockdown`](tips/deepseek-users-harness-lockdown.md): From users: a review of a release candidate found the sandbox limits writes, not reads or network.
+- [`deepseek-setup-claude-code`](tips/deepseek-setup-claude-code.md): DeepSeek documents environment variables that point Claude Code at its Anthropic-compatible endpoint.
+- [`deepseek-routing-model-mapping`](tips/deepseek-routing-model-mapping.md): Requests for claude-opus models run on deepseek-v4-pro and are billed at the Pro price.
+- [`deepseek-reasoning-effort`](tips/deepseek-reasoning-effort.md): The DeepSeek example sets CLAUDE_CODE_EFFORT_LEVEL=max; the API default is high.
+- [`deepseek-budget-off-peak`](tips/deepseek-budget-off-peak.md): Off-peak rates are half of the peak rates.
+- [`deepseek-cache-stable-prefix`](tips/deepseek-cache-stable-prefix.md): Caching is automatic and matches only an identical prefix.
+- [`deepseek-context-compact-window`](tips/deepseek-context-compact-window.md): The example lets the context grow to 786432 tokens before compaction.
+- [`deepseek-setup-codex-review-script`](tips/deepseek-setup-codex-review-script.md): DeepSeek offers a script that rewrites Codex configuration; download it and read it first.
+- [`deepseek-tools-web-search-tokens`](tips/deepseek-tools-web-search-tokens.md): Server-side search calls are not billed, but their results and summaries are.
+- [`deepseek-setup-opencode`](tips/deepseek-setup-opencode.md): OpenCode has a built-in DeepSeek provider, so no environment variables are needed.
+
+### Antigravity CLI
+
+- [`agy-users-cache-pause`](tips/agy-users-cache-pause.md): From users: one telemetry report shows cache hits falling to zero after 15 minutes of pause.
+- [`agy-users-high-tier-long-turns`](tips/agy-users-high-tier-long-turns.md): From users: a forum report shows the top model losing cache during long turns.
+- [`agy-users-compact-override-200k`](tips/agy-users-compact-override-200k.md): From users: users who hit early compaction set the threshold as an absolute number.
+- [`agy-users-update-precheck-drain`](tips/agy-users-update-precheck-drain.md): From users: a background safety check once drained plan quota; newer builds moved it off.
+- [`agy-users-ab-usage`](tips/agy-users-ab-usage.md): From users: read the quota before and after the same task instead of trusting general advice.
+- [`agy-budget-ai-credits-off`](tips/agy-budget-ai-credits-off.md): useG1Credits decides whether requests keep running on paid AI credits after the plan quota is used up.
+- [`agy-measure-usage-indicators`](tips/agy-measure-usage-indicators.md): The opt-in usageIndicators setting keeps context use, remaining quota and reset time in view.
+- [`agy-delegation-scope-goal-swarm`](tips/agy-delegation-scope-goal-swarm.md): Autonomous and multi-agent commands have wide reach; /goal has no iteration cap.
+- [`agy-context-btw-side-question`](tips/agy-context-btw-side-question.md): /btw answers a side question in the background without interrupting the main conversation.
+
+## Copilot CLI, Gemini CLI and OpenCode (28 December 2026)
+
+Copilot CLI 1.0.129 and OpenCode 2.7.0 were checked locally (help, settings, config loading) without a model run. Gemini cards were checked against the 0.59.0 documentation and `--help` (stable is 0.74.1) and apply to Code Assist licences and paid API keys only. Cursor CLI is now part of Grok Build.
+
+### GitHub Copilot CLI
+
+- [`copilot-measure-usage-context`](tips/copilot-measure-usage-context.md): /usage shows per-model tokens for the session and /context shows what fills the window.
+- [`copilot-budget-session-limit`](tips/copilot-budget-session-limit.md): --max-ai-credits sets a soft limit; a non-interactive run ends when it is reached.
+- [`copilot-routing-model-effort-early`](tips/copilot-routing-model-effort-early.md): Changing model, effort, context size or tools mid-session loses the prompt cache.
+- [`copilot-context-clear-compact`](tips/copilot-context-clear-compact.md): A long thread sends its whole history with every request; /ask keeps side questions out of it.
+- [`copilot-rules-instruction-files`](tips/copilot-rules-instruction-files.md): It merges Copilot, AGENTS.md, CLAUDE.md and GEMINI.md files, so duplicates are all sent.
+- [`copilot-tools-trim-mcp`](tips/copilot-tools-trim-mcp.md): Tool definitions add to the context of every request, including the built-in GitHub MCP server.
+- [`copilot-delegation-subagent-models`](tips/copilot-delegation-subagent-models.md): Subagents run in their own sessions and /fleet can consume more AI credits.
+- [`copilot-workflow-headless-permissions`](tips/copilot-workflow-headless-permissions.md): Allow only the tools the task needs; deny rules win even with --allow-all.
+- [`copilot-configuration-data-sync`](tips/copilot-configuration-data-sync.md): Local sessions sync to your GitHub account by default; syncing, telemetry and training have separate switches.
+
+### Gemini CLI
+
+- [`gemini-measure-stats`](tips/gemini-measure-stats.md): /stats model shows token counts and quota per model; cached tokens appear only with an API key or Vertex AI.
+- [`gemini-context-compression`](tips/gemini-context-compression.md): /compress replaces history with a summary; model.compressionThreshold moves the automatic point.
+- [`gemini-rules-memory-and-tree`](tips/gemini-rules-memory-and-tree.md): /memory show prints everything concatenated; context.includeDirectoryTree can be turned off.
+- [`gemini-reading-geminiignore`](tips/gemini-reading-geminiignore.md): Paths in .geminiignore are skipped by tools that support it, including @ references.
+- [`gemini-tools-limit-mcp-output`](tips/gemini-tools-limit-mcp-output.md): includeTools is an allowlist per MCP server; tools.truncateToolOutputThreshold caps long results.
+- [`gemini-delegation-subagent-turns`](tips/gemini-delegation-subagent-turns.md): A subagent keeps its search out of the main history, but its loop defaults to 30 turns.
+- [`gemini-budget-headless-turns`](tips/gemini-budget-headless-turns.md): model.maxSessionTurns stops a looping run; JSON output carries token stats.
+- [`gemini-configuration-privacy`](tips/gemini-configuration-privacy.md): privacy.usageStatisticsEnabled is on by default; security.disableYoloMode blocks auto-approval of everything.
+
+### OpenCode
+
+- [`opencode-measure-stats`](tips/opencode-measure-stats.md): opencode stats shows recorded usage by days, models and project.
+- [`opencode-routing-subagent-models`](tips/opencode-routing-subagent-models.md): A subagent without its own model inherits the model of the parent session.
+- [`opencode-reasoning-variants`](tips/opencode-reasoning-variants.md): provider/model#variant selects options such as reasoning effort.
+- [`opencode-context-compaction`](tips/opencode-context-compaction.md): compaction.buffer is the share of the window kept free; a larger value compacts sooner.
+- [`opencode-rules-agents-md`](tips/opencode-rules-agents-md.md): Where there is no AGENTS.md, OpenCode reads CLAUDE.md, including your global one.
+- [`opencode-tools-mcp-deny`](tips/opencode-tools-mcp-deny.md): A disabled server is not connected and a server with all tools denied loses its instructions too.
+- [`opencode-workflow-headless-steps`](tips/opencode-workflow-headless-steps.md): steps caps the model steps of an agent; opencode run selects it with --agent.
+- [`opencode-cache-warming-cost`](tips/opencode-cache-warming-cost.md): Warming sends real requests before the cache expires; a longer TTL costs more on writes.
+- [`opencode-configuration-data`](tips/opencode-configuration-data.md): Some free Console models are exceptions to zero data retention.
+
+### Cursor CLI
+
+- [`grok-reading-cursorignore-not-read`](tips/grok-reading-cursorignore-not-read.md): Cursor CLI is now part of Grok Build, and its terminal UI reads neither .cursorignore nor .cursorindexingignore.
+
 ## Cross-tool practices
 
 78. [`cross-measure-correct-solve`](tips/cross-measure-correct-solve.md) — Freeze a fixture and acceptance rubric; publish median, range, cache fields, and accepted runs.
