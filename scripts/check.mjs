@@ -24,7 +24,7 @@ const findings = JSON.parse(readFileSync(path.join(site, 'research', 'findings.j
 if (!Array.isArray(findings) || findings.length === 0) fail('findings.json: expected a non-empty array');
 const ids = new Set();
 const aliases = new Map();
-const TOOLS = new Set(['claude-code', 'codex-cli', 'mistral-vibe', 'agy-cli', 'cross-tool']);
+const TOOLS = new Set(JSON.parse(read('site/research/tools.json')).map(t => t.id));
 for (const tip of findings) {
   const where = `findings.json[${tip.id ?? '?'}]`;
   for (const key of REQUIRED) if (!(key in tip)) fail(`${where}: missing "${key}"`);

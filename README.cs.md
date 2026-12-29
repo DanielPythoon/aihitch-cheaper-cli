@@ -5,7 +5,7 @@
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Content: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey.svg)](LICENSE-CONTENT)
 
-Praktický průvodce, jak v AI CLI pro programování utratit méně tokenů a neztratit kvalitu: **Claude Code**, **OpenAI Codex CLI**, **Mistral Vibe** a **Antigravity CLI**.
+Praktický průvodce, jak v AI CLI pro programování utratit méně tokenů a neztratit kvalitu: **Claude Code**, **OpenAI Codex CLI**, **Mistral Vibe**, **Antigravity CLI**, **Grok Build**, **DeepSeek** (API v terminálu), **GitHub Copilot CLI**, **Gemini CLI** a **OpenCode**.
 
 **Živě:** https://aihitch.cz/tools/cheaper-cli/ · **English:** [README.md](README.md)
 
@@ -28,9 +28,9 @@ Jeden návyk pro každé CLI na začátek:
 
 ## Co v repozitáři najdete
 
-- **156 tipů** ve filtrovatelné knihovně: 63 pro Claude Code, 33 pro Codex CLI, 30 pro Mistral Vibe, 15 pro Antigravity CLI a 15 společných, včetně postupů s gitem, které fungují s každým CLI.
+- **225 tipů** ve filtrovatelné knihovně: 63 pro Claude Code, 33 pro Codex CLI, 30 pro Mistral Vibe, 24 pro Antigravity CLI, 18 pro Grok Build, 16 pro DeepSeek, 9 pro Copilot CLI, 9 pro OpenCode, 8 pro Gemini CLI a 15 společných, včetně postupů s gitem, které fungují s každým CLI.
 - [Začni tady](site/START_HERE_CS.md): prvních pět kroků, srovnávací tabulka, recepty a hotové soubory s pravidly.
-- Každý tip uvádí, co řeší, proč funguje, jak ho použít a ověřit, co vás stojí, jaké má riziko, na jakých verzích a tarifech byl ověřený a odkud informace pochází. 144 tipů má stav `VERIFIED`, 12 `REPORTED`.
+- Každý tip uvádí, co řeší, proč funguje, jak ho použít a ověřit, co vás stojí, jaké má riziko, na jakých verzích a tarifech byl ověřený a odkud informace pochází. 170 tipů má stav `VERIFIED`, 55 `REPORTED`. 19 tipů pochází od uživatelů (issues, fóra, Hacker News, blogy) a vyfiltruje je situace „Tipy od uživatelů“.
 - Delší průvodce [česky](site/FIELD_GUIDE_CS.md) a [anglicky](site/FIELD_GUIDE_EN.md) pro Claude Code, Codex CLI a Antigravity CLI (Mistral Vibe najdete v Začni tady a v knihovně), [knihovna promptů](site/PROMPT_LIBRARY.md) a [přehled sledovaných changelogů](site/CHANGELOG_WATCH.md).
 - Malé, zopakovatelné [měření](site/research/measurements.md) se surovými daty, měřicím skriptem a generátorem testovacího projektu. Úsporu uvádíme jen tam, kde byla změřená. Jinde popisujeme mechanismus, ne číslo.
 

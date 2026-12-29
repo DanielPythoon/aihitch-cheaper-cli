@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Levnější CLI sessions: tipy pro Claude Code, Codex a Vibe | AI HITCH</title>
-  <meta name="description" content="Ověřené postupy, jak zlevnit práci s Claude Code, Codex, Mistral Vibe a Antigravity CLI: routing modelů, cache, kontext a delegace. Česky i anglicky.">
+  <meta name="description" content="Ověřené postupy, jak zlevnit práci s Claude Code, Codex, Mistral Vibe, Antigravity, Grok Build, DeepSeek, Copilot CLI, Gemini CLI a OpenCode: routing modelů, cache, kontext a delegace. Česky i anglicky.">
   <meta name="theme-color" content="#101013">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://aihitch.cz/tools/cheaper-cli/">
@@ -12,7 +12,7 @@
   <meta property="og:site_name" content="AI HITCH">
   <meta property="og:url" content="https://aihitch.cz/tools/cheaper-cli/">
   <meta property="og:title" content="Levnější CLI sessions | AI HITCH">
-  <meta property="og:description" content="Ověřené tipy, jak zlevnit Claude Code, Codex, Mistral Vibe a Antigravity CLI bez ztráty kvality.">
+  <meta property="og:description" content="Ověřené tipy, jak zlevnit Claude Code, Codex, Mistral Vibe, Antigravity, Grok Build, DeepSeek, Copilot CLI, Gemini CLI a OpenCode bez ztráty kvality.">
   <meta property="og:image" content="https://aihitch.cz/tools/cheaper-cli/assets/images/cheaper-cli-og.jpg?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -21,10 +21,10 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Levnější CLI sessions | AI HITCH">
-  <meta name="twitter:description" content="Ověřené tipy, jak zlevnit Claude Code, Codex, Mistral Vibe a Antigravity CLI bez ztráty kvality.">
+  <meta name="twitter:description" content="Ověřené tipy, jak zlevnit Claude Code, Codex, Mistral Vibe, Antigravity, Grok Build, DeepSeek, Copilot CLI, Gemini CLI a OpenCode bez ztráty kvality.">
   <meta name="twitter:image" content="https://aihitch.cz/tools/cheaper-cli/assets/images/cheaper-cli-og.jpg?v=3">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"CollectionPage","name":"Levnější CLI sessions","alternateName":"Cheaper CLI Sessions","url":"https://aihitch.cz/tools/cheaper-cli/","inLanguage":["cs","en"],"description":"Ověřené postupy, jak zlevnit práci s Claude Code, Codex, Mistral Vibe a Antigravity CLI.","about":[{"@type":"SoftwareApplication","name":"Claude Code"},{"@type":"SoftwareApplication","name":"Codex CLI"},{"@type":"SoftwareApplication","name":"Mistral Vibe"},{"@type":"SoftwareApplication","name":"Antigravity CLI"}],"isPartOf":{"@type":"WebSite","name":"AI HITCH","url":"https://aihitch.cz/"},"author":{"@type":"Person","name":"Daniel Stržínek","url":"https://aihitch.cz/"},"dateModified":"2026-12-27"}
+  {"@context":"https://schema.org","@type":"CollectionPage","name":"Levnější CLI sessions","alternateName":"Cheaper CLI Sessions","url":"https://aihitch.cz/tools/cheaper-cli/","inLanguage":["cs","en"],"description":"Ověřené postupy, jak zlevnit práci s Claude Code, Codex, Mistral Vibe, Antigravity, Grok Build, DeepSeek, Copilot CLI, Gemini CLI a OpenCode.","about":[{"@type":"SoftwareApplication","name":"Claude Code"},{"@type":"SoftwareApplication","name":"Codex CLI"},{"@type":"SoftwareApplication","name":"Mistral Vibe"},{"@type":"SoftwareApplication","name":"Antigravity CLI"}],"isPartOf":{"@type":"WebSite","name":"AI HITCH","url":"https://aihitch.cz/"},"author":{"@type":"Person","name":"Daniel Stržínek","url":"https://aihitch.cz/"},"dateModified":"2026-12-27"}
   </script>
   <script>
     (() => {
@@ -163,7 +163,7 @@
               <h1 id="library-title"><span class="hero-line hero-line-quiet" data-i18n="heroLineA">Méně bloudění.</span> <span class="hero-line" data-i18n="heroLineB">Více ověřené práce.</span></h1>
             </div>
             <div class="hero-copy">
-              <p class="library-lead" data-i18n="libraryLead">Ověřené postupy pro Claude Code, Codex, Mistral Vibe a Antigravity CLI, které dávají cenu, kapacitu a kvalitu do stejné rovnice.</p>
+              <p class="library-lead" data-i18n="libraryLead">Ověřené postupy pro Claude Code, Codex, Mistral Vibe, Antigravity, Grok Build, DeepSeek, Copilot CLI, Gemini CLI a OpenCode, které dávají cenu, kapacitu a kvalitu do stejné rovnice.</p>
               <div class="hero-ctas">
                 <a class="hero-bridge" href="#tips-heading"><span aria-hidden="true"></span><span data-i18n="exploreTips">Prozkoumat tipy</span></a>
                 <a class="hero-repo" href="https://github.com/DanielPythoon/aihitch-cheaper-cli" target="_blank" rel="noopener">
@@ -228,6 +228,11 @@
             <p class="result-summary" id="result-summary" role="status" aria-live="polite" aria-atomic="true">Načítání…</p>
           </div>
 
+          <details class="tool-overview">
+            <summary data-i18n="toolsTitle">Přehled nástrojů: instalace, účtování, spotřeba</summary>
+            <ul id="tool-overview-list"></ul>
+          </details>
+
           <form class="filter-panel" id="tip-filters" role="search">
             <label class="search-field" for="tip-query">
               <span data-i18n="searchTips">Hledat v tipech</span>
@@ -238,20 +243,7 @@
               </span>
             </label>
 
-            <div class="tool-filter">
-              <span class="filter-label" id="tool-label" data-i18n="tool">Nástroj</span>
-              <div class="tool-toggles" id="tool-toggles" role="group" aria-labelledby="tool-label">
-                <button type="button" class="tool-toggle" data-tool="" aria-pressed="true"><span data-i18n="toolAll">Vše</span><small></small></button>
-                <button type="button" class="tool-toggle" data-tool="claude-code" aria-pressed="false"><span>Claude Code</span><small></small></button>
-                <button type="button" class="tool-toggle" data-tool="codex-cli" aria-pressed="false"><span>Codex</span><small></small></button>
-                <button type="button" class="tool-toggle" data-tool="mistral-vibe" aria-pressed="false"><span>Vibe</span><small></small></button>
-                <button type="button" class="tool-toggle" data-tool="cross-tool" aria-pressed="false"><span data-i18n="toolCross">Společné</span><small></small></button>
-                <button type="button" class="tool-toggle" id="tool-more" aria-expanded="false" aria-controls="tool-extra"><span data-i18n="toolMore">Další</span></button>
-                <span class="tool-extra" id="tool-extra" hidden>
-                  <button type="button" class="tool-toggle" data-tool="agy-cli" aria-pressed="false"><span>Antigravity CLI</span><small></small></button>
-                </span>
-              </div>
-            </div>
+            <label class="tool-filter" for="tool-filter"><span data-i18n="tool">Nástroj</span><select id="tool-filter" name="tool"></select></label>
 
             <details class="more-filters" id="more-filters">
               <summary data-i18n="moreFilters">Filtry a řazení</summary>

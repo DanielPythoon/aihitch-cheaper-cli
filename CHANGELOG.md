@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-29, v2.2.0
+
+- Five new tools: Grok Build, DeepSeek (API in the terminal), GitHub Copilot CLI, Gemini CLI and OpenCode. 225 tips, 170 `VERIFIED`, 55 `REPORTED`.
+- Antigravity, Grok Build and DeepSeek: 42 cards (23 from official documentation, 19 from users), all `REPORTED`.
+- Copilot CLI 1.0.129 (9 cards) and OpenCode 2.7.0 (9 cards): official documentation plus a local check of help, settings and config loading, without a model run. `VERIFIED`.
+- Gemini CLI (8 cards): checked against the documentation bundled with 0.59.0 and `--help`, `VERIFIED`. Since 18 June 2026 it no longer serves individual plans.
+- Cursor CLI is now part of Grok Build, so it has no separate entry; one card covers moving from it.
+- New tool overview above the library (install, billing, where usage shows) and a tool selector instead of buttons. The list of tools lives in `site/research/tools.json`.
+- New filter situation: tips from users, with links to the reports.
+
 ## 2026-12-27, v2.1.0
 
 - Holiday 2026 usage limits at the top of both field guides and Start here (valid until 3 January 2027).

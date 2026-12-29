@@ -1,0 +1,115 @@
+{
+ "opencode-measure-stats": {
+  "problem": "S několika poskytovateli nevíš, který model spotřebuje rozpočet.",
+  "mechanism": "Příkaz sčítá lokální data session; --cost přidá ceny a tokeny.",
+  "how_to": [
+   "Spouštěj ho jednou týdně.",
+   "Porovnej modely a pak projekty.",
+   "Zkontroluj i fakturu poskytovatele."
+  ],
+  "verify": "Po session se čísla změní.",
+  "tradeoffs": [
+   "Je to záznam OpenCode, ne tvoje faktura."
+  ]
+ },
+ "opencode-routing-subagent-models": {
+  "problem": "Hledání a režie běží na drahém modelu session.",
+  "mechanism": "agents.<name>.model nastaví model po agentech. Shrnutí při kompakci píše OpenCode modelem session, pokud nenastavíš jiný.",
+  "how_to": [
+   "Identifikátory modelů vypiš přes opencode models.",
+   "Nejdřív nastav levný model pro explore.",
+   "Než přesuneš compaction, posuď výsledky."
+  ],
+  "verify": "opencode stats --models ukáže levný model.",
+  "tradeoffs": [
+   "Slabší výsledky hledání nebo shrnutí; jiný model nevyužije cache session."
+  ]
+ },
+ "opencode-reasoning-variants": {
+  "problem": "Triviální úkoly běží s nejvyšším uvažováním.",
+  "mechanism": "Varianty jsou pojmenované volby jednoho modelu. Ne každý model má stejné názvy a hlavní nastavení model variantu nedrží.",
+  "how_to": [
+   "Zjisti varianty svého modelu.",
+   "Variantu nastav pro běh nebo pro agenta."
+  ],
+  "verify": "Porovnej opencode stats --cost.",
+  "tradeoffs": [
+   "Méně uvažování může u těžkých úkolů dát horší odpovědi."
+  ]
+ },
+ "opencode-context-compaction": {
+  "problem": "Dlouhá session posílá velkou historii v každém kroku.",
+  "mechanism": "Starší konverzaci nahradí shrnutí; keep.tokens určuje, kolik čerstvého textu zůstane. Verze 2 staré klíče prune a tail_turns ignoruje.",
+  "how_to": [
+   "Buffer zvyšuj po krocích.",
+   "Ze staré konfigurace verze 1 odstraň klíče prune."
+  ],
+  "verify": "Po kompakci klesnou vstupní tokeny na krok.",
+  "tradeoffs": [
+   "Kompakce ztrácí informace a shrnutí samo stojí tokeny. Hodnoty jsou příklady."
+  ]
+ },
+ "opencode-rules-agents-md": {
+  "problem": "Pravidla psaná pro jiného agenta se posílají v každé session.",
+  "mechanism": "Globální a nadřazené AGENTS.md se načtou při startu; vnořené až při čtení dané části. Proměnná prostředí vynechá všechny CLAUDE.md.",
+  "how_to": [
+   "V kořeni drž krátký AGENTS.md.",
+   "Detaily částí přesuň do vnořených souborů.",
+   "Když náhrada jen přidává šum, vypni ji."
+  ],
+  "verify": "Porovnej vstupní tokeny prvního kroku.",
+  "tradeoffs": [
+   "Agent přijde o pokyny, které byly jen v CLAUDE.md."
+  ]
+ },
+ "opencode-tools-mcp-deny": {
+  "problem": "MCP nástroje a instrukce serverů zabírají kontext.",
+  "mechanism": "mcp.servers.<name>.disabled nahrazuje klíč enabled z verze 1. Pravidla oprávnění nástroje schovají bez odpojení serveru.",
+  "how_to": [
+   "Vypiš servery přes opencode mcp list.",
+   "Nepoužívané servery vypni celé.",
+   "Jednotlivé nástroje zakaž pravidlem."
+  ],
+  "verify": "Porovnej tokeny prvního kroku.",
+  "tradeoffs": [
+   "Ta schopnost v projektu chybí."
+  ]
+ },
+ "opencode-workflow-headless-steps": {
+  "problem": "Skriptovaný běh se cyklí na výchozím agentovi se širokými právy.",
+  "mechanism": "V posledním kroku se nástroje odeberou a model shrne práci. Nový vstup uživatele limit vynuluje. --auto schválí vše, co není zakázané.",
+  "how_to": [
+   "Vytvoř agenta reviewer se steps a zakázanou editací.",
+   "Spouštěj ho přes --agent.",
+   "Bez zákazů nepřidávej --auto."
+  ],
+  "verify": "Běh skončí shrnutím a žádný soubor se nezmění.",
+  "tradeoffs": [
+   "Úkol může skončit nedodělaný; steps nejsou limit peněz."
+  ]
+ },
+ "opencode-cache-warming-cost": {
+  "problem": "Naslepo zapnuté udržování cache účtuje, i když jsi pryč.",
+  "mechanism": "Zahřívací požadavky spotřebují tokeny a počítají se do limitů. U Anthropic stojí hodinový zápis do cache dvojnásobek vstupní ceny a pětiminutový 1,25násobek (stav k 28. 12. 2026).",
+  "how_to": [
+   "Zahřívání nech vypnuté, pokud se v jeho okně nevracíš.",
+   "Místo toho zvaž delší TTL."
+  ],
+  "verify": "Sleduj tokeny cache v opencode stats --cost.",
+  "tradeoffs": [
+   "Po pauze první požadavek znovu zaplatí celý prefix."
+  ]
+ },
+ "opencode-configuration-data": {
+  "problem": "Bezplatný model zvolený z pohodlí může soukromý kód použít ke zlepšování.",
+  "mechanism": "Stránka modelů v Console výjimky vypisuje. Proměnná prostředí bezplatné modely OpenCode skryje.",
+  "how_to": [
+   "Než použiješ bezplatný model, přečti si výjimky.",
+   "Na strojích s kódem klientů proměnnou nastav."
+  ],
+  "verify": "Seznam modelů už bezplatné nenabízí.",
+  "tradeoffs": [
+   "Přijdeš o bezplatné použití."
+  ]
+ }
+}

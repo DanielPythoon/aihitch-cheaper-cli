@@ -29,8 +29,8 @@ Commit the regenerated `site/research/findings.json` and `site/tips/*.md` togeth
 
 ```python
 tip(
-    "cc-category-short-name",         # id: <tool prefix cc|codex|vibe|agy|cross>-<category>-<name>
-    "claude-code",                    # tool: claude-code | codex-cli | mistral-vibe | agy-cli | cross-tool
+    "cc-category-short-name",         # id: <tool prefix cc|codex|vibe|agy|grok|deepseek|copilot|gemini|opencode|cross>-<category>-<name>
+    "claude-code",                    # tool: an id from site/research/tools.json
     "context-hygiene",                # category, reuse an existing one if possible
     "Short English title", "Krátký český název",
     "One-sentence English summary.",
