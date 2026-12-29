@@ -9,6 +9,7 @@
 - Cursor CLI is now part of Grok Build, so it has no separate entry; one card covers moving from it.
 - New tool overview above the library (install, billing, where usage shows) and a tool selector instead of buttons. The list of tools lives in `site/research/tools.json`.
 - New filter situation: tips from users, with links to the reports.
+- Dependabot is switched off; dependencies and actions are updated by hand.
 
 ## 2026-12-27, v2.1.0
 
